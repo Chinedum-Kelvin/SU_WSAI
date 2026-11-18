@@ -19,9 +19,11 @@ pub struct Node {
     pub kernel_seed: Seed,
     pub thresholds: CondensationThresholds,
     mu_guard: MuCell,
+    last_tick: Option<Tick>,
 }
 
 impl Node {
+    #[allow(clippy::too_many_arguments)] // v0.1 interface, kept under the freeze
     pub fn new(
         locality: Locality,
         mu: MuCell,
@@ -33,6 +35,7 @@ impl Node {
         kernel_seed: Seed,
         thresholds: CondensationThresholds,
     ) -> Self {
+        doctrine_guard::assert_locality(&locality);
         Self {
             locality,
             mu_guard: mu.clone(),
@@ -44,22 +47,37 @@ impl Node {
             expression_tx,
             kernel_seed,
             thresholds,
+            last_tick: None,
         }
     }
 
     /// Runs a single tick: apply perturbations, let agencies emit deltas, integrate fields, maybe condense.
     pub async fn tick(&mut self, tick: Tick) {
+        doctrine_guard::assert_tick_advances(self.last_tick, tick);
+        self.last_tick = Some(tick);
         doctrine_guard::assert_mu_unchanged(&self.mu_guard, &self.mu);
 
+        // v0.2: external input is filtered, never trusted. A bad perturbation is
+        // counted and dropped; it cannot panic the node or poison a field with NaN.
         let mut incoming: Vec<Perturbation> = Vec::new();
+        let mut rejected: usize = 0;
         while let Ok(p) = self.perturbation_rx.try_recv() {
-            incoming.push(p);
+            match doctrine_guard::check_perturbation(&p, &self.locality, &self.fields) {
+                Ok(()) => incoming.push(p),
+                Err(_) => rejected += 1,
+            }
         }
+        // v0.2: floating-point addition is not associative, so arrival order could
+        // change results once three or more perturbations meet. A canonical order
+        // makes every node reach the same state from the same set of inputs.
+        incoming.sort_by(canonical_order);
 
         let mut deltas: Vec<FieldDelta> = incoming
             .iter()
             .map(|p| FieldDelta {
                 name: p.field.clone(),
+                // Unchanged from v0.1: a perturbation drives component 0 of its field.
+                // See DOCTRINE_REVIEW_v0.2.md, decision D1.
                 contribution: vec![p.magnitude],
             })
             .collect();
@@ -80,9 +98,13 @@ impl Node {
             field.integrate(&deltas, tick, self.kernel_seed, &self.locality);
         }
 
+        let residual_uncertainty = mean_uncertainty(&incoming);
         let ctx = CondensationContext {
             coherence: field_scalar(&self.fields, FieldTarget::Informational),
-            residue: 0.0,
+            // v0.2: was hard-coded to 0.0, so `residue_max` never applied.
+            // Residue is now the unresolved uncertainty of this tick's input.
+            // See DOCTRINE_REVIEW_v0.2.md, decision D2.
+            residue: residual_uncertainty,
             energy_available: field_scalar(&self.fields, FieldTarget::Energetic),
         };
 
@@ -99,16 +121,39 @@ impl Node {
             doctrine_guard::assert_mu_unchanged(&self.mu_guard, &self.mu);
         }
 
+        let mut observables = derive_observables(&self.fields, &self.locality);
+        if rejected > 0 {
+            observables.push(Observable {
+                key: "rejected_perturbations".to_string(),
+                value: rejected as f64,
+                locality: self.locality.clone(),
+            });
+        }
+
         let expr = Expression {
             timestamp: tick,
             affected: vec![self.locality.clone()],
-            observables: derive_observables(&self.fields, &self.locality),
-            residual_uncertainty: mean_uncertainty(&incoming),
+            observables,
+            residual_uncertainty,
         };
 
         doctrine_guard::assert_expression(&expr);
         let _ = self.expression_tx.send(expr).await;
     }
+
+    pub fn last_tick(&self) -> Option<Tick> {
+        self.last_tick
+    }
+}
+
+fn canonical_order(a: &Perturbation, b: &Perturbation) -> std::cmp::Ordering {
+    (a.field.tag(), a.source, a.timestamp.0, a.magnitude.to_bits(), a.uncertainty.to_bits()).cmp(&(
+        b.field.tag(),
+        b.source,
+        b.timestamp.0,
+        b.magnitude.to_bits(),
+        b.uncertainty.to_bits(),
+    ))
 }
 
 fn field_scalar(fields: &[FieldIntegrator], target: FieldTarget) -> f64 {

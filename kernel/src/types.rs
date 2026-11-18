@@ -26,10 +26,33 @@ impl FieldTarget {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Locality {
     pub region: String,
     pub coordinates: Option<[f64; 3]>,
+}
+
+// v0.2: `f64` has no `Eq`/`Hash`, so the v0.1 derive did not compile.
+// Equality and hashing compare the exact bit pattern of each coordinate,
+// which keeps `Eq` and `Hash` consistent (0.0 and -0.0 are different places;
+// non-finite coordinates are rejected by `doctrine_guard::locality_is_valid`).
+impl PartialEq for Locality {
+    fn eq(&self, other: &Self) -> bool {
+        self.region == other.region && coord_bits(&self.coordinates) == coord_bits(&other.coordinates)
+    }
+}
+
+impl Eq for Locality {}
+
+impl std::hash::Hash for Locality {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        self.region.hash(state);
+        coord_bits(&self.coordinates).hash(state);
+    }
+}
+
+fn coord_bits(c: &Option<[f64; 3]>) -> Option<[u64; 3]> {
+    c.map(|v| [v[0].to_bits(), v[1].to_bits(), v[2].to_bits()])
 }
 
 /// Identity invariant cell. Immutable; replaced only on condensation.

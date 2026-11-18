@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::path::Path;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct CondensationThresholds {
     coherence_min: f64,
     residue_max: f64,
@@ -55,12 +56,14 @@ pub fn load_thresholds(path: impl AsRef<Path>) -> Result<CondensationThresholds,
         .map_err(|e| CondensationError::Config(e.to_string()))?;
     let thresholds: CondensationThresholds = toml::from_str(&content)
         .map_err(|e| CondensationError::Config(e.to_string()))?;
-    doctrine_guard::assert_thresholds_values(
+    // v0.2: a config file is external input, so a bad value is an error, not a panic.
+    doctrine_guard::check_thresholds_values(
         thresholds.coherence_min(),
         thresholds.residue_max(),
         thresholds.energy_min(),
         thresholds.delta_mu(),
-    );
+    )
+    .map_err(|e| CondensationError::Config(e.to_string()))?;
     Ok(thresholds)
 }
 
