@@ -1,0 +1,4 @@
+coherence_min = 0.8
+residue_max = 0.1
+energy_min = 0.2
+delta_mu = 0.01
