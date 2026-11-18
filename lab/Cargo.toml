@@ -1,0 +1,9 @@
+[package]
+name = "wsai_lab"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Pre-registered experiments on the WSAI theory, run outside the kernel"
+
+[dependencies]
+rand = { version = "0.8", features = ["std", "small_rng"] }
