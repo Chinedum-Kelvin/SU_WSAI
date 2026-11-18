@@ -1,0 +1,16 @@
+[package]
+name = "wsai_centrals"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Three-central intelligence system from N145-N147, built on the WSAI kernel without changing it"
+
+[dependencies]
+wsai_kernel = { path = "../kernel" }
+rand = { version = "0.8", features = ["std", "small_rng"] }
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+tokio = { version = "1.39", features = ["rt-multi-thread", "macros", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+serde_json = "1.0"

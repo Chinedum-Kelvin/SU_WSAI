@@ -105,7 +105,9 @@ pub fn assert_tick_advances(last: Option<Tick>, next: Tick) {
 }
 
 pub fn locality_is_valid(l: &Locality) -> bool {
-    !l.region.trim().is_empty() && l.coordinates.is_none_or(|c| c.iter().all(|v| v.is_finite()))
+    !l.region.trim().is_empty()
+        && l.coordinates
+            .is_none_or(|c| c.iter().all(|v| v.is_finite()))
 }
 
 pub fn assert_locality(l: &Locality) {

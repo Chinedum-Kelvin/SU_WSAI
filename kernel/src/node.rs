@@ -1,5 +1,7 @@
 use crate::agency::Agency;
-use crate::condensation::{try_condense, CondensationContext, CondensationOutcome, CondensationThresholds};
+use crate::condensation::{
+    try_condense, CondensationContext, CondensationOutcome, CondensationThresholds,
+};
 use crate::doctrine_guard;
 use crate::expression::{Expression, Observable};
 use crate::field::{FieldDelta, FieldIntegrator};
@@ -147,13 +149,20 @@ impl Node {
 }
 
 fn canonical_order(a: &Perturbation, b: &Perturbation) -> std::cmp::Ordering {
-    (a.field.tag(), a.source, a.timestamp.0, a.magnitude.to_bits(), a.uncertainty.to_bits()).cmp(&(
-        b.field.tag(),
-        b.source,
-        b.timestamp.0,
-        b.magnitude.to_bits(),
-        b.uncertainty.to_bits(),
-    ))
+    (
+        a.field.tag(),
+        a.source,
+        a.timestamp.0,
+        a.magnitude.to_bits(),
+        a.uncertainty.to_bits(),
+    )
+        .cmp(&(
+            b.field.tag(),
+            b.source,
+            b.timestamp.0,
+            b.magnitude.to_bits(),
+            b.uncertainty.to_bits(),
+        ))
 }
 
 fn field_scalar(fields: &[FieldIntegrator], target: FieldTarget) -> f64 {

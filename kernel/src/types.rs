@@ -38,7 +38,8 @@ pub struct Locality {
 // non-finite coordinates are rejected by `doctrine_guard::locality_is_valid`).
 impl PartialEq for Locality {
     fn eq(&self, other: &Self) -> bool {
-        self.region == other.region && coord_bits(&self.coordinates) == coord_bits(&other.coordinates)
+        self.region == other.region
+            && coord_bits(&self.coordinates) == coord_bits(&other.coordinates)
     }
 }
 

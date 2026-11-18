@@ -51,11 +51,13 @@ pub enum CondensationError {
     Config(String),
 }
 
-pub fn load_thresholds(path: impl AsRef<Path>) -> Result<CondensationThresholds, CondensationError> {
+pub fn load_thresholds(
+    path: impl AsRef<Path>,
+) -> Result<CondensationThresholds, CondensationError> {
     let content = std::fs::read_to_string(path.as_ref())
         .map_err(|e| CondensationError::Config(e.to_string()))?;
-    let thresholds: CondensationThresholds = toml::from_str(&content)
-        .map_err(|e| CondensationError::Config(e.to_string()))?;
+    let thresholds: CondensationThresholds =
+        toml::from_str(&content).map_err(|e| CondensationError::Config(e.to_string()))?;
     // v0.2: a config file is external input, so a bad value is an error, not a panic.
     doctrine_guard::check_thresholds_values(
         thresholds.coherence_min(),

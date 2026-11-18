@@ -64,7 +64,11 @@ fn build_node() -> (Node, mpsc::Sender<Perturbation>, mpsc::Receiver<Expression>
 #[should_panic]
 async fn mu_mutation_outside_condensation_fails() {
     let (mut node, _pert_tx, _expr_rx) = build_node();
-    let new_mu = MuCell::new(node.mu.id(), node.mu.density() + 0.5, node.mu.last_condensation_tick());
+    let new_mu = MuCell::new(
+        node.mu.id(),
+        node.mu.density() + 0.5,
+        node.mu.last_condensation_tick(),
+    );
     node.mu = new_mu;
     node.tick(Tick(1)).await;
 }
