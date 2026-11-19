@@ -34,7 +34,7 @@ pip install numpy            # needed only for life (the emergence world)
 ## Run
 
 ```
-python -m pytest                       # 73 tests: both Rust builds' tests, ported, plus new ones
+python -m pytest                       # 93 tests (74 without torch)
 python -m wsai run                     # the Whole Self, 16 steps -> out/whole_self_report.md
 python -m wsai train                   # train the SID encoder -> out/encoder.pt, out/training_report.md
 python -m wsai ask "what is the True Name"
