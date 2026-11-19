@@ -107,11 +107,38 @@ def _chain_sids(chain_dir):
 
 
 def cmd_ask(a) -> None:
+    from datetime import datetime, timezone
+
     from .ask import Index, answer
+    from .explore import log_unanswered
     from .mind import parse_corpus
 
     idx = Index(parse_corpus(_read(a.seed)) + _chain_sids(a.chain), a.encoder)
-    print(answer(idx, " ".join(a.question), a.k))
+    q = " ".join(a.question)
+    print(answer(idx, q, a.k))
+    if not idx.search(q, a.k):
+        # what it could not answer becomes something to go out and learn (`explore`)
+        log_unanswered(a.unanswered, q, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+
+
+def cmd_explore(a) -> None:
+    from .explore import already_fetched, find_gaps, go, read_unanswered, write_requests
+    from .mind import parse_corpus
+
+    a.chain = a.chain or "chain"  # explore always keeps to the data chain (default folder: chain)
+    sids = parse_corpus(_read(a.seed)) + _chain_sids(a.chain if (Path(a.chain) / "blocks").exists() else None)
+    reqs = find_gaps(sids, read_unanswered(a.unanswered), already_fetched(a.chain), a.max, lang=a.lang)
+    write_requests(a.out, reqs)
+    web = [r for r in reqs if r.url]
+    print(f"{len(web)} things to go out and learn, {len(reqs) - len(web)} only you can answer -> {a.out}")
+    for r in reqs:
+        print(f"  {r.rank:>2}. [{r.kind}] {r.term}: {r.reason}" + (f"  {r.url}" if r.url else ""))
+    if a.go:
+        rep = go(reqs, a.chain, delay=a.delay)
+        print(f"went out: {rep['fetched']} fetched, {rep['kept']} kept; batch {rep['batch']} is at '{rep['stage']}'.")
+        if rep["stage"] == "approved":
+            print(f"It waits for your signature: python -m wsai data sign {rep['batch']}, then data register "
+                  f"{rep['batch']}, then train --chain {a.chain}.")
 
 
 def cmd_realm(a) -> None:
@@ -178,9 +205,18 @@ def cmd_data(a) -> None:
     elif a.action == "crawl":
         from .data.crawler import Crawler, page_records
 
-        cr = Crawler(allow_domains=a.allow or None, max_pages=a.max_pages, max_depth=a.depth, delay=a.delay)
-        pages = cr.crawl(a.url)
-        bid = c.search(page_records(pages), "web", f"crawl of {', '.join(a.url)}")
+        urls, allow, depth = list(a.url), list(a.allow), a.depth
+        if a.requests:  # the requests `explore` wrote: one page each, in its own named domain
+            from .explore import read_requests
+
+            reqs = [r for r in read_requests(a.requests) if r.url]
+            urls += [r.url for r in reqs]
+            allow += sorted({r.allow for r in reqs})
+            depth = 0
+        cr = Crawler(allow_domains=allow or None, max_pages=max(a.max_pages, len(urls)) if a.requests else a.max_pages,
+                     max_depth=depth, delay=a.delay)
+        pages = cr.crawl(urls)
+        bid = c.search(page_records(pages), "web", f"crawl of {', '.join(urls[:5])}{' …' if len(urls) > 5 else ''}")
         lg = cr.log
         print(f"searched: batch {bid}: {lg.kept} pages kept of {lg.fetched} fetched; "
               f"{len(lg.refused_by_robots)} refused by robots.txt; {len(lg.noindex)} noindex; {len(lg.errors)} errors")
@@ -269,6 +305,7 @@ def main(argv=None) -> None:
     q = sub.add_parser("ask", parents=[common], help="ask; answers only from stored SIDs")
     q.add_argument("question", nargs="+")
     q.add_argument("-k", type=int, default=5)
+    q.add_argument("--unanswered", default="out/unanswered.tsv", help="where unanswered questions are logged for `explore`")
     q.set_defaults(f=cmd_ask)
 
     m = sub.add_parser("realm", help="the three-central system learning a staged task")
@@ -303,6 +340,7 @@ def main(argv=None) -> None:
     d.add_argument("--quorum", type=int, default=1)
     d.add_argument("--url", action="append", default=[], help="crawl: start URL (repeatable)")
     d.add_argument("--allow", action="append", default=[], help="crawl: stay within this domain (repeatable)")
+    d.add_argument("--requests", default=None, help="crawl: the learning requests file `explore` wrote")
     d.add_argument("--max-pages", type=int, default=50)
     d.add_argument("--depth", type=int, default=2)
     d.add_argument("--delay", type=float, default=1.0, help="crawl: seconds between requests to one host")
@@ -310,6 +348,15 @@ def main(argv=None) -> None:
     d.add_argument("--tier", type=int, default=1, help="collect: 1 your words, 2 arrangements, 3 graded, 4 AI text")
     d.add_argument("--ref", default=None, help="collect: source reference, e.g. P150")
     d.set_defaults(f=cmd_data)
+
+    e = sub.add_parser("explore", parents=[common], help="find what it does not know, and go out to learn it")
+    e.add_argument("--unanswered", default="out/unanswered.tsv")
+    e.add_argument("--out", default="out/learning_requests.tsv")
+    e.add_argument("--max", type=int, default=20, help="most web requests per round")
+    e.add_argument("--lang", default="en", help="Wikipedia language")
+    e.add_argument("--go", action="store_true", help="fetch them and take the batch up to approval (stops before signing)")
+    e.add_argument("--delay", type=float, default=1.0)
+    e.set_defaults(f=cmd_explore)
 
     lf = sub.add_parser("life", help="the emergence world: self-learning lifeforms")
     lf.add_argument("action", choices=["run", "experiment"])
