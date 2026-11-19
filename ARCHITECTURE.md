@@ -89,6 +89,37 @@ Nothing reaches training except through a registered block. A batch moves throug
 - The audit flags pages with no declared licence, and those pages still pass if the council approves. Whether to train on them is a legal question that depends on the use; decide it before training on large crawls.
 - The encoder learns from relations, and today almost all relations are between your own SIDs. At web scale your 38 SIDs would be a tiny share of the data. The next step there is to give your own tiers more weight in training, so the system stays rooted in its core.
 
+## The emergence world (`python -m wsai life ...`)
+
+One tick, for the whole population at once:
+
+1. **Season.** Every 150 ticks, resource B turns from food to harm, or back, and A's patches move.
+2. **Sense.** 23 senses per entity: its energy, resources, signals and neighbours around it, and the taste of its last meals.
+3. **Learn.** Each brain learns from last tick. Reward = energy gained or lost + curiosity × surprise, where surprise is the error of its world model. It uses one-step actor-critic, and the world model learns from its own errors.
+4. **Act.** Stay, move, eat A, eat B, or signal. Entities act in a random order drawn from the world's seed. A move into an occupied cell is wasted.
+5. **Live or die.** Living, moving, signalling, learning and birth cost energy, which becomes heat. Hunger or old age kills. A dead body returns to the ground as food. An entity with enough energy has a child next to it, which takes half its energy and gets a varied copy of its genome (not what it learned).
+6. **The world.** Resources regrow toward each cell's capacity: that is the only inflow. Signals spread and fade.
+7. **The law.** cells + bodies + heat = initial + inflow, checked to rounding. If it fails, the world stops.
+
+Every faculty can be switched off (`Conditions`), so each claim about it can be tested against a world without it.
+
+## Going out to learn (`python -m wsai explore`)
+
+```
+ ask --(unanswered)--> out/unanswered.tsv --+
+ seed.tsv + registered records -------------+--> explore --> out/learning_requests.tsv
+                                                    |          (web: one page and one domain each;
+                                                    |           owner: only you can relate it)
+                                         --go       v
+             crawl (robots obeyed, depth 0) --> audit --> compile --> process --> council approval
+                                                                                       |
+                                                    YOUR SIGNATURE (it stops here) <---+
+                                                                                       v
+                                                                   register --> train --chain
+```
+
+It never asks for a page it has already fetched. Web text stays tier 3. The default source is English Wikipedia, which declares CC BY-SA 4.0. To use other sources, change `wikipedia_url` or write requests by hand in the same file format.
+
 ## Growing it
 
 The MVP is complete as a loop. Each item below makes it larger without changing its structure:

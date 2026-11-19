@@ -1,5 +1,7 @@
 # Doctrine review: kernel v0.3 (Python), 18 November 2026
 
+**v0.4 note (19 November 2026):** the kernel is unchanged in v0.4. The emergence world (`wsai/life`) and `explore` are feature expansion outside the kernel, so no review is needed. The emergence world has its own energy law, checked every tick, and its own identity that can fall (an entity dies). Decision 4 below is still yours.
+
 The freeze notice says kernel interface changes need a doctrine review and test updates, and that feature expansion belongs outside the kernel. This file is that review for the move to Python and the merge of the two v0.2 kernels. The two earlier reviews are kept in `docs/history/`.
 
 ## What changed in the kernel

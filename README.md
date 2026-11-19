@@ -1,6 +1,11 @@
-# SU_WSAI v0.3: Whole Self AI (Python + PyTorch)
+# SU_WSAI v0.4: Whole Self AI, and a world where lifeforms can emerge
 
-v0.3 joins the two v0.2 builds into one Python system. It adds a trained component, a polite web crawler, and a signed data chain that is the only way training data can enter.
+v0.4 adds two things to v0.3, both outside the kernel (which is unchanged):
+
+- **The emergence world** (`wsai/life`, numpy). A space with one energy law, and a population of entities. Each has a genome, a brain that learns throughout its life, a world model, and curiosity: it rewards itself for surprise. Nothing teaches them and no strategy is written in the code. The world changes faster than a lifetime, so what an entity inherits is never enough. Design: [docs/emergence_design.md](docs/emergence_design.md). First pre-registered results: [docs/results_emergence.md](docs/results_emergence.md).
+- **Going out to learn** (`wsai/explore.py`). WSAI finds its own gaps and writes its own learning requests: questions it could not answer, words it uses but never defines, and SIDs related to nothing (only you can fill those). `explore --go` fetches the pages and takes the batch through audit, compile, process and council approval, then stops. Nothing enters training until you sign.
+
+v0.3 joined the two v0.2 builds into one Python system. It added a trained component, a polite web crawler, and a signed data chain that is the only way training data can enter.
 
 - **Body** (`wsai/kernel`): the SU kernel. Fields, perturbations, a μ cell that rises only by condensation, and the doctrine guard.
 - **Mind** (`wsai/mind`): SIDs, C (six invariants), the council of twelve, the energy ledger, and the SID Generator. From WSAI 3.
@@ -23,6 +28,7 @@ Python 3.11 or newer.
 ```
 pip install cryptography pytest
 pip install torch            # needed only for train, realm, bench, lab and the encoder in ask
+pip install numpy            # needed only for life (the emergence world)
 ```
 
 ## Run
@@ -35,6 +41,20 @@ python -m wsai ask "what is the True Name"
 python -m wsai realm --hidden 16 --task nonlinear --batch 8 --episodes 1500
 python -m wsai bench                   # linear vs network centres on a curved task
 python -m wsai lab                     # stage-skipping replication -> out/lab_results.md
+python -m wsai life run --ticks 4000   # watch a world live: births, deaths, seasons, surprise
+python -m wsai life experiment         # the pre-registered experiment -> out/emergence_results.md
+python -m wsai explore                 # what it does not know -> out/learning_requests.tsv
+python -m wsai explore --go            # go out, fetch, audit, approve; then waits for your signature
+```
+
+Going out to learn, from start to finish:
+
+```
+python -m wsai ask "what is entropy"   # unanswered questions are logged in out/unanswered.tsv
+python -m wsai explore --go            # finds its gaps, fetches one page each, takes the batch to approval
+python -m wsai data sign <batch>       # you: only your signature lets it in
+python -m wsai data register <batch>
+python -m wsai train --chain chain     # it has learned what it went out for
 ```
 
 The data chain, first time:
@@ -57,7 +77,16 @@ Your own notes go in the same way: `python -m wsai data collect --files page150.
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
 
-## What the numbers say (18 November 2026)
+## What the numbers say (19 November 2026, v0.4)
+
+| Check | Result |
+| --- | --- |
+| Tests | 93 pass with torch and numpy installed: the 73 from v0.3, 13 for the emergence world and 7 for going out to learn. Without torch, 74 pass and 2 are skipped. |
+| Energy law | Held on every tick of all 40 experiment runs (checked each tick; a breach stops the world). |
+| Emergence experiment (pre-registered, 10 paired seeds) | **P4 Supported:** inheritance sustains about 3.5 times as many lives as random strangers (10 of 10 seeds). **P1 Inconclusive:** learners followed the seasons about 2.6 times better than inheritance alone, but only in 8 of 10 seeds, one short of the bar. **P2 and P3 Inconclusive:** curiosity made no measurable difference. **P5 Inconclusive, leaning the other way:** learning cost more than it returned in population (7 of 10). Not pre-registered: evolution raised the learning rate in 10 of 10 seeds, even though learning costs energy. |
+| Going out to learn | Tested end to end against a local site: gaps found, one page each fetched (no link-following), audited, approved, and stopped unsigned until the owner signs. It has not yet reached the real web, which the build machine cannot. |
+
+## What the numbers said (18 November 2026, v0.3)
 
 | Check | Result |
 | --- | --- |
