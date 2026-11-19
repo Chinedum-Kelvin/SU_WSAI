@@ -1,0 +1,19 @@
+[project]
+name = "su-wsai"
+version = "0.3.0"
+description = "Whole Self AI: the SU kernel (body), the knowledge mind, and PyTorch learning"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=41"]
+
+[project.optional-dependencies]
+learn = ["torch>=2.2"]
+test = ["pytest>=8"]
+
+[project.scripts]
+wsai = "wsai.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wsai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,296 @@
+"""Command line: python -m wsai <command>.
+
+  run     the Whole Self (mind + body); writes out/whole_self_report.md
+  train   train the SID encoder on the corpus; writes out/encoder.pt, out/training_report.md,
+          out/suggested_links.tsv
+  ask     ask a question; answers only with stored SIDs and their sources
+  realm   the three-central system learning a staged task (PyTorch)
+  bench   linear vs network centres on a task that is not a straight line
+  lab     the pre-registered stage-skipping experiment; writes out/lab_results.md
+  data    the data chain: keygen, init, crawl, collect, prepare, approve, sign, register,
+          verify, status (training data enters only through registered blocks)
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from pathlib import Path
+
+
+def _read(p: str) -> str:
+    return Path(p).read_text(encoding="utf-8")
+
+
+def cmd_run(a) -> None:
+    from .mind import OwnerAction
+    from .whole_self import WholeSelf, write_report
+
+    w = WholeSelf.boot(_read(a.seed), a.config, a.energy)
+    if a.owner and Path(a.owner).exists():
+        w.pending_owner = OwnerAction.parse_all(_read(a.owner))
+    if a.learned_links:
+        from .learn import encoder as enc
+
+        if not Path(a.encoder).exists():
+            sys.exit(f"{a.encoder} not found: run `python -m wsai train` first")
+        w.mind.link_suggester = enc.suggester(enc.load(a.encoder))
+    print("step  regime                    mind-mu  cross  energy  coher  resid  body-mu  condensed")
+    steps = []
+    for _ in range(a.steps):
+        s = w.step()
+        steps.append(s)
+        o = s.observation
+        print(f"{s.tick:>4}  {str(s.report.regime):<24} {s.report.mu.value:>7.2f}  {len(s.report.crossings):>5}  "
+              f"{o.energy:>6.2f}  {o.coherence:>5.2f}  {o.residue:>5.2f}  {s.mu_cell:>7.2f}  {s.condensed}")
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(write_report(w, steps, a.seed, a.config), encoding="utf-8")
+    print(f"report written to {a.out}")
+
+
+def cmd_train(a) -> None:
+    from .learn import encoder as enc
+    from .mind import parse_corpus
+
+    sids = parse_corpus(_read(a.seed))
+    n_corpus = len(sids)
+    sids += _chain_sids(a.chain)
+    links = enc.owner_links_from(_read(a.owner)) if a.owner and Path(a.owner).exists() else []
+    cfg = enc.EncoderConfig(epochs=a.epochs, seed=a.rng)
+    t0 = time.time()
+    res = enc.train(sids, links, cfg, log=print)
+    Path("out").mkdir(exist_ok=True)
+    enc.save(res.model, cfg, a.encoder)
+    known = enc.relations(sids, links)
+    floor = enc.relation_floor(res.model, sids, known)
+    sug = enc.suggest(res.model, sids, known, top=a.suggest, floor=floor)
+    closest = enc.suggest(res.model, sids, known, top=5, floor=-1.0)
+    terms = {s.id: s.term for s in sids}
+    lines = ["# Suggested relations from the trained encoder.", "# Suggestions only. To accept one, copy its",
+             "# link line into data/owner_actions.tsv and remove the leading '# '.", ""]
+    for x, y, sc in sug:
+        lines += [f"# {sc:.2f}  {terms[x]}  ~  {terms[y]}", f"# link\t{x}\t{y}"]
+    Path(a.suggestions).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    rep = ["# SID encoder: training report", "",
+           f"Corpus {a.seed}: {n_corpus} SIDs; data chain {a.chain or '(not used)'}: {res.n_sids - n_corpus} "
+           f"registered records. {res.n_relations} relations found in the corpus "
+           f"(shared source page, one names the other, or linked by the owner). {cfg.epochs} epochs, "
+           f"seed {cfg.seed}, {time.time() - t0:.1f} s on CPU.", "",
+           f"Loss: first epoch {res.losses[0]:.3f}, last epoch {res.losses[-1]:.3f}.", "",
+           "## Held-out relations (20% of relations hidden during training)", "",
+           "| Ranker | MRR | Recall@5 | Queries |", "| --- | --- | --- | --- |"]
+    for k, v in res.heldout.items():
+        rep.append(f"| {k} | {v['mrr']:.3f} | {v['recall@5']:.3f} | {v['queries']} |")
+    rep += ["", "MRR: 1 means the hidden partner was ranked first every time. Read the trained row against "
+            "TF-IDF: if it is not higher, the encoder is not yet earning its place on this corpus, and "
+            "`ask` still works from TF-IDF alone.", "",
+            f"## Suggested relations ({len(sug)})", "",
+            f"A pair is suggested only if the model puts it at least as close as the weakest relation your "
+            f"corpus already holds (similarity {floor:.2f}).", ""]
+    rep += [f"- {sc:.2f}: {terms[x]} ({x}) ~ {terms[y]} ({y})" for x, y, sc in sug] or [
+        "- None. No pair your notes leave unrelated comes that close."]
+    rep += ["", "Closest unrelated pairs, for interest only (not suggested unless listed above):", ""]
+    rep += [f"- {sc:.2f}: {terms[x]} ~ {terms[y]}" for x, y, sc in closest]
+    Path(a.report).write_text("\n".join(rep) + "\n", encoding="utf-8")
+    print("\n".join(rep[8:8 + len(res.heldout) + 2]))
+    print(f"model {a.encoder}; report {a.report}; suggestions {a.suggestions}")
+
+
+def _chain_sids(chain_dir):
+    """Registered records only, from a chain that verifies end to end."""
+    if not chain_dir:
+        return []
+    from .data.chain import Chain, to_sids
+
+    return to_sids(Chain(chain_dir).records())
+
+
+def cmd_ask(a) -> None:
+    from .ask import Index, answer
+    from .mind import parse_corpus
+
+    idx = Index(parse_corpus(_read(a.seed)) + _chain_sids(a.chain), a.encoder)
+    print(answer(idx, " ".join(a.question), a.k))
+
+
+def cmd_realm(a) -> None:
+    from .learn.centrals import Config, Realm
+
+    r = Realm(Config(hidden=a.hidden, task=a.task, batch=a.batch), a.rng)
+    win = []
+    for e in range(1, a.episodes + 1):
+        rep = r.episode(True)
+        win.append(abs(rep.error))
+        if e % 100 == 0:
+            o = r.restructure_from_audit()
+            if o is not None:
+                print(f"episode {e}: restructuring {o}")
+        if e % max(1, a.episodes // 10) == 0:
+            print(f"episode {e:>6}  mean |error| {sum(win) / len(win):.4f}  cohesion {rep.cohesion:.3f}  "
+                  f"energy given {rep.supply.primary + rep.supply.secondary:.2f} of {r.cfg.energy_budget:.0f}")
+            win.clear()
+
+
+def cmd_bench(a) -> None:
+    from .learn.centrals import Config, Realm
+
+    print(f"Task: 12 chained steps, each y = a*x + b + 0.3*sin(3x). {a.episodes} episodes, batch {a.batch}, "
+          f"seeds {a.seeds}, learning rate {a.lr} for both. Error: mean absolute error of the final output.")
+    for name, hidden in (("linear centres (as in Rust)", 0), ("network centres (PyTorch)", 16)):
+        errs = []
+        for seed in range(1, a.seeds + 1):
+            r = Realm(Config(hidden=hidden, task="nonlinear", batch=a.batch, learning_rate=a.lr), seed)
+            for _ in range(a.episodes):
+                r.episode(True)
+            errs.append(sum(r.episode(True).mae for _ in range(100)) / 100)
+        print(f"{name:<30} final mean |error| {sum(errs) / len(errs):.4f}  (per seed: "
+              + ", ".join(f"{e:.4f}" for e in errs) + ")")
+
+
+def cmd_lab(a) -> None:
+    from .learn.lab import report
+
+    t0 = time.time()
+    md = report(range(1, a.seeds + 1))
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(md, encoding="utf-8")
+    print(md)
+    print(f"({time.time() - t0:.1f} s) written to {a.out}")
+
+
+def cmd_data(a) -> None:
+    from .data import chain as ch
+
+    c = ch.Chain(a.chain)
+    if a.action == "keygen":
+        priv, pub = ch.keygen(a.name, a.keys)
+        print(f"private key {priv} (keep it secret; never commit or share it)\npublic key  {pub}")
+    elif a.action == "init":
+        signers = {}
+        for spec in a.signer:
+            name, path = spec.split("=", 1)
+            signers[name] = Path(path).read_text().strip()
+        signers.setdefault("owner", ch.public_hex(ch.load_key(a.key)))
+        policy = ch.Policy(signers, ["owner"], max(a.quorum, 1))
+        blk = c.init(policy, {"owner": ch.load_key(a.key)})
+        print(f"genesis block {blk['block_hash'][:16]}… signers: {', '.join(sorted(signers))}; quorum {policy.quorum}")
+    elif a.action == "crawl":
+        from .data.crawler import Crawler, page_records
+
+        cr = Crawler(allow_domains=a.allow or None, max_pages=a.max_pages, max_depth=a.depth, delay=a.delay)
+        pages = cr.crawl(a.url)
+        bid = c.search(page_records(pages), "web", f"crawl of {', '.join(a.url)}")
+        lg = cr.log
+        print(f"searched: batch {bid}: {lg.kept} pages kept of {lg.fetched} fetched; "
+              f"{len(lg.refused_by_robots)} refused by robots.txt; {len(lg.noindex)} noindex; {len(lg.errors)} errors")
+    elif a.action == "collect":
+        bid = c.search(ch.collect_files(a.files, a.tier, a.ref), "files", f"{len(a.files)} files, tier {a.tier}")
+        print(f"searched: batch {bid}")
+    elif a.action == "prepare":
+        r = c.audit(a.batch)
+        print(f"audited:   {len(r['kept'])} pages kept, {len(r['rejected'])} rejected")
+        for pid, why in r["rejected"].items():
+            print(f"  rejected {pid[:12]}: {'; '.join(why)}")
+        for pid, fl in r["flags"].items():
+            print(f"  flag     {pid[:12]}: {'; '.join(fl)}")
+        print(f"compiled:  {c.compile(a.batch)} records")
+        print(f"processed: Merkle root {c.process(a.batch)[:16]}…, {len(c.load(a.batch)['records'])} records")
+    elif a.action == "approve":
+        d = c.approve(a.batch)
+        for k, v in d["votes"].items():
+            print(f"  {k:<13} {v['vote']:<8} {v['why']}")
+        print(("approved" if d["passed"] else "ceased (kept in ceased/ for you to read)") +
+              f": {d['yes']} yes, {d['no']} no, {d['abstain']} abstain")
+    elif a.action == "sign":
+        done = c.sign(a.batch, a.name, ch.load_key(a.key))
+        print(f"signed by {a.name}; " + ("ready to register" if done else "more signatures needed"))
+    elif a.action == "register":
+        b = c.register(a.batch)
+        print(f"registered block {b['header']['height']} ({b['block_hash'][:16]}…) with {b['header']['records']} records")
+    elif a.action == "verify":
+        print(f"chain verifies: height {c.verify()}, every link, record and signature checked")
+    elif a.action == "status":
+        blocks = c.blocks()
+        print(f"{len(blocks)} blocks, {sum(len(b['records']) for b in blocks)} registered records")
+        for b in c.pending():
+            print(f"pending {b['batch_id']}: at '{b['stages'][-1]['stage']}' ({b['stages'][-1]['note']})")
+
+
+def main(argv=None) -> None:
+    p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI (SU_WSAI v0.3)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--seed", default="data/seed.tsv", help="corpus file")
+    common.add_argument("--encoder", default="out/encoder.pt")
+    common.add_argument("--chain", default=None, help="data chain directory: also use its registered records")
+
+    r = sub.add_parser("run", parents=[common], help="run the Whole Self")
+    r.add_argument("--steps", type=int, default=16)
+    r.add_argument("--config", default="config/condensation.toml")
+    r.add_argument("--energy", type=int, default=80)
+    r.add_argument("--owner", default="data/owner_actions.tsv")
+    r.add_argument("--learned-links", action="store_true", help="let the trained encoder suggest relations")
+    r.add_argument("--out", default="out/whole_self_report.md")
+    r.set_defaults(f=cmd_run)
+
+    t = sub.add_parser("train", parents=[common], help="train the SID encoder")
+    t.add_argument("--owner", default="data/owner_actions.tsv")
+    t.add_argument("--epochs", type=int, default=300)
+    t.add_argument("--rng", type=int, default=2026_11_18)
+    t.add_argument("--suggest", type=int, default=10)
+    t.add_argument("--report", default="out/training_report.md")
+    t.add_argument("--suggestions", default="out/suggested_links.tsv")
+    t.set_defaults(f=cmd_train)
+
+    q = sub.add_parser("ask", parents=[common], help="ask; answers only from stored SIDs")
+    q.add_argument("question", nargs="+")
+    q.add_argument("-k", type=int, default=5)
+    q.set_defaults(f=cmd_ask)
+
+    m = sub.add_parser("realm", help="the three-central system learning a staged task")
+    m.add_argument("--episodes", type=int, default=2000)
+    m.add_argument("--rng", type=int, default=7)
+    m.add_argument("--hidden", type=int, default=0, help="0 = linear centres; e.g. 16 = network centres")
+    m.add_argument("--task", choices=["linear", "nonlinear"], default="linear")
+    m.add_argument("--batch", type=int, default=1)
+    m.set_defaults(f=cmd_realm)
+
+    b = sub.add_parser("bench", help="linear vs network centres on a curved task")
+    b.add_argument("--episodes", type=int, default=1500)
+    b.add_argument("--batch", type=int, default=8)
+    b.add_argument("--seeds", type=int, default=3)
+    b.add_argument("--lr", type=float, default=0.2)
+    b.set_defaults(f=cmd_bench)
+
+    l = sub.add_parser("lab", help="the stage-skipping experiment")
+    l.add_argument("--seeds", type=int, default=100)
+    l.add_argument("--out", default="out/lab_results.md")
+    l.set_defaults(f=cmd_lab)
+
+    d = sub.add_parser("data", help="the data chain")
+    d.add_argument("action", choices=["keygen", "init", "crawl", "collect", "prepare", "approve", "sign",
+                                      "register", "verify", "status"])
+    d.add_argument("batch", nargs="?", help="batch id (prepare, approve, sign, register)")
+    d.add_argument("--chain", default="chain")
+    d.add_argument("--keys", default="keys", help="keygen: where to write keys")
+    d.add_argument("--name", default="owner", help="keygen/sign: signer name")
+    d.add_argument("--key", default="keys/owner.key", help="init/sign: private key file")
+    d.add_argument("--signer", action="append", default=[], help="init: name=path/to/name.pub (repeatable)")
+    d.add_argument("--quorum", type=int, default=1)
+    d.add_argument("--url", action="append", default=[], help="crawl: start URL (repeatable)")
+    d.add_argument("--allow", action="append", default=[], help="crawl: stay within this domain (repeatable)")
+    d.add_argument("--max-pages", type=int, default=50)
+    d.add_argument("--depth", type=int, default=2)
+    d.add_argument("--delay", type=float, default=1.0, help="crawl: seconds between requests to one host")
+    d.add_argument("--files", nargs="*", default=[], help="collect: your own text files")
+    d.add_argument("--tier", type=int, default=1, help="collect: 1 your words, 2 arrangements, 3 graded, 4 AI text")
+    d.add_argument("--ref", default=None, help="collect: source reference, e.g. P150")
+    d.set_defaults(f=cmd_data)
+
+    a = p.parse_args(argv)
+    a.f(a)
+
+
+if __name__ == "__main__":
+    main()

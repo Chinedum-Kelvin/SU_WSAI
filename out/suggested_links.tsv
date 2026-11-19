@@ -1,0 +1,4 @@
+# Suggested relations from the trained encoder.
+# Suggestions only. To accept one, copy its
+# link line into data/owner_actions.tsv and remove the leading '# '.
+

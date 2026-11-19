@@ -1,0 +1,6 @@
+admit	breakthrough
+admit	invariance
+admit	entity-system
+link	breakthrough	c
+link	invariance	conservation
+link	entity-system	nne

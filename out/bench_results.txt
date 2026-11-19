@@ -1,0 +1,3 @@
+Task: 12 chained steps, each y = a*x + b + 0.3*sin(3x). 1500 episodes, batch 8, seeds 3, learning rate 0.2 for both. Error: mean absolute error of the final output.
+linear centres (as in Rust)    final mean |error| 0.5278  (per seed: 0.5869, 0.6010, 0.3956)
+network centres (PyTorch)      final mean |error| 0.1112  (per seed: 0.2343, 0.0442, 0.0551)

@@ -1,0 +1,128 @@
+# Architecture: the Whole Self from start to finish
+
+## The layers
+
+```
+   the web (crawled politely)        your files (notes, transcriptions)
+                \                          /
+                 v                        v
+ +----------------------------- wsai.data (the data chain) ------------------------------+
+ |  searched -> audited -> compiled -> processed -> approved -> signed -> registered      |
+ |  robots.txt obeyed; duplicates, thin pages refused; personal data redacted;            |
+ |  council vote; Ed25519 signatures (owner + quorum); hash-linked blocks, Merkle roots   |
+ +----------------------------------------------------------------------------------------+
+                 |  registered records only, from a chain that verifies
+                 v
+                       you (the owner)
+          corpus (data/seed.tsv)      owner actions (data/owner_actions.tsv)
+                  |                              |
+                  v                              v
+ +-------------------------------- wsai.mind (the mind) ---------------------------------+
+ |  SIDs --> proposals --> C (6 invariants) --> council of 12 --> energy ledger --> store |
+ |  digestion takes in   every change passes   restructuring only  the total never        |
+ |  nervous relates      the same six checks   (the primary has     changes; work returns  |
+ |  primary condenses                          no vote)             as heat                |
+ |  measures: mu = fidelity x rootedness x reach; regime: fragile / threshold / invariant  |
+ +---------------------------------------------------------------------------------------+
+        |  four perturbations per step (energy, coherence, flow, tension; residue as uncertainty)
+        v
+ +-------------------------------- wsai.kernel (the body) --------------------------------+
+ |  Node: four fields --> condensation predicate --> mu cell (rises only by condensation)   |
+ |  doctrine guard: bad input refused and counted; mu checked every tick                    |
+ +-----------------------------------------------------------------------------------------+
+
+ +-------------------------------- wsai.learn (PyTorch) ----------------------------------+
+ |  encoder   trained on the corpus; feeds `ask`; may SUGGEST relations (never commits)    |
+ |  centrals  the three-central realm: centres are networks; joins the kernel as an Agency |
+ |  lab       the pre-registered stage-skipping experiment                                  |
+ +-----------------------------------------------------------------------------------------+
+
+ wsai.ask: a question --> stored SIDs quoted with sources (nothing generated)
+```
+
+Learning advises, but only C, the council and you decide. Learned output reaches the mind as a proposal (`--learned-links`) or as a line you can copy into `owner_actions.tsv`. It reaches the body only as agency deltas that the doctrine guard checks.
+
+## One step of the Whole Self (`python -m wsai run`)
+
+1. **Your commitment, if asked for.** After three cycles held at the threshold, your pending actions apply. Each still passes C.
+2. **The mind turns one cycle.** The primary proposes condensations (only at the threshold or when energy is low). Digestion takes in up to 6 SIDs. Nervous proposes up to 14 relations. Each proposal passes C, then the ledger, then the council if it restructures. It is then committed, ceased (kept in the inbox for you), or deferred.
+3. **The mind measures itself.** μ and the regime are recorded. A fall in measured μ raises a warning.
+4. **The mind reports to the body** as four perturbations.
+5. **The body ticks.** It condenses only if coherence ≥ 0.8, residue ≤ 0.1 and energy ≥ 0.2 (`config/condensation.toml`).
+6. **The report** goes to `out/whole_self_report.md`.
+
+## Training, from start to finish (`python -m wsai train`)
+
+| Stage | What happens | Where |
+| --- | --- | --- |
+| Data | Every SID in `data/seed.tsv`, plus every `link` you wrote in `owner_actions.tsv` | `encoder.relations`, `owner_links_from` |
+| Features | Words and character 3- to 5-grams, hashed into 65,536 buckets. Hashing is stable across runs and needs no vocabulary file. | `wsai/text.py` |
+| Model | Hashed n-grams → mean embedding (128) → tanh → linear (64) → unit length. About 8.4 million weights, almost all in the embedding table. Small enough for a CPU. | `SidEncoder` |
+| Signal | Three kinds of positive pair: a term with its own words; SIDs the corpus relates (shared source page, or one names the other, or you linked them); two noisy copies of one SID | `fit` |
+| Loss | Contrastive (InfoNCE, temperature 0.1). Known relations are taken out of the negatives, so the model is never pushed away from something your notes connect. | `fit` |
+| Check | 20% of relations are hidden during a first training run. Each hidden partner is ranked by TF-IDF, by an untrained encoder, by the trained encoder, and by the 50/50 blend `ask` uses. | `train`, `ranking_quality` |
+| Final model | Trained again on all relations, then saved to `out/encoder.pt` | `save` |
+| Output | `out/training_report.md` (the numbers), `out/suggested_links.tsv` (pairs the model finds close that your notes do not yet relate; copy a line into `owner_actions.tsv` to accept it) | `cli.cmd_train` |
+
+The run is deterministic: same corpus and seed, same model.
+
+## The data chain: how training data gets in (`python -m wsai data ...`)
+
+Nothing reaches training except through a registered block. A batch moves through seven stages, strictly in order; a stage cannot be skipped or repeated, and each one is logged with a digest of what it produced.
+
+| Stage | Command | What happens | Who decides |
+| --- | --- | --- | --- |
+| 1. Searched | `data crawl --url … --allow …` or `data collect --files … --tier 1 --ref P150` | The crawler reads robots.txt for every host and obeys it (Disallow, Crawl-delay). It skips `noindex` pages, does not follow `nofollow` links, stays inside the allowed domains, waits between requests to a host, and names itself in its User-Agent. It keeps the visible text, title, language, declared licence, fetch time and URL. Your own files enter at the tier you give them. | the crawler's rules |
+| 2. Audited | `data prepare BATCH` | Each page is checked. It is refused if robots did not allow it, the fetch failed, it has too little text (web pages), or it is already registered or duplicated in the batch. Personal data (emails, phone numbers) and unknown licences are flagged. | fixed rules |
+| 3. Compiled | (same command) | Kept pages are cut into records: paragraph groups up to 1,200 characters. Menus and buttons are dropped; long paragraphs are split, never cut short. Each record carries its source and tier. Web text is tier 3, below Scripture (0) and your own words (1). | fixed rules |
+| 4. Processed | (same command) | Text is normalised; emails become `[email]` and phone numbers `[phone]`. Each record is hashed and de-duplicated against the whole chain. A Merkle root is computed over the records. | fixed rules |
+| 5. Approved | `data approve BATCH` | Eight auditors vote, named from the mind's council: digestion (is there content), excretion (no duplicates), immunity (no personal data left), respiration (size limit), balance (one host's share), endocrine (search not stale), instincts (licences known; abstains when not, leaving it to you), reproduction (Merkle root holds). The majority of decided votes decides, as in the mind's council. A refused batch ceases and is kept in `chain/ceased/` for you to read. | the council |
+| 6. Signed | `data sign BATCH --name owner --key keys/owner.key` | Each signer signs the block hash with Ed25519. The owner's signature is always required, plus the quorum set at genesis. Name a reviewer at `init` (`--signer reviewer=keys/reviewer.pub --quorum 2`) to require two people. | you, and any co-signers |
+| 7. Registered | `data register BATCH` | The block is appended. Its header names the previous block's hash, the Merkle root, the policy hash and the stage-log digest. | the chain checks every rule again before writing |
+
+`data verify` re-checks every block, link, Merkle root, stage log and signature. `train --chain chain` and `ask --chain chain` read registered records only, and they refuse a chain that does not verify. Change one character in any registered record and verification fails from that block on.
+
+**Why this design.** The point of the chain is provenance. Every record a model learned from can be traced to a block, a URL, an audit, a vote and a signature, and nothing can be changed afterwards without the change showing. That needs hash links and signatures. It does not need mining, a coin or a public network, so this is a permissioned chain: only the signers named at genesis can add blocks. If approval should later be shared across people or machines, the place to do that is the signer list and quorum in the genesis policy. A consensus network is not needed for it.
+
+**Crawling at scale.** A polite crawler on one machine covers thousands of pages a day, not the whole web. To reach web scale, fill the same batch format from Common Crawl's public archives (billions of pages, already gathered under robots.txt), then run them through the same seven stages. Three things stay true at any scale:
+- Web text is tier 3. It never outranks Scripture or your words, and C keeps it from rising above what its sources allow.
+- The audit flags pages with no declared licence, and those pages still pass if the council approves. Whether to train on them is a legal question that depends on the use; decide it before training on large crawls.
+- The encoder learns from relations, and today almost all relations are between your own SIDs. At web scale your 38 SIDs would be a tiny share of the data. The next step there is to give your own tiers more weight in training, so the system stays rooted in its core.
+
+## Growing it
+
+The MVP is complete as a loop. Each item below makes it larger without changing its structure:
+
+1. **Corpus.** Transcribe more pages into `seed.tsv` (one SID per line, each with its sources). Then rerun `train`. The encoder is only as good as the number of relations it can learn from, and today there are 38 SIDs.
+2. **Scripture.** Load the NASB 1995 text as tier-0 SIDs under the Lockman licence. C already ranks it first, and `ask` already shows it first.
+3. **Your decisions.** Name the groups the mind forms, and accept or ignore suggested links. Every link you add becomes training data on the next `train`.
+4. **A real task for the centrals.** The realm learns a toy chain of steps. The next test (Draft 2, failure condition 11) is a real staged problem, judged by an engineer who did not write it.
+5. **Web data.** Crawl, prepare, approve, sign and register batches; then `train --chain chain`.
+6. **Generation, if ever wanted.** `ask` quotes and never writes. A language model could be added later to phrase answers. It would have to sit behind C: every sentence it writes would need to cite a stored SID, or it ceases.
+
+## File map
+
+```
+SU_WSAI/
+  README.md  COMPARISON.md  ARCHITECTURE.md  DOCTRINE.md  pyproject.toml
+  config/condensation.toml       one threshold file for body and mind
+  data/seed.tsv                  the corpus (38 SIDs)
+  data/owner_actions.tsv         your commitment at the threshold
+  wsai/
+    data/                        the data chain (pure Python + cryptography)
+      crawler.py chain.py
+    kernel/                      the body (pure Python)
+      types.py field.py agency.py doctrine_guard.py condensation.py node.py
+    mind/                        the mind (pure Python)
+      sid.py proposal.py constraint.py ledger.py measure.py council.py mind.py
+    whole_self.py                mind + body
+    text.py                      n-gram features, TF-IDF (pure Python)
+    ask.py                       questions answered only from stored SIDs
+    learn/                       PyTorch
+      encoder.py centrals.py lab.py
+    cli.py __main__.py           python -m wsai ...
+  tests/                         ports of every Rust test from both builds, plus new ones
+    fixtures/                    the Rust v0.2.0 reports the port must reproduce
+  docs/                          three-central design, pre-registration, Rust results, history
+  out/                           run outputs
+```

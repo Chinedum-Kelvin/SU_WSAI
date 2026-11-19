@@ -1,0 +1,16 @@
+# Your commitment at the threshold. The mind applies these when it has been held
+# at the threshold for three cycles (burden stage 3: "you make a commitment").
+# Every action still passes C. One per line, fields separated by a TAB:
+#
+#   name	<group id>	<the name you give it>
+#   link	<id>	<id>
+#   admit	<waiting id>          (takes it in now, drawing on the reserve)
+#   release	<id>              (lets it cease and frees its energy; never the core
+#                               or a part of a group; its words go to the inbox)
+#
+# The groups the kernel formed and the SIDs still waiting are listed in
+# out/whole_self_report.md after a run. Examples, remove the # to use:
+#
+# name	G1-3	<your name for C, Neo-Origins Nexus Emergence and True Name>
+# admit	breakthrough
+# link	breakthrough	c
