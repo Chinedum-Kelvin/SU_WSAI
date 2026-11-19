@@ -1,0 +1,2 @@
+[console_scripts]
+wsai = wsai.cli:main

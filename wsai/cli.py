@@ -217,6 +217,29 @@ def cmd_data(a) -> None:
             print(f"pending {b['batch_id']}: at '{b['stages'][-1]['stage']}' ({b['stages'][-1]['note']})")
 
 
+def cmd_life(a) -> None:
+    from .life import Conditions, LifeConfig, Simulation
+    from .life.measure import summary
+
+    if a.action == "experiment":
+        from .life.experiment import run
+
+        results, table = run(a.out, workers=a.workers)
+        print(table)
+        print(f"\nwritten: {a.out}/emergence_results.md and {a.out}/emergence_runs.csv")
+        return
+    sim = Simulation(LifeConfig(conditions=Conditions.named(a.condition)), a.world_seed)
+    step = max(1, a.ticks // 10)
+    for t in range(1, a.ticks + 1):
+        sim.step()
+        if t % step == 0:
+            L = sim.log
+            print(f"tick {t:>6}  alive {L['pop'][-1]:>4}  births {sum(L['births']):>5}  deaths {sum(L['deaths']):>5}  "
+                  f"season {'good' if L['b_good'][-1] else 'bad '}  surprise {L['surprise'][-1]:.4f}")
+    for k, v in summary(sim, min(a.ticks // 4, 1000)).items():
+        print(f"{k:<20} {v:.4g}")
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI (SU_WSAI v0.3)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -287,6 +310,15 @@ def main(argv=None) -> None:
     d.add_argument("--tier", type=int, default=1, help="collect: 1 your words, 2 arrangements, 3 graded, 4 AI text")
     d.add_argument("--ref", default=None, help="collect: source reference, e.g. P150")
     d.set_defaults(f=cmd_data)
+
+    lf = sub.add_parser("life", help="the emergence world: self-learning lifeforms")
+    lf.add_argument("action", choices=["run", "experiment"])
+    lf.add_argument("--condition", default="full", choices=["full", "no_curiosity", "evolution_only", "random"])
+    lf.add_argument("--ticks", type=int, default=4000)
+    lf.add_argument("--world-seed", type=int, default=1)
+    lf.add_argument("--workers", type=int, default=None)
+    lf.add_argument("--out", default="out")
+    lf.set_defaults(f=cmd_life)
 
     a = p.parse_args(argv)
     a.f(a)

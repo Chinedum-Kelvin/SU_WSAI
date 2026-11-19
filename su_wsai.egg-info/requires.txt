@@ -1,0 +1,7 @@
+cryptography>=41
+
+[learn]
+torch>=2.2
+
+[test]
+pytest>=8
