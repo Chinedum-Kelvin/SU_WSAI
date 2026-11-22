@@ -112,7 +112,8 @@ class WholeSelf:
             self.body.send(Perturbation(MIND_SOURCE_ID, self.tick, min(max(v, 0.0), 1.0), self.locality,
                                         obs.residue, f))
         before = self.body.mu.density
-        expr = self.body.tick(self.tick)
+        # K3: the body tries to condense only when the entity transitions, i.e. when the mind crosses
+        expr = self.body.tick(self.tick, transition=bool(report.crossings))
         after = self.body.mu.density
         return Step(self.tick, report, obs, after, after > before, expr, owner)
 

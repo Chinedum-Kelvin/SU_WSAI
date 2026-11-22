@@ -35,7 +35,7 @@ class Ledger:
 
 class World:
     def __init__(self, width: int, height: int, rng: np.random.Generator, *, patches: tuple, radius: float,
-                 cap: float, regrow: float, signal_decay: float):
+                 cap: float, regrow: float, signal_decay: float, start_empty: bool = False):
         self.w, self.h = width, height
         self.rng = rng
         self.patches, self.radius, self.cap_max = patches, radius, cap
@@ -43,7 +43,9 @@ class World:
         self.cap = np.zeros((2, height, width))
         for r in (A, B):
             self.cap[r] = self._patch_map(self.patches[r])
-        self.res = self.cap.copy()
+        # v0.5 (R3): "There is no one in any instance of a system at the beginning." The ground
+        # starts bare too, and fills from the source as the world goes through its first cycles.
+        self.res = np.zeros_like(self.cap) if start_empty else self.cap.copy()
         self.signal = np.zeros((height, width))
         self.b_good = True
         self.ledger = Ledger(initial=float(self.res.sum()))
@@ -75,3 +77,8 @@ class World:
 
     def cells_energy(self) -> float:
         return float(self.res.sum())
+
+    def coherence(self) -> float:
+        """How settled the ground is: the mean fill of every cell that can hold a resource."""
+        m = self.cap > 0
+        return float((self.res[m] / self.cap[m]).mean()) if m.any() else 0.0

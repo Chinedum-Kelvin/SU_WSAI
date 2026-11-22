@@ -2,3 +2,7 @@ coherence_min = 0.8
 residue_max = 0.1
 energy_min = 0.2
 delta_mu = 0.01
+# v0.5, owner decisions K2 and K5 (22 November 2026)
+energy_cost = 0.05     # a condensation spends this much energy; it leaves as heat
+capacity_gain = 0.06   # and raises the capacity for energy by this much ("more was gained")
+residue_carry = 0.5    # share of residue that stays buried after each transition

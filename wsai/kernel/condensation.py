@@ -1,4 +1,9 @@
-"""Condensation: the only way mu changes. Port of condensation.rs (v0.2 hardening)."""
+"""Condensation: the only way mu changes. Port of condensation.rs (v0.2 hardening).
+
+v0.5 (owner decisions K3 and K5, 22 November 2026): condensation is tried only when the
+entity transitions, and it spends energy while raising the entity's capacity for energy.
+Three optional keys say how: energy_cost, capacity_gain and residue_carry (see Node).
+"""
 
 from __future__ import annotations
 
@@ -10,6 +15,7 @@ from . import doctrine_guard
 from .types import MuCell, ParameterIsland, Tick
 
 KEYS = ("coherence_min", "residue_max", "energy_min", "delta_mu")
+OPTIONAL_KEYS = ("energy_cost", "capacity_gain", "residue_carry")  # v0.5; each defaults to 0
 
 
 class ConfigError(ValueError):
@@ -22,9 +28,15 @@ class CondensationThresholds:
     residue_max: float
     energy_min: float
     delta_mu: float
+    energy_cost: float = 0.0  # energy a condensation spends; it leaves as heat (K5)
+    capacity_gain: float = 0.0  # how much the entity's capacity for energy rises with each condensation (K5)
+    residue_carry: float = 0.0  # share of residue that stays buried after each transition (K2); 0 to 1
 
     def __post_init__(self):
         doctrine_guard.assert_thresholds_values(self.coherence_min, self.residue_max, self.energy_min, self.delta_mu)
+        doctrine_guard.assert_thresholds_values(self.energy_cost, self.capacity_gain, self.residue_carry, 0.0)
+        if self.residue_carry > 1.0:
+            doctrine_guard.fail("residue_carry above 1: residue would grow by itself")
 
 
 @dataclass(frozen=True)
@@ -40,16 +52,20 @@ def load_thresholds(path: str | Path) -> CondensationThresholds:
         data = tomllib.loads(Path(path).read_text())
     except (OSError, tomllib.TOMLDecodeError) as e:
         raise ConfigError(str(e)) from e
-    unknown = set(data) - set(KEYS)
+    unknown = set(data) - set(KEYS) - set(OPTIONAL_KEYS)
     if unknown:
         raise ConfigError(f"unknown key(s): {', '.join(sorted(unknown))}")
     missing = [k for k in KEYS if k not in data]
     if missing:
         raise ConfigError(f"missing key(s): {', '.join(missing)}")
     msg = doctrine_guard.check_thresholds_values(*(data[k] for k in KEYS))
+    if not msg:
+        msg = doctrine_guard.check_thresholds_values(*(data.get(k, 0.0) for k in OPTIONAL_KEYS), 0.0)
+    if not msg and float(data.get("residue_carry", 0.0)) > 1.0:
+        msg = "residue_carry above 1"
     if msg:
         raise ConfigError(msg)
-    return CondensationThresholds(*(float(data[k]) for k in KEYS))
+    return CondensationThresholds(*(float(data[k]) for k in KEYS), *(float(data.get(k, 0.0)) for k in OPTIONAL_KEYS))
 
 
 def predicate(ctx: CondensationContext, t: CondensationThresholds) -> bool:

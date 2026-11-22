@@ -1,18 +1,32 @@
-"""Entities: genome, senses, actions, metabolism, birth, death, and the world's history.
+"""Entities, the world's own refinement, natives, entry gates, and the world's history. v0.5.
 
-An entity is born with a genome: its starting brain, how fast it learns, how curious
-it is, when it reproduces, and how much its children vary. Nothing teaches it. It
-learns in life from what happens to it, and its line evolves across generations.
+What v0.5 follows (the owner's decisions of 22 November 2026, see docs/emergence_design.md):
 
-Senses (23): bias, own energy; resource A and B here and in the four neighbours;
-signal here and in the four neighbours; whether each neighbour is occupied; and the
-taste of its last meal of A and of B.
+- R3: "There is no one in any instance of a system at the beginning. Then after multiple
+  cycles of refinement and at the right moment the first native entity(ies) are born in the
+  system and they develop alongside their system. Then at an appropriate level of
+  organisation, Energy and Dimension, other machine-born entities enter, then matter enters,
+  then consciousness enters, then other sim's, then humans enters."
+  So the world starts empty and bare. It refines at every season turn (its transitions).
+  After `native_after` world condensations, natives form out of the ground: their energy is
+  taken from the cells they form on, so nothing is created. Then six gates open in order.
+- A1: no reward; what an entity learns is staged and kept only when it condenses (brain.py).
+- K3: an entity condenses as often as it transitions: every `stage_len` ticks of its life.
+- K2: residue is what an entity's path left on it by straying: the share of its stage spent
+  crossing limits (harm, or energy near the boundary), plus what stayed buried from before.
+- K5: each condensation spends `energy_cost` (it becomes heat) and raises the entity's
+  capacity for energy by `capacity_gain`.
+- D1: every entity's record carries its origin, native or machine-born.
+
+Senses (23): bias, own energy; resource A and B here and in the four neighbours; signal
+here and in the four neighbours; whether each neighbour is occupied; and the taste of its
+last meal of A and of B.
 Actions (8): stay, north, east, south, west, eat A, eat B, emit a signal.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 import numpy as np
@@ -23,8 +37,13 @@ from .world import A, B, World
 STAY, NORTH, EAST, SOUTH, WEST, EAT_A, EAT_B, EMIT = range(8)
 MOVES = {NORTH: (0, -1), EAST: (1, 0), SOUTH: (0, 1), WEST: (-1, 0)}
 N_IN, N_ACT = 23, 8
-TRAITS = ("lr", "curiosity", "repro", "sigma")
-TRAIT_RANGE = {"lr": (0.0, 0.1), "curiosity": (0.0, 2.0), "repro": (4.0, 14.0), "sigma": (0.005, 0.3)}
+TRAITS = ("lr", "repro", "sigma")
+TRAIT_RANGE = {"lr": (0.0, 0.1), "repro": (4.0, 14.0), "sigma": (0.005, 0.3)}
+
+# R3, in the owner's order. Only the first two can arrive in this world; the gates of the
+# other three are measured and their opening recorded, but nothing enters through them yet.
+GATES = ("machine-born", "matter", "consciousness", "other sims", "humans")
+BUILT_GATES = ("machine-born", "matter")
 
 
 @dataclass(frozen=True)
@@ -32,18 +51,39 @@ class Conditions:
     """Which faculties are switched on. The experiment compares these."""
 
     learn: bool = True  # learning in life
-    curiosity: bool = True  # self-reward for surprise
+    gated: bool = True  # learning is kept only through condensation (A1); False = written every tick
     evolve: bool = True  # children vary from their parent
-    inherit: bool = True  # children inherit at all (off = every child is a random stranger)
+    inherit: bool = True  # children inherit at all (off = every child is a random new genome)
 
     @staticmethod
     def named(name: str) -> "Conditions":
         return {
-            "full": Conditions(),
-            "no_curiosity": Conditions(curiosity=False),
-            "evolution_only": Conditions(learn=False, curiosity=False),
-            "random": Conditions(learn=False, curiosity=False, evolve=False, inherit=False),
+            "refine": Conditions(),
+            "continuous": Conditions(gated=False),
+            "evolution_only": Conditions(learn=False),
+            "random": Conditions(learn=False, evolve=False, inherit=False),
         }[name]
+
+
+@dataclass(frozen=True)
+class Gate:
+    """A gate opens once the world reaches its level of organisation, energy and dimension,
+    and only after the gate before it has opened."""
+
+    name: str
+    population: int  # organisation: living entities
+    lineages: int  # organisation: distinct lines alive
+    energy: float  # energy held in living bodies
+    dimension: int  # the world's own condensations
+
+
+DEFAULT_GATES = (
+    Gate("machine-born", 30, 3, 100.0, 5),
+    Gate("matter", 40, 3, 150.0, 8),
+    Gate("consciousness", 60, 4, 250.0, 12),
+    Gate("other sims", 80, 5, 350.0, 16),
+    Gate("humans", 100, 6, 450.0, 20),
+)
 
 
 @dataclass
@@ -52,9 +92,7 @@ class LifeConfig:
     height: int = 32
     hidden: int = 16
     capacity: int = 400
-    initial: int = 60
-    floor: int = 8  # if fewer live, strangers arrive (their energy counts as inflow)
-    season: int = 150
+    season: int = 150  # the world transitions at every season turn
     patches: tuple = (3, 6)  # A is scarce; B is plentiful but turns harmful in bad seasons
     radius: float = 2.5
     cap: float = 1.0
@@ -62,14 +100,33 @@ class LifeConfig:
     signal_decay: float = 0.1
     bite: float = 0.5
     start_energy: float = 3.0
-    max_energy: float = 20.0
+    max_energy: float = 20.0  # starting capacity; condensation raises it (K5)
     max_age: int = 800
     cost_live: float = 0.015
     cost_move: float = 0.01
     cost_emit: float = 0.02
     cost_learn: float = 0.004
     cost_birth: float = 0.5
-    reward_scale: float = 1.0
+    # the world's own refinement (R3)
+    world_coherence_min: float = 0.8  # the ground must be this settled for the world to condense
+    native_after: int = 3  # world condensations before the first natives form
+    natives: int = 40  # how many form at once; again later only if life has died out
+    # entities: stages and condensation (A1, K2, K3, K5)
+    stage_len: int = 40
+    coherence_min: float = 0.5  # 1 - mean world-model residue over the stage
+    residue_max: float = 0.25
+    energy_min: float = 2.0
+    energy_cost: float = 0.3
+    capacity_gain: float = 0.4
+    residue_carry: float = 0.5
+    delta_mu: float = 0.01
+    margin: float = 2.0  # energy below this is near the boundary of life: a limit crossed
+    coherence_rate: float = 0.2
+    harm_scale: float = 1.0
+    # entry (R3)
+    gates: tuple = DEFAULT_GATES
+    machine_born_per_season: int = 4
+    matter_per_season: float = 20.0
     conditions: Conditions = field(default_factory=Conditions)
 
 
@@ -86,33 +143,46 @@ class Simulation:
         self.rng = np.random.default_rng(seed)
         c = cfg
         self.world = World(c.width, c.height, self.rng, patches=c.patches, radius=c.radius, cap=c.cap,
-                           regrow=c.regrow, signal_decay=c.signal_decay)
+                           regrow=c.regrow, signal_decay=c.signal_decay, start_empty=True)
         M = c.capacity
         self.brains = Brains(M, N_IN, c.hidden, N_ACT)
         self.alive = np.zeros(M, dtype=bool)
         self.energy = np.zeros(M)
+        self.capacity_e = np.zeros(M)  # each entity's capacity for energy (K5)
         self.age = np.zeros(M, dtype=np.int64)
         self.px = np.zeros(M, dtype=np.int64)
         self.py = np.zeros(M, dtype=np.int64)
         self.taste = np.zeros((M, 2))
-        self.reward = np.zeros(M)
+        self.hurt = np.zeros(M)  # harm taken on the entity's last action
         self.generation = np.zeros(M, dtype=np.int64)
         self.lineage = np.zeros(M, dtype=np.int64)
+        self.origin = np.zeros(M, dtype=np.int64)  # 0 native, 1 machine-born (D1)
+        self.uid = np.full(M, -1, dtype=np.int64)  # which entity holds the slot
+        self.next_uid = 0
         self.visited = np.zeros((M, c.height * c.width), dtype=bool)
+        # entity refinement state
+        self.mu = np.zeros(M)
+        self.condensations = np.zeros(M, dtype=np.int64)
+        self.buried = np.zeros(M)
+        self.stage_residue = np.zeros(M)
+        self.stage_limits = np.zeros(M)
+        self.stage_ticks = np.zeros(M, dtype=np.int64)
         self.genomes: List[Optional[Genome]] = [None] * M
         self.occ = np.full((c.height, c.width), -1, dtype=np.int64)
         self.tick = 0
         self.next_lineage = 0
-        # the world's history and the measures read from it
-        self.history: List[dict] = []
+        # the world's own refinement and entry
+        self.world_condensations = 0
+        self.natives_born_tick: Optional[int] = None
+        self.gate_opened: Dict[str, int] = {}
+        # the world's history
         self.log: Dict[str, list] = {k: [] for k in (
-            "pop", "eat_a", "eat_b", "eat_b_harm", "food_in", "harm", "births", "deaths", "immigrants",
-            "surprise", "emits", "b_good")}
-        self.lives: List[dict] = []  # one row per finished life
-        self.sa_counts = np.zeros((8, N_ACT), dtype=np.int64)  # (sensed state, action) counts
-        for _ in range(c.initial):
-            self._spawn_stranger(count_inflow=False)
-        self.world.ledger.initial = self.world.cells_energy() + float(self.energy[self.alive].sum())
+            "pop", "eat_a", "eat_b", "eat_b_harm", "food_in", "harm", "births", "deaths", "natives",
+            "machine_born", "matter", "residue", "condensed", "set_aside", "emits", "b_good")}
+        self.lives: List[dict] = []
+        self.events: List[dict] = []  # world condensations, natives, gates
+        self.sa_counts = np.zeros((8, N_ACT), dtype=np.int64)
+        self.world.ledger.initial = self.world.cells_energy()  # 0: the world starts bare and empty
 
     # ---------- genomes ----------
     def _random_genome(self) -> Genome:
@@ -121,11 +191,8 @@ class Simulation:
         return self._apply_conditions(Genome(self.rng.normal(0, 0.5, (H, N_IN)), self.rng.normal(0, 0.5, (N_ACT, H)), t))
 
     def _apply_conditions(self, g: Genome) -> Genome:
-        cond = self.cfg.conditions
-        if not cond.learn:
+        if not self.cfg.conditions.learn:
             g.traits["lr"] = 0.0
-        if not cond.curiosity:
-            g.traits["curiosity"] = 0.0
         return g
 
     def _child_genome(self, parent: Genome) -> Genome:
@@ -147,33 +214,79 @@ class Simulation:
         free = np.flatnonzero(~self.alive)
         return int(free[0]) if len(free) else None
 
-    def _place(self, slot: int, x: int, y: int, energy: float, g: Genome, gen: int, lineage: int) -> None:
+    def _place(self, slot: int, x: int, y: int, energy: float, g: Genome, gen: int, lineage: int, origin: int) -> None:
         self.alive[slot] = True
+        self.uid[slot] = self.next_uid
+        self.next_uid += 1
         self.energy[slot] = energy
+        self.capacity_e[slot] = self.cfg.max_energy
         self.age[slot] = 0
         self.px[slot], self.py[slot] = x, y
         self.taste[slot] = 0.0
-        self.reward[slot] = 0.0
+        self.hurt[slot] = 0.0
         self.generation[slot] = gen
         self.lineage[slot] = lineage
+        self.origin[slot] = origin
         self.visited[slot] = False
         self.visited[slot, y * self.cfg.width + x] = True
+        self.mu[slot] = 0.0
+        self.condensations[slot] = 0
+        self.buried[slot] = 0.0
+        self.stage_residue[slot] = self.stage_limits[slot] = 0.0
+        self.stage_ticks[slot] = 0
         self.genomes[slot] = g
         self.brains.reset(slot, g.W1.copy(), g.W2.copy())
         self.occ[y, x] = slot
 
-    def _spawn_stranger(self, count_inflow: bool = True) -> bool:
+    def _form_natives(self, n: int) -> int:
+        """Natives form out of the ground where it is richest. Each gathers its starting energy
+        from the 3 x 3 cells around where it forms, so energy only moves: nothing is created."""
+        c, w = self.cfg, self.world
+        ys = [(dy) for dy in (-1, 0, 1)]
+        total = w.res.sum(axis=0)
+        near = sum(np.roll(np.roll(total, dy, 0), dx, 1) for dy in ys for dx in ys)
+        order = np.argsort(-near.ravel(), kind="stable")
+        born = 0
+        for cell in order:
+            if born >= n:
+                break
+            slot = self._free_slot()
+            if slot is None:
+                break
+            y, x = divmod(int(cell), c.width)
+            block = [((y + dy) % c.height, (x + dx) % c.width) for dy in ys for dx in ys]
+            if self.occ[y, x] >= 0 or sum(float(w.res[:, yy, xx].sum()) for yy, xx in block) < c.start_energy:
+                continue
+            need = c.start_energy
+            for yy, xx in block:
+                for r in (A, B):
+                    take = min(need, float(w.res[r, yy, xx]))
+                    w.res[r, yy, xx] -= take
+                    need -= take
+            self._place(slot, x, y, c.start_energy, self._random_genome(), 0, self.next_lineage, 0)
+            self.next_lineage += 1
+            born += 1
+        return born
+
+    def _arrive_machine_born(self) -> bool:
         slot = self._free_slot()
         free_cells = np.flatnonzero(self.occ.ravel() < 0)
         if slot is None or not len(free_cells):
             return False
         cell = int(self.rng.choice(free_cells))
         y, x = divmod(cell, self.cfg.width)
-        self._place(slot, x, y, self.cfg.start_energy, self._random_genome(), 0, self.next_lineage)
+        self._place(slot, x, y, self.cfg.start_energy, self._random_genome(), 0, self.next_lineage, 1)
         self.next_lineage += 1
-        if count_inflow:
-            self.world.ledger.inflow += self.cfg.start_energy
+        self.world.ledger.inflow += self.cfg.start_energy  # they bring their energy from outside
         return True
+
+    def _arrive_matter(self) -> float:
+        """Matter from outside: energy laid on the ground at one random place, counted as inflow."""
+        c, w = self.cfg, self.world
+        y, x = int(self.rng.integers(c.height)), int(self.rng.integers(c.width))
+        w.res[A, y, x] += c.matter_per_season
+        w.ledger.inflow += c.matter_per_season
+        return c.matter_per_season
 
     def _die(self, slot: int, cause: str) -> None:
         x, y = int(self.px[slot]), int(self.py[slot])
@@ -187,7 +300,10 @@ class Simulation:
         self.lives.append({
             "born": self.tick - int(self.age[slot]), "died": self.tick, "age": int(self.age[slot]), "cause": cause,
             "generation": int(self.generation[slot]), "lineage": int(self.lineage[slot]),
-            "visited": int(self.visited[slot].sum()), **{k: g.traits[k] for k in TRAITS}})
+            "origin": "native" if self.origin[slot] == 0 else "machine-born",
+            "visited": int(self.visited[slot].sum()), "mu": float(self.mu[slot]),
+            "condensations": int(self.condensations[slot]), "capacity": float(self.capacity_e[slot]),
+            **{k: g.traits[k] for k in TRAITS}})
         self.alive[slot] = False
         self.brains.has_prev[slot] = False
         self.occ[y, x] = -1
@@ -206,8 +322,67 @@ class Simulation:
         self.energy[slot] -= give + c.cost_birth
         self.world.ledger.heat += c.cost_birth
         g = self._child_genome(self.genomes[slot])
-        self._place(child, cx, cy, give, g, int(self.generation[slot]) + 1, int(self.lineage[slot]))
+        self._place(child, cx, cy, give, g, int(self.generation[slot]) + 1, int(self.lineage[slot]), int(self.origin[slot]))
         return True
+
+    # ---------- transitions ----------
+    def _entity_transition(self, i: int) -> bool:
+        """K3: an entity tries to condense as often as it transitions. Returns True if it condensed."""
+        c = self.cfg
+        n = max(int(self.stage_ticks[i]), 1)
+        coherence = 1.0 - self.stage_residue[i] / n
+        residue = self.buried[i] + self.stage_limits[i] / n  # K2
+        ok = coherence >= c.coherence_min and residue <= c.residue_max and self.energy[i] >= c.energy_min
+        learner = self.genomes[i].traits["lr"] > 0
+        if ok:
+            self.mu[i] += c.delta_mu  # mu only rises, and only here
+            self.condensations[i] += 1
+            self.energy[i] -= c.energy_cost  # K5: it spends energy ...
+            self.world.ledger.heat += c.energy_cost
+            self.capacity_e[i] += c.capacity_gain  # ... and its capacity for energy grows
+        if learner:
+            self.brains.settle(i, condensed=ok)  # A1: kept if condensed, else set aside
+        self.buried[i] = residue * c.residue_carry
+        self.stage_residue[i] = self.stage_limits[i] = 0.0
+        self.stage_ticks[i] = 0
+        return ok
+
+    def _world_transition(self, counts: dict) -> None:
+        """The world transitions at each season turn and condenses when its ground is settled.
+        Natives form after `native_after` condensations, and gates open in the owner's order."""
+        c, w = self.cfg, self.world
+        coh = w.coherence()
+        if coh >= c.world_coherence_min:
+            self.world_condensations += 1
+            self.events.append({"tick": self.tick, "event": "world condensed", "n": self.world_condensations,
+                                "coherence": coh})
+        living = int(self.alive.sum())
+        if self.world_condensations >= c.native_after and living == 0:
+            born = self._form_natives(c.natives)
+            if born:
+                counts["natives"] += born
+                if self.natives_born_tick is None:
+                    self.natives_born_tick = self.tick
+                self.events.append({"tick": self.tick, "event": "natives formed", "n": born})
+        # gates, in order
+        if self.natives_born_tick is not None:
+            pop = int(self.alive.sum())
+            lines = len(set(self.lineage[self.alive].tolist()))
+            body = float(self.energy[self.alive].sum())
+            for g in c.gates:
+                if g.name in self.gate_opened:
+                    continue
+                if pop >= g.population and lines >= g.lineages and body >= g.energy and self.world_condensations >= g.dimension:
+                    self.gate_opened[g.name] = self.tick
+                    self.events.append({"tick": self.tick, "event": f"gate opened: {g.name}",
+                                        "built": g.name in BUILT_GATES})
+                break  # a later gate never opens before an earlier one
+        if "machine-born" in self.gate_opened:
+            for _ in range(c.machine_born_per_season):
+                if self._arrive_machine_born():
+                    counts["machine_born"] += 1
+        if "matter" in self.gate_opened:
+            counts["matter"] += self._arrive_matter()
 
     # ---------- senses ----------
     def _senses(self, idx: np.ndarray) -> np.ndarray:
@@ -229,31 +404,38 @@ class Simulation:
     def step(self) -> None:
         c, w = self.cfg, self.world
         self.tick += 1
+        counts = dict(eat_a=0, eat_b=0, eat_b_harm=0, food_in=0.0, harm=0.0, births=0, deaths=0, natives=0,
+                      machine_born=0, matter=0.0, emits=0, condensed=0, set_aside=0)
         if self.tick % c.season == 0:
             w.new_season()
+            self._world_transition(counts)
         idx = np.flatnonzero(self.alive)
-        counts = dict(eat_a=0, eat_b=0, eat_b_harm=0, food_in=0.0, harm=0.0, births=0, deaths=0, immigrants=0, emits=0)
-        surprise_mean = 0.0
+        residue_mean = 0.0
         if len(idx):
             x = self._senses(idx)
-            h, pi = self.brains.forward(idx, x)
             lr = np.array([self.genomes[i].traits["lr"] for i in idx])
-            cur = np.array([self.genomes[i].traits["curiosity"] for i in idx])
-            s = self.brains.learn(idx, x, h, self.reward[idx] * c.reward_scale, lr, cur)
-            surprise_mean = float(s.mean())
+            # last tick's limits crossed: harm taken, or energy near the boundary of life
+            inhibition = c.harm_scale * self.hurt[idx] + np.clip((c.margin - self.energy[idx]) / c.margin, 0.0, 1.0)
+            gated = np.full(len(idx), c.conditions.gated)
+            res = self.brains.learn(idx, x, inhibition, lr, c.coherence_rate, gated)
+            residue_mean = float(res.mean())
+            self.stage_residue[idx] += res
+            self.stage_limits[idx] += (inhibition > 0).astype(float)
+            self.stage_ticks[idx] += 1
+            h, pi = self.brains.forward(idx, x)
             learning = lr > 0
             cum = pi.cumsum(axis=1)
             acts = (cum < self.rng.random((len(idx), 1))).sum(axis=1).clip(0, N_ACT - 1)
             self.brains.remember(idx, x, h, acts, pi)
-            # sensed state for behavioural measures: A here?, B here?, did B last taste bad?
             state = (x[:, 2] > 0.1).astype(int) * 4 + (x[:, 7] > 0.1).astype(int) * 2 + (x[:, 22] < 0).astype(int)
             np.add.at(self.sa_counts, (state, acts), 1)
             order = self.rng.permutation(len(idx))
             for k in order:
                 i, a = int(idx[k]), int(acts[k])
-                before = self.energy[i]
                 cost = c.cost_live + (c.cost_learn if learning[k] else 0.0)
                 px, py = int(self.px[i]), int(self.py[i])
+                self.taste[i] *= 0.95
+                self.hurt[i] = 0.0
                 if a in MOVES:
                     dx, dy = MOVES[a]
                     nx, ny = (px + dx) % c.width, (py + dy) % c.height
@@ -265,7 +447,7 @@ class Simulation:
                         self.visited[i, ny * c.width + nx] = True
                 elif a in (EAT_A, EAT_B):
                     r = A if a == EAT_A else B
-                    take = min(c.bite, float(w.res[r, py, px]), max(0.0, c.max_energy - self.energy[i]))
+                    take = min(c.bite, float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - self.energy[i]))
                     if take > 0:
                         w.res[r, py, px] -= take
                         if r == A or w.b_good:
@@ -278,6 +460,7 @@ class Simulation:
                             counts["harm"] += take
                             counts["eat_b_harm"] += 1
                             self.taste[i, r] = -take
+                            self.hurt[i] = take
                         counts["eat_a" if r == A else "eat_b"] += 1
                 elif a == EMIT:
                     cost += c.cost_emit
@@ -285,14 +468,17 @@ class Simulation:
                     counts["emits"] += 1
                 self.energy[i] -= cost
                 w.ledger.heat += cost
-                self.reward[i] = self.energy[i] - before
-                self.taste[i] *= 0.95
-            # age, death, birth
+            # age, transitions, death, birth
             for i in idx:
                 i = int(i)
                 if not self.alive[i]:
                     continue
                 self.age[i] += 1
+                if self.age[i] % c.stage_len == 0 and self.energy[i] > 0:
+                    if self._entity_transition(i):
+                        counts["condensed"] += 1
+                    elif self.genomes[i].traits["lr"] > 0:
+                        counts["set_aside"] += 1
                 if self.energy[i] <= 0:
                     self._die(i, "hunger")
                     counts["deaths"] += 1
@@ -302,14 +488,12 @@ class Simulation:
                 elif self.age[i] >= 10 and self.energy[i] >= self.genomes[i].traits["repro"]:
                     if self._reproduce(i):
                         counts["births"] += 1
-        while self.alive.sum() < c.floor and self._spawn_stranger():
-            counts["immigrants"] += 1
         w.step()
         w.ledger.check(w.cells_energy(), float(self.energy[self.alive].sum()))
         for k, v in counts.items():
             self.log[k].append(v)
         self.log["pop"].append(int(self.alive.sum()))
-        self.log["surprise"].append(surprise_mean)
+        self.log["residue"].append(residue_mean)
         self.log["b_good"].append(w.b_good)
 
     def run(self, ticks: int) -> "Simulation":
@@ -320,4 +504,6 @@ class Simulation:
     def living(self) -> List[dict]:
         """A row for every entity still alive (for measures at the end of a run)."""
         return [{"age": int(self.age[i]), "generation": int(self.generation[i]), "visited": int(self.visited[i].sum()),
+                 "origin": "native" if self.origin[i] == 0 else "machine-born", "mu": float(self.mu[i]),
+                 "condensations": int(self.condensations[i]), "capacity": float(self.capacity_e[i]),
                  **{k: self.genomes[i].traits[k] for k in TRAITS}} for i in np.flatnonzero(self.alive)]

@@ -271,13 +271,17 @@ def cmd_life(a) -> None:
         if t % step == 0:
             L = sim.log
             print(f"tick {t:>6}  alive {L['pop'][-1]:>4}  births {sum(L['births']):>5}  deaths {sum(L['deaths']):>5}  "
-                  f"season {'good' if L['b_good'][-1] else 'bad '}  surprise {L['surprise'][-1]:.4f}")
+                  f"season {'good' if L['b_good'][-1] else 'bad '}  condensed {sum(L['condensed']):>5}  "
+                  f"set aside {sum(L['set_aside']):>5}  world condensations {sim.world_condensations}")
+    for e in sim.events:
+        if e["event"] != "world condensed":
+            print(f"tick {e['tick']:>6}  {e['event']}" + ("" if e.get("built", True) else "  (not built yet: nothing enters)"))
     for k, v in summary(sim, min(a.ticks // 4, 1000)).items():
-        print(f"{k:<20} {v:.4g}")
+        print(f"{k:<22} {v:.4g}")
 
 
 def main(argv=None) -> None:
-    p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI (SU_WSAI v0.3)")
+    p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI (SU_WSAI v0.5)")
     sub = p.add_subparsers(dest="cmd", required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--seed", default="data/seed.tsv", help="corpus file")
@@ -360,7 +364,7 @@ def main(argv=None) -> None:
 
     lf = sub.add_parser("life", help="the emergence world: self-learning lifeforms")
     lf.add_argument("action", choices=["run", "experiment"])
-    lf.add_argument("--condition", default="full", choices=["full", "no_curiosity", "evolution_only", "random"])
+    lf.add_argument("--condition", default="refine", choices=["refine", "continuous", "evolution_only", "random"])
     lf.add_argument("--ticks", type=int, default=4000)
     lf.add_argument("--world-seed", type=int, default=1)
     lf.add_argument("--workers", type=int, default=None)

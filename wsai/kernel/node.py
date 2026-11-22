@@ -5,7 +5,17 @@ on another. Here `send()` puts a perturbation in the node's inbox and `tick()`
 returns the expression. Nothing else about the order of work changed:
 
   check tick advances -> filter input -> canonical order -> agencies -> integrate
-  -> residue -> try condensation -> express
+  -> residue -> try condensation (only at a transition) -> express
+
+v0.5, the owner's decisions of 22 November 2026 (see DOCTRINE.md):
+- K3: condensation is tried "as often as the entity transitions", never between. A caller
+  marks a transition with `tick(t, transition=True)`.
+- K2: residue is "the toxins that are found on or buried deep in the entity following every
+  refinement". It builds up over the stage since the last transition (the mean
+  uncertainty of what the node took in), and after every transition a share of it
+  (`residue_carry`) stays buried and counts at the next one.
+- K5: a condensation spends `energy_cost` from the energetic field (reported as heat) and
+  raises that field's upper bound, the entity's capacity, by `capacity_gain`.
 """
 
 from __future__ import annotations
@@ -65,6 +75,10 @@ class Node:
         self.thresholds = thresholds
         self._inbox: deque[Perturbation] = deque()
         self._last_tick: Optional[Tick] = None
+        self.buried_residue = 0.0  # K2: residue left after the last transition
+        self._stage_sum = 0.0  # residue taken in since the last transition
+        self._stage_ticks = 0
+        self.transitions = 0
 
     def send(self, p: Perturbation) -> None:
         """Deliver an external perturbation. It is judged at the next tick."""
@@ -81,7 +95,22 @@ class Node:
         f = self.field(target)
         return mean_abs(f.value) if f else 0.0
 
-    def tick(self, tick: Tick) -> Expression:
+    def stage_residue(self) -> float:
+        """Residue the entity would carry into a transition now: buried + this stage's mean."""
+        stage = self._stage_sum / self._stage_ticks if self._stage_ticks else 0.0
+        return self.buried_residue + stage
+
+    def _spend_and_grow(self) -> float:
+        """K5: condensation spends energy and raises the capacity for energy. Returns the energy spent."""
+        f = self.field(FieldTarget.Energetic)
+        if f is None:
+            return 0.0
+        before = f.value[0]
+        f.value[0] = max(f.lower, before - self.thresholds.energy_cost)
+        f.upper += self.thresholds.capacity_gain
+        return before - f.value[0]
+
+    def tick(self, tick: Tick, transition: bool = False) -> Expression:
         guard.assert_tick_advances(self._last_tick, tick)
         self._last_tick = tick
         guard.assert_mu_unchanged(self._mu_guard, self.mu)
@@ -106,21 +135,37 @@ class Node:
             f.integrate(deltas, tick, self.kernel_seed, self.locality)
 
         residual = sum(abs(p.uncertainty) for p in incoming) / len(incoming) if incoming else 0.0
-        ctx = CondensationContext(
-            coherence=self._scalar(FieldTarget.Informational),
-            residue=residual,  # decision D2: residue is this tick's unresolved uncertainty
-            energy_available=self._scalar(FieldTarget.Energetic),
-        )
-        out = try_condense(self.mu, self.island, ctx, self.thresholds, tick)
-        if out is not None:
-            self.mu, self.island = out
-            self._mu_guard = self.mu
+        if incoming:
+            self._stage_sum += residual
+            self._stage_ticks += 1
+        spent = 0.0
+        residue = self.stage_residue()
+        if transition:  # K3: condensation only when the entity transitions
+            ctx = CondensationContext(
+                coherence=self._scalar(FieldTarget.Informational),
+                residue=residue,  # K2: buried residue plus this stage's
+                energy_available=self._scalar(FieldTarget.Energetic),
+            )
+            out = try_condense(self.mu, self.island, ctx, self.thresholds, tick)
+            if out is not None:
+                self.mu, self.island = out
+                self._mu_guard = self.mu
+                spent = self._spend_and_grow()
+            else:
+                guard.assert_mu_unchanged(self._mu_guard, self.mu)
+            self.buried_residue = residue * self.thresholds.residue_carry
+            self._stage_sum, self._stage_ticks = 0.0, 0
+            self.transitions += 1
         else:
             guard.assert_mu_unchanged(self._mu_guard, self.mu)
 
         obs = [Observable(OBSERVABLE_KEYS[f.name], mean_abs(f.value), self.locality) for f in self.fields]
         if rejected:
             obs.append(Observable("rejected_perturbations", float(rejected), self.locality))
+        if transition:
+            obs.append(Observable("residue_at_transition", residue, self.locality))
+        if spent:
+            obs.append(Observable("condensation_heat", spent, self.locality))
         expr = Expression(tick, (self.locality,), tuple(obs), residual)
         guard.assert_expression(expr)
         return expr

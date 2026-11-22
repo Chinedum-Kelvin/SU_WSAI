@@ -56,20 +56,38 @@ def sense_action_information(sim: Simulation) -> float:
     return float((p[nz] * np.log2(p[nz] / (ps @ pa)[nz])).sum())
 
 
+def longevity(sim: Simulation, burn: int) -> float:
+    """Mean age at death of lives that began after the burn-in and have ended."""
+    ages = [l["age"] for l in sim.lives if l["born"] >= burn]
+    return float(np.mean(ages)) if ages else 0.0
+
+
+def condensation_rate(sim: Simulation, burn: int) -> float:
+    """Condensations per 100 ticks of life, for lives begun after the burn-in."""
+    rows = [l for l in sim.lives if l["born"] >= burn and l["age"] > 0]
+    rows += [l for l in sim.living() if sim.tick - l["age"] >= burn and l["age"] > 0]
+    ticks = sum(l["age"] for l in rows)
+    return float(100 * sum(l["condensations"] for l in rows) / ticks) if ticks else 0.0
+
+
 def summary(sim: Simulation, burn: int) -> Dict[str, float]:
     lives = sim.lives + sim.living()
     late = [l for l in sim.lives[-200:]] or lives
+    gates = {g.name: float(sim.gate_opened.get(g.name, -1)) for g in sim.cfg.gates}
     return {
         "season_tracking": season_tracking(sim, burn),
-        "exploration": exploration(sim, burn),
-        "harvest": harvest(sim, burn),
         "carrying": carrying(sim, burn),
+        "longevity": longevity(sim, burn),
+        "harvest": harvest(sim, burn),
+        "exploration": exploration(sim, burn),
+        "condensation_rate": condensation_rate(sim, burn),
         "sense_action_bits": sense_action_information(sim),
-        "immigrants": float(sum(sim.log["immigrants"])),
+        "natives_tick": float(sim.natives_born_tick if sim.natives_born_tick is not None else -1),
+        "world_condensations": float(sim.world_condensations),
+        "machine_born": float(sum(sim.log["machine_born"])),
+        "matter": float(sum(sim.log["matter"])),
         "max_generation": float(max([l["generation"] for l in lives] + [0])),
         "births": float(sum(sim.log["births"])),
         "evolved_lr": float(np.mean([l["lr"] for l in late])) if late else math.nan,
-        "evolved_curiosity": float(np.mean([l["curiosity"] for l in late])) if late else math.nan,
-        "surprise_first_500": float(np.mean(sim.log["surprise"][:500])),
-        "surprise_last_500": float(np.mean(sim.log["surprise"][-500:])),
+        **{f"gate_{k.replace(' ', '_')}": v for k, v in gates.items()},
     }

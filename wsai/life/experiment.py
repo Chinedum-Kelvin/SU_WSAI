@@ -1,4 +1,5 @@
-"""The pre-registered emergence experiment (docs/prereg_emergence.md).
+"""The pre-registered emergence experiment, v0.5 (docs/prereg_emergence_v0.5.md).
+The v0.4 experiment and its results are kept in docs/history/.
 
 Four conditions, ten seeds each (101 to 110; pilot runs used other seeds), 4000 ticks,
 measured after a 1000-tick burn-in. Each prediction is a one-sided sign test over the
@@ -16,23 +17,27 @@ from typing import Dict, List, Tuple
 from .life import Conditions, LifeConfig, Simulation
 from .measure import summary
 
-CONDITIONS = ["full", "no_curiosity", "evolution_only", "random"]
+CONDITIONS = ["refine", "continuous", "evolution_only", "random"]
 SEEDS = list(range(101, 111))
 TICKS, BURN = 4000, 1000
 
 # (name, condition that should be higher, condition it is compared with, measure, what it tests)
 PREDICTIONS: List[Tuple[str, str, str, str, str]] = [
-    ("P1", "full", "evolution_only", "season_tracking", "learning in life tracks a changing world better than inheritance alone"),
-    ("P2", "full", "no_curiosity", "exploration", "curiosity sends entities out further"),
-    ("P3", "full", "no_curiosity", "harvest", "curiosity pays: entities that seek surprise feed better"),
-    ("P4", "evolution_only", "random", "carrying", "inheritance builds lives the world can sustain"),
-    ("P5", "full", "evolution_only", "carrying", "learning in life lets the world sustain more lives"),
+    ("P1", "refine", "evolution_only", "season_tracking", "learning kept through condensation follows a changing world better than inheritance alone"),
+    ("P2", "refine", "continuous", "longevity", "gating lasting change at condensation lets entities live longer than learning every tick"),
+    ("P3", "refine", "continuous", "carrying", "gated learning lets the world sustain more lives than learning every tick"),
+    ("P4", "evolution_only", "random", "carrying", "inheritance builds lives the world can sustain (replicates v0.4 P4)"),
 ]
 
 
 def run_one(args) -> Dict[str, float]:
     cond, seed, ticks, burn = args
     sim = Simulation(LifeConfig(conditions=Conditions.named(cond)), seed).run(ticks)
+    # validity checks from the pre-registration (the energy law is checked every tick inside the run)
+    c = sim.cfg
+    assert sim.natives_born_tick is None or sim.natives_born_tick >= c.native_after * c.season
+    opened = [sim.gate_opened[g.name] for g in c.gates if g.name in sim.gate_opened]
+    assert opened == sorted(opened) and list(sim.gate_opened) == [g.name for g in c.gates][:len(opened)]
     return {"condition": cond, "seed": seed, **summary(sim, burn)}
 
 

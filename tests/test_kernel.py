@@ -138,18 +138,86 @@ def test_expression_with_non_finite_uncertainty_is_rejected():
 
 
 def test_residue_blocks_condensation_until_resolved():
+    """K2: residue left after a transition stays buried (residue_carry = 0.5) and must clear
+    over later transitions before the entity can condense."""
     fields = [field(E, decay=1.0, lo=0, hi=1), field(I, decay=1.0, lo=0, hi=1)]
     n = node(fields)
     n.send(pert(1, E, 0.9, unc=0.5))
     n.send(pert(2, I, 0.9, unc=0.5))
-    n.tick(1)
+    n.tick(1, transition=True)
     assert n.mu.density == 0.0, "high residue blocks condensation"
-    n.send(pert(1, E, 0.9, unc=0.0, t=2))
-    n.send(pert(2, I, 0.9, unc=0.0, t=2))
-    n.tick(2)
-    assert n.mu.density == pytest.approx(0.01)
-    assert n.mu.last_condensation_tick == 2
-    assert n.island.version == 1
+    assert n.buried_residue == pytest.approx(0.25)
+    densities = []
+    for t in range(2, 6):  # clean input from now on: buried residue halves at each transition
+        n.send(pert(1, E, 0.9, unc=0.0, t=t))
+        n.send(pert(2, I, 0.9, unc=0.0, t=t))
+        n.tick(t, transition=True)
+        densities.append(n.mu.density)
+    assert densities[:2] == [0.0, 0.0], "0.25 and 0.125 buried are still above residue_max 0.1"
+    assert densities[2] == pytest.approx(0.01), "0.0625 buried: the entity condenses"
+    assert densities[3] == pytest.approx(0.02)
+    assert n.mu.last_condensation_tick == 5
+    assert n.island.version == 2
+
+
+def test_no_condensation_between_transitions():
+    """K3: condensation happens as often as the entity transitions, never between."""
+    fields = [field(E, decay=1.0, lo=0, hi=1), field(I, decay=1.0, lo=0, hi=1)]
+    n = node(fields)
+    for t in range(1, 10):
+        n.send(pert(1, E, 0.9, t=t))
+        n.send(pert(2, I, 0.9, t=t))
+        n.tick(t)
+    assert n.mu.density == 0.0, "conditions held for 9 ticks, but there was no transition"
+    n.send(pert(1, E, 0.9, t=10))
+    n.send(pert(2, I, 0.9, t=10))
+    n.tick(10, transition=True)
+    assert n.mu.density == pytest.approx(0.01) and n.transitions == 1
+
+
+def test_residue_is_the_mean_over_the_stage():
+    """K2: what the entity took in since the last transition counts, not only the last tick."""
+    fields = [field(E, decay=1.0, lo=0, hi=1), field(I, decay=1.0, lo=0, hi=1)]
+    n = node(fields)
+    for t, unc in ((1, 0.3), (2, 0.3), (3, 0.0)):
+        n.send(pert(1, E, 0.9, unc=unc, t=t))
+        n.send(pert(2, I, 0.9, unc=unc, t=t))
+        n.tick(t, transition=(t == 3))
+    assert n.mu.density == 0.0, "the last tick was clean, but the stage's mean residue was 0.2"
+
+
+def test_condensation_spends_energy_and_raises_capacity():
+    """K5: condensation spends energy (reported as heat) and raises the capacity for energy."""
+    fields = [field(E, decay=1.0, lo=0, hi=1), field(I, decay=1.0, lo=0, hi=1)]
+    n = node(fields)
+    n.send(pert(1, E, 0.9))
+    n.send(pert(2, I, 0.9))
+    expr = n.tick(1, transition=True)
+    t = n.thresholds
+    assert n.mu.density == pytest.approx(t.delta_mu)
+    assert n.field(E).value[0] == pytest.approx(0.9 - t.energy_cost)
+    assert expr.get("condensation_heat") == pytest.approx(t.energy_cost)
+    assert n.field(E).upper == pytest.approx(1.0 + t.capacity_gain)
+    assert t.capacity_gain >= t.energy_cost, "what is gained at least makes up for what is spent"
+
+
+def test_no_condensation_no_cost():
+    fields = [field(E, decay=1.0, lo=0, hi=1), field(I, decay=1.0, lo=0, hi=1)]
+    n = node(fields)
+    n.send(pert(1, E, 0.9))
+    n.send(pert(2, I, 0.1))  # coherence too low
+    expr = n.tick(1, transition=True)
+    assert n.mu.density == 0.0 and n.field(E).value[0] == pytest.approx(0.9) and n.field(E).upper == 1.0
+    assert expr.get("condensation_heat") is None
+
+
+def test_v05_config_keys(tmp_path):
+    base = "coherence_min = 0.8\nresidue_max = 0.1\nenergy_min = 0.2\ndelta_mu = 0.01\n"
+    old = load_thresholds(tfile(tmp_path, base))
+    assert (old.energy_cost, old.capacity_gain, old.residue_carry) == (0.0, 0.0, 0.0), "a v0.4 config still loads"
+    for bad in ("residue_carry = 1.5\n", "energy_cost = -0.1\n", "capacity_gain = nan\n"):
+        with pytest.raises(ConfigError):
+            load_thresholds(tfile(tmp_path, base + bad))
 
 
 def test_mu_never_falls_over_a_long_noisy_run():
@@ -160,7 +228,7 @@ def test_mu_never_falls_over_a_long_noisy_run():
              [ReactiveAgency(7, 0.1)], 3, load_thresholds(CFG))
     last = 0.0
     for t in range(1, 300):
-        n.tick(t)
+        n.tick(t, transition=(t % 2 == 0))
         assert n.mu.density >= last
         last = n.mu.density
     assert last > 0
