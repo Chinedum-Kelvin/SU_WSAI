@@ -1,44 +1,49 @@
-# The emergence world: design (v0.4, `wsai/life`)
+# The emergence world: design (v0.5, `wsai/life`)
 
-**The aim, in your words:** "an AI system and structure that allows for the emergence of intelligence or intelligent agencies/entities/lifeforms … that can be trained but not limited to training done for it, rather it can go out and learn by itself."
+**The aim, in the owner's words:** "an AI system and structure that allows for the emergence of intelligence or intelligent agencies/entities/lifeforms … that can be trained but not limited to training done for it, rather it can go out and learn by itself."
 
-**What this build does.** It does not program intelligence. It builds a world where intelligence has something to do, gives each entity the faculties to learn and to seek, and lets evolution and experience do the rest. No strategy is written anywhere in the code. Whatever an entity does well, it found by itself, or its line found it before it.
+**What v0.5 changes.** v0.5 follows the owner's decisions of 22 November 2026, recorded in the SU Specification. The v0.4 design (curiosity, reward, strangers from the start) is in git history and in `docs/history/`.
 
 ## Where it sits
 
-The kernel is untouched (freeze notice). `wsai/life` is a new package beside the mind and the learning modules. It needs numpy only.
+The kernel's own changes in v0.5 are reviewed in `DOCTRINE.md`. `wsai/life` is outside the kernel, beside the mind and the learning modules. It needs numpy only.
 
 ## The cores it builds
 
-| Core | In this build | File |
+| Core | In this build | Owner's decision | File |
+| --- | --- | --- | --- |
+| **The world before life** | The world starts empty and bare. Resources regrow from the source. At every season turn the world transitions, and it condenses when its ground is settled. | R3 | `life.py` (`_world_transition`), `world.py` |
+| **Natives** | After the world's third condensation, natives form out of the ground where it is richest. Each gathers its starting energy from the cells around it, so energy only moves. If life ever dies out, the world forms natives again at its next condensation. | R3, D1 | `life.py` (`_form_natives`) |
+| **Entry** | Five gates, in the owner's order: machine-born, matter, consciousness, other Sims, humans. Each opens at its own level of organisation (living entities and lines), energy (held in bodies) and dimension (the world's condensations), and only after the one before. Machine-born entities and matter can enter; the last three gates are measured and recorded, but nothing enters through them yet. | R3 | `life.py` (`Gate`, `DEFAULT_GATES`) |
+| **Energy** | One law for everything: cells + bodies + heat = initial + inflow, checked every tick. Inflow is regrowth, machine-born arrivals and matter. | | `world.py` (`Ledger`) |
+| **Learning without reward** | No reward and no curiosity. Inhibition, when an entity crosses a limit (it is harmed, or its energy falls near the boundary of life), pushes that action down; coherence, when its world model understood what happened, holds it. The world model learns from its own errors. | A1 | `brain.py` |
+| **Kept only by condensation** | What an entity learns is staged. It acts on its durable weights plus the staged change, so it can try things at once. At each transition the staged change is condensed and kept for good, or set aside. | A1 | `brain.py` (`settle`) |
+| **Transitions and condensation** | Every 40 ticks of its life an entity transitions. It condenses if its stage was understood (coherence), clean enough (residue) and it has energy. Condensing raises μ, spends energy as heat and raises its capacity for energy. | K3, K5 | `life.py` (`_entity_transition`) |
+| **Residue** | An entity's share of the stage spent crossing limits (straying from its path), plus what stayed buried from earlier transitions. Half of it stays buried after every transition. | K2 | `life.py` |
+| **Origin** | Every life's record says whether it was native or machine-born. | D1 | `life.py` (`lives`) |
+| **Inheritance** | A child inherits its parent's genome (the brain it was born with, and its traits), varied a little. It does not inherit what the parent condensed: every life refines for itself. | | `life.py` (`Genome`) |
+| **A changing world** | Every 150 ticks the season turns: resource B, food in good seasons, burns whoever eats it in bad ones, and A's patches move. | | `world.py` |
+| **History** | Every tick's counts, every finished life, and every world event (condensations, natives, gates). | | `Simulation.log`, `lives`, `events` |
+| **Testing** | Every faculty can be switched off (`Conditions`). `continuous` keeps the same signals but writes learning in every tick, so the gate can be tested. | | `experiment.py`, `docs/prereg_emergence_v0.5.md` |
+
+## What a feedback signal is here
+
+There is still feedback: an entity is told when it crossed a limit and when it understood what happened. What is absent is a quantity the entity tries to make as large as possible. Inhibition only marks where a limit was crossed (CCS 5.2, "Inhibition as Growth Engine"), and coherence only marks understanding.
+
+## Settings the owner may want to change
+
+| Setting | Now | What it does |
 | --- | --- | --- |
-| **Substrate** | A space: a 32 × 32 grid that wraps at the edges. Many entities live in it, at most one per cell. Time is the world's tick, and every entity acts in it. | `world.py`, `life.py` |
-| **Energy** | One law for everything. Energy enters only from the source: regrowth of resources, and the starting energy of strangers who arrive when life nearly dies out. It leaves only as heat. Between those two points it only moves: from ground to body when an entity eats, from parent to child at birth, from body to ground at death. `Ledger.check` proves cells + bodies + heat = initial + inflow at the end of every tick, and stops the world if it fails. | `world.py` (`Ledger`) |
-| **Intelligence** | Every entity has a brain with three parts. A policy decides what to do. A value judges how well things are going. A world model predicts what the entity will sense next. All three learn during life, every tick, from what happens to the entity. No teacher and no labels. | `brain.py` |
-| **Curiosity: going out to learn** | An entity rewards itself for surprise, meaning the gap between what its world model predicted and what it then sensed. So it is drawn toward what it does not yet understand. How strongly is a gene, so evolution decides how curious each line becomes. | `brain.py` (`learn`) |
-| **Inheritance** | A genome holds the brain an entity is born with, plus four traits: how fast it learns, how curious it is, how much energy it waits for before reproducing, and how much its children vary. Children inherit the genome, not what the parent learned, so each life must learn for itself. | `life.py` (`Genome`) |
-| **Life cycle** | Born, then senses, acts, learns, eats, signals, ages, reproduces, dies. Its body returns to the ground as food. Every finished life is recorded. | `life.py` |
-| **A changing world** | Every 150 ticks the season turns. Resource B, which is food in good seasons, burns whoever eats it in bad ones, and resource A's patches move. A life lasts up to 800 ticks, so no genome can carry the answer: what is right changes several times in one life. This is what makes inherited training not enough. | `world.py` (`new_season`) |
-| **Word and signal** | An entity can leave a mark (a signal) that spreads a little and fades, and every entity can sense marks near it. What a mark means is not defined. If marks come to mean something, it is because entities made them mean it. | `world.py`, `life.py` |
-| **History** | The world keeps its own record: every tick's counts and every life (birth, death, cause, lineage, generation, traits, cells visited). | `Simulation.log`, `Simulation.lives` |
-| **Bounded infinity** | The world is finite: 400 entity slots, and resources regrow only up to each cell's capacity. Strangers arrive only when fewer than 8 entities are alive. | `LifeConfig` |
-| **Testing** | Every faculty can be switched off (`Conditions`), so each one's effect can be measured against a world without it. The first experiment is pre-registered. | `experiment.py`, `docs/prereg_emergence.md` |
+| `native_after` | 3 | World condensations before the first natives |
+| `natives` | 40 | How many form at once |
+| `stage_len` | 40 | Ticks between an entity's transitions |
+| `coherence_min`, `residue_max`, `energy_min` | 0.5, 0.25, 2.0 | The entity's condensation predicate |
+| `energy_cost`, `capacity_gain` | 0.3, 0.4 | What a condensation spends, and what it adds to capacity |
+| `residue_carry` | 0.5 | Share of residue that stays buried |
+| `gates` | see `DEFAULT_GATES` | Organisation, energy and dimension for each gate |
 
-## Senses and actions
+## Still open
 
-- **Senses (23):** a constant input; its own energy; resource A and resource B here and in the four neighbouring cells; signal here and in the four neighbours; whether each neighbour is occupied; and how its last meal of A and of B tasted.
-- **Actions (8):** stay, move north, east, south or west, eat A, eat B, leave a signal.
-- **Costs:** living, moving, signalling, learning and giving birth all cost energy, and it all becomes heat. Learning is not free, so evolution can turn it down if it does not pay.
-
-## What can emerge, and what cannot yet
-
-These are not written anywhere in the code, so they can only emerge: following the seasons (eating B only when it is safe), foraging routes, how fast and how curious each line becomes, whether marks mean anything, and how many lives the world can carry.
-
-This world is too small and simple for language, tools, or growth in complexity that never ends. The next steps are listed under "Growing it" in ARCHITECTURE.md. This build provides the structure, a law that holds, and a way to test each claim.
-
-## Decisions for you
-
-1. **Learned knowledge is not inherited**, because inheritance is Darwinian here. Your notes speak of inheritance as one way a domain is gained (Phone #166). A Lamarckian line, where children inherit what the parent learned, is one flag away and would be a real experiment.
-2. **Death returns the body to the ground as food.** The alternative is that it becomes heat and leaves the world.
-3. **Strangers arrive when life nearly dies out.** Their energy is counted as inflow. Without this, a world can go extinct. You may prefer extinction to be final.
-4. **How realms map here.** This is one realm. Realms with their own laws, and crossings between them, would use the kernel's `ParameterIsland`. That is the next core to build.
+- **The nine stages (R2).** An entity's condensations are counted, but its stages are not yet named. Reading B names them from Light to Light (P23), which has eight steps; a ninth name is needed.
+- **Whether what an entity condensed is inherited.** Today it is not (Darwinian). A Lamarckian line is one flag away.
+- **The ladder.** Entities do not yet climb the 12 rungs of N48.

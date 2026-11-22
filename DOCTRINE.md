@@ -1,3 +1,22 @@
+# Doctrine review: kernel v0.5, 22 November 2026
+
+The owner decided three of the kernel's open points on 22 November 2026 (SU Specification, "Your decisions"). The freeze notice requires a doctrine review and test updates for a kernel change; this section is that review. The v0.3 review follows it unchanged.
+
+| Owner's decision, in his words | Rule in v0.5 | Test (`tests/test_kernel.py`) |
+| --- | --- | --- |
+| K3, how often condensation happens: "as often as the entity transitions" | `Node.tick(t, transition=True)` marks a transition. Condensation is tried only then, never between. The Whole Self marks a transition when the mind crosses. | `test_no_condensation_between_transitions` |
+| K2, what residue is: "the toxins that are found on or buried deep in the entity following every refinement they undergo, because they might not be following the perfect path, process, provisions that exists uniquely for them" | Residue builds up over the stage since the last transition (the mean uncertainty of what the node took in). After every transition a share of it (`residue_carry`, 0.5) stays buried and counts at the next. | `test_residue_blocks_condensation_until_resolved`, `test_residue_is_the_mean_over_the_stage` |
+| K5, whether condensation spends energy: "yes, it spends energy in the process but at the end there is a quantitative/qualitative change in the entity's capacity and capability of/for energy which compensates" | A condensation spends `energy_cost` (0.05) from the energetic field, reported as the observable `condensation_heat`, and raises that field's upper bound by `capacity_gain` (0.06). | `test_condensation_spends_energy_and_raises_capacity`, `test_no_condensation_no_cost` |
+| K4, whether μ can fall: "not yet decided yet, just keep working with what we have on ground" | Unchanged: μ never falls. | `test_mu_never_falls_over_a_long_noisy_run` |
+
+**Config.** `config/condensation.toml` gains three keys: `energy_cost`, `capacity_gain`, `residue_carry`. Each is optional and defaults to 0, so a v0.4 config still loads and behaves as before except for K3. A negative or non-finite value, or `residue_carry` above 1, is an error the caller handles (`test_v05_config_keys`).
+
+**The Whole Self.** Its report is unchanged: the body already condensed only at the steps where the mind crossed, and the residue it received was 0 at those steps.
+
+**Still open.** K1 (a perturbation moves only the first component of a field) was not answered and is unchanged.
+
+---
+
 # Doctrine review: kernel v0.3 (Python), 18 November 2026
 
 **v0.4 note (19 November 2026):** the kernel is unchanged in v0.4. The emergence world (`wsai/life`) and `explore` are feature expansion outside the kernel, so no review is needed. The emergence world has its own energy law, checked every tick, and its own identity that can fall (an entity dies). Decision 4 below is still yours.

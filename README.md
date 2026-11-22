@@ -1,8 +1,13 @@
-# SU_WSAI v0.4: Whole Self AI, and a world where lifeforms can emerge
+# SU_WSAI v0.5: Whole Self AI, and a world that refines before life appears
 
-v0.4 adds two things to v0.3, both outside the kernel (which is unchanged):
+v0.5 carries out the owner's decisions of 22 November 2026 (SU Specification, "Your decisions"):
 
-- **The emergence world** (`wsai/life`, numpy). A space with one energy law, and a population of entities. Each has a genome, a brain that learns throughout its life, a world model, and curiosity: it rewards itself for surprise. Nothing teaches them and no strategy is written in the code. The world changes faster than a lifetime, so what an entity inherits is never enough. Design: [docs/emergence_design.md](docs/emergence_design.md). First pre-registered results: [docs/results_emergence.md](docs/results_emergence.md).
+- **Kernel (doctrine review in [DOCTRINE.md](DOCTRINE.md)).** Condensation happens "as often as the entity transitions" and never between (K3). Residue builds up over each stage, and part of it stays buried after every transition (K2). A condensation spends energy and raises the entity's capacity for energy (K5). μ still never falls (K4).
+- **The emergence world, rebuilt.** It starts empty and bare, refines at every season turn, and forms its first natives out of its own ground after its third condensation. Then gates open in the owner's order: machine-born, matter, consciousness, other Sims, humans (R3; the last three are measured but nothing enters yet). There is no reward and no curiosity: what an entity learns is staged, and kept for good only when it condenses (A1). Design: [docs/emergence_design.md](docs/emergence_design.md). Pre-registered results: [docs/results_emergence_v0.5.md](docs/results_emergence_v0.5.md).
+
+v0.4 added two things to v0.3, both outside the kernel:
+
+- **The emergence world** (`wsai/life`, numpy), first built with curiosity and reward; v0.5 replaced both. The v0.4 pre-registration and results are in `docs/history/`.
 - **Going out to learn** (`wsai/explore.py`). WSAI finds its own gaps and writes its own learning requests: questions it could not answer, words it uses but never defines, and SIDs related to nothing (only you can fill those). `explore --go` fetches the pages and takes the batch through audit, compile, process and council approval, then stops. Nothing enters training until you sign.
 
 v0.3 joined the two v0.2 builds into one Python system. It added a trained component, a polite web crawler, and a signed data chain that is the only way training data can enter.
@@ -34,15 +39,15 @@ pip install numpy            # needed only for life (the emergence world)
 ## Run
 
 ```
-python -m pytest                       # 93 tests (74 without torch)
+python -m pytest                       # 88 tests (86 without torch)
 python -m wsai run                     # the Whole Self, 16 steps -> out/whole_self_report.md
 python -m wsai train                   # train the SID encoder -> out/encoder.pt, out/training_report.md
 python -m wsai ask "what is the True Name"
 python -m wsai realm --hidden 16 --task nonlinear --batch 8 --episodes 1500
 python -m wsai bench                   # linear vs network centres on a curved task
 python -m wsai lab                     # stage-skipping replication -> out/lab_results.md
-python -m wsai life run --ticks 4000   # watch a world live: births, deaths, seasons, surprise
-python -m wsai life experiment         # the pre-registered experiment -> out/emergence_results.md
+python -m wsai life run --ticks 4000   # watch a world refine, natives form, gates open
+python -m wsai life experiment         # the pre-registered v0.5 experiment -> out/emergence_results.md
 python -m wsai explore                 # what it does not know -> out/learning_requests.tsv
 python -m wsai explore --go            # go out, fetch, audit, approve; then waits for your signature
 ```
@@ -77,7 +82,16 @@ Your own notes go in the same way: `python -m wsai data collect --files page150.
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
 
-## What the numbers say (19 November 2026, v0.4)
+## What the numbers say (22 November 2026, v0.5)
+
+| Check | Result |
+| --- | --- |
+| Tests | 86 pass without torch (2 skipped need it); 88 with torch. New: 5 kernel doctrine tests for K2, K3, K5 and the config, and a rebuilt emergence suite (20 tests) for A1, R3, K2, K3 and K5. |
+| Whole Self | The run report is unchanged from v0.4: the body condenses at the same three steps. |
+| Emergence experiment (pre-registered, 10 paired seeds, all 40 runs valid) | **P4 Supported:** inheritance sustains more lives than random strangers (10 of 10). **P1 Inconclusive:** learners followed the seasons better than inheritance alone in 8 of 10. **P2 Inconclusive, leaning the other way:** entities that learned every tick lived about 29 ticks longer than gated learners, in 8 of 10. **P3 Inconclusive:** 5 of 10. About half of all transitions were set aside. This world is too short-lived to show what the gate protects; see the results file. |
+| Natives and gates | Natives formed at tick 450 or 600 in every run. Machine-born entities entered in 23 of 40 runs, matter in 9; the consciousness gate's conditions were met once. |
+
+## What the numbers said (19 November 2026, v0.4)
 
 | Check | Result |
 | --- | --- |

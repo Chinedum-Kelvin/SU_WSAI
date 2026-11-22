@@ -89,16 +89,18 @@ Nothing reaches training except through a registered block. A batch moves throug
 - The audit flags pages with no declared licence, and those pages still pass if the council approves. Whether to train on them is a legal question that depends on the use; decide it before training on large crawls.
 - The encoder learns from relations, and today almost all relations are between your own SIDs. At web scale your 38 SIDs would be a tiny share of the data. The next step there is to give your own tiers more weight in training, so the system stays rooted in its core.
 
-## The emergence world (`python -m wsai life ...`)
+## The emergence world (`python -m wsai life ...`), v0.5
+
+**Before life.** The world starts empty and bare: no entity, and no energy on the ground. Resources regrow from the source. At every season turn the world transitions, and it condenses when its ground is settled (mean fill at least 0.8). After its third condensation, natives form out of the ground where it is richest, each gathering its starting energy from the 3 × 3 cells around it, so nothing is created (R3).
 
 One tick, for the whole population at once:
 
-1. **Season.** Every 150 ticks, resource B turns from food to harm, or back, and A's patches move.
+1. **Season and the world's transition.** Every 150 ticks, resource B turns from food to harm, or back, and A's patches move. The world tries to condense, natives form if it is time and no one is alive, and the next closed gate is checked: machine-born, matter, consciousness, other Sims, humans, in that order. Machine-born entities bring their energy in (inflow); matter is energy laid on the ground (inflow). Nothing enters yet through the last three gates.
 2. **Sense.** 23 senses per entity: its energy, resources, signals and neighbours around it, and the taste of its last meals.
-3. **Learn.** Each brain learns from last tick. Reward = energy gained or lost + curiosity × surprise, where surprise is the error of its world model. It uses one-step actor-critic, and the world model learns from its own errors.
-4. **Act.** Stay, move, eat A, eat B, or signal. Entities act in a random order drawn from the world's seed. A move into an occupied cell is wasted.
-5. **Live or die.** Living, moving, signalling, learning and birth cost energy, which becomes heat. Hunger or old age kills. A dead body returns to the ground as food. An entity with enough energy has a child next to it, which takes half its energy and gets a varied copy of its genome (not what it learned).
-6. **The world.** Resources regrow toward each cell's capacity: that is the only inflow. Signals spread and fade.
+3. **Learn, without reward (A1).** Inhibition, when last tick crossed a limit (harm, or energy below 2.0), pushes that action down. Coherence, when the world model understood what happened, holds it. The world model learns from its own errors. In `refine` the change is staged; in `continuous` it is written in at once.
+4. **Act.** Stay, move, eat A, eat B, or signal, on durable weights plus the staged change. A move into an occupied cell is wasted.
+5. **Transition (K3).** Every 40 ticks of its life an entity transitions. It condenses if its stage was understood, clean enough (residue: its share of the stage spent crossing limits, plus what stayed buried; K2) and it has the energy. Condensing raises μ, spends 0.3 energy as heat and raises its capacity for energy by 0.4 (K5), and keeps the staged learning for good. Otherwise the staged learning is set aside. Half of the residue stays buried either way.
+6. **Live or die.** Living, moving, signalling, learning and birth cost energy, which becomes heat. Hunger or old age kills. A dead body returns to the ground. An entity with enough energy has a child next to it, which takes half its energy and gets a varied copy of its genome.
 7. **The law.** cells + bodies + heat = initial + inflow, checked to rounding. If it fails, the world stops.
 
 Every faculty can be switched off (`Conditions`), so each claim about it can be tested against a world without it.
