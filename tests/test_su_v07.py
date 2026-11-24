@@ -225,3 +225,11 @@ def test_older_saves_wake_in_the_new_version(tmp_path):
     b2 = d2.beings[t]
     assert b2.chapter == 0 and b2.flags == set() and d2.journal == []
     assert hasattr(su2.universes[u.id].sim, "taught")
+
+
+def test_a_being_rises_only_as_high_as_its_universe_allows():
+    su = grown()
+    u = next(x for x in su.universes.values() if x.sim.alive.any())
+    slot = int(np.flatnonzero(u.sim.alive)[0])
+    u.sim.carried[slot] = 300  # far more good days than any ceiling
+    assert u.rung_of(slot) == u.ceiling()

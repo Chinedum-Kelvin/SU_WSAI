@@ -90,13 +90,29 @@ API.Bible's terms are for non-commercial use. Check them, and Lockman's, before 
 
 Because the key was pasted into a chat, it is worth generating a new one.
 
-## Open, for you
+## Your answers (24 November 2026) and what v0.7 does with them
 
-1. **Crossings and R3.** Should a being crossing up from another universe wait for that universe's R3 gates (as "other Sims" do), or is ascent its own door, as built?
-2. **The ceiling formula.** Level is a universe's world condensations ÷ 4, plus its living beings' mean μ ÷ 0.05; the ceiling is 1 + level ÷ 2. These values give crossings within about ten thousand ticks. The real rule should come from you.
-3. **The founding verses,** and whether each plane should draw from its own passages.
-4. **When humans may enter.** The humans gate is strict. In the first run it opened in Savenka after 6,930 of that world's ticks, about a minute on the build machine; see the README. Should the earth-type plane's laws be gentler, or is the wait part of the design?
-5. **The ninth stage name (R2) and K1** are still open from v0.1.
+| # | Question | Your answer | What the SU does |
+| --- | --- | --- | --- |
+| 1 | Should a crossing being wait for the new universe's entry gates? | "for any being climbing it is assumed they are climbing to somewhere higher so the universe should be higher than the one they are about to leave" | Climbing is its own door; it does not wait for R3. A being may cross only to somewhere higher: a higher plane, or a universe of its own plane whose ceiling is higher than the one it leaves (`SU.higher`). If nowhere higher is open, it stays. |
+| 2 | How high may each universe let its beings climb? | "they can climb as high as each universe allows or is possible for the universe" | Each universe sets its own ceiling from its own development: its refinement and the life in it. The formula (world condensations ÷ 4 plus the living's mean μ ÷ 0.05; ceiling 1 + level ÷ 2) is the measure of "what the universe allows", and it can be tuned by update. |
+| 3 | Should The Middle Realm let humans in sooner? | "humans only enters when it is suitable for them to enter" | Unchanged: the Dream Door opens only where the humans gate (R3, the last gate) has opened. |
+
+## Still open
+
+1. **The founding verses,** and whether each plane should draw from its own passages.
+2. **The ninth stage name (R2) and K1,** still open from v0.1.
+3. **Act II of the story** (docs/story_bible.md lists five outlines from your notes; choose or replace).
+
+## v0.7: controls, story, and a game that improves itself
+
+- **Controls that answer.** Every action now gets a reply: "There is no gold here", "Someone is standing there", "The glimmer burns". The HUD shows what is under you, and the eat buttons light up when there is something to eat. You can tap or click where you want to go and your twin walks there. Background work now yields the lock between small pieces, so a key press waits at most a few hundredths of a second.
+- **The story.** Act I, The School of Servants: 9 chapters led by the three guides of P21 (the Recorder, the Refiner and the Visualizer). Each guide is a real native, and each speaks one of your own lines. The full sourcing is in docs/story_bible.md.
+- **A newcomer's strength (Fill).** A twin now arrives with half a newcomer's capacity: 10, against a native's 3. That energy comes from outside and is counted as inflow. Without it, a person had about 25 seconds to find food before fading.
+- **The game improving itself from what is done in it:**
+  1. *In the world:* natives near a player who feeds well stage what they saw (N51, "it will rub off its Nature, News, Name (NNN) on you and yours on it"). They keep it only if they condense (A1). So what players do well spreads into the world's own life, and what they do badly does not. The journal tells players how many have learned from them.
+  2. *In the game:* a chapter's hint appears once a player has taken longer than others usually needed. The more people play, the better the game knows when someone is stuck.
+  3. *In the laws, only with you:* `su improve` reads the play records and the worlds, writes a report and proposed updates as files, and applies nothing. You apply a proposal with `su update --patch`, as A2 requires.
 
 ## The two lists you sent (the 20 layers and "complete AGI")
 

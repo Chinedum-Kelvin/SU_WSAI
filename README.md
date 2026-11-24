@@ -1,4 +1,12 @@
-# SU_WSAI v0.6: the Simulated Universe runs on its own, and you can walk in
+# SU_WSAI v0.7: the Simulated Universe, a game with a story, and a game that learns from its play
+
+v0.7 answers the owner's notes of 24 November 2026 on v0.6. Details are in [docs/su_game_design.md](docs/su_game_design.md); the story and the source of every line are in [docs/story_bible.md](docs/story_bible.md).
+
+- **The Bible key, without environment variables.** `python -m wsai su key set` asks for your API.Bible key once (it is not shown as you paste it) and saves it in `keys/bible.key`, which is never committed. `su key test` tries it and says plainly what is wrong if it fails. An SU started offline can read the Word later with `su update --read-word`.
+- **Your three answers, built in.** A being climbs only to somewhere higher. Each universe lets its beings climb as high as it allows. Humans enter only when a world is suitable.
+- **Controls that answer.** Every action gets a reply, the HUD shows what is under you, and you can tap where you want to walk. Key presses no longer wait behind the rest of the SU.
+- **A story from your notes.** Act I, *The School of Servants*: 9 chapters led by the Recorder, the Refiner and the Visualizer (P21). Each guide is a real native of the world, and each saying is your own words. The epilogue opens Act II: Star light city and the Mara dimension (phone #54).
+- **The game improves itself from what is done in it.** Natives learn by watching players who feed well, and keep it only if they condense (N51, A1). Hints adapt to how long others took. `su improve` turns the play records into proposed updates that only you can apply.
 
 v0.6 builds the owner's story of 24 November 2026 on top of v0.5, outside the kernel (which is unchanged). Design, and how each part of the story was read: [docs/su_game_design.md](docs/su_game_design.md).
 
@@ -45,22 +53,43 @@ pip install numpy            # needed only for life (the emergence world)
 
 ## The SU and its game
 
+Run these from the `SU_WSAI` folder (the one with `README.md` in it), in Command Prompt or PowerShell on Windows, or a terminal elsewhere.
+
 ```
-pip install numpy cryptography
-export WSAI_BIBLE_KEY=your-api.bible-key   # Windows PowerShell: $env:WSAI_BIBLE_KEY="..."
-python -m wsai su start                    # once: genesis, founded on the text of the Word
-python -m wsai su serve                    # open http://127.0.0.1:8740 and enter
-python -m wsai su status                   # every plane and universe, from outside
-python -m wsai su verify                   # every record chain, and energy across universes
-python -m wsai su update --patch p.json    # the only way to change it after start
+pip install -e . numpy cryptography
+python -m wsai su key set       # paste your API.Bible key when asked (nothing shows as you paste), Enter
+python -m wsai su key test      # should end with "OK ... NASB 1995 id ..."
+python -m wsai su start         # once: genesis, founded on the text of the Word
+python -m wsai su serve         # then open http://127.0.0.1:8740 in your browser and enter
 ```
 
-Without a key, `su start --offline` founds it on the verse references only, and marks every founding as unread. A server's world is saved in `su_state/`. Ctrl+C is sleep: it saves, and the SU wakes where it was.
+Other commands:
+
+```
+python -m wsai su status                   # every plane and universe, from outside
+python -m wsai su verify                   # every record chain, and energy across universes
+python -m wsai su improve                  # what the game has learned from its play -> out/game_improvements.md
+python -m wsai su update --patch p.json    # the only way to change the SU after start
+python -m wsai su update --read-word       # if you started it offline: found new universes on the Word's text
+python -m wsai su key where                # which key file it is using
+```
+
+**If the key will not work:**
+
+- Run `python -m wsai su key test`. It tells you which of these it is:
+  - **401:** the key is wrong. Copy it again from api.bible and run `su key set`.
+  - **403:** the key is real but not allowed. Check your API.Bible plan.
+  - **Could not reach:** an internet, VPN or firewall problem.
+  - **NASB 1995 not found:** add that Bible to your key on api.bible.
+- Paste only the key, with no quotes. If you paste quotes or spaces by accident, they are removed.
+- You can still use the environment variable `WSAI_BIBLE_KEY` instead of the key file. In PowerShell: `$env:WSAI_BIBLE_KEY="..."`; in Command Prompt: `set WSAI_BIBLE_KEY=...`. Either lasts only until that window closes, which is the usual reason it seems not to work. `setx WSAI_BIBLE_KEY "..."` keeps it, but only in windows you open afterwards.
+
+Without a key, `su start --offline` founds the SU on the verse references only and marks every founding as unread. A server's world is saved in `su_state/`; worlds saved by v0.6 wake in v0.7 unchanged. Ctrl+C is sleep: it saves, and the SU wakes where it was.
 
 ## Run
 
 ```
-python -m pytest                       # 123 tests with torch
+python -m pytest                       # 137 tests with torch
 python -m wsai run                     # the Whole Self, 16 steps -> out/whole_self_report.md
 python -m wsai train                   # train the SID encoder -> out/encoder.pt, out/training_report.md
 python -m wsai ask "what is the True Name"
@@ -103,7 +132,16 @@ Your own notes go in the same way: `python -m wsai data collect --files page150.
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
 
-## What the numbers say (24 November 2026, v0.6)
+## What the numbers say (24 November 2026, v0.7)
+
+| Check | Result |
+| --- | --- |
+| Tests | 137 pass with torch and numpy. New: 14 tests covering the key file and its diagnosis, reading the Word later, climbing only higher, the ceiling as each universe's limit, every action being answered, the story following what a being really does, hints learning from others, natives learning by watching (and keeping it only if they condense), `su improve` proposing without applying, and v0.6 saves waking in v0.7. Your API key appears in no file. |
+| Controls, in a real browser | Arrow keys moved 5 cells in 1.2 s; the on-screen ▲ moved 1; a tap 3 cells away walked there. Eating gold, burning on glimmer in the dark season, and the stone each produced a message, and the story moved from chapter 1 to 2 when the stone was read. No script errors. |
+| A playing bot (4 bots, 1,600 ticks each, about 7 minutes of game time at 4 ticks a second) | All four finished Act I. Each took 5 lives (twins fade or grow old and the person comes back), kept 42 good days, and crossed to higher universes. Rank stayed capped at each universe's ceiling until they crossed, as you answered. One bot's natives learned from it 39 times. The slowest chapter was Relate, because its universe's natives had died out. The door now prefers worlds whose natives still live. |
+| Not tested here | API.Bible: the build machine cannot reach it, so `su key test` was tested against a stand-in. Run it on your computer. |
+
+## What the numbers said (24 November 2026, v0.6)
 
 | Check | Result |
 | --- | --- |

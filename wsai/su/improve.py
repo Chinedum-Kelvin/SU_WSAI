@@ -27,6 +27,11 @@ from .door import Door
 EARLY = {"stone", "school", "taste", "season"}  # chapters before a first good day
 
 
+def _days(ticks: float) -> str:
+    n = max(1, round(ticks / 40))
+    return f"about {n} day" + ("" if n == 1 else "s")
+
+
 def analyse(su: SU, door: Door) -> Tuple[List[str], List[dict]]:
     lines: List[str] = []
     proposals: List[dict] = []
@@ -40,8 +45,8 @@ def analyse(su: SU, door: Door) -> Tuple[List[str], List[dict]]:
     for c in story.CHAPTERS:
         d = rep["completed"].get(c.key)
         if d:
-            lines.append(f"- {c.title}: completed {d['n']} times; median {d['median_ticks']} ticks "
-                         f"(about {max(1, round(d['median_ticks'] / 40))} days).")
+            lines.append(f"- {c.title}: completed {d['n']} time{'' if d['n'] == 1 else 's'}; "
+                         f"median {d['median_ticks']} ticks ({_days(d['median_ticks'])}).")
     # where people get stuck
     med = {k: v["median_ticks"] for k, v in rep["completed"].items()}
     if len(med) >= 3:
@@ -94,7 +99,7 @@ def write(su: SU, door: Door, out: str | Path = "out") -> Path:
     md = ["# What the game has learned from its play", "",
           "Written by `python -m wsai su improve`. Nothing here has been applied. "
           "To apply a proposal, run `python -m wsai su update --patch <file>`.", ""]
-    md += [l if l.startswith("- ") else f"{l}" for l in lines]
+    md.append("\n".join(lines))
     md += ["", "## Proposed updates", ""]
     if not proposals:
         md.append("None yet: the records do not call for a change in the laws.")

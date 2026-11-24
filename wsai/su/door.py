@@ -43,6 +43,10 @@ STAGES = {
 ACTIONS = {"stay": STAY, "north": 1, "east": 2, "south": 3, "west": 4, "eat_a": EAT_A, "eat_b": EAT_B, "sing": EMIT}
 GATE_FOR = {"human": "humans", "ai": "machine-born"}
 DEFAULT_HINT_AFTER = 150  # ticks in a chapter before its hint shows, until others' play says otherwise
+# Fill (v0.7): a person brings their own strength through the door: half a newcomer's capacity.
+# It is counted as inflow from outside the SU, so the energy law holds. A native starts with less;
+# a newcomer cannot yet find food as fast as one born here.
+TWIN_STRENGTH = 0.5
 
 
 @dataclass
@@ -74,6 +78,7 @@ class Being:
     lived: int = 0
     taught: int = 0
     last_outcome: str = ""
+    rung_n: int = 0  # the highest rung it has stood on (a universe caps it; crossing lifts the cap)
 
     @property
     def inside(self) -> bool:
@@ -173,7 +178,8 @@ class Door:
             b = self._new_being(name, kind)
         # a newcomer begins in the School of Servants, so prefer a world where its natives still live
         u = max(ready, key=lambda v: (bool((v.sim.alive & (v.sim.origin == NATIVE)).any()), v.level(), -v.index))
-        rec = {"energy": u.sim.cfg.start_energy, "capacity": u.sim.cfg.max_energy, "mu": b.mu,
+        rec = {"energy": max(u.sim.cfg.start_energy, TWIN_STRENGTH * u.sim.cfg.max_energy),
+               "capacity": u.sim.cfg.max_energy, "mu": b.mu,
                "condensations": b.condensations, "genome": b.genome, "generation": 0}
         slot = u.sim.import_entity(rec, origin=HUMAN_TWIN if kind == "human" else AI_VISITOR)
         if slot is None:
@@ -199,6 +205,7 @@ class Door:
         if b.slot is not None and u.sim.alive[b.slot] and int(u.sim.uid[b.slot]) == b.uid:
             b.mu = float(u.sim.mu[b.slot])  # what it has become so far is the being's own
             b.condensations = u.sim.total_condensations(b.slot)
+            b.rung_n = max(b.rung_n, u.rung_of(b.slot))
             return u, b.slot
         self._woke(b, u)
         return None
@@ -212,7 +219,11 @@ class Door:
         b.lives.append({"universe": u.id, "ended": u.sim.tick, "how": "faded"})
         self.su.names.pop((u.id, b.uid), None)
         b.universe = b.slot = b.uid = None
-        b.say("Your twin's strength ran out. You wake on earth. Come back: what you became is still yours.", "bad")
+        if life and life.get("cause") == "age":
+            b.say("Your twin's time in this world is over: it grew old. You wake on earth. "
+                  "Come back: what you became is still yours.", "story")
+        else:
+            b.say("Your twin's strength ran out. You wake on earth. Come back: what you became is still yours.", "bad")
 
     def leave(self, token: str) -> dict:
         """Wake up. The twin leaves its universe whole; what it gained stays with the being."""
@@ -232,7 +243,7 @@ class Door:
         b.lives.append({"universe": u.id, "ended": u.sim.tick, "how": "woke"})
         b.universe = b.slot = b.uid = None
         b.say("You wake. What you became in the SU stays with you.", "story")
-        return {"ok": True, "awake": True, "mu": b.mu, "rung": RUNGS[min(11, b.condensations // 3)]}
+        return {"ok": True, "awake": True, "mu": b.mu, "rung": RUNGS[b.rung_n]}
 
     # ---------- acting ----------
     def act(self, token: str, action: str) -> dict:
@@ -342,7 +353,7 @@ class Door:
         return bool(near.any())
 
     def _progress(self, b: Being, here) -> dict:
-        streak, rung = 0, min(11, b.condensations // 3)
+        streak, rung = 0, b.rung_n
         if here:
             u, slot = here
             streak, rung = int(u.sim.streak[slot]), u.rung_of(slot)
@@ -393,7 +404,7 @@ class Door:
         b.last_seen = time.time()
         here = self._here(b)
         base = {"ok": True, "name": b.name, "true_name": b.true_name[:12], "messages": list(b.messages),
-                "light": round(b.mu, 3), "rung": RUNGS[min(11, b.condensations // 3)], "inside": here is not None,
+                "light": round(b.mu, 3), "rung": RUNGS[b.rung_n], "inside": here is not None,
                 "story": story.summary(b.chapter), "hint": None, "taught": b.taught}
         if here is None:
             return dict(base, door=self.status())

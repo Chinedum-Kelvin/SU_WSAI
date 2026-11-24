@@ -29,7 +29,7 @@ CLIENT = Path(__file__).parent / "client" / "index.html"
 
 
 class Engine:
-    def __init__(self, su: SU, door: Door, state: Optional[Path] = None, tps: float = 5.0,
+    def __init__(self, su: SU, door: Door, state: Optional[Path] = None, tps: float = 4.0,
                  budget: float = 0.12, save_every: float = 60.0, word=None):
         self.su, self.door, self.state = su, door, state
         self.tps, self.budget, self.save_every = tps, budget, save_every
@@ -126,23 +126,9 @@ def upgrade(su: SU, door: Door) -> None:
     import dataclasses
     from collections import Counter
 
-    import numpy as np
-
-    from ..life.life import LifeConfig
     from .door import Being
 
-    cfg_defaults = {f.name: f.default for f in dataclasses.fields(LifeConfig) if f.default is not dataclasses.MISSING}
-    for u in su.universes.values():
-        sim = u.sim
-        M = len(sim.alive)
-        for name in ("watched", "taught"):
-            if not hasattr(sim, name):
-                setattr(sim, name, np.zeros(M, dtype=np.int64))
-        if not hasattr(sim, "outcome"):
-            sim.outcome = {}
-        for k, v in cfg_defaults.items():
-            if not hasattr(sim.cfg, k):
-                setattr(sim.cfg, k, v)
+    su.upgrade()
     for k, v in (("journal", []), ("outcomes", Counter()), ("fades", [])):
         if not hasattr(door, k):
             setattr(door, k, v)

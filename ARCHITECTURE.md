@@ -145,6 +145,19 @@ It never asks for a page it has already fetched. Web text stays tier 3. The defa
            + JSON API + the browser game; Ctrl+C is sleep: saved, and it wakes where it was
 ```
 
+v0.7 adds, on the game side:
+
+```
+ key press ──► /api/act ──► door.act: sets only that twin's next action
+                                   │  (the engine lets go of its lock between background pieces,
+                                   ▼   so this never waits long)
+ engine: universe with players moves 1 tick ──► door.tick: what happened (outcome) ─► message to the player
+                                   │                          flags ─► story.py chapter checks ─► journal
+                                   ▼
+ life.py: a twin fed well ──► natives within 2 steps stage what they saw (Brains.imitate, kept only if they condense)
+ play records (journal, outcomes, fades) ──► hints adapt ──► su improve ──► proposals ──► you: su update
+```
+
 Energy: every universe checks its own ledger every tick. A crossing being's energy is exported from one ledger and imported into the next. A twin who wakes takes its energy back to earth (outflow). `su verify` proves exported = imported + outflow across the whole SU, and checks every record chain.
 
 ## Growing it

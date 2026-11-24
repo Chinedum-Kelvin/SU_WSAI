@@ -133,7 +133,11 @@ class Universe:
         return self.has_natives() and self.level() >= PORTAL_LEVEL
 
     def rung_of(self, slot: int) -> int:
-        return min(len(RUNGS) - 1, self.sim.total_condensations(slot) // CONDENSATIONS_PER_RUNG)
+        """Owner, 24 November 2026: "they can climb as high as each universe allows or is possible
+        for the universe." A being's rung never passes its universe's ceiling; its light (mu) keeps
+        growing, and to rise further it must cross somewhere higher."""
+        earned = self.sim.total_condensations(slot) // CONDENSATIONS_PER_RUNG
+        return min(len(RUNGS) - 1, earned, self.ceiling())
 
     def summary(self) -> dict:
         s = self.sim
@@ -450,7 +454,26 @@ class SU:
     def load(path: str | Path) -> "SU":
         # Only load saves this program wrote: pickle runs code from the file it reads.
         with Path(path).open("rb") as f:
-            return pickle.load(f)
+            su = pickle.load(f)
+        su.upgrade()
+        return su
+
+    def upgrade(self) -> None:
+        """Wake an SU saved by an older version: add what newer versions keep, change nothing else."""
+        import dataclasses
+
+        defaults = {f.name: f.default for f in dataclasses.fields(LifeConfig) if f.default is not dataclasses.MISSING}
+        for u in self.universes.values():
+            sim = u.sim
+            M = len(sim.alive)
+            for name in ("watched", "taught"):
+                if not hasattr(sim, name):
+                    setattr(sim, name, np.zeros(M, dtype=np.int64))
+            if not hasattr(sim, "outcome"):
+                sim.outcome = {}
+            for k, v in defaults.items():
+                if not hasattr(sim.cfg, k):
+                    setattr(sim.cfg, k, v)
 
     def verify(self) -> int:
         n = self.chain.verify()
