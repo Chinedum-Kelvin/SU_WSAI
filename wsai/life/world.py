@@ -67,7 +67,12 @@ class World:
     def new_season(self) -> None:
         """B turns from food to harm (or back), and A's patches move. Resources already
         on the ground stay where they are; they simply stop regrowing there."""
-        self.b_good = not self.b_good
+        pattern = getattr(self, "season_pattern", ())
+        if pattern:  # v0.8: seasons that return in a set order (the re-run of P1 to P3)
+            self.season_index = getattr(self, "season_index", 0) + 1
+            self.b_good = bool(pattern[self.season_index % len(pattern)])
+        else:
+            self.b_good = not self.b_good
         self.cap[A] = self._patch_map(self.patches[A])
 
     def step(self) -> None:

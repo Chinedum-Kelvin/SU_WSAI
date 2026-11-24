@@ -145,6 +145,9 @@ class LifeConfig:
     # v0.8: zero-stage (CRIEIS 2.7): after a failed stage or an arrival, a being is "maximally vulnerable";
     # harm reaching it is multiplied by this until it next condenses. 1.0 means no shielding.
     zero_stage_shield: float = 1.0
+    # v0.8: seasons that return in a set order, e.g. (True, True, True, False): three bright, then the dark
+    # comes back. Empty: bright and dark take turns, as before.
+    season_pattern: tuple = ()
     conditions: Conditions = field(default_factory=Conditions)
 
 
@@ -163,6 +166,7 @@ class Simulation:
         c = cfg
         self.world = World(c.width, c.height, self.rng, patches=c.patches, radius=c.radius, cap=c.cap,
                            regrow=c.regrow, signal_decay=c.signal_decay, start_empty=True)
+        self.world.season_pattern = tuple(c.season_pattern)
         M = c.capacity
         self.brains = Brains(M, N_IN, c.hidden, N_ACT)
         self.alive = np.zeros(M, dtype=bool)
@@ -644,6 +648,9 @@ class Simulation:
             self.unlike[i] += int((~same).sum())
             self.exchanges["love"] += len(near)
             self.exchanges["light"] += 1
+            # equal exchange: what each side gave and received, counted on its own side
+            self.exchanges["given"] = self.exchanges.get("given", 0) + len(near)
+            self.exchanges["received"] = self.exchanges.get("received", 0) + int(same.sum() + (~same).sum())
             self.exchanges["life"] += float(size or 0.0)
 
     # ---------- v0.6: crossing between universes, and entry from outside ----------

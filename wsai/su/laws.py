@@ -78,8 +78,10 @@ def check(su, u) -> Dict[str, Dict]:
     ok8 = all(set(being(s, int(i))) >= {"translate", "transform", "transfigure"} for i in alive[:20])
     law("transformation", ok8, "Translate, Transform and Transfigure are measured on every being")
     # 9 equal exchange: every exchange moves both ways (counted on both sides)
-    law("equal exchange", int(s.like.sum() + s.unlike.sum()) % 2 == 0,
-        f"exchanges counted on both sides: {int(s.like.sum())} with like, {int(s.unlike.sum())} with unlike")
+    given, got = s.exchanges.get("given", 0), s.exchanges.get("received", 0)
+    law("equal exchange", given == got,
+        f"every exchange moved both ways: {given} given, {got} received; among the living, "
+        f"{int(s.like.sum())} with like and {int(s.unlike.sum())} with unlike")
     return out
 
 

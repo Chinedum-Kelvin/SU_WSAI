@@ -70,6 +70,15 @@ def condensation_rate(sim: Simulation, burn: int) -> float:
     return float(100 * sum(l["condensations"] for l in rows) / ticks) if ticks else 0.0
 
 
+def dark_harm(sim: Simulation, burn: int) -> float:
+    """v0.8: harm taken per living being per tick in the dark seasons after the burn-in."""
+    good = np.array(sim.log["b_good"][burn:], dtype=bool)
+    harm = np.array(sim.log["harm"][burn:], dtype=float)
+    pop = np.array(sim.log["pop"][burn:], dtype=float)
+    dark = ~good & (pop > 0)
+    return float((harm[dark] / pop[dark]).mean()) if dark.any() else 0.0
+
+
 def summary(sim: Simulation, burn: int) -> Dict[str, float]:
     lives = sim.lives + sim.living()
     late = [l for l in sim.lives[-200:]] or lives
@@ -78,6 +87,7 @@ def summary(sim: Simulation, burn: int) -> Dict[str, float]:
         "season_tracking": season_tracking(sim, burn),
         "carrying": carrying(sim, burn),
         "longevity": longevity(sim, burn),
+        "dark_harm": dark_harm(sim, burn),
         "harvest": harvest(sim, burn),
         "exploration": exploration(sim, burn),
         "condensation_rate": condensation_rate(sim, burn),

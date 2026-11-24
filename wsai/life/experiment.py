@@ -30,9 +30,22 @@ PREDICTIONS: List[Tuple[str, str, str, str, str]] = [
 ]
 
 
+# v0.8: the re-run with seasons that return (docs/prereg_emergence_v0.8.md)
+RETURNING = dict(season_pattern=(True, True, True, False), season=150, max_age=1600)
+SEEDS_V08 = list(range(201, 211))
+TICKS_V08, BURN_V08 = 6000, 1500
+PREDICTIONS_V08: List[Tuple[str, str, str, str, str]] = [
+    ("P1r", "refine", "evolution_only", "season_tracking", "learning kept through condensation follows a changing world better than inheritance alone"),
+    ("P2r", "refine", "continuous", "longevity", "gating lasting change at condensation lets entities live longer"),
+    ("P3r", "refine", "continuous", "carrying", "gated learning lets the world sustain more lives"),
+    ("P5r", "continuous", "refine", "dark_harm", "gated learners are burned less when the dark season returns (continuous > refine)"),
+]
+
+
 def run_one(args) -> Dict[str, float]:
-    cond, seed, ticks, burn = args
-    sim = Simulation(LifeConfig(conditions=Conditions.named(cond)), seed).run(ticks)
+    cond, seed, ticks, burn = args[:4]
+    extra = args[4] if len(args) > 4 else {}
+    sim = Simulation(LifeConfig(conditions=Conditions.named(cond), **extra), seed).run(ticks)
     # validity checks from the pre-registration (the energy law is checked every tick inside the run)
     c = sim.cfg
     assert sim.natives_born_tick is None or sim.natives_born_tick >= c.native_after * c.season
@@ -50,31 +63,38 @@ def verdict(higher: int, lower: int, n: int) -> str:
     return "Inconclusive"
 
 
-def run(out_dir: str | Path = "out", seeds=SEEDS, ticks: int = TICKS, burn: int = BURN, workers: int | None = None):
+def run(out_dir: str | Path = "out", seeds=SEEDS, ticks: int = TICKS, burn: int = BURN, workers: int | None = None,
+        extra: dict | None = None, predictions=None, name: str = "emergence"):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    jobs = [(c, s, ticks, burn) for c in CONDITIONS for s in seeds]
+    predictions = predictions or PREDICTIONS
+    jobs = [(c, s, ticks, burn, extra or {}) for c in CONDITIONS for s in seeds]
     with ProcessPoolExecutor(max_workers=workers) as ex:
         rows = list(ex.map(run_one, jobs))
     keys = list(rows[0].keys())
-    with open(out / "emergence_runs.csv", "w", newline="", encoding="utf-8") as f:
+    with open(out / f"{name}_runs.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         w.writerows(rows)
     by = {(r["condition"], r["seed"]): r for r in rows}
     lines = ["| Prediction | Tests | Measure | Higher in | Lower in | Verdict |", "| --- | --- | --- | --- | --- | --- |"]
     results = []
-    for name, hi, lo, m, what in PREDICTIONS:
+    for pname, hi, lo, m, what in predictions:
         up = sum(by[(hi, s)][m] > by[(lo, s)][m] for s in seeds)
         down = sum(by[(hi, s)][m] < by[(lo, s)][m] for s in seeds)
         v = verdict(up, down, len(seeds))
-        results.append((name, v, up, down))
-        lines.append(f"| {name}: {hi} > {lo} | {what} | {m} | {up} of {len(seeds)} | {down} of {len(seeds)} | **{v}** |")
+        results.append((pname, v, up, down))
+        lines.append(f"| {pname}: {hi} > {lo} | {what} | {m} | {up} of {len(seeds)} | {down} of {len(seeds)} | **{v}** |")
     lines += ["", "| Condition | " + " | ".join(k for k in keys if k not in ("condition", "seed")) + " |",
               "| --- |" + " --- |" * (len(keys) - 2)]
     for c in CONDITIONS:
         rs = [by[(c, s)] for s in seeds]
         means = [sum(r[k] for r in rs) / len(rs) for k in keys if k not in ("condition", "seed")]
         lines.append(f"| {c} | " + " | ".join(f"{v:.4g}" for v in means) + " |")
-    (out / "emergence_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{name}_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return results, "\n".join(lines)
+
+
+def run_returning(out_dir: str | Path = "out", workers: int | None = None):
+    """The v0.8 re-run of P1 to P3 (and P5r), pre-registered in docs/prereg_emergence_v0.8.md."""
+    return run(out_dir, SEEDS_V08, TICKS_V08, BURN_V08, workers, RETURNING, PREDICTIONS_V08, "returning")

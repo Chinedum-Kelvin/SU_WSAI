@@ -516,7 +516,9 @@ class SU:
                 raise govern.Refused(f"a {layer} change needs the owner's signature")
         elif kind in ("plane_laws", "plane_size"):
             p = self.planes[patch["plane"]]
-            current = dict(p.profile)
+            row = self._plane_universes(p.name)
+            current = {k: getattr(row[0].sim.cfg, k) for k in (patch.get("set") or {}) if row and hasattr(row[0].sim.cfg, k)}
+            current.update({k: v for k, v in p.profile.items() if k not in current})
             if kind == "plane_size":
                 current.update(max_active=p.max_active, birth_every=p.birth_every)
             self.chain.append("update", event="proposal disclosed", by=patch.get("source", "unstated"),

@@ -263,8 +263,13 @@ def cmd_life(a) -> None:
     from .life.measure import summary
 
     if a.action == "experiment":
-        from .life.experiment import run
+        from .life.experiment import run, run_returning
 
+        if a.returning:  # v0.8: the re-run with seasons that return (docs/prereg_emergence_v0.8.md)
+            results, table = run_returning(a.out, workers=a.workers)
+            print(table)
+            print(f"\nwritten: {a.out}/returning_results.md and {a.out}/returning_runs.csv")
+            return
         results, table = run(a.out, workers=a.workers)
         print(table)
         print(f"\nwritten: {a.out}/emergence_results.md and {a.out}/emergence_runs.csv")
@@ -307,15 +312,26 @@ def cmd_su(a) -> None:
             raise SystemExit("no API.Bible key yet. Run `python -m wsai su key set`, then `python -m wsai su key test`, "
                              "then start again. (Or pass --offline to found it on the verse references only, marked unread; "
                              "you can read the Word into it later with `su update --read-word`.)")
-        su = SU.start(word)
+        from .su.records import Signer
+
+        owner_pub = Path("keys") / "owner.pub"
+        su = SU.start(word, signer=Signer.load_or_create(state / "steward.key"),
+                      owner_public=owner_pub.read_text(encoding="utf-8").strip() if owner_pub.exists() else None)
         save_world(state, su, Door(su))
         read = all(w["read"] for w in su.founding)
         print(f"SU started: {len(su.planes)} planes, {len(su.universes)} universes, founded on {len(su.founding)} verses "
               f"({'text read' if read else 'references only, unread'}). Saved in {state}.")
+        print(f"Every record is signed with the steward key in {state / 'steward.key'} (keep it beside the save). "
+              + ("Ground and natural-law updates need your signature (keys/owner.key)." if su.owner_public else
+                 "No owner key was found in keys/owner.pub, so ground and natural-law updates are not signed: "
+                 "run `python -m wsai data keygen` before `su start` to require your signature."))
         return
     if not exists:
         raise SystemExit(f"no SU in {state}: run `python -m wsai su start` first")
     su, door = load_world(state)
+    from .su.records import Signer
+
+    su.attach_signer(Signer.load_or_create(state / "steward.key"))  # v0.8: every new record entry is signed
     if a.action == "serve":
         eng = Engine(su, door, state, tps=a.tps, word=ApiBible.from_env())
         httpd = serve(eng, a.host, a.port)
@@ -363,18 +379,63 @@ def cmd_su(a) -> None:
             return
         if not a.patch:
             raise SystemExit("give --patch FILE (a JSON update) or --read-word")
-        entry = su.update(_json.loads(Path(a.patch).read_text(encoding="utf-8-sig")))
+        from .su import govern
+
+        patch = _json.loads(Path(a.patch).read_text(encoding="utf-8-sig"))
+        patch.setdefault("source", "the owner (su update)")
+        if a.sign:
+            from .data import chain as ch
+
+            patch = govern.sign_patch(patch, ch.load_key(a.sign))
+        try:
+            entry = su.update(patch)
+        except govern.Refused as e:
+            save_world(state, su, door)  # the refusal is on the record too
+            raise SystemExit(f"not applied: {e}")
         save_world(state, su, door)
-        print("updated:", entry)
+        if entry.get("council"):
+            c = entry["council"]
+            print(f"the realm council passed it: {c['yes']} yes, {c['no']} no, {c['abstain']} abstained")
+        print("updated:", {k: v for k, v in entry.items() if k != "council"})
     elif a.action == "improve":
         from .su.improve import write
 
         path = write(su, door, a.out if hasattr(a, "out") and a.out else "out")
         print(path.read_text(encoding="utf-8"))
+    elif a.action == "laws":
+        from .su import laws
+
+        for uid, rep_ in laws.check_all(su).items():
+            u = su.universes[uid]
+            print(f"\n{u.title} ({su.planes[u.plane].title})")
+            for name, r in rep_.items():
+                print(f"  {'ok ' if r['ok'] else 'BROKEN'} {name:<28} {r['detail']}")
+            for name, r in laws.tri_axial(u.sim).items():
+                print(f"  {'ok ' if r['ok'] else 'not yet'} {name:<28} {r['detail']}")
+    elif a.action == "health":
+        from .su import health
+
+        rep_all = health.all_realms(su)
+        save_world(state, su, door)
+        for uid, rep_ in rep_all.items():
+            u = su.universes[uid]
+            bad = [n for n, r in rep_.items() if not r["ok"]]
+            print(f"\n{u.title} ({su.planes[u.plane].title}): {'healthy' if not bad else 'needs care: ' + ', '.join(bad)}")
+            for name, r in rep_.items():
+                print(f"  {'ok ' if r['ok'] else 'FAIL'} {name:<40} {r['detail']}")
+    elif a.action == "measure":
+        from .su import measures
+
+        for u in su.universes.values():
+            e = measures.emergence(u.sim)
+            print(f"{u.title:<12} living {e['living']:>4}  emergence tests passed {e['passed']}/5  "
+                  + ", ".join(k for k, v in e["tests"].items() if v))
     elif a.action == "verify":
         n = su.verify()
         e = su.check_energy()
-        print(f"{n} record entries verified; energy across universes balances "
+        print(f"{n} record entries verified: every link and signature holds, and the universes' chains agree with "
+              f"what they witnessed of one another ({su.unsigned()} entries were written before a steward key was attached). "
+              f"Energy across universes balances "
               f"(exported {e['exported']:.3f} = imported {e['imported']:.3f} + returned to earth {e['outflow']:.3f})")
 
 
@@ -525,11 +586,14 @@ def main(argv=None) -> None:
     lf.add_argument("--ticks", type=int, default=4000)
     lf.add_argument("--world-seed", type=int, default=1)
     lf.add_argument("--workers", type=int, default=None)
+    lf.add_argument("--returning", action="store_true", help="experiment: the v0.8 re-run with seasons that return")
     lf.add_argument("--out", default="out")
     lf.set_defaults(f=cmd_life)
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
-    su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key"])
+    su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
+                                       "laws", "health", "measure"])
+    su.add_argument("--sign", help="update: sign with your private key (keys/owner.key) for ground or natural laws")
     su.add_argument("what", nargs="?", help="key: set (the default) | test | where")
     su.add_argument("--hidden", action="store_true", help="key set: hide what you paste")
     su.add_argument("--value", help="key set: the key itself (otherwise you are asked, and it is not shown)")
