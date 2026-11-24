@@ -94,8 +94,13 @@
     <input id="name" placeholder="Your name" maxlength="32" autocomplete="off">
     <button class="primary" id="enterBtn">Enter</button>
     <div class="err" id="titleErr"></div>
+    <div id="consentBox" style="display:none;text-align:left;margin-top:12px">
+      <p class="small" id="consentText"></p>
+      <label class="small"><input type="checkbox" id="consentTick"> I understand and agree</label>
+      <p><button class="primary" id="consentBtn">Agree and enter</button></p>
+    </div>
     <p class="small">Arrows or WASD to walk, or tap where you want to go · 1 eat gold · 2 eat glimmer · F sing ·
-      I read the stone · J journal · M map · C pass through</p>
+      L look closely · I read the stone · J journal · R week's review · M map · C pass through</p>
   </div>
 </section>
 
@@ -152,6 +157,7 @@
     <div class="verse" id="verse"></div>
     <div class="small" id="verseRef"></div>
     <div class="small" id="verseCopy" style="margin-top:.8em"></div>
+    <a class="small" id="keyLink" href="/key" style="display:none;margin-top:.8em;color:inherit">Restore the letters (add your Bible key)</a>
     <p><button data-close>Close</button></p>
   </div></div>
 
@@ -164,6 +170,26 @@
     <p><b>To do:</b> <span id="jo"></span></p>
     <p class="small" id="jh"></p>
     <p class="small" id="jtaught"></p>
+    <p><button data-close class="primary">Go on</button></p>
+  </div></div>
+
+  <div class="overlay" id="look"><div class="panel">
+    <h2 id="lt">Looking closely</h2>
+    <p class="small">You hold still and look. The one you look at holds still too, for a moment.</p>
+    <div id="lb"></div>
+    <p><button data-close class="primary">Go on</button></p>
+  </div></div>
+
+  <div class="overlay" id="review"><div class="panel">
+    <h2>This week, in Will, Emotion and Mind</h2>
+    <p class="small" id="rvRule"></p>
+    <div id="rvGains"></div>
+    <p><button class="primary" id="rvCarry">Carry these back</button></p>
+    <h3 style="font-weight:400;margin-top:18px">Did it hold in your life?</h3>
+    <div id="rvHeld"></div>
+    <p class="small" style="margin-top:18px"><a href="#" id="rvData" style="color:inherit">What is kept about me</a> ·
+      <a href="#" id="rvForget" style="color:inherit">Forget me</a></p>
+    <pre class="small" id="rvOut" style="white-space:pre-wrap"></pre>
     <p><button data-close class="primary">Go on</button></p>
   </div></div>
 
@@ -181,6 +207,8 @@
     <p><b>Shadow</b> gathers when you push past your limits, when you are hurt or nearly spent. It lingers, and a day heavy with shadow will not settle.</p>
     <p>Days cannot be hurried. Some say that those who live many good days in a row find a way onward.</p>
     <p>Singing leaves a mark others can hear for a while. Some say the people here learn from what they see newcomers do well.</p>
+    <p><b>Look closely</b> (L) at whoever stands near you to see what they are. Looking holds them still for a moment; singing beside them changes you both.</p>
+    <p>Once a week, <b>review</b> (R) what your twin gained, choose what to carry back, and later say whether it held in your life. Only what holds in your life raises you there.</p>
     <p><button data-close>Close</button></p>
   </div></div>
 </section>
@@ -215,13 +243,15 @@
     if (!name){ $("titleErr").textContent = "A being needs a name."; return; }
     if (name !== me){ token = null; }
     me = name; store.set("su.name", name);
-    const r = await api("/api/enter", {name, token});
-    if (r.ok){ token = r.token; store.set("su.token", token); start(); return; }
+    const r = await api("/api/enter", {name, token, consent: $("consentTick").checked});
+    if (r.ok){ token = r.token; store.set("su.token", token); $("consentBox").style.display = "none"; start(); return; }
+    if (r.why === "consent needed"){ $("consentText").textContent = r.consent; $("consentBox").style.display = "block"; return; }
     if (r.status){ waitFor(r.status); return; }
     if (r.why === "unknown token"){ token = null; store.del("su.token"); return enter(); }
     $("titleErr").textContent = r.why || "The door did not open.";
   }
   $("enterBtn").onclick = enter;
+  $("consentBtn").onclick = () => { if (!$("consentTick").checked){ $("titleErr").textContent = "Tick the box if you agree."; return; } enter(); };
   $("name").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
   $("backBtn").onclick = () => { clearTimeout(waitTimer); show("title"); };
 
@@ -395,6 +425,7 @@
     if (e.repeat) { if (KEYS[k]) e.preventDefault(); return; }
     if (k === "i") return openStone(); if (k === "m") return openMap(); if (k === "j") return openJournal();
     if (k === "c") return act("cross");
+    if (k === "l") return openLook(); if (k === "r") return openReview();
     if (KEYS[k]){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); hold(KEYS[k]); }
   });
   addEventListener("keyup", e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (KEYS[k] === held) release(); });
@@ -414,9 +445,41 @@
     closeAll(); $("stone").classList.add("on");
     const r = await api("/api/inscription?token=" + encodeURIComponent(token));
     $("verse").textContent = r.text ? `“${r.text}”` : "The letters are too worn to read here. Only the mark beneath them is clear:";
+    const kl = $("keyLink"); if (kl) kl.style.display = r.text ? "none" : "block";
     $("verseRef").textContent = r.ref || "";
     $("verseCopy").textContent = r.copyright || "";
   }
+  async function openLook(){
+    const r = await api("/api/measure", {token});
+    if (!r.ok){ floatText(r.why, "warn"); return; }
+    const b = r.being; closeAll();
+    $("lt").textContent = `Looking closely at ${b.origin === "native" ? "one born here" : "a " + b.origin}`;
+    const rows = [["Address", b.pointe], ["Kind", b.class], ["Awareness (Translate)", b.translate], ["Strength it can hold (Transform)", b.transform],
+      ["Form (Transfigure)", b.transfigure.form], ["Light", b.layers.medium.mu.toFixed(3)], ["Stage of learning", b.phase], ["Rank", b.rank],
+      ["Will · Emotion · Mind", `${b.wem.will} · ${b.wem.emotion} · ${b.wem.mind}`], ["Whole", Object.values(b.whole_self).every(x => x) ? "yes" : "not yet"]];
+    $("lb").innerHTML = rows.map(([k,v]) => `<div class="u"><b>${k}</b><span>${v}</span></div>`).join("");
+    $("look").classList.add("on");
+  }
+  async function openReview(){
+    const r = await api("/api/review", {token}); if (!r.ok) return;
+    closeAll();
+    $("rvRule").textContent = `${r.rule} Your rung in life: ${r.real_rung}. Your twin's: ${r.twin_rung}.` + (r.due ? " A week has passed: time to review." : "");
+    $("rvGains").innerHTML = r.gains.length ? r.gains.map(g => `<label class="u" style="display:flex;gap:8px"><input type="checkbox" value="${g.id}" checked><span><b>${g.faculty}</b> ${g.text}</span></label>`).join("")
+      : `<p class="small">Nothing yet this week. Live a little first.</p>`;
+    const d = await api("/api/mydata", {token});
+    const carried = (d.reviews || []).flatMap(x => x.carried); const done = new Set((d.held || []).map(h => h.id));
+    $("rvHeld").innerHTML = carried.filter(c => !done.has(c)).map(c => `<div class="u"><span>${c}</span><span><button data-h="${c}" data-v="1">It held</button> <button data-h="${c}" data-v="0">It did not</button></span></div>`).join("") || `<p class="small">Nothing waiting.</p>`;
+    for (const btn of $("rvHeld").querySelectorAll("button")) btn.onclick = async () => {
+      const x = await api("/api/held", {token, gain: btn.dataset.h, held: btn.dataset.v === "1"}); $("rvOut").textContent = x.ok ? `Your rung in life: ${x.real_rung}.` : x.why; openReview(); };
+    $("review").classList.add("on");
+  }
+  $("rvCarry").onclick = async () => {
+    const chosen = [...$("rvGains").querySelectorAll("input:checked")].map(i => i.value);
+    const r = await api("/api/carry", {token, chosen}); $("rvOut").textContent = r.ok ? `Carried back: ${r.carried.length}.` : r.why; };
+  $("rvData").onclick = async e => { e.preventDefault(); const d = await api("/api/mydata", {token}); $("rvOut").textContent = JSON.stringify(d, null, 1); };
+  $("rvForget").onclick = async e => { e.preventDefault();
+    if (!confirm("Forget you? Your name, twin and reviews will be deleted. This cannot be undone.")) return;
+    const r = await api("/api/forget", {token}); if (r.ok){ store.del("su.token"); store.del("su.name"); location.reload(); } };
   function openJournal(){
     if (!last) return;
     closeAll(); const s = last.story || {};

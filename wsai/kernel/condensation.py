@@ -49,7 +49,7 @@ class CondensationContext:
 def load_thresholds(path: str | Path) -> CondensationThresholds:
     """A config file is external input: bad values and unknown keys are errors, not crashes."""
     try:
-        data = tomllib.loads(Path(path).read_text())
+        data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError) as e:
         raise ConfigError(str(e)) from e
     unknown = set(data) - set(KEYS) - set(OPTIONAL_KEYS)

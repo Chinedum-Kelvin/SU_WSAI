@@ -35,7 +35,7 @@ def site(tmp_path):
     root = tmp_path / "site"
     for name, body in SITE.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
-        (root / name).write_text(body)
+        (root / name).write_text(body, encoding="utf-8")
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
     handler.log_message = lambda *a, **k: None
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -138,9 +138,9 @@ def test_tampering_with_any_registered_record_is_detected(site, chain):
     _, pages = crawl(site)
     run_all(c, k, r, page_records(pages))
     f = c.blocks_dir / "000001.json"
-    blk = json.loads(f.read_text())
+    blk = json.loads(f.read_text(encoding="utf-8"))
     blk["records"][0]["text"] += " (changed)"
-    f.write_text(json.dumps(blk))
+    f.write_text(json.dumps(blk), encoding="utf-8")
     with pytest.raises(ch.ChainError, match="Merkle"):
         c.verify()
     with pytest.raises(ch.ChainError):
@@ -163,7 +163,7 @@ def test_a_registered_page_is_not_registered_again(site, chain):
 def test_your_own_files_enter_at_your_tier(tmp_path, chain):
     c, k, r = chain
     f = tmp_path / "p150.txt"
-    f.write_text(LONG + "\n\n" + LONG.upper())
+    f.write_text(LONG + "\n\n" + LONG.upper(), encoding="utf-8")
     block = run_all(c, k, r, ch.collect_files([f], tier=1, ref="P150", now=Clock()), kind="files")
     assert {x["source"]["tier"] for x in block["records"]} == {1}
     assert {x["source"]["ref"] for x in block["records"]} == {"P150"}

@@ -87,7 +87,7 @@ def keygen(name: str, directory: str | Path) -> Tuple[Path, Path]:
     priv.write_bytes(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
                                      serialization.NoEncryption()))
     os.chmod(priv, 0o600)
-    pub.write_text(public_hex(k) + "\n")
+    pub.write_text(public_hex(k) + "\n", encoding="utf-8")
     return priv, pub
 
 
@@ -172,19 +172,19 @@ class Chain:
     # -- reading --
 
     def blocks(self) -> List[dict]:
-        return [json.loads(p.read_text()) for p in sorted(self.blocks_dir.glob("*.json"))]
+        return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.blocks_dir.glob("*.json"))]
 
     def head(self) -> dict:
         files = sorted(self.blocks_dir.glob("*.json"))
         if not files:
             raise ChainError(f"no chain at {self.root}: run `wsai data init` first")
-        return json.loads(files[-1].read_text())
+        return json.loads(files[-1].read_text(encoding="utf-8"))
 
     def policy(self) -> Policy:
         first = self.blocks_dir / "000000.json"
         if not first.exists():
             raise ChainError(f"no chain at {self.root}: run `wsai data init` first")
-        return Policy.from_json(json.loads(first.read_text())["header"]["policy"])
+        return Policy.from_json(json.loads(first.read_text(encoding="utf-8"))["header"]["policy"])
 
     def registered_ids(self) -> set:
         return {r["id"] for b in self.blocks() for r in b["records"]}
@@ -196,7 +196,7 @@ class Chain:
         p = self.blocks_dir / f"{block['header']['height']:06d}.json"
         if p.exists():
             raise ChainError(f"block {block['header']['height']} already exists")
-        p.write_text(json.dumps(block, indent=1, ensure_ascii=False))
+        p.write_text(json.dumps(block, indent=1, ensure_ascii=False), encoding="utf-8")
 
     # -- batches --
 
@@ -207,10 +207,10 @@ class Chain:
         p = self._batch_path(bid)
         if not p.exists():
             raise ChainError(f"no pending batch {bid}")
-        return json.loads(p.read_text())
+        return json.loads(p.read_text(encoding="utf-8"))
 
     def _save(self, b: dict) -> None:
-        self._batch_path(b["batch_id"]).write_text(json.dumps(b, indent=1, ensure_ascii=False))
+        self._batch_path(b["batch_id"]).write_text(json.dumps(b, indent=1, ensure_ascii=False), encoding="utf-8")
 
     @staticmethod
     def _expect(b: dict, stage: str) -> None:
@@ -224,7 +224,7 @@ class Chain:
         b["stages"].append({"stage": stage, "at": self.now(), "digest": sha(payload), "note": note})
 
     def pending(self) -> List[dict]:
-        return [json.loads(p.read_text()) for p in sorted(self.pending_dir.glob("*.json"))]
+        return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.pending_dir.glob("*.json"))]
 
     # 1. search
     def search(self, pages: List[dict], kind: str, note: str = "") -> str:
@@ -355,7 +355,7 @@ class Chain:
         if not passed:
             b["stages"].append({"stage": "ceased", "at": self.now(), "digest": sha(decision), "note": "refused"})
             self.ceased_dir.mkdir(exist_ok=True)
-            (self.ceased_dir / f"{bid}.json").write_text(json.dumps(b, indent=1, ensure_ascii=False))
+            (self.ceased_dir / f"{bid}.json").write_text(json.dumps(b, indent=1, ensure_ascii=False), encoding="utf-8")
             self._batch_path(bid).unlink()
             return decision
         self._advance(b, "approved", decision, f"{yes} yes, {no} no")

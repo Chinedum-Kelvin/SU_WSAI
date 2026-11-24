@@ -9,7 +9,7 @@ torch = pytest.importorskip("torch")
 from wsai.mind import parse_corpus
 
 ROOT = Path(__file__).resolve().parents[1]
-SIDS = parse_corpus((ROOT / "data" / "seed.tsv").read_text())
+SIDS = parse_corpus((ROOT / "data" / "seed.tsv").read_text(encoding="utf-8"))
 
 
 

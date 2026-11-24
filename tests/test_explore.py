@@ -16,7 +16,7 @@ SEED = Path(__file__).resolve().parents[1] / "data" / "seed.tsv"
 
 
 def sids():
-    return parse_corpus(SEED.read_text())
+    return parse_corpus(SEED.read_text(encoding="utf-8"))
 
 
 def test_unanswered_questions_come_first():

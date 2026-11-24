@@ -57,7 +57,7 @@ def run(out_dir: str | Path = "out", seeds=SEEDS, ticks: int = TICKS, burn: int 
     with ProcessPoolExecutor(max_workers=workers) as ex:
         rows = list(ex.map(run_one, jobs))
     keys = list(rows[0].keys())
-    with open(out / "emergence_runs.csv", "w", newline="") as f:
+    with open(out / "emergence_runs.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         w.writerows(rows)
@@ -76,5 +76,5 @@ def run(out_dir: str | Path = "out", seeds=SEEDS, ticks: int = TICKS, burn: int 
         rs = [by[(c, s)] for s in seeds]
         means = [sum(r[k] for r in rs) / len(rs) for k in keys if k not in ("condition", "seed")]
         lines.append(f"| {c} | " + " | ".join(f"{v:.4g}" for v in means) + " |")
-    (out / "emergence_results.md").write_text("\n".join(lines) + "\n")
+    (out / "emergence_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return results, "\n".join(lines)

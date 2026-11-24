@@ -42,7 +42,8 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from ..life.life import CROSSED, LifeConfig, Simulation
-from .records import Chainlet
+from . import govern
+from .records import Chainlet, Signer, cross_check
 from .word import FOUNDING, read_founding, seed_from
 
 RUNGS = ("Revival", "Rebirth", "Military", "Business", "Government", "Academia", "Politics", "Ministry",
@@ -91,7 +92,8 @@ def name_from(seed: int) -> str:
 def laws_for(plane: Plane, seed: int) -> LifeConfig:
     """A universe's own laws: its plane's profile, varied by its founding seed."""
     r = random.Random(seed)
-    base = LifeConfig(**plane.profile)
+    base = LifeConfig(**{"whole_self_required": True, "rub_off_rate": 0.02, "zero_stage_shield": 0.5,
+                         **plane.profile})  # v0.8: every SU world requires a Whole Self to refine
     return replace(base,
                    season=int(base.season * r.uniform(0.8, 1.25)),
                    stage_len=int(base.stage_len * r.uniform(0.85, 1.2)),
@@ -142,7 +144,7 @@ class Universe:
     def summary(self) -> dict:
         s = self.sim
         alive = s.alive
-        origins = np.bincount(s.origin[alive], minlength=5).tolist() if alive.any() else [0] * 5
+        origins = np.bincount(s.origin[alive], minlength=6).tolist() if alive.any() else [0] * 6
         return {"id": self.id, "title": self.title, "plane": self.plane, "tick": s.tick, "pace": self.pace,
                 "founding": self.word["ref"], "word_read": self.word["read"], "level": self.level(),
                 "ceiling": self.ceiling(), "ceiling_name": RUNGS[self.ceiling()], "portal": self.portal_open(),
@@ -174,7 +176,8 @@ def genome_hash(genome: dict) -> str:
 class SU:
     """The whole Simulated Universe. Start it once; after that it only runs and is updated."""
 
-    VERSION = "0.7"
+    VERSION = "0.8"
+    WITNESS_EVERY = 400  # ticks of a universe between its witnessings (v0.8, Core 9)
 
     def __init__(self):
         self.planes: Dict[str, Plane] = {}
@@ -188,17 +191,41 @@ class SU:
         self.identities: Dict[int, dict] = {}  # id(rec) -> True Name record, for crossing continuity
         self.names: Dict[Tuple[str, int], dict] = {}  # (universe, uid) -> identity carried in
         self.updates: List[dict] = []
+        self.council = govern.RealmCouncil()
+        self.owner_public: Optional[str] = None  # the owner's public key, if one was set at start
+        self._signer: Optional[Signer] = None  # the steward key; never saved inside the SU
+
+    def __getstate__(self):
+        d = dict(self.__dict__)
+        d["_signer"] = None
+        return d
+
+    def __setstate__(self, d):
+        self.__dict__.update(d)
+
+    def attach_signer(self, signer: Optional[Signer]) -> None:
+        """From now on every record entry is signed with the steward key (Core 9)."""
+        self._signer = signer
+        self.chain.attach(signer)
+        for u in self.universes.values():
+            u.chain.attach(signer)
+
+    def chains(self) -> List[Chainlet]:
+        return [self.chain] + [u.chain for u in self.universes.values()]
 
     # ---------------- genesis ----------------
     @staticmethod
-    def start(source=None, planes: Optional[Dict[str, Plane]] = None, founding_ids: List[str] = FOUNDING) -> "SU":
+    def start(source=None, planes: Optional[Dict[str, Plane]] = None, founding_ids: List[str] = FOUNDING,
+              signer: Optional[Signer] = None, owner_public: Optional[str] = None) -> "SU":
         """SU start. The Word is read (or, offline, addressed), the planes are laid down, and each
         plane opens its first universes. From here it runs on its own."""
         su = SU()
         su.planes = planes or default_planes()
         su.founding = read_founding(source, founding_ids)
         su.started = time.time()
-        su.chain.append(event="genesis", version=SU.VERSION, planes=list(su.planes),
+        su.owner_public = owner_public
+        su.attach_signer(signer)
+        su.chain.append(event="genesis", owner_public=owner_public, steward_public=signer.public if signer else None, version=SU.VERSION, planes=list(su.planes),
                         founding=[{k: w[k] for k in ("id", "ref", "sha256", "read")} for w in su.founding],
                         word_read=all(w["read"] for w in su.founding))
         for p in sorted(su.planes.values(), key=lambda p: p.rank):
@@ -217,7 +244,8 @@ class SU:
         cfg = laws_for(p, seed)
         uid = f"{plane}:{index}"
         u = Universe(uid, plane, index, name_from(seed), seed, word, round(random.Random(seed).uniform(0.6, 1.6), 2),
-                     Simulation(cfg, seed % (2 ** 32)), Chainlet(uid), time.time() - self.started)
+                     Simulation(cfg, seed % (2 ** 32), where=uid), Chainlet(uid), time.time() - self.started)
+        u.chain.attach(self._signer)
         u.chain.append(event="universe opened", plane=plane, index=index, founding=word["ref"],
                        founding_sha256=word["sha256"], seed=seed, title=u.title)
         self.universes[uid] = u
@@ -231,6 +259,10 @@ class SU:
             self._record_events(u)
             if u.sim.tick % 20 == 0:
                 self.cross_from(u)
+            if u.sim.tick % u.sim.cfg.season == 0:
+                self._record_season(u)
+            if u.sim.tick % self.WITNESS_EVERY == 0:
+                self.witness(u)
         self._maybe_birth(u)
 
     def round(self, base_ticks: int = 50) -> None:
@@ -244,6 +276,32 @@ class SU:
         for e in ev[k:]:
             u.chain.append(**{kk: (vv if not isinstance(vv, (np.floating, np.integer)) else vv.item()) for kk, vv in e.items()})
         u.seen["events"] = len(ev)
+
+    def _record_season(self, u: Universe) -> None:
+        """At each season turn a universe writes its genealogy and its library into its own chain,
+        as a count and a hash (the full lists stay in the world; the chain proves they were not changed)."""
+        import hashlib
+        import json as _json
+
+        s = u.sim
+        gen = sorted(s.parent_uid.items())
+        u.chain.append("genealogy", tick=s.tick, links=len(gen),
+                       sha256=hashlib.sha256(_json.dumps(gen).encode()).hexdigest())
+        lib = [(int(s.uid[i]), int(s.total_condensations(int(i)))) for i in np.flatnonzero(s.alive)]
+        u.chain.append("library", tick=s.tick, beings=len(lib), condensations=int(sum(c for _, c in lib)),
+                       kernel_condensations=int(s.selves.kernel_condensations), refused=int(s.selves.refused),
+                       exchanges=dict(s.exchanges),
+                       sha256=hashlib.sha256(_json.dumps(lib).encode()).hexdigest())
+
+    def witness(self, u: Universe) -> None:
+        """Universes check one another (CRIEIS 7.4): u records the SU chain's head and its neighbour's,
+        and the SU chain records u's head."""
+        row = self._plane_universes(u.plane)
+        k = row.index(u)
+        u.chain.witness(self.chain)
+        if len(row) > 1:
+            u.chain.witness(row[(k + 1) % len(row)].chain)
+        self.chain.witness(u.chain)
 
     def _maybe_birth(self, u: Universe) -> None:
         p = self.planes[u.plane]
@@ -345,6 +403,45 @@ class SU:
                  "mu": rec["mu"], "energy": rec["energy"], "slot": slot2, "uid": int(v.sim.uid[slot2])}
         u.chain.append(**{k: event[k] for k in ("event", "from", "to", "true_name", "rung", "mu")})
         v.chain.append(event="arrived", **{k: event[k] for k in ("from", "true_name", "rung", "mu")})
+        v.chain.append("registry", entered=int(v.sim.uid[slot2]), door="crossing", true_name=rec["true_name"][:16],
+                       start={"mu": rec["mu"], "energy": rec["energy"], "rung": rung})
+        self.crossings.append(event)
+        return event
+
+    # ---------------- descent (v0.8, Core 8) ----------------
+    def seed_down(self, u: Universe, slot: int, v: Universe, share: float = 0.25) -> Optional[dict]:
+        """A higher being sends a seed of itself into a lower universe: "A-VF does not fully go all into
+        the cycles; rather it seeds itself and sends that seed, carrying all of it" (N76).
+
+        The seed carries the source's genome and everything it has learned, and a share of its energy
+        (exported from u, imported into v: nothing is created). It lives under v's laws. It gets its own
+        True Name and Pointe in v, derived from its source's, and one record links it to its source. Its
+        identity starts at 0 in the lower world (a decision: see docs/decisions_v0.8.md). The source
+        stays where it is, with what it did not send."""
+        s = u.sim
+        if not s.alive[slot] or not self.higher(u, v):
+            return None
+        from ..life.life import SEEDED
+
+        g = s.genomes[slot]
+        give = float(s.energy[slot]) * share
+        src_name = s.selves.names[slot] or ""
+        n = sum(1 for e in self.crossings if e.get("event") == "seeded" and e.get("source") == src_name[:16])
+        rec = {"uid": -1, "origin": "seeded", "generation": int(s.generation[slot]), "energy": give,
+               "capacity": float(v.sim.cfg.max_energy), "mu": 0.0, "condensations": 0, "buried": 0.0,
+               "genome": {"W1": g.W1.copy(), "W2": g.W2.copy(), "traits": dict(g.traits)},
+               "learned": {"W1": s.brains.W1[slot].copy(), "W2": s.brains.W2[slot].copy(), "Wm": s.brains.Wm[slot].copy()},
+               "kernel_true_name": __import__("hashlib").sha256(f"seed:{src_name}:{n}".encode()).hexdigest()}
+        slot2 = v.sim.import_entity(rec, origin=SEEDED)
+        if slot2 is None:
+            return None
+        s.energy[slot] -= give
+        s.world.ledger.exported += give
+        event = {"event": "seeded", "from": u.id, "to": v.id, "source": src_name[:16],
+                 "seed": rec["kernel_true_name"][:16], "energy": give, "slot": slot2}
+        u.chain.append("genealogy", event="sent a seed", to=v.id, source=src_name[:16], seed=rec["kernel_true_name"][:16])
+        v.chain.append("registry", entered=int(v.sim.uid[slot2]), door="seeding", seed=rec["kernel_true_name"][:16],
+                       source=src_name[:16], source_universe=u.id, start={"energy": give})
         self.crossings.append(event)
         return event
 
@@ -394,17 +491,49 @@ class SU:
         return {"exported": exp, "imported": imp, "outflow": self.outflow, "held": total}
 
     # ---------------- updates (the only way the SU changes after start) ----------------
-    LIVE_FIELDS = ("regrow", "harm_scale", "cost_live", "cost_move", "matter_per_season", "machine_born_per_season")
+    LIVE_FIELDS = ("regrow", "harm_scale", "cost_live", "cost_move", "matter_per_season", "machine_born_per_season",
+                   "imitation_rate", "rub_off_rate", "zero_stage_shield", "max_age")
 
     def update(self, patch: dict) -> dict:
+        """The only way the SU changes after start (v0.8: governed, spec Core 1).
+
+        Ground and natural laws are the owner's: when an owner key was set at start, the update must
+        carry the owner's signature (govern.sign_patch). Realm laws are voted by the realm's council of
+        twelve; whoever proposes is the primary, which discloses the whole proposal on the record first
+        and has no vote. Every update must keep the universal C."""
         kind = patch.get("kind")
+        layer = govern.layer_of(patch)
+        broken = govern.universal_c(patch)
+        disclosed = {k: v for k, v in patch.items() if k != "signature"}
+        if broken:
+            self.chain.append("update", event="update refused", why=broken, proposal=disclosed)
+            raise govern.Refused("; ".join(broken))
+        verdict = None
+        if layer in ("ground", "natural"):
+            if self.owner_public and not govern.owner_signed(patch, self.owner_public):
+                self.chain.append("update", event="update refused", why="not signed by the owner", layer=layer,
+                                  proposal=disclosed)
+                raise govern.Refused(f"a {layer} change needs the owner's signature")
+        elif kind in ("plane_laws", "plane_size"):
+            p = self.planes[patch["plane"]]
+            current = dict(p.profile)
+            if kind == "plane_size":
+                current.update(max_active=p.max_active, birth_every=p.birth_every)
+            self.chain.append("update", event="proposal disclosed", by=patch.get("source", "unstated"),
+                              proposal=disclosed, current={k: current.get(k) for k in (patch.get("set") or {})})
+            verdict = self.council.vote(dict(patch, set=patch.get("set") or {
+                k: patch[k] for k in ("max_active", "birth_every") if k in patch}), current)
+            if not verdict.passed:
+                self.chain.append("update", event="update refused by the realm council", **verdict.as_dict())
+                raise govern.Refused(f"the realm council refused it ({verdict.yes} yes, {verdict.no} no)")
         if kind == "plane_laws":
             p = self.planes[patch["plane"]]
-            p.profile = dict(p.profile, **patch["set"])
             if patch.get("scope") == "all":
-                bad = set(patch["set"]) - set(self.LIVE_FIELDS)
+                bad = set(patch["set"]) - set(self.LIVE_FIELDS) - set(govern.NATURAL_FIELDS)
                 if bad:
                     raise ValueError(f"these laws cannot change in a running universe: {sorted(bad)}")
+            p.profile = dict(p.profile, **patch["set"])
+            if patch.get("scope") == "all":
                 for u in self._plane_universes(p.name):
                     u.sim.cfg = replace(u.sim.cfg, **patch["set"])
                     if "regrow" in patch["set"]:
@@ -422,7 +551,10 @@ class SU:
             p.birth_every = int(patch.get("birth_every", p.birth_every))
         else:
             raise ValueError(f"unknown update kind: {kind!r}")
-        entry = {"event": "update", **{k: v for k, v in patch.items()}}
+        entry = {"event": "update", **disclosed, "layer": layer,
+                 "by": "the realm council" if verdict else ("the owner, signed" if patch.get("signature") else "the owner")}
+        if verdict:
+            entry["council"] = verdict.as_dict()
         self.updates.append(entry)
         self.chain.append(**entry)
         return entry
@@ -474,12 +606,39 @@ class SU:
             for k, v in defaults.items():
                 if not hasattr(sim.cfg, k):
                     setattr(sim.cfg, k, v)
+            # v0.8: Whole Selves, zero-stage, genealogy and exchanges for worlds saved by v0.7
+            from ..life.whole import attach
+
+            if not hasattr(sim, "where"):
+                sim.where = u.id
+            if not hasattr(sim, "selves"):
+                sim.selves = None
+            attach(sim, u.id)
+            for name, dt in (("zero", bool), ("like", np.int64), ("unlike", np.int64)):
+                if not hasattr(sim, name):
+                    setattr(sim, name, np.zeros(M, dtype=dt))
+            if not hasattr(sim, "parent_uid"):
+                sim.parent_uid = {}
+            if not hasattr(sim, "held_still"):
+                sim.held_still = set()
+            if not hasattr(sim, "exchanges"):
+                sim.exchanges = {"love": 0, "light": 0, "life": 0.0}
+        for k, v in (("council", govern.RealmCouncil()), ("owner_public", None), ("_signer", None)):
+            if not hasattr(self, k):
+                setattr(self, k, v)
 
     def verify(self) -> int:
+        """Every chain links and every signature holds; then the chains check one another."""
         n = self.chain.verify()
         for u in self.universes.values():
             n += u.chain.verify()
+        problems = cross_check(self.chains())
+        if problems:
+            raise ValueError("records disagree: " + "; ".join(problems[:5]))
         return n
+
+    def unsigned(self) -> int:
+        return sum(c.unsigned() for c in self.chains())
 
     def atlas(self) -> dict:
         return {"version": self.VERSION, "word_read": all(w["read"] for w in self.founding),

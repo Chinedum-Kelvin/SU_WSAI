@@ -121,11 +121,8 @@ CHAPTERS: List[Chapter] = [
             _f("crossed")),
 ]
 
-EPILOGUE = (
-    "On the far side, a traveller is talking to no one in particular. "
-    "\"Star light city is entered into the 'Mara' dimension,\" they say, and will not say how they know."
-)
-EPILOGUE_SOURCE = "phone note #54 (9 November 2021)"
+EPILOGUE = "You have passed through. Act I ends here; Act II is not written yet."
+EPILOGUE_SOURCE = ""
 
 
 def chapter(index: int) -> Optional[Chapter]:

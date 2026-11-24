@@ -79,7 +79,10 @@ def analyse(su: SU, door: Door) -> Tuple[List[str], List[dict]]:
             cur = u.sim.cfg.cost_live if u else 0.015
             proposals.append({"why": "more than half of new beings fade before their first good day",
                               "patch": {"kind": "plane_laws", "plane": "configurative",
-                                        "set": {"cost_live": round(cur * 0.8, 4)}, "scope": "all"}})
+                                        "set": {"cost_live": round(cur * 0.8, 4)}, "scope": "all",
+                                        # v0.8: the realm council reads these before it votes
+                                        "source": "su improve (what happened in play)",
+                                        "evidence": {"beings": n, "faded_early": len(early)}}})
     # what players gave the world
     taught = sum(int(u.sim.watched.sum()) for u in su.universes.values())
     lines.append(f"Times natives learned by watching a player: {taught} (kept only by those who then condensed).")
@@ -98,7 +101,7 @@ def write(su: SU, door: Door, out: str | Path = "out") -> Path:
     lines, proposals = analyse(su, door)
     md = ["# What the game has learned from its play", "",
           "Written by `python -m wsai su improve`. Nothing here has been applied. "
-          "To apply a proposal, run `python -m wsai su update --patch <file>`.", ""]
+          "To propose one to its realm council, run `python -m wsai su update --patch <file>`: the council of twelve votes on it.", ""]
     md.append("\n".join(lines))
     md += ["", "## Proposed updates", ""]
     if not proposals:

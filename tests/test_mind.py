@@ -8,7 +8,7 @@ from wsai.mind import (OWNER, PRIMARY, AddSid, Committed, Condense, Link, Mind, 
                        Retire, SetStatus, Settings, Sid, SourceRef, Status, Tier, boot)
 from wsai.mind.ledger import GlobalInvarianceBroken
 
-SEED = (Path(__file__).resolve().parents[1] / "data" / "seed.tsv").read_text()
+SEED = (Path(__file__).resolve().parents[1] / "data" / "seed.tsv").read_text(encoding="utf-8")
 
 
 def own(r):

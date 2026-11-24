@@ -191,7 +191,7 @@ def opened(su, door):
 def test_the_door_stays_shut_until_a_world_can_hold_humans():
     su = SU.start(None, small_planes())
     d = Door(su)
-    r = d.enter("Chidalu")
+    r = d.enter("Chidalu", consent=True)
     assert not r["ok"] and "not opened" in r["why"] and r["status"]["open"] is False
     assert not d.beings, "no being is made before the door opens"
 
@@ -200,7 +200,7 @@ def test_only_the_headset_stage_is_offered():
     su = SU.start(None, small_planes())
     d = Door(su)
     for stage in ("dream", "crossing"):
-        r = d.enter("x", stage=stage)
+        r = d.enter("x", stage=stage, consent=True)
         assert not r["ok"] and ("Not yet" in r["why"] or "Held" in r["why"])
 
 
@@ -208,7 +208,7 @@ def test_a_human_twin_enters_acts_and_wakes_keeping_what_it_became():
     su = grown(4)
     d = Door(su)
     u = opened(su, d)
-    r = d.enter("Chidalu")
+    r = d.enter("Chidalu", consent=True)
     assert r["ok"]
     b = d.beings[r["token"]]
     assert ORIGINS[int(u.sim.origin[b.slot])] == "human twin" and u.sim.origin[b.slot] == HUMAN_TWIN
@@ -239,7 +239,7 @@ def test_a_twin_cannot_command_anything_but_itself():
     su = grown(4)
     d = Door(su)
     u = opened(su, d)
-    t = d.enter("A")["token"]
+    t = d.enter("A", consent=True)["token"]
     for bad in ("pause", "delete", "set_law", "north; rm"):
         assert not d.act(t, bad)["ok"]
 
@@ -272,7 +272,7 @@ def test_the_game_server_end_to_end(tmp_path):
     try:
         assert b"<canvas" in get("/")
         assert json.loads(get("/api/door"))["open"] is True
-        r = post("/api/enter", {"name": "Kelvin"})
+        r = post("/api/enter", {"name": "Kelvin", "consent": True})
         assert r["ok"]
         t = r["token"]
         assert post("/api/act", {"token": t, "action": "north"})["ok"]
@@ -293,7 +293,7 @@ def test_the_game_server_end_to_end(tmp_path):
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
 def test_the_client_script_parses(tmp_path):
-    html = CLIENT.read_text()
+    html = CLIENT.read_text(encoding="utf-8")
     js = re.search(r"<script>(.*)</script>", html, re.S).group(1)
-    (tmp_path / "c.js").write_text(js)
+    (tmp_path / "c.js").write_text(js, encoding="utf-8")
     subprocess.run(["node", "--check", str(tmp_path / "c.js")], check=True)

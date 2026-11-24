@@ -3,5 +3,11 @@ cryptography>=41
 [learn]
 torch>=2.2
 
+[life]
+numpy>=1.26
+
+[su]
+numpy>=1.26
+
 [test]
 pytest>=8

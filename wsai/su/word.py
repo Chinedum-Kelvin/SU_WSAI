@@ -49,7 +49,13 @@ class WordError(RuntimeError):
 Fetch = Callable[[str, Dict[str, str]], dict]
 
 
+USER_AGENT = "SU_WSAI/0.8 (+https://api.bible; python urllib)"
+
+
 def _http_json(url: str, headers: Dict[str, str]) -> dict:
+    # v0.8: a named User-Agent. Python's default one ("Python-urllib/3.x") is refused with a 403 by
+    # some firewalls in front of web APIs before the request reaches the API at all.
+    headers = {"user-agent": USER_AGENT, **headers}
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 (fixed https host)
         return json.loads(r.read().decode("utf-8"))
@@ -129,11 +135,32 @@ def read_text(p: Path) -> str:
 
 
 def clean_key(raw: str) -> str:
-    """Keys pasted on Windows often carry quotes, spaces or a stray 'api-key:' prefix."""
+    """Keys pasted on Windows often carry quotes, spaces, a stray 'api-key:' prefix, or the
+    same key pasted twice (a right-click in the console pastes again). v0.8 undoes all of these."""
     k = raw.strip().strip('"').strip("'").strip()
-    if k.lower().startswith("api-key:"):
-        k = k.split(":", 1)[1].strip()
+    while k.lower().startswith("api-key:"):
+        k = k.split(":", 1)[1].strip().strip('"').strip("'").strip()
+    return undouble(k)
+
+
+def undouble(k: str) -> str:
+    """A key pasted two or more times in a row, with or without spaces between, becomes one key."""
+    parts = k.split()
+    if len(parts) > 1 and len(set(parts)) == 1:
+        return parts[0]
+    changed = True
+    while changed:  # the same text repeated n times (n = 2 to 9), as often as it still is
+        changed = False
+        for n in range(2, 10):
+            if len(k) % n == 0 and len(k) // n >= 8 and k == k[: len(k) // n] * n:
+                k, changed = k[: len(k) // n], True
+                break
     return k
+
+
+def pasted_twice(raw: str) -> bool:
+    k = raw.strip().strip('"').strip("'").strip()
+    return clean_key(raw) != k and len(k) > len(clean_key(raw)) + 8
 
 
 def find_key() -> tuple:
@@ -154,6 +181,9 @@ def find_key() -> tuple:
 
 def save_key(key: str, where: Path = KEY_FILE) -> Path:
     key = clean_key(key)
+    parts = key.split()
+    if len(parts) > 1:
+        raise WordError("that has more than one key in it (different texts separated by spaces): paste one key only")
     if len(key) < 8 or any(ch.isspace() for ch in key):
         raise WordError("that does not look like an API.Bible key (it is too short or has spaces in it)")
     where.parent.mkdir(parents=True, exist_ok=True)
@@ -174,10 +204,7 @@ def diagnose(source: "ApiBible") -> dict:
         data = source._get("/v1/bibles", language="eng").get("data", [])
         out["bibles"] = len(data)
     except urllib.error.HTTPError as e:
-        out["problem"] = f"API.Bible answered {e.code}"
-        out["fix"] = {401: "the key is wrong or was revoked: copy it again from api.bible (Account -> API keys) and run `su key set`",
-                      403: "the key is real but not allowed here: check your API.Bible plan and that this app is approved",
-                      429: "too many requests: wait a minute and try again"}.get(e.code, "check the key and your API.Bible account")
+        out.update(explain_http_error(e))
         return out
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         out["problem"] = f"could not reach rest.api.bible ({type(e).__name__}: {getattr(e, 'reason', e)})"
@@ -185,6 +212,9 @@ def diagnose(source: "ApiBible") -> dict:
         return out
     try:
         out["nasb1995"] = source.find_nasb1995()
+    except urllib.error.HTTPError as e:
+        out.update(explain_http_error(e))
+        return out
     except WordError as e:
         out["problem"] = str(e)
         out["fix"] = "add the NASB 1995 to your API.Bible key (on api.bible), or set its id with `su key set --bible-id ID`"
@@ -192,11 +222,65 @@ def diagnose(source: "ApiBible") -> dict:
     try:
         v = source.verse("GEN.1.1")
         out["sample"] = {"ref": v.ref, "copyright": v.copyright, "chars": len(v.text)}
+    except urllib.error.HTTPError as e:
+        out.update(explain_http_error(e))
+        return out
     except Exception as e:  # noqa: BLE001
         out["problem"] = f"the NASB 1995 was found but a verse could not be read ({type(e).__name__})"
         out["fix"] = "your key may not include verse text for this Bible; check its permissions on api.bible"
         return out
     out["ok"] = True
+    return out
+
+
+def _body_of(e) -> str:
+    try:
+        return e.read().decode("utf-8", "replace")[:2000]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def explain_http_error(e, asked: str = "/v1/bibles") -> dict:
+    """What an HTTP error from rest.api.bible means, read from its code AND its body.
+
+    v0.8 corrects v0.7, which said a 403 meant "the key is real but not allowed here". Tested from the owner's
+    PC on 24 November 2026: a made-up key gets 403 with the message "Invalid API key". So the message is read
+    first: if it names the key, the key is not recognised. API.Bible's documentation also gives 401 for a bad
+    key, and 403 for a Bible outside your plan. A reply that is a web page, not API.Bible's JSON, came from a
+    firewall or proxy in front of the API."""
+    body = _body_of(e)
+    msg = ""
+    try:
+        j = json.loads(body)
+        msg = str(j.get("message") or j.get("error") or "")
+    except ValueError:
+        pass
+    looks_html = body.lstrip().lower().startswith(("<!doctype", "<html")) or "cloudflare" in body.lower()
+    said = f" It said: {msg}" if msg else ""
+    out = {"problem": f"API.Bible answered {e.code}.{said}", "status": e.code, "message": msg}
+    if e.code in (401, 403) and ("key" in msg.lower() or (e.code == 401 and not looks_html)):
+        # Tested on 24 November 2026 from the owner's PC: a made-up key gets 403 "Invalid API key".
+        out["problem"] = f"API.Bible does not recognise this key (it answered {e.code}{': ' + msg if msg else ''})."
+        out["fix"] = ("the saved key is not a key API.Bible knows. Most often it was pasted more than once, or "
+                      "only part of it was copied. Run `python -m wsai su key set`, paste ONCE and press Enter "
+                      "(nothing shows while you paste), then `su key test`. If the key was ever pasted into a chat "
+                      "or a document, make a new one on api.bible and use that.")
+    elif looks_html or not msg:
+        out["problem"] = (f"the request was refused with {e.code} before it reached API.Bible (the answer was "
+                          f"{'a web page' if looks_html else 'empty'}, not API.Bible's own reply).")
+        out["fix"] = ("something between you and rest.api.bible refused it: a firewall, proxy, VPN or antivirus web "
+                      "filter. Try another network or turn the filter off for a minute, then `su key test` again. "
+                      "The key itself was not judged.")
+    elif e.code == 403:
+        out["fix"] = ("API.Bible recognised the key but refused this request. Its documentation gives 403 for asking "
+                      "for a Bible that is not part of your plan: on api.bible, add the NASB 1995 to your app, or run "
+                      "`python -m wsai su key set --bible-id ID` with an id that `su key test` lists as readable.")
+    elif e.code == 404:
+        out["fix"] = "that Bible id or verse does not exist on API.Bible: check the id from `su key test`."
+    elif e.code == 429:
+        out["fix"] = "too many requests: wait a minute and try again."
+    else:
+        out["fix"] = "API.Bible had a problem of its own: try again later."
     return out
 
 

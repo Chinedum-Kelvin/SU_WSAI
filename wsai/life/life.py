@@ -32,6 +32,7 @@ from typing import Dict, List, Optional
 import numpy as np
 
 from .brain import Brains
+from .whole import Selves, attach
 from .world import A, B, World
 
 STAY, NORTH, EAST, SOUTH, WEST, EAT_A, EAT_B, EMIT = range(8)
@@ -44,8 +45,8 @@ TRAIT_RANGE = {"lr": (0.0, 0.1), "repro": (4.0, 14.0), "sigma": (0.005, 0.3)}
 # other three are measured and their opening recorded, but nothing enters through them yet.
 GATES = ("machine-born", "matter", "consciousness", "other sims", "humans")
 # v0.6: who an entity is by origin (D1). Natives are born of this world; every other kind came in.
-ORIGINS = ("native", "machine-born", "crossed", "human twin", "ai visitor")
-NATIVE, MACHINE_BORN, CROSSED, HUMAN_TWIN, AI_VISITOR = range(5)
+ORIGINS = ("native", "machine-born", "crossed", "human twin", "ai visitor", "seeded")  # v0.8: seeded (descent, N76)
+NATIVE, MACHINE_BORN, CROSSED, HUMAN_TWIN, AI_VISITOR, SEEDED = range(6)
 BUILT_GATES = ("machine-born", "matter")
 
 
@@ -134,6 +135,16 @@ class LifeConfig:
     # like all learning (A1) it is kept only if they condense at their next transition
     imitation_rate: float = 0.05
     imitation_radius: int = 2
+    # v0.8: the Whole Self (Appendix C). True: only beings with all five layers condense; the rest
+    # change but do not refine. False keeps the v0.5 experiments' worlds exactly as they were.
+    whole_self_required: bool = False
+    # v0.8: every being that feeds well rubs off on those near it, and they on it (N51, equal exchange).
+    # 0 turns it off (v0.7 had only the driven being teach). At most `rub_off_max` acts a tick are shared.
+    rub_off_rate: float = 0.0
+    rub_off_max: int = 8
+    # v0.8: zero-stage (CRIEIS 2.7): after a failed stage or an arrival, a being is "maximally vulnerable";
+    # harm reaching it is multiplied by this until it next condenses. 1.0 means no shielding.
+    zero_stage_shield: float = 1.0
     conditions: Conditions = field(default_factory=Conditions)
 
 
@@ -145,8 +156,9 @@ class Genome:
 
 
 class Simulation:
-    def __init__(self, cfg: LifeConfig, seed: int):
+    def __init__(self, cfg: LifeConfig, seed: int, where: str = "world"):
         self.cfg = cfg
+        self.where = where
         self.rng = np.random.default_rng(seed)
         c = cfg
         self.world = World(c.width, c.height, self.rng, patches=c.patches, radius=c.radius, cap=c.cap,
@@ -184,6 +196,14 @@ class Simulation:
         self.controlled: Dict[int, int] = {}
         # v0.7: what happened to each driven entity's last action, for its driver to see
         self.outcome: Dict[int, str] = {}
+        # v0.8: one program. Kernel mu cells, per-entity C and the five-layer check (whole.py)
+        self.selves = Selves(M, where)
+        self.zero = np.zeros(M, dtype=bool)  # at zero-stage (CRIEIS 2.7)
+        self.parent_uid: Dict[int, int] = {}  # genealogy: child uid -> parent uid (N124, real time)
+        self.like = np.zeros(M, dtype=np.int64)  # exchanges with beings of the same origin (N78 "brother to brother")
+        self.unlike = np.zeros(M, dtype=np.int64)  # exchanges with beings of another origin (N78, N116)
+        self.exchanges = {"love": 0, "light": 0, "life": 0.0}  # N52: relationship, message, change made
+        self.held_still: set = set()  # v0.8: beings being measured this tick stand still (N40)
         self.occ = np.full((c.height, c.width), -1, dtype=np.int64)
         self.tick = 0
         self.next_lineage = 0
@@ -259,6 +279,9 @@ class Simulation:
         self.genomes[slot] = g
         self.brains.reset(slot, g.W1.copy(), g.W2.copy())
         self.occ[y, x] = slot
+        self.zero[slot] = False
+        self.like[slot] = self.unlike[slot] = 0
+        attach(self, self.where).register(slot, int(self.uid[slot]), g.W1, g.W2, 0.0, tick=self.tick)  # the registry (P34)
 
     def _form_natives(self, n: int) -> int:
         """Natives form out of the ground where it is richest. Each gathers its starting energy
@@ -331,6 +354,7 @@ class Simulation:
         self.occ[y, x] = -1
         self.genomes[slot] = None
         self.controlled.pop(slot, None)
+        attach(self, self.where).release(slot)
 
     def _reproduce(self, slot: int) -> bool:
         c = self.cfg
@@ -346,6 +370,7 @@ class Simulation:
         self.world.ledger.heat += c.cost_birth
         g = self._child_genome(self.genomes[slot])
         self._place(child, cx, cy, give, g, int(self.generation[slot]) + 1, int(self.lineage[slot]), int(self.origin[slot]))
+        self.parent_uid[int(self.uid[child])] = int(self.uid[slot])
         return True
 
     # ---------- transitions ----------
@@ -355,10 +380,12 @@ class Simulation:
         n = max(int(self.stage_ticks[i]), 1)
         coherence = 1.0 - self.stage_residue[i] / n
         residue = self.buried[i] + self.stage_limits[i] / n  # K2
-        ok = coherence >= c.coherence_min and residue <= c.residue_max and self.energy[i] >= c.energy_min
         learner = self.genomes[i].traits["lr"] > 0
+        # v0.8: the only way mu changes is the frozen kernel's condensation (whole.py), and only for a
+        # complete Whole Self when the world requires one
+        ok = attach(self, self.where).condense(self, i, coherence, residue, float(self.energy[i]))
         if ok:
-            self.mu[i] += c.delta_mu  # mu only rises, and only here
+            self.zero[i] = False
             self.condensations[i] += 1
             self.streak[i] += 1
             self.energy[i] -= c.energy_cost  # K5: it spends energy ...
@@ -366,6 +393,7 @@ class Simulation:
             self.capacity_e[i] += c.capacity_gain  # ... and its capacity for energy grows
         else:
             self.streak[i] = 0  # a stage not completed breaks the run (completion, Core 5)
+            self.zero[i] = True  # the old form no longer holds and the next has not settled (zero-stage)
         if learner:
             self.brains.settle(i, condensed=ok)  # A1: kept if condensed, else set aside
         self.buried[i] = residue * c.residue_carry
@@ -458,11 +486,17 @@ class Simulation:
                     if a is not None:
                         acts[k] = a
                         self.controlled[int(i)] = STAY  # one choice per tick; then it rests
+            if self.held_still:  # v0.8: a being being measured is arrested at that state for the tick (N40)
+                for k, i in enumerate(idx):
+                    if int(i) in self.held_still:
+                        acts[k] = STAY
+                self.held_still = set()
             self.brains.remember(idx, x, h, acts, pi)
             state = (x[:, 2] > 0.1).astype(int) * 4 + (x[:, 7] > 0.1).astype(int) * 2 + (x[:, 22] < 0).astype(int)
             np.add.at(self.sa_counts, (state, acts), 1)
             order = self.rng.permutation(len(idx))
             good_acts = []  # (k, a) for driven entities whose action fed them
+            shared = []  # v0.8: (k, a) for other beings whose action fed them (N51 among all beings)
             for k in order:
                 i, a = int(idx[k]), int(acts[k])
                 driven = i in self.controlled
@@ -495,10 +529,13 @@ class Simulation:
                             if driven:
                                 self.outcome[i] = f"ate_{'gold' if r == A else 'glimmer'}:{take:.2f}"
                                 good_acts.append((k, a))
+                            elif c.rub_off_rate > 0 and len(shared) < c.rub_off_max:
+                                shared.append((k, a))
                         else:  # B in a bad season: it is burnt, and it burns the eater as much
-                            w.ledger.heat += 2 * take
-                            self.energy[i] -= take
-                            counts["harm"] += take
+                            take_harm = take * (c.zero_stage_shield if self.zero[i] else 1.0)
+                            w.ledger.heat += take + take_harm
+                            self.energy[i] -= take_harm
+                            counts["harm"] += take_harm
                             counts["eat_b_harm"] += 1
                             self.taste[i, r] = -take
                             self.hurt[i] = take
@@ -520,6 +557,8 @@ class Simulation:
                 w.ledger.heat += cost
             if good_acts and c.imitation_rate > 0:
                 self._rub_off(idx, x, good_acts)
+            if shared:
+                self._exchange(idx, x, shared)
             # age, transitions, death, birth
             for i in idx:
                 i = int(i)
@@ -577,6 +616,36 @@ class Simulation:
                 self.watched[near] += 1
                 self.taught[i] += len(near)
 
+    def _exchange(self, idx: np.ndarray, x: np.ndarray, acts) -> None:
+        """v0.8, N51 among all beings: "Over time it will rub off its Nature, News, Name (NNN) on you and
+        yours on it." When any being feeds well, learners near it stage that act for its situation, and
+        the being itself stages its own act a little more firmly, since being imitated confirms it ("it
+        also realises you"); its share is divided among those who learned from it.
+        Every exchange is recorded as love (the relationship), light (the message) and life (the change,
+        the size of what was staged) (N52). Like and unlike are counted apart (N78, N116). Staged only:
+        kept if they condense, else set aside (A1). It costs the system nothing (equal exchange)."""
+        c = self.cfg
+        learner = np.array([g is not None and g.traits["lr"] > 0 for g in self.genomes])
+        for k, a in acts:
+            i = int(idx[k])
+            dx = np.abs(self.px - self.px[i]); dx = np.minimum(dx, c.width - dx)
+            dy = np.abs(self.py - self.py[i]); dy = np.minimum(dy, c.height - dy)
+            near = np.flatnonzero(self.alive & learner & (np.maximum(dx, dy) <= c.imitation_radius))
+            near = near[near != i]
+            if not len(near):
+                continue
+            size = self.brains.imitate(near, x[k], a, c.rub_off_rate)
+            if learner[i]:
+                size = (size or 0.0) + (self.brains.imitate(np.array([i]), x[k], a, c.rub_off_rate / max(len(near), 1)) or 0.0)
+            same = self.origin[near] == self.origin[i]
+            self.like[near[same]] += 1
+            self.unlike[near[~same]] += 1
+            self.like[i] += int(same.sum())
+            self.unlike[i] += int((~same).sum())
+            self.exchanges["love"] += len(near)
+            self.exchanges["light"] += 1
+            self.exchanges["life"] += float(size or 0.0)
+
     # ---------- v0.6: crossing between universes, and entry from outside ----------
     def export_entity(self, slot: int) -> dict:
         """The entity leaves this world whole: genome, what it has learned, its identity and its
@@ -602,6 +671,8 @@ class Simulation:
         self.occ[y, x] = -1
         self.genomes[slot] = None
         self.controlled.pop(slot, None)
+        rec["kernel_true_name"] = attach(self, self.where).names[slot]
+        attach(self, self.where).release(slot)
         self.lives.append({"born": self.tick - int(self.age[slot]), "died": self.tick, "age": int(self.age[slot]),
                            "cause": "crossed", "generation": rec["generation"], "lineage": rec["lineage"],
                            "origin": rec["origin"], "uid": rec["uid"], "visited": int(self.visited[slot].sum()),
@@ -629,6 +700,10 @@ class Simulation:
         self.next_lineage += 1
         self.capacity_e[slot] = max(float(rec.get("capacity", self.cfg.max_energy)), self.cfg.max_energy)
         self.mu[slot] = float(rec.get("mu", 0.0))  # identity is kept across worlds; it never falls
+        # the kernel cell comes with it: same True Name, same density (continuity, Whole Self 10.2)
+        attach(self, self.where).register(slot, int(self.uid[slot]), g.W1, g.W2, self.mu[slot],
+                                          true_name=rec.get("kernel_true_name"), tick=self.tick)
+        self.zero[slot] = True  # newly arrived: the old world's form no longer holds (zero-stage)
         self.carried[slot] = int(rec.get("condensations", 0))
         self.buried[slot] = float(rec.get("buried", 0.0))
         if "learned" in rec:

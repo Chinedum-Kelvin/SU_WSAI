@@ -1,10 +1,14 @@
 Metadata-Version: 2.4
 Name: su-wsai
-Version: 0.3.0
-Summary: Whole Self AI: the SU kernel (body), the knowledge mind, and PyTorch learning
+Version: 0.6.0
+Summary: Whole Self AI and the Simulated Universe: the SU kernel, the mind, PyTorch learning, the self-running multiverse and its game
 Requires-Python: >=3.11
 Requires-Dist: cryptography>=41
 Provides-Extra: learn
 Requires-Dist: torch>=2.2; extra == "learn"
+Provides-Extra: life
+Requires-Dist: numpy>=1.26; extra == "life"
+Provides-Extra: su
+Requires-Dist: numpy>=1.26; extra == "su"
 Provides-Extra: test
 Requires-Dist: pytest>=8; extra == "test"

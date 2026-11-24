@@ -8,7 +8,7 @@ from wsai.mind import Committed, OwnerAction
 from wsai.whole_self import WholeSelf, write_report
 
 ROOT = Path(__file__).resolve().parents[1]
-SEED = (ROOT / "data" / "seed.tsv").read_text()
+SEED = (ROOT / "data" / "seed.tsv").read_text(encoding="utf-8")
 CFG = ROOT / "config" / "condensation.toml"
 FIX = Path(__file__).parent / "fixtures"
 
@@ -28,9 +28,9 @@ def table(md):
 def test_python_port_reproduces_the_rust_run_exactly(owner, steps, ref):
     w = boot()
     if owner:
-        w.pending_owner = OwnerAction.parse_all((FIX / owner).read_text())
+        w.pending_owner = OwnerAction.parse_all((FIX / owner).read_text(encoding="utf-8"))
     md = write_report(w, [w.step() for _ in range(steps)], "data/seed.tsv", "config/condensation.toml")
-    rust = (FIX / ref).read_text()
+    rust = (FIX / ref).read_text(encoding="utf-8")
     assert table(md) == table(rust)
     assert md.split("## Groups")[1] == rust.split("## Groups")[1]
 

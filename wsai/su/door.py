@@ -48,6 +48,20 @@ DEFAULT_HINT_AFTER = 150  # ticks in a chapter before its hint shows, until othe
 # a newcomer cannot yet find food as fast as one born here.
 TWIN_STRENGTH = 0.5
 
+# v0.8 (spec Core 8, "Care for people who enter"): entry only with informed consent; exit at any time;
+# no claim of spiritual effect; personal data under the Nigeria Data Protection Act 2023.
+CONSENT_VERSION = "2026-11-24"
+CONSENT = (
+    "Before you enter: your twin is a simulation that you guide from this screen. Nothing here acts on your "
+    "body, mind or spirit, and the SU makes no spiritual claim about what happens to you. You can wake and "
+    "leave at any time. What is kept: the name you choose and your twin's play (what it ate, learned, "
+    "kept and taught), on this computer only. The world's records keep only a mark that stands for you, never "
+    "your name. You can ask at any time to see what is kept, or to be forgotten (your name, your twin and "
+    "your review are then deleted, and the mark in the records can no longer be tied to you). This follows "
+    "the Nigeria Data Protection Act 2023. If you agree, tick the box and enter."
+)
+WEEK = 7 * 24 * 3600  # the weekly WEM review (Draft 2, practice)
+
 
 @dataclass
 class Being:
@@ -79,6 +93,14 @@ class Being:
     taught: int = 0
     last_outcome: str = ""
     rung_n: int = 0  # the highest rung it has stood on (a universe caps it; crossing lifts the cap)
+    # v0.8: consent, the weekly WEM review and the real-life rule (spec Core 8, the round trip)
+    consent: Optional[dict] = None
+    week_start: float = 0.0
+    week: Dict[str, int] = field(default_factory=dict)  # this week's play, counted for the review
+    reviews: List[dict] = field(default_factory=list)  # each review: the gains offered and those carried
+    held: List[dict] = field(default_factory=list)  # gains the person says held in real life
+    real_rung: int = 0  # promotion counts only gains that held in real life (spec, round trip step 6)
+    words: List[dict] = field(default_factory=list)  # v0.8: the being's words that returned (Core 4)
 
     @property
     def inside(self) -> bool:
@@ -114,6 +136,8 @@ class Door:
         self.journal: List[dict] = []  # one row per chapter completed: {"chapter", "ticks"}
         self.outcomes: Counter = Counter()
         self.fades: List[dict] = []  # twins whose strength ran out: {"chapter", "lived", "last"}
+        self.live_words: List[dict] = []  # v0.8: words in flight (Core 4)
+        self.forgotten: int = 0
 
     # ---------- where the door can open ----------
     def earth_type(self) -> List[Universe]:
@@ -147,13 +171,17 @@ class Door:
         H = next(iter(self.su.universes.values())).sim.cfg.hidden
         genome = {"W1": rng.normal(0, 0.5, (H, N_IN)), "W2": rng.normal(0, 0.5, (N_ACT, H)),
                   "traits": {"lr": 0.0, "repro": 1e9, "sigma": 0.0}}  # a twin is guided, not taught; it does not breed
-        tn = hashlib.sha256(f"{kind}:{name}".encode() + genome_hash(genome).encode()).hexdigest()
+        # v0.8: a secret salt, kept only with the being, so the mark in the records cannot be tied back to
+        # the name once the person asks to be forgotten (NDPA 2023)
+        salt = secrets.token_hex(16)
+        tn = hashlib.sha256(f"{kind}:{name}:{salt}".encode() + genome_hash(genome).encode()).hexdigest()
         b = Being(name, kind, secrets.token_urlsafe(18), genome, tn)
         self.beings[b.token] = b
         self.by_name[f"{kind}:{name}"] = b.token
         return b
 
-    def enter(self, name: str, kind: str = "human", stage: str = "headset", token: Optional[str] = None) -> dict:
+    def enter(self, name: str, kind: str = "human", stage: str = "headset", token: Optional[str] = None,
+              consent: bool = False) -> dict:
         name = name.strip()[:32]
         if not name:
             return {"ok": False, "why": "a being needs a name"}
@@ -174,13 +202,18 @@ class Door:
             return {"ok": False, "why": "the door has not opened yet: no earth-type universe is ready for "
                                         f"{'humans' if kind == 'human' else 'outside minds'}", "status": self.status()}
         first = b is None
+        if first and not consent:
+            return {"ok": False, "why": "consent needed", "consent": CONSENT, "consent_version": CONSENT_VERSION}
         if first:
             b = self._new_being(name, kind)
+            b.consent = {"version": CONSENT_VERSION, "at": int(time.time())}
+            b.week_start = time.time()
         # a newcomer begins in the School of Servants, so prefer a world where its natives still live
         u = max(ready, key=lambda v: (bool((v.sim.alive & (v.sim.origin == NATIVE)).any()), v.level(), -v.index))
         rec = {"energy": max(u.sim.cfg.start_energy, TWIN_STRENGTH * u.sim.cfg.max_energy),
                "capacity": u.sim.cfg.max_energy, "mu": b.mu,
-               "condensations": b.condensations, "genome": b.genome, "generation": 0}
+               "condensations": b.condensations, "genome": b.genome, "generation": 0,
+               "kernel_true_name": b.true_name}  # v0.8: the same True Name in the kernel
         slot = u.sim.import_entity(rec, origin=HUMAN_TWIN if kind == "human" else AI_VISITOR)
         if slot is None:
             return {"ok": False, "why": "that universe is full; try again soon"}
@@ -192,7 +225,9 @@ class Door:
         self.su.names[(u.id, b.uid)] = {"true_name": b.true_name, "genome_hash": genome_hash(b.genome),
                                         "path": [], "controller": b.token}
         u.chain.append(event="entered by the door", origin=ORIGINS[HUMAN_TWIN if kind == "human" else AI_VISITOR],
-                       being=b.name, true_name=b.true_name[:16], stage=stage)
+                       true_name=b.true_name[:16], stage=stage)  # v0.8: never the person's name
+        u.chain.append("registry", entered=b.uid, door="twin", true_name=b.true_name[:16],
+                       start={"mu": b.mu, "energy": rec["energy"]}, consent=CONSENT_VERSION)
         b.say(story.PROLOGUE if first else f"You wake again, in {u.title}. You are still who you became.", "story")
         b.last_seen = time.time()
         return {"ok": True, "token": b.token, "universe": u.title}
@@ -239,7 +274,7 @@ class Door:
         self.su.outflow += rec["energy"]  # it goes back to earth with the person
         b.mu, b.condensations = rec["mu"], total
         self.su.names.pop((u.id, b.uid), None)
-        u.chain.append(event="left by the door", being=b.name, true_name=b.true_name[:16], mu=b.mu)
+        u.chain.append(event="left by the door", true_name=b.true_name[:16], mu=b.mu)
         b.lives.append({"universe": u.id, "ended": u.sim.tick, "how": "woke"})
         b.universe = b.slot = b.uid = None
         b.say("You wake. What you became in the SU stays with you.", "story")
@@ -304,6 +339,9 @@ class Door:
                 b.last_outcome = o
                 kind = o.partition(":")[0]
                 self.outcomes[kind] += 1
+                self._count(b, kind)
+                if kind == "sang":
+                    self._send_word(b, u, slot)
                 text, tone = _outcome_text(o)
                 if text:
                     b.say(text, tone)
@@ -325,12 +363,16 @@ class Door:
             aside = int(s.age[slot]) // s.cfg.stage_len - cond
             if cond > b.seen_cond:
                 b.kept += cond - b.seen_cond
+                self._count(b, "kept", cond - b.seen_cond)
                 b.say("The day closes well. You feel lighter, and it stays with you.", "good")
             elif aside > b.seen_aside:
                 b.say("The day closes, but it did not settle. Too much shadow, or too little strength.", "warn")
             b.seen_cond, b.seen_aside = cond, aside
+            if int(s.taught[slot]) > b.taught:
+                self._count(b, "taught", int(s.taught[slot]) - b.taught)
             b.taught = int(s.taught[slot])
             self._advance_story(b, here)
+        self._tick_words(u)
 
     @staticmethod
     def _kin(s, slot: int):
@@ -396,6 +438,175 @@ class Door:
                 "completed": {k: {"n": len(v), "median_ticks": statistics.median(v)} for k, v in by_ch.items()},
                 "outcomes": dict(self.outcomes), "fades": list(self.fades)}
 
+    # ---------- v0.8: words are agents (Core 4, N67) ----------
+    def _send_word(self, b: Being, u: Universe, slot: int, intent: str = "to be heard", text: str = "") -> dict:
+        """ "Words alive sent forth to fulfil (manifest) an intent and a command. Words storing, carrying and
+        transmitting the owner's energy by abiding to the principles, powers and patterns of the medium they
+        are sent into. Words continue to exist for as long as their duty is yet fulfilled ... once their
+        duties are complete they return to the source" (N67).
+
+        A word never reaches anyone directly (Framework 3.4): it goes into the ground's field where it was
+        sung, and only beings that field reaches receive it. Its energy is the cost of singing (already
+        counted by the world as spent); it fades as the field fades. Its duty: to be received by someone.
+        When the duty is done, or its energy is gone, it returns to its sender's record (only I returns).
+        Two channels (N116): love (the song itself: frequency and feeling) and thought (the words typed,
+        as SIDs)."""
+        s = u.sim
+        w = {"sender": b.true_name[:16], "token": b.token, "universe": u.id, "x": int(s.px[slot]), "y": int(s.py[slot]),
+             "intent": intent, "energy": float(s.cfg.cost_emit), "sent": s.tick,
+             "channels": {"love": 1.0, "thought": [t for t in text.lower().split() if t][:12]},
+             "received_by": 0, "done": False}
+        self.live_words.append(w)
+        return w
+
+    def _tick_words(self, u: Universe) -> None:
+        s = u.sim
+        keep = []
+        for w in self.live_words:
+            if w["universe"] != u.id:
+                keep.append(w)
+                continue
+            w["energy"] *= 1.0 - s.cfg.signal_decay
+            dx = np.abs(s.px - w["x"]); dx = np.minimum(dx, s.cfg.width - dx)
+            dy = np.abs(s.py - w["y"]); dy = np.minimum(dy, s.cfg.height - dy)
+            reach = s.alive & (np.maximum(dx, dy) <= 2)
+            b = self.beings.get(w["token"])
+            if b is not None and b.slot is not None and b.universe == u.id:
+                reach[b.slot] = False
+            w["received_by"] = max(w["received_by"], int(reach.sum()))
+            if w["received_by"] > 0 or w["energy"] < 0.01 * s.cfg.cost_emit:
+                w["done"] = w["received_by"] > 0
+                ret = {"intent": w["intent"], "done": w["done"], "received_by": w["received_by"],
+                       "ticks": s.tick - w["sent"], "energy_left": round(w["energy"], 6)}
+                if b is not None:
+                    b.words.append(ret)
+                    del b.words[:-50]
+                    if w["done"]:
+                        b.say("Your song was heard.", "good")
+                u.chain.append("life", event="a word returned", sender=w["sender"], **ret)
+            else:
+                keep.append(w)
+        self.live_words = keep
+
+    def say_words(self, token: str, text: str) -> dict:
+        """Send a word with something to say: its thought channel carries what you typed."""
+        b = self.beings.get(token)
+        here = self._here(b) if b else None
+        if here is None:
+            return {"ok": False, "why": "you are awake"}
+        u, slot = here
+        u.sim.controlled[slot] = EMIT
+        return {"ok": True, "word": self._send_word(b, u, slot, "to be understood", text[:200])["intent"]}
+
+    # ---------- v0.8: two ways to observe (Core 9, N40, N51) ----------
+    def measure(self, token: str) -> dict:
+        """Look closely at the nearest being: a read-only snapshot. "When a system is measured or observed
+        it is arrested at that state" (N40): the one you measure stands still for that tick, and the
+        snapshot is recorded. (To relate instead, sing beside it: then both of you are changed.)"""
+        from .measures import being as measure_being
+
+        b = self.beings.get(token)
+        here = self._here(b) if b else None
+        if here is None:
+            return {"ok": False, "why": "you are awake"}
+        u, slot = here
+        s = u.sim
+        dx = np.abs(s.px - s.px[slot]); dx = np.minimum(dx, s.cfg.width - dx)
+        dy = np.abs(s.py - s.py[slot]); dy = np.minimum(dy, s.cfg.height - dy)
+        d = np.where(s.alive, np.maximum(dx, dy), 10 ** 6)
+        d[slot] = 10 ** 6
+        j = int(np.argmin(d))
+        if d[j] > 3:
+            return {"ok": False, "why": "no one is near enough to look at closely"}
+        s.held_still.add(j)
+        snap = measure_being(s, j, u.ceiling())
+        snap["origin"] = ORIGINS[int(s.origin[j])]
+        u.chain.append("life", event="measured", by=b.true_name[:16], of=snap["true_name"], tick=s.tick)
+        self._count(b, "measured")
+        return {"ok": True, "being": snap}
+
+    # ---------- v0.8: the weekly WEM review and the real-life rule (spec Core 8, round trip 4 to 6) ----------
+    def _count(self, b: Being, what: str, n: int = 1) -> None:
+        if not b.week_start:
+            b.week_start = time.time()
+        b.week[what] = b.week.get(what, 0) + n
+
+    def review(self, token: str, now: Optional[float] = None) -> dict:
+        """What the twin gained this week, in the WEM frame: Will (choosing and keeping on), Emotion
+        (signals and relationship), Mind (what was learned and kept). The person chooses what to carry back."""
+        b = self.beings.get(token)
+        if b is None:
+            return {"ok": False, "why": "unknown token"}
+        now = time.time() if now is None else now
+        w = b.week
+        gains = []
+        if w.get("kept"):
+            gains.append({"id": "will-kept", "faculty": "Will", "text": f"You kept {w['kept']} good day(s): you chose well and kept on."})
+        if b.flags & {"burned"} and w.get("ate_gold"):
+            gains.append({"id": "will-turned", "faculty": "Will", "text": "When something that was sweet began to burn, you turned to what holds."})
+        if w.get("sang") or w.get("taught"):
+            gains.append({"id": "emotion-signal", "faculty": "Emotion",
+                          "text": f"You sang {w.get('sang', 0)} time(s); {w.get('taught', 0)} learned from watching you."})
+        if w.get("measured"):
+            gains.append({"id": "mind-looked", "faculty": "Mind", "text": f"You looked closely {w['measured']} time(s) before acting."})
+        if w.get("ate_gold") or w.get("ate_glimmer"):
+            gains.append({"id": "mind-learned", "faculty": "Mind", "text": "You learned what feeds you, and when."})
+        due = now - (b.week_start or now) >= WEEK
+        return {"ok": True, "due": due, "since": int(b.week_start or now), "week": dict(w), "gains": gains,
+                "real_rung": RUNGS[b.real_rung], "twin_rung": RUNGS[b.rung_n],
+                "rule": "Promotion counts only gains that held in your real life."}
+
+    def carry(self, token: str, chosen: List[str], now: Optional[float] = None) -> dict:
+        """The person chooses which of this week's gains to carry back. The week starts again."""
+        r = self.review(token, now)
+        if not r["ok"]:
+            return r
+        b = self.beings[token]
+        picked = [g for g in r["gains"] if g["id"] in set(chosen)]
+        b.reviews.append({"at": int(time.time() if now is None else now), "offered": len(r["gains"]),
+                          "carried": [g["id"] for g in picked], "week": r["week"]})
+        b.week, b.week_start = {}, (time.time() if now is None else now)
+        return {"ok": True, "carried": picked}
+
+    def held_in_life(self, token: str, gain_id: str, held: bool) -> dict:
+        """The person says whether a carried gain held in real life. Only gains that held count toward
+        promotion: each one lets the person's real rung rise one step, never above the twin's."""
+        b = self.beings.get(token)
+        if b is None:
+            return {"ok": False, "why": "unknown token"}
+        carried = {g for r in b.reviews for g in r["carried"]}
+        if gain_id not in carried:
+            return {"ok": False, "why": "that gain was not carried back"}
+        b.held.append({"id": gain_id, "held": bool(held), "at": int(time.time())})
+        if held:
+            b.real_rung = min(b.rung_n, b.real_rung + 1)
+        return {"ok": True, "real_rung": RUNGS[b.real_rung], "twin_rung": RUNGS[b.rung_n]}
+
+    # ---------- v0.8: what is kept, and being forgotten (NDPA 2023) ----------
+    def my_data(self, token: str) -> dict:
+        b = self.beings.get(token)
+        if b is None:
+            return {"ok": False, "why": "unknown token"}
+        return {"ok": True, "name": b.name, "kind": b.kind, "consent": b.consent, "lives": b.lives,
+                "chapter": b.chapter, "light": b.mu, "rung": RUNGS[b.rung_n], "real_rung": RUNGS[b.real_rung],
+                "reviews": b.reviews, "held": b.held, "words": len(b.words),
+                "records": "the world's records hold only the mark " + b.true_name[:16] + ", never your name"}
+
+    def forget(self, token: str) -> dict:
+        """Delete the person's name, twin, review and history. The mark in the records stays (records are
+        never rewritten), but the secret that tied it to the name is deleted with the being."""
+        b = self.beings.get(token)
+        if b is None:
+            return {"ok": False, "why": "unknown token"}
+        if b.inside:
+            self.leave(token)
+        self.beings.pop(token, None)
+        self.by_name.pop(f"{b.kind}:{b.name}", None)
+        self.live_words = [w for w in self.live_words if w["token"] != token]
+        self.forgotten += 1
+        self.su.chain.append("registry", event="forgotten at the person's request", mark=b.true_name[:16])
+        return {"ok": True, "forgotten": True}
+
     # ---------- what a being sees ----------
     def view(self, token: str, radius_x: int = 10, radius_y: int = 7) -> dict:
         b = self.beings.get(token)
@@ -405,7 +616,8 @@ class Door:
         here = self._here(b)
         base = {"ok": True, "name": b.name, "true_name": b.true_name[:12], "messages": list(b.messages),
                 "light": round(b.mu, 3), "rung": RUNGS[b.rung_n], "inside": here is not None,
-                "story": story.summary(b.chapter), "hint": None, "taught": b.taught}
+                "story": story.summary(b.chapter), "hint": None, "taught": b.taught,
+                "real_rung": RUNGS[b.real_rung], "review_due": bool(b.week_start and time.time() - b.week_start >= WEEK)}
         if here is None:
             return dict(base, door=self.status())
         u, slot = here

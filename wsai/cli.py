@@ -197,7 +197,7 @@ def cmd_data(a) -> None:
         signers = {}
         for spec in a.signer:
             name, path = spec.split("=", 1)
-            signers[name] = Path(path).read_text().strip()
+            signers[name] = Path(path).read_text(encoding="utf-8").strip()
         signers.setdefault("owner", ch.public_hex(ch.load_key(a.key)))
         policy = ch.Policy(signers, ["owner"], max(a.quorum, 1))
         blk = c.init(policy, {"owner": ch.load_key(a.key)})
@@ -379,28 +379,43 @@ def cmd_su(a) -> None:
 
 
 def cmd_su_key(a) -> None:
-    """Set, test or find the API.Bible key, without environment variables."""
+    """Add, test or find the API.Bible key. v0.8: one command does it all.
+
+    `python -m wsai su key` asks for the key, shows what you pasted (so a double paste is plain to see),
+    saves it in keys/bible.key and tests it straight away. `--hidden` hides what you paste.
+    There is also a page for it in the game (http://127.0.0.1:8740/key) and, on Windows, the file
+    `Set Bible Key.bat` to double-click."""
     import getpass
 
-    from .su.word import BIBLE_ID_FILE, ApiBible, diagnose, find_key, save_key
+    from .su.word import BIBLE_ID_FILE, ApiBible, clean_key, diagnose, find_key, pasted_twice, save_key
 
-    what = a.what or "test"
+    what = a.what or "set"
     if what == "set":
-        key = a.value or getpass.getpass("Paste your API.Bible key (it will not show) and press Enter: ")
-        where = save_key(key)
+        if a.value:
+            raw = a.value
+        elif getattr(a, "hidden", False):
+            raw = getpass.getpass("Paste your API.Bible key once and press Enter (it will not show): ")
+        else:
+            raw = input("Paste your API.Bible key once and press Enter: ")
+        k = clean_key(raw)
+        if pasted_twice(raw):
+            print(f"You pasted the key more than once; it is kept once ({len(k)} characters).")
+        where = save_key(raw)
         if a.bible_id:
             BIBLE_ID_FILE.write_text(a.bible_id.strip() + "\n", encoding="utf-8")
-        print(f"Saved in {where.resolve()} (this folder is never committed). Now run: python -m wsai su key test")
-        return
+        print(f"Saved: {k[:4]}…{k[-2:]} ({len(k)} characters) in {where.resolve()}. This folder is never committed.")
+        if getattr(a, "offline", False):
+            return
+        what = "test"  # test it at once: one command, start to finish
     if what == "where":
         key, src = find_key()
-        print(f"key found in {src}: {key[:4]}…{key[-2:]}" if key else src)
+        print(f"key found in {src}: {key[:4]}…{key[-2:]} ({len(key)} characters)" if key else src)
         return
     if what == "test":
         key, src = find_key()
         if not key:
             raise SystemExit(src)
-        print(f"testing the key from {src} ({key[:4]}…{key[-2:]}) against rest.api.bible …")
+        print(f"Testing the key from {src} ({key[:4]}…{key[-2:]}, {len(key)} characters) against rest.api.bible …")
         rep = diagnose(ApiBible.from_env())
         if rep["ok"]:
             if not BIBLE_ID_FILE.exists():
@@ -413,7 +428,7 @@ def cmd_su_key(a) -> None:
             print(f"Not working: {rep['problem']}\nFix: {rep['fix']}")
             raise SystemExit(1)
         return
-    raise SystemExit("use: su key set | su key test | su key where")
+    raise SystemExit("use: su key   (or: su key set | su key test | su key where)")
 
 
 def main(argv=None) -> None:
@@ -515,7 +530,8 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key"])
-    su.add_argument("what", nargs="?", help="key: set | test | where")
+    su.add_argument("what", nargs="?", help="key: set (the default) | test | where")
+    su.add_argument("--hidden", action="store_true", help="key set: hide what you paste")
     su.add_argument("--value", help="key set: the key itself (otherwise you are asked, and it is not shown)")
     su.add_argument("--bible-id", help="key set: pin the API.Bible id of the NASB 1995")
     su.add_argument("--read-word", action="store_true", help="update: read the founding verses' text now")

@@ -145,20 +145,20 @@ def read_unanswered(path: str | Path) -> List[str]:
     p = Path(path)
     if not p.exists():
         return []
-    return [line.split("\t", 1)[-1].strip() for line in p.read_text().splitlines() if line.strip()]
+    return [line.split("\t", 1)[-1].strip() for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def log_unanswered(path: str | Path, question: str, when: str) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a") as f:
+    with p.open("a", encoding="utf-8") as f:
         f.write(f"{when}\t{question.strip()}\n")
 
 
 def write_requests(path: str | Path, reqs: Sequence[Request]) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("w", newline="") as f:
+    with p.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t")
         w.writeheader()
         for r in reqs:
@@ -166,7 +166,7 @@ def write_requests(path: str | Path, reqs: Sequence[Request]) -> None:
 
 
 def read_requests(path: str | Path) -> List[Request]:
-    with Path(path).open() as f:
+    with Path(path).open(encoding="utf-8") as f:
         return [Request(int(r["rank"]), r["kind"], r["term"], r["reason"], r["url"], r["allow"])
                 for r in csv.DictReader(f, delimiter="\t")]
 

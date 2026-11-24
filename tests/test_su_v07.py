@@ -31,7 +31,7 @@ def test_key_set_writes_a_local_file_found_without_environment_variables(tmp_pat
     monkeypatch.delenv("WSAI_BIBLE_KEY_FILE", raising=False)
     monkeypatch.setattr("wsai.su.word.HOME_KEY", tmp_path / "nohome" / "bible.key")
     assert find_key()[0] == ""
-    cli.main(["su", "key", "set", "--value", '"TESTKEY12345"'])
+    cli.main(["su", "key", "set", "--value", '"TESTKEY12345"', "--offline"])  # v0.8: set also tests, unless offline
     (tmp_path / "keys" / "bible.key").write_text("﻿TESTKEY12345\r\n", encoding="utf-8")  # as Notepad saves it
     key, where = find_key()
     assert key == "TESTKEY12345" and "bible.key" in where
@@ -49,7 +49,7 @@ def test_diagnose_says_plainly_what_is_wrong():
         raise urllib.error.URLError("no route")
 
     r = diagnose(ApiBible("BADKEY000", fetch=deny))
-    assert not r["ok"] and "401" in r["problem"] and "wrong" in r["fix"]
+    assert not r["ok"] and "401" in r["problem"] and "not recognise" in r["problem"]
     r = diagnose(ApiBible("KEY00000", fetch=offline))
     assert not r["ok"] and "reach" in r["problem"]
     r = diagnose(ApiBible("GOODKEY00", fetch=fake_api([])))
@@ -85,7 +85,7 @@ def entered(name="Tester"):
     su = grown(4)
     d = Door(su)
     u = opened(su, d)
-    t = d.enter(name)["token"]
+    t = d.enter(name, consent=True)["token"]
     return su, d, u, t
 
 
@@ -206,7 +206,7 @@ def test_improve_reads_the_play_and_only_proposes(tmp_path):
     path = write(su, d, tmp_path)
     assert path.exists() and (tmp_path / "proposals" / "proposal_1.json").exists()
     assert su.planes["configurative"].profile.get("cost_live") == before, "nothing is applied by itself"
-    patch = json.loads((tmp_path / "proposals" / "proposal_1.json").read_text())
+    patch = json.loads((tmp_path / "proposals" / "proposal_1.json").read_text(encoding="utf-8"))
     su.update(patch)  # only you apply it
     assert su.chain.entries[-1]["body"]["kind"] == "plane_laws"
 

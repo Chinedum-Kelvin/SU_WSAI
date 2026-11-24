@@ -32,7 +32,7 @@ def pert(src, f=E, mag=0.1, unc=0.0, loc=HERE, t=1):
 
 def tfile(tmp_path, text):
     p = tmp_path / "c.toml"
-    p.write_text(text)
+    p.write_text(text, encoding="utf-8")
     return p
 
 

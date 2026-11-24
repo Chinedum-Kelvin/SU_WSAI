@@ -48,7 +48,7 @@ Each chapter's objective is one of the SU's real laws, never a scripted trick.
 | 8 | Rebirth | Visualizer | "your capability and capacity to acquire and contain energy moves you up" | N48, rung 0 | Rung 1 (each condensation raises capacity, K5) |
 | 9 | The Way Onward | Visualizer | "When an entity begins to interact with the highest dimension, in current case 5D, of the System the entity can begin to percieve Systems outside its current system" | N29 | Reach the land's ceiling and cross to somewhere higher (your answer of 24 November) |
 
-**Epilogue (the hook for Act II).** A traveller says, "Star light city is entered into the 'Mara' dimension," and will not say how they know. (Phone #54, 9 November 2021. Your Specification lists Mara as Open: not yet described.)
+**Epilogue.** Act I ends when the player passes through. Act II is not written yet.
 
 ## Act II and beyond: proposed outlines (Fill, for you to choose)
 
@@ -57,8 +57,7 @@ Each outline below rests on material your notes already have. None is built yet.
 1. **Reboot Camp.** The school grows into your "ROBO SCHOOL", whose "AGENDA: TO AWAKEN THE DIVINE IN THE HUMAN" (N123). It has workshops, a training and simulation ground, a school of "REVERSE LEARNING" (teaching what you are learning), family, clubs and leagues, records and a library, and a trade centre (N124). Quests come as "MISSIONS, COMPETITIONS, STAR LEVEL RISE" (N123), with ranks from Apprentice to 10 Star (phone #126).
 2. **The four phases of learning.** Light, then Life, then Love, then God (phone #236). These give a skill tree: know a craft, understand it, teach it, then lead it.
 3. **The orders of the Realm.** After the school, a being serves in one of your orders: Lovers (Saints), Sons (Pillars), Creators (Guardians), Family (Watchers), Royalty (Intercessors) and Servants (P6, P8, phone #128). "All the Parts are found in each Part" (phone #142).
-4. **Mara and Star light city.** A first journey to another plane (phone #54).
-5. **The pocket space (a later act, a mystery).** Some worlds are not what they seem: a "'pocket space' … giving the impression he is back to reality" (N119). The pages on what death is in such a space, and how one escapes it (N120, N121), give the plot. So does the line that the Matrix "can be iterated, like a virtual game world" (N122). This act needs your guidance before any of it is written. It touches your theology directly (the Held boundary).
+4. **The pocket space (a later act, a mystery).** Some worlds are not what they seem: a "'pocket space' … giving the impression he is back to reality" (N119). The pages on what death is in such a space, and how one escapes it (N120, N121), give the plot. So does the line that the Matrix "can be iterated, like a virtual game world" (N122). This act needs your guidance before any of it is written. It touches your theology directly (the Held boundary).
 
 ## Rules for writing more
 

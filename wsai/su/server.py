@@ -26,6 +26,38 @@ from .cosmos import SU
 from .door import Door
 
 CLIENT = Path(__file__).parent / "client" / "index.html"
+KEY_PAGE = Path(__file__).parent / "client" / "key.html"
+
+
+def key_status() -> dict:
+    from .word import find_key
+
+    key, src = find_key()
+    return {"found": bool(key), "masked": f"{key[:4]}…{key[-2:]}" if key else "", "length": len(key)}
+
+
+def set_key(engine: "Engine", raw: str, test=None) -> dict:
+    """The key page: save the key, test it at once, and if it works let the stones be read (v0.8)."""
+    from .word import ApiBible, WordError, clean_key, diagnose, pasted_twice, save_key
+
+    out = {"ok": False, "saved": False}
+    if pasted_twice(raw):
+        out["note"] = "You pasted the key more than once; it is kept once."
+    try:
+        save_key(raw)
+    except WordError as e:
+        out["why"] = str(e)
+        return out
+    k = clean_key(raw)
+    out.update(saved=True, masked=f"{k[:4]}…{k[-2:]}", length=len(k))
+    src = ApiBible.from_env() if test is None else test
+    rep = diagnose(src)
+    if rep["ok"]:
+        out.update(ok=True, detail=f"NASB 1995 found; read {rep['sample']['ref']}. {rep['sample']['copyright']}")
+        engine.word, engine.verses = src, {}
+    else:
+        out.update(problem=rep["problem"], fix=rep["fix"])
+    return out
 
 
 class Engine:
@@ -146,7 +178,7 @@ def upgrade(su: SU, door: Door) -> None:
 
 def make_handler(engine: Engine):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "SU/0.6"
+        server_version = "SU/0.8"
 
         def log_message(self, fmt, *args):  # quiet
             pass
@@ -176,6 +208,12 @@ def make_handler(engine: Engine):
             q = dict(urllib.parse.parse_qsl(u.query))
             if u.path in ("/", "/index.html"):
                 return self._send(200, CLIENT.read_bytes(), "text/html; charset=utf-8")
+            if u.path in ("/key", "/api/key"):
+                if not self._local():
+                    return self._json({"ok": False, "why": "the key can only be set from this computer"}, 403)
+                if u.path == "/key":
+                    return self._send(200, KEY_PAGE.read_bytes(), "text/html; charset=utf-8")
+                return self._json(key_status())
             if engine.error:
                 return self._json({"ok": False, "why": "the world has stopped: " + engine.error}, 503)
             with engine.lock:
@@ -196,15 +234,38 @@ def make_handler(engine: Engine):
                 return self._json(dict(engine.inscription(w["id"]), ref=w["ref"], ok=True))
             return self._json({"ok": False, "why": "not found"}, 404)
 
+        def _local(self) -> bool:
+            return self.client_address[0] in ("127.0.0.1", "::1", "localhost")
+
         def do_POST(self):
             path = urllib.parse.urlsplit(self.path).path
             d = self._body()
+            if path == "/api/key":  # v0.8: the key page; only from this computer, and never echoed back
+                if not self._local():
+                    return self._json({"ok": False, "why": "the key can only be set from this computer"}, 403)
+                return self._json(set_key(engine, str(d.get("key", "")), getattr(engine, "key_test", None)))
             if engine.error:
                 return self._json({"ok": False, "why": "the world has stopped: " + engine.error}, 503)
             with engine.lock:
                 if path == "/api/enter":
                     return self._json(engine.door.enter(str(d.get("name", "")), str(d.get("kind", "human")),
-                                                        str(d.get("stage", "headset")), d.get("token") or None))
+                                                        str(d.get("stage", "headset")), d.get("token") or None,
+                                                        consent=d.get("consent") is True))
+                t = str(d.get("token", ""))
+                if path == "/api/say":
+                    return self._json(engine.door.say_words(t, str(d.get("text", ""))))
+                if path == "/api/measure":
+                    return self._json(engine.door.measure(t))
+                if path == "/api/review":
+                    return self._json(engine.door.review(t))
+                if path == "/api/carry":
+                    return self._json(engine.door.carry(t, [str(x) for x in d.get("chosen", [])][:20]))
+                if path == "/api/held":
+                    return self._json(engine.door.held_in_life(t, str(d.get("gain", "")), d.get("held") is True))
+                if path == "/api/mydata":
+                    return self._json(engine.door.my_data(t))
+                if path == "/api/forget":
+                    return self._json(engine.door.forget(t))
                 if path == "/api/act":
                     return self._json(engine.door.act(str(d.get("token", "")), str(d.get("action", ""))))
                 if path == "/api/leave":
