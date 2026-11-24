@@ -45,7 +45,7 @@ v0.8 answers the gap list from your PC session of 24 November 2026. What your no
   Each one saves the key and tests it at once. A key pasted several times in a row is kept once. A 403 is now explained from what API.Bible actually said.
 - **Housekeeping.**
   - Every text file is opened as UTF-8, which fixes the Windows test failures.
-  - Starlight city and Mara are removed, as you asked.
+  - The epilogue and outline you asked to remove are gone from the story, the story bible and the README.
   - `import/tier1/` holds 332 of your own records, ready for the data chain. Only your signature lets them in, and then the encoder learns from your notes and not only the 38 seed SIDs.
 - **The pre-registered re-run of P1 to P3**, with seasons that return, is in [docs/results_emergence_v0.8.md](docs/results_emergence_v0.8.md).
 

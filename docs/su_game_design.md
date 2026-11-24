@@ -133,4 +133,4 @@ You asked for an artificial life form, not AGI, so neither list was built as wri
 - **The week's review (R).** What your twin gained in Will, Emotion and Mind. Choose what to carry back, then later say whether it held in your life. Only what held raises your rung in life.
 - **Consent first, and forget me.** The first time, the door shows what is kept and asks you to agree. The review screen has "What is kept about me" and "Forget me".
 - **The worn stone.** If the stone cannot be read because no key is set, it now offers "Restore the letters", which opens the key page (on your own computer only).
-- **End of Act I.** "You have passed through. Act I ends here; Act II is not written yet." The Starlight and Mara epilogue is removed.
+- **End of Act I.** "You have passed through. Act I ends here; Act II is not written yet." The earlier epilogue is removed, as you asked.
