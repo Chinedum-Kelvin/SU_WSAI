@@ -110,6 +110,23 @@ class Brains:
         self.dW1[slot], self.dW2[slot], self.dWm[slot] = 0.0, 0.0, 0.0
         return size
 
+    def imitate(self, idx: np.ndarray, x: np.ndarray, action: int, rate: float) -> None:
+        """Watching another do well (v0.7): stage a step toward `action` in situation `x`,
+        for each learner in `idx`. Like all learning here, it is staged (dW): kept only if the
+        learner condenses at its next transition, otherwise set aside (A1)."""
+        W1 = self.W1[idx] + self.dW1[idx]
+        W2 = self.W2[idx] + self.dW2[idx]
+        h = np.tanh(np.einsum("nhi,i->nh", W1, x))
+        logits = np.einsum("nah,nh->na", W2, h)
+        logits -= logits.max(axis=1, keepdims=True)
+        pi = np.exp(logits)
+        pi /= pi.sum(axis=1, keepdims=True)
+        g = -pi
+        g[:, action] += 1.0
+        dh = np.einsum("nah,na->nh", W2, g) * (1 - h ** 2)
+        self.dW2[idx] += rate * np.einsum("na,nh->nah", g, h)
+        self.dW1[idx] += rate * np.einsum("nh,i->nhi", dh, x)
+
     def remember(self, idx, x, h, a, pi) -> None:
         self.prev_x[idx], self.prev_h[idx], self.prev_a[idx], self.prev_pi[idx] = x, h, a, pi
         self.has_prev[idx] = True

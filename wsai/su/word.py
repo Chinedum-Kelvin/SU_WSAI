@@ -6,8 +6,10 @@ the Word. The SU records only the reference and the hash, never the text: the NA
 (c) The Lockman Foundation and reaches you through API.Bible under its terms. The text is
 fetched on your machine when the SU is born, and shown in the game with its copyright line.
 
-Your key is read from the environment variable WSAI_BIBLE_KEY (or the file named by
-WSAI_BIBLE_KEY_FILE). It is never written into the repository, the records or the saves.
+Your key is found, in this order: the environment variable WSAI_BIBLE_KEY; the file named
+by WSAI_BIBLE_KEY_FILE; the file keys/bible.key in the folder you run from (written by
+`python -m wsai su key set`); ~/.wsai/bible.key. It is never written into the repository
+(keys/ is in .gitignore), the records or the saves.
 """
 
 from __future__ import annotations
@@ -76,13 +78,11 @@ class ApiBible:
 
     @staticmethod
     def from_env(fetch: Fetch = _http_json) -> Optional["ApiBible"]:
-        key = os.environ.get("WSAI_BIBLE_KEY", "")
-        kf = os.environ.get("WSAI_BIBLE_KEY_FILE", "")
-        if not key and kf and Path(kf).exists():
-            key = Path(kf).read_text().strip()
+        key, _ = find_key()
         if not key:
             return None
-        return ApiBible(key, os.environ.get("WSAI_BIBLE_ID") or None, fetch=fetch)
+        bid = os.environ.get("WSAI_BIBLE_ID") or (read_text(BIBLE_ID_FILE) if BIBLE_ID_FILE.exists() else "") or None
+        return ApiBible(key, bid, fetch=fetch)
 
     def _get(self, path: str, **params) -> dict:
         url = f"{self.base}{path}" + (("?" + urllib.parse.urlencode(params)) if params else "")
@@ -116,6 +116,88 @@ class ApiBible:
         if not text:
             raise WordError(f"empty text for {verse_id}")
         return Verse(verse_id, d.get("reference") or human_ref(verse_id), text, str(d.get("copyright", "")).strip())
+
+
+KEY_FILE = Path("keys") / "bible.key"
+BIBLE_ID_FILE = Path("keys") / "bible.id"
+HOME_KEY = Path.home() / ".wsai" / "bible.key"
+
+
+def read_text(p: Path) -> str:
+    # utf-8-sig drops the invisible mark Windows Notepad puts at the start of a file
+    return p.read_text(encoding="utf-8-sig").strip()
+
+
+def clean_key(raw: str) -> str:
+    """Keys pasted on Windows often carry quotes, spaces or a stray 'api-key:' prefix."""
+    k = raw.strip().strip('"').strip("'").strip()
+    if k.lower().startswith("api-key:"):
+        k = k.split(":", 1)[1].strip()
+    return k
+
+
+def find_key() -> tuple:
+    """(key, where it came from) or ("", reason)."""
+    env = clean_key(os.environ.get("WSAI_BIBLE_KEY", ""))
+    if env:
+        return env, "the environment variable WSAI_BIBLE_KEY"
+    kf = os.environ.get("WSAI_BIBLE_KEY_FILE", "")
+    if kf and Path(kf).exists():
+        return clean_key(read_text(Path(kf))), f"the file {kf} (WSAI_BIBLE_KEY_FILE)"
+    for p in (KEY_FILE, HOME_KEY):
+        if p.exists():
+            k = clean_key(read_text(p))
+            if k:
+                return k, f"the file {p.resolve()}"
+    return "", "no key found: run `python -m wsai su key set`"
+
+
+def save_key(key: str, where: Path = KEY_FILE) -> Path:
+    key = clean_key(key)
+    if len(key) < 8 or any(ch.isspace() for ch in key):
+        raise WordError("that does not look like an API.Bible key (it is too short or has spaces in it)")
+    where.parent.mkdir(parents=True, exist_ok=True)
+    where.write_text(key + "\n", encoding="utf-8")
+    try:
+        os.chmod(where, 0o600)
+    except OSError:
+        pass
+    return where
+
+
+def diagnose(source: "ApiBible") -> dict:
+    """Try the key against API.Bible and say plainly what is wrong, if anything."""
+    import urllib.error
+
+    out = {"ok": False, "bibles": 0, "nasb1995": None, "sample": None, "problem": None, "fix": None}
+    try:
+        data = source._get("/v1/bibles", language="eng").get("data", [])
+        out["bibles"] = len(data)
+    except urllib.error.HTTPError as e:
+        out["problem"] = f"API.Bible answered {e.code}"
+        out["fix"] = {401: "the key is wrong or was revoked: copy it again from api.bible (Account -> API keys) and run `su key set`",
+                      403: "the key is real but not allowed here: check your API.Bible plan and that this app is approved",
+                      429: "too many requests: wait a minute and try again"}.get(e.code, "check the key and your API.Bible account")
+        return out
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        out["problem"] = f"could not reach rest.api.bible ({type(e).__name__}: {getattr(e, 'reason', e)})"
+        out["fix"] = "check your internet connection, VPN or firewall; then run `su key test` again"
+        return out
+    try:
+        out["nasb1995"] = source.find_nasb1995()
+    except WordError as e:
+        out["problem"] = str(e)
+        out["fix"] = "add the NASB 1995 to your API.Bible key (on api.bible), or set its id with `su key set --bible-id ID`"
+        return out
+    try:
+        v = source.verse("GEN.1.1")
+        out["sample"] = {"ref": v.ref, "copyright": v.copyright, "chars": len(v.text)}
+    except Exception as e:  # noqa: BLE001
+        out["problem"] = f"the NASB 1995 was found but a verse could not be read ({type(e).__name__})"
+        out["fix"] = "your key may not include verse text for this Bible; check its permissions on api.bible"
+        return out
+    out["ok"] = True
+    return out
 
 
 def read_founding(source: Optional[ApiBible], verse_ids: List[str] = FOUNDING) -> List[dict]:

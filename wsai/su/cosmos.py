@@ -170,7 +170,7 @@ def genome_hash(genome: dict) -> str:
 class SU:
     """The whole Simulated Universe. Start it once; after that it only runs and is updated."""
 
-    VERSION = "0.6"
+    VERSION = "0.7"
 
     def __init__(self):
         self.planes: Dict[str, Plane] = {}
@@ -248,10 +248,18 @@ class SU:
             self._open_universe(u.plane)
 
     # ---------------- crossings (ascent) ----------------
+    def higher(self, v: Universe, than: Universe) -> bool:
+        """Owner, 24 November 2026: "for any being climbing it is assumed they are climbing to
+        somewhere higher so the universe should be higher than the one they are about to leave."
+        Higher = a higher plane, or the same plane with a higher ceiling. Climbing is its own
+        door: it does not wait for the R3 entry gates."""
+        pv, pu = self.planes[v.plane].rank, self.planes[than.plane].rank
+        return pv > pu or (pv == pu and v.ceiling() > than.ceiling())
+
     def destinations(self, u: Universe, rung: int) -> List[Universe]:
-        """Where a being at the top of `u` may go: a universe of the same plane whose ceiling is
-        higher and whose portal is open; failing that, a universe of the next plane up."""
-        same = [v for v in self._plane_universes(u.plane) if v is not u and v.portal_open() and v.ceiling() > rung]
+        """Where a being at the top of `u` may go: only somewhere higher, with its way open.
+        First the same plane (a universe that rises higher), then the plane above."""
+        same = [v for v in self._plane_universes(u.plane) if v is not u and v.portal_open() and self.higher(v, u)]
         if same:
             return same
         up = [p for p in self.planes.values() if p.rank == self.planes[u.plane].rank + 1]
@@ -303,6 +311,14 @@ class SU:
                 self.chain.append(**event)
                 return event
             # nowhere to go yet: put it back exactly as it was
+            back = u.sim.import_entity(rec, origin=self._origin_code(rec))
+            u.sim.world.ledger.exported -= rec["energy"]
+            u.sim.world.ledger.inflow -= rec["energy"]
+            u.sim.world.ledger.imported -= rec["energy"]
+            self._restore(u, back, rec)
+            return None
+        options = [x for x in options if force or self.higher(x, u)]
+        if not options:
             back = u.sim.import_entity(rec, origin=self._origin_code(rec))
             u.sim.world.ledger.exported -= rec["energy"]
             u.sim.world.ledger.inflow -= rec["energy"]
@@ -404,6 +420,18 @@ class SU:
             raise ValueError(f"unknown update kind: {kind!r}")
         entry = {"event": "update", **{k: v for k, v in patch.items()}}
         self.updates.append(entry)
+        self.chain.append(**entry)
+        return entry
+
+    def read_word(self, source) -> dict:
+        """An update: read the founding verses' text now (for an SU started offline). Universes
+        already open keep the seeds they were born with; universes opened from now on are
+        formed from the text. Recorded like every other update."""
+        fresh = read_founding(source, [w["id"] for w in self.founding])
+        self.founding = fresh
+        entry = {"event": "update", "kind": "read_word", "read": sum(w["read"] for w in fresh),
+                 "founding": [{k: w[k] for k in ("id", "ref", "sha256", "read")} for w in fresh]}
+        self.updates.append({k: v for k, v in entry.items() if k != "founding"})
         self.chain.append(**entry)
         return entry
 

@@ -29,8 +29,8 @@ CLIENT = Path(__file__).parent / "client" / "index.html"
 
 
 class Engine:
-    def __init__(self, su: SU, door: Door, state: Optional[Path] = None, tps: float = 4.0,
-                 budget: float = 0.18, save_every: float = 60.0, word=None):
+    def __init__(self, su: SU, door: Door, state: Optional[Path] = None, tps: float = 5.0,
+                 budget: float = 0.12, save_every: float = 60.0, word=None):
         self.su, self.door, self.state = su, door, state
         self.tps, self.budget, self.save_every = tps, budget, save_every
         self.lock = threading.RLock()
@@ -43,18 +43,27 @@ class Engine:
         self.error: Optional[str] = None
 
     def step(self) -> None:
+        # Universes with beings inside move one tick at game speed, then each being is told
+        # what happened. The rest of the SU moves in small pieces, letting go of the lock
+        # between pieces so a player's key press is never kept waiting for long (v0.7).
         with self.lock:
-            present = set(self.door.present())
+            present = self.door.present()
             for uid in present:
-                self.su.advance(self.su.universes[uid], 1)
-            others = [u for u in self.su.universes.values() if u.id not in present]
-            t0 = time.time()
-            while others and time.time() - t0 < self.budget:
+                u = self.su.universes[uid]
+                self.su.advance(u, 1)
+                self.door.tick(u)
+        t0 = time.time()
+        while time.time() - t0 < self.budget and not self.stop.is_set():
+            with self.lock:
+                present = set(self.door.present())
+                others = [u for u in self.su.universes.values() if u.id not in present]
+                if not others:
+                    break
                 u = others[self._rr % len(others)]
                 self._rr += 1
-                self.su.advance(u, max(1, int(round(5 * u.pace))))
-            if self.state and time.time() - self._last_save > self.save_every:
-                self.save()
+                self.su.advance(u, max(1, int(round(3 * u.pace))))
+        if self.state and time.time() - self._last_save > self.save_every:
+            self.save()
 
     def save(self) -> None:
         with self.lock:
@@ -108,7 +117,45 @@ def load_world(path: Path):
 
     with (path / "world.pkl").open("rb") as f:  # only saves this program wrote
         d = pickle.load(f)
+    upgrade(d["su"], d["door"])
     return d["su"], d["door"]
+
+
+def upgrade(su: SU, door: Door) -> None:
+    """Wake a world saved by an older version: add what newer versions keep, change nothing else."""
+    import dataclasses
+    from collections import Counter
+
+    import numpy as np
+
+    from ..life.life import LifeConfig
+    from .door import Being
+
+    cfg_defaults = {f.name: f.default for f in dataclasses.fields(LifeConfig) if f.default is not dataclasses.MISSING}
+    for u in su.universes.values():
+        sim = u.sim
+        M = len(sim.alive)
+        for name in ("watched", "taught"):
+            if not hasattr(sim, name):
+                setattr(sim, name, np.zeros(M, dtype=np.int64))
+        if not hasattr(sim, "outcome"):
+            sim.outcome = {}
+        for k, v in cfg_defaults.items():
+            if not hasattr(sim.cfg, k):
+                setattr(sim.cfg, k, v)
+    for k, v in (("journal", []), ("outcomes", Counter()), ("fades", [])):
+        if not hasattr(door, k):
+            setattr(door, k, v)
+    fresh = {f.name: f for f in dataclasses.fields(Being)}
+    for b in door.beings.values():
+        for name, f in fresh.items():
+            if not hasattr(b, name):
+                setattr(b, name, f.default_factory() if f.default_factory is not dataclasses.MISSING else f.default)
+        if b.messages and isinstance(b.messages[0], str):  # v0.6 kept plain strings
+            old = list(b.messages)
+            b.messages.clear()
+            for m in old:
+                b.say(m)
 
 
 def make_handler(engine: Engine):
@@ -158,6 +205,8 @@ def make_handler(engine: Engine):
                         return self._json({"ok": False, "why": "no stone where you are"})
                     w = engine.su.universes[b.universe].word
             if u.path == "/api/inscription":
+                with engine.lock:
+                    engine.door.read_stone(q.get("token", ""))
                 return self._json(dict(engine.inscription(w["id"]), ref=w["ref"], ok=True))
             return self._json({"ok": False, "why": "not found"}, 404)
 

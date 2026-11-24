@@ -130,6 +130,10 @@ class LifeConfig:
     gates: tuple = DEFAULT_GATES
     machine_born_per_season: int = 4
     matter_per_season: float = 20.0
+    # v0.7: natives near a driven being that did something well stage what they saw (N51 rub-off);
+    # like all learning (A1) it is kept only if they condense at their next transition
+    imitation_rate: float = 0.05
+    imitation_radius: int = 2
     conditions: Conditions = field(default_factory=Conditions)
 
 
@@ -173,9 +177,13 @@ class Simulation:
         self.genomes: List[Optional[Genome]] = [None] * M
         self.streak = np.zeros(M, dtype=np.int64)  # v0.6: transitions condensed in a row (completion)
         self.carried = np.zeros(M, dtype=np.int64)  # v0.6: condensations brought from other worlds
+        self.watched = np.zeros(M, dtype=np.int64)  # v0.7: times this entity learned by watching a driven being
+        self.taught = np.zeros(M, dtype=np.int64)  # v0.7: natives who learned by watching this (driven) being
         # v0.6: entities driven from outside (a human twin or an AI visitor): slot -> next action.
         # They sense and act through the same world laws as everyone else; only the choice is theirs.
         self.controlled: Dict[int, int] = {}
+        # v0.7: what happened to each driven entity's last action, for its driver to see
+        self.outcome: Dict[int, str] = {}
         self.occ = np.full((c.height, c.width), -1, dtype=np.int64)
         self.tick = 0
         self.next_lineage = 0
@@ -244,7 +252,10 @@ class Simulation:
         self.stage_ticks[slot] = 0
         self.streak[slot] = 0
         self.carried[slot] = 0
+        self.watched[slot] = 0
+        self.taught[slot] = 0
         self.controlled.pop(slot, None)
+        self.outcome.pop(slot, None)
         self.genomes[slot] = g
         self.brains.reset(slot, g.W1.copy(), g.W2.copy())
         self.occ[y, x] = slot
@@ -451,8 +462,10 @@ class Simulation:
             state = (x[:, 2] > 0.1).astype(int) * 4 + (x[:, 7] > 0.1).astype(int) * 2 + (x[:, 22] < 0).astype(int)
             np.add.at(self.sa_counts, (state, acts), 1)
             order = self.rng.permutation(len(idx))
+            good_acts = []  # (k, a) for driven entities whose action fed them
             for k in order:
                 i, a = int(idx[k]), int(acts[k])
+                driven = i in self.controlled
                 cost = c.cost_live + (c.cost_learn if learning[k] else 0.0)
                 px, py = int(self.px[i]), int(self.py[i])
                 self.taste[i] *= 0.95
@@ -466,6 +479,10 @@ class Simulation:
                         self.occ[ny, nx] = i
                         self.px[i], self.py[i] = nx, ny
                         self.visited[i, ny * c.width + nx] = True
+                        if driven:
+                            self.outcome[i] = "moved"
+                    elif driven:
+                        self.outcome[i] = "blocked"
                 elif a in (EAT_A, EAT_B):
                     r = A if a == EAT_A else B
                     take = min(c.bite, float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - self.energy[i]))
@@ -475,6 +492,9 @@ class Simulation:
                             self.energy[i] += take
                             counts["food_in"] += take
                             self.taste[i, r] = take
+                            if driven:
+                                self.outcome[i] = f"ate_{'gold' if r == A else 'glimmer'}:{take:.2f}"
+                                good_acts.append((k, a))
                         else:  # B in a bad season: it is burnt, and it burns the eater as much
                             w.ledger.heat += 2 * take
                             self.energy[i] -= take
@@ -482,13 +502,24 @@ class Simulation:
                             counts["eat_b_harm"] += 1
                             self.taste[i, r] = -take
                             self.hurt[i] = take
+                            if driven:
+                                self.outcome[i] = f"burned:{take:.2f}"
                         counts["eat_a" if r == A else "eat_b"] += 1
+                    elif driven:
+                        full = self.capacity_e[i] - self.energy[i] <= 0
+                        self.outcome[i] = "full" if full else f"nothing_{'gold' if r == A else 'glimmer'}"
                 elif a == EMIT:
                     cost += c.cost_emit
                     w.signal[py, px] += 1.0
                     counts["emits"] += 1
+                    if driven:
+                        self.outcome[i] = "sang"
+                elif driven:
+                    self.outcome[i] = "rested"
                 self.energy[i] -= cost
                 w.ledger.heat += cost
+            if good_acts and c.imitation_rate > 0:
+                self._rub_off(idx, x, good_acts)
             # age, transitions, death, birth
             for i in idx:
                 i = int(i)
@@ -528,6 +559,23 @@ class Simulation:
                  "origin": ORIGINS[int(self.origin[i])], "uid": int(self.uid[i]), "mu": float(self.mu[i]),
                  "condensations": int(self.condensations[i]), "capacity": float(self.capacity_e[i]),
                  **{k: self.genomes[i].traits[k] for k in TRAITS}} for i in np.flatnonzero(self.alive)]
+
+    def _rub_off(self, idx: np.ndarray, x: np.ndarray, good_acts) -> None:
+        """N51: "Over time it will rub off its Nature, News, Name (NNN) on you and yours on it."
+        Natives that can learn and stand near a driven being who just fed well stage that act for
+        the being's situation. Staged only: it is kept if they condense, else set aside (A1)."""
+        c = self.cfg
+        natives = self.alive & (self.origin == NATIVE)
+        for k, a in good_acts:
+            i = int(idx[k])
+            dx = np.abs(self.px - self.px[i]); dx = np.minimum(dx, c.width - dx)
+            dy = np.abs(self.py - self.py[i]); dy = np.minimum(dy, c.height - dy)
+            near = np.flatnonzero(natives & (np.maximum(dx, dy) <= c.imitation_radius))
+            near = np.array([j for j in near if self.genomes[j] is not None and self.genomes[j].traits["lr"] > 0], dtype=np.int64)
+            if len(near):
+                self.brains.imitate(near, x[k], a, c.imitation_rate)
+                self.watched[near] += 1
+                self.taught[i] += len(near)
 
     # ---------- v0.6: crossing between universes, and entry from outside ----------
     def export_entity(self, slot: int) -> dict:

@@ -7,16 +7,18 @@
 <link rel="icon" href="data:,">
 <style>
   :root{
-    --night:#0b0d1a; --ground:#161a2e; --ground-bright:#1d2340; --ink:#e9e6f5; --dim:#8f8ca8;
-    --gold:#f2c14e; --glimmer:#7fd1c7; --violet:#a58cf0; --shadow:#6b4d7a; --line:#2a2f4d; --you:#fffbea;
+    --night:#0b0d1a; --ink:#e9e6f5; --dim:#8f8ca8; --gold:#f2c14e; --glimmer:#7fd1c7; --violet:#a58cf0;
+    --shadow:#6b4d7a; --line:#2a2f4d; --you:#fffbea; --good:#9fe0a8; --bad:#f08a8a; --warn:#e8c77a;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--night);color:var(--ink);
     font:15px/1.45 ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype", serif;overflow:hidden}
   button{font:inherit;color:inherit;background:#1b1f38;border:1px solid var(--line);border-radius:10px;
-    padding:.55em .9em;cursor:pointer;touch-action:manipulation}
+    padding:.55em .9em;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
   button:hover{border-color:#4a5080} button:disabled{opacity:.35;cursor:default}
   button.primary{background:#2b2660;border-color:#5b52b0}
+  button.pressed{background:#3a3480;border-color:#8a80e0}
+  button.ready{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
   .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px}
   .screen.on{display:flex}
   .card{max-width:520px;width:100%;text-align:center}
@@ -26,55 +28,60 @@
     padding:.7em 1em;width:100%;margin-bottom:12px;text-align:center}
   .small{font-size:13px;color:var(--dim)}
   .err{color:#e9a0a0;min-height:1.4em}
-  /* waiting */
   .forming{margin-top:1.5em;text-align:left}
-  .uni{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#10132400}
-  .uni b{font-weight:600}
+  .uni{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
   .bar{height:6px;background:#1b1f38;border-radius:4px;overflow:hidden;margin:4px 0 8px}
   .bar i{display:block;height:100%;background:linear-gradient(90deg,#5b52b0,var(--glimmer))}
   .kv{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;font-size:13px;color:var(--dim)}
-  /* game */
   #game{display:none;position:fixed;inset:0}
   #game.on{display:block}
-  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .hud{position:absolute;left:12px;top:12px;width:230px;background:#0b0d1acc;border:1px solid var(--line);
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+  .hud{position:absolute;left:12px;top:12px;width:236px;background:#0b0d1acc;border:1px solid var(--line);
     border-radius:14px;padding:12px 14px;backdrop-filter:blur(4px)}
   .hud .place{font-size:17px}.hud .plane{color:var(--dim);font-size:13px;margin-bottom:8px}
   .stat{font-size:12.5px;color:var(--dim);display:flex;justify-content:space-between}
   .meter{height:7px;border-radius:4px;background:#1b1f38;overflow:hidden;margin:3px 0 9px}
-  .meter i{display:block;height:100%}
+  .meter i{display:block;height:100%;transition:width .25s}
   .rank{margin-top:4px;font-size:14px}
-  .log{position:absolute;left:12px;bottom:12px;max-width:min(520px,60vw);font-size:13.5px;color:#cfcbe6;
-    text-shadow:0 1px 2px #000}
-  .log div{opacity:.85;margin-top:2px}.log div:last-child{opacity:1}
-  .top{position:absolute;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .here{margin-top:6px;font-size:12.5px;color:var(--dim)}
+  .quest{position:absolute;left:50%;transform:translateX(-50%);top:12px;max-width:min(560px,52vw);
+    background:#0b0d1acc;border:1px solid var(--line);border-radius:14px;padding:8px 14px;text-align:center;cursor:pointer}
+  .quest .t{font-size:13px;color:var(--dim)} .quest .o{font-size:15px}
+  .quest .h{font-size:12.5px;color:var(--warn);margin-top:3px}
+  .log{position:absolute;left:12px;bottom:12px;max-width:min(520px,52vw);font-size:13.5px;text-shadow:0 1px 2px #000}
+  .log div{opacity:.75;margin-top:2px}.log div:last-child{opacity:1}
+  .k-good{color:var(--good)} .k-bad{color:var(--bad)} .k-warn{color:var(--warn)} .k-story,.k-chapter{color:#d8cff8}
+  .top{position:absolute;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:300px}
   .pad{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(3,52px);gap:6px}
   .pad button{height:52px;padding:0;border-radius:12px;font-size:18px}
   .acts{position:absolute;right:196px;bottom:16px;display:grid;grid-template-columns:repeat(2,auto);gap:6px}
-  .overlay{position:absolute;inset:0;background:#05060dcc;display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay{position:absolute;inset:0;background:#05060dcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
   .overlay.on{display:flex}
   .panel{max-width:640px;width:100%;max-height:85vh;overflow:auto;background:#0f1224;border:1px solid var(--line);
     border-radius:16px;padding:22px 24px}
   .panel h2{font-weight:400;margin:0 0 .6em;letter-spacing:.05em}
   .verse{font-size:19px;line-height:1.6;margin:.6em 0 1em}
-  .plane-row{margin:14px 0}
-  .plane-row h3{font-weight:400;margin:0 0 6px;font-size:17px}
+  .saying{font-size:18px;line-height:1.55;margin:.8em 0 .3em;font-style:italic}
+  .who{color:var(--dim);font-size:13px;margin-bottom:1em}
   .u{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;font-size:13.5px}
   .u span{color:var(--dim)}
+  .float{position:absolute;pointer-events:none;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000;
+    transform:translate(-50%,-100%);animation:rise 1.6s ease-out forwards;white-space:nowrap;z-index:3}
+  @keyframes rise{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-40px}}
   @media (max-width:720px){
     body{font-size:14px}
     .hud{left:8px;right:8px;top:8px;width:auto;padding:8px 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
-    .hud .place,.hud .plane,.hud .rank,.hud #season{grid-column:1 / -1}
+    .hud .place,.hud .plane,.hud .rank,.hud .here,.hud #season{grid-column:1 / -1}
     .hud .place{font-size:15px}.hud .plane{margin-bottom:4px}
-    .meter{margin:2px 0 6px;height:5px}
-    .stat{font-size:11.5px}
-    .top{top:auto;right:auto;left:8px;bottom:128px;gap:6px}
+    .meter{margin:2px 0 6px;height:5px}.stat{font-size:11.5px}
+    .quest{top:auto;bottom:178px;max-width:none;left:8px;right:8px;transform:none}
+    .top{top:auto;right:auto;left:8px;bottom:128px;gap:6px;max-width:none}
     .top button{padding:.4em .6em;font-size:13px}
     .acts{left:8px;right:auto;bottom:8px;grid-template-columns:repeat(2,auto);gap:6px}
     .acts button{padding:.45em .6em;font-size:13px}
     .pad{right:8px;bottom:8px;grid-template-columns:repeat(3,44px);gap:4px}
     .pad button{height:44px;font-size:16px}
-    .log{left:8px;right:8px;bottom:auto;top:178px;max-width:none;font-size:12.5px}
+    .log{left:8px;right:8px;bottom:auto;top:190px;max-width:none;font-size:12.5px}
   }
 </style>
 </head>
@@ -87,7 +94,8 @@
     <input id="name" placeholder="Your name" maxlength="32" autocomplete="off">
     <button class="primary" id="enterBtn">Enter</button>
     <div class="err" id="titleErr"></div>
-    <p class="small">Arrows or WASD to walk · 1 eat gold · 2 eat glimmer · F sing · I read the stone · M map · C pass through</p>
+    <p class="small">Arrows or WASD to walk, or tap where you want to go · 1 eat gold · 2 eat glimmer · F sing ·
+      I read the stone · J journal · M map · C pass through</p>
   </div>
 </section>
 
@@ -115,17 +123,20 @@
     <div class="meter"><i id="day" style="background:var(--violet)"></i></div>
     <div class="rank" id="rank"></div>
     <div class="small" id="season"></div>
+    <div class="here" id="here"></div>
   </div>
+  <div class="quest" id="quest" title="Journal (J)"><div class="t" id="qt"></div><div class="o" id="qo"></div><div class="h" id="qh"></div></div>
   <div class="top">
     <button id="stoneBtn" title="Read the stone (I)">Stone</button>
+    <button id="journalBtn" title="Journal (J)">Journal</button>
     <button id="mapBtn" title="Map (M)">Map</button>
     <button id="helpBtn">How to live</button>
     <button id="wakeBtn" title="Wake up">Wake</button>
   </div>
   <div class="log" id="log"></div>
   <div class="acts">
-    <button data-act="eat_a" title="1">Eat gold</button>
-    <button data-act="eat_b" title="2">Eat glimmer</button>
+    <button data-act="eat_a" id="eatA" title="1">Eat gold</button>
+    <button data-act="eat_b" id="eatB" title="2">Eat glimmer</button>
     <button data-act="sing" title="F">Sing</button>
     <button id="crossBtn" data-act="cross" title="C" disabled>Pass through</button>
   </div>
@@ -144,6 +155,18 @@
     <p><button data-close>Close</button></p>
   </div></div>
 
+  <div class="overlay" id="journal"><div class="panel">
+    <div class="small" id="jn"></div>
+    <h2 id="jt"></h2>
+    <p id="ji"></p>
+    <div class="saying" id="js"></div>
+    <div class="who" id="jw"></div>
+    <p><b>To do:</b> <span id="jo"></span></p>
+    <p class="small" id="jh"></p>
+    <p class="small" id="jtaught"></p>
+    <p><button data-close class="primary">Go on</button></p>
+  </div></div>
+
   <div class="overlay" id="map"><div class="panel">
     <h2>Map of the known worlds</h2>
     <div id="atlas"></div>
@@ -152,12 +175,12 @@
 
   <div class="overlay" id="help"><div class="panel">
     <h2>How to live</h2>
-    <p>You are new here. The people you meet were born of this world; you were not.</p>
-    <p><b>Gold</b> always nourishes. <b>Glimmer</b> is plentiful, but food here changes with the seasons. Taste carefully.</p>
+    <p>You are new here. The round ones were born in this world; the square ones came from elsewhere. Stars are travellers like you.</p>
+    <p><b>Walk</b> with the arrows or WASD, or tap where you want to go. <b>Gold</b> always nourishes. <b>Glimmer</b> is plentiful, but food here changes with the seasons. Taste carefully.</p>
     <p>Each day ends on its own. A day lived well leaves you with a little more <b>light</b>, and that light stays with you, even when you wake.</p>
     <p><b>Shadow</b> gathers when you push past your limits, when you are hurt or nearly spent. It lingers, and a day heavy with shadow will not settle.</p>
     <p>Days cannot be hurried. Some say that those who live many good days in a row find a way onward.</p>
-    <p>Singing leaves a mark that others can hear for a while.</p>
+    <p>Singing leaves a mark others can hear for a while. Some say the people here learn from what they see newcomers do well.</p>
     <p><button data-close>Close</button></p>
   </div></div>
 </section>
@@ -174,6 +197,8 @@
   let token = store.get("su.token");
   let me = store.get("su.name") || "";
   let last = null, polling = null, waitTimer = null, held = null, holdTimer = null;
+  let lastSeq = 0, lastChapter = null, target = null, blockedCount = 0, lastPos = null;
+  let geom = null;
 
   async function api(path, body){
     const opt = body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {};
@@ -231,6 +256,7 @@
     const rows = v.tiles.length, cols = v.tiles[0].length;
     const t = Math.floor(Math.min(cv.width/cols, cv.height/rows));
     const ox = Math.floor((cv.width - t*cols)/2), oy = Math.floor((cv.height - t*rows)/2);
+    geom = {t, ox, oy, rows, cols, r: window.devicePixelRatio || 1};
     const bright = v.season === "bright";
     for (let y=0;y<rows;y++) for (let x=0;x<cols;x++){
       const [a,b,s] = v.tiles[y][x], px = ox+x*t, py = oy+y*t;
@@ -247,6 +273,11 @@
         ctx.beginPath(); ctx.arc(px+t*0.32,py+t*0.34,r,0,7); ctx.fill(); ctx.globalAlpha = 1; }
     }
     const cx = Math.floor(cols/2), cy = Math.floor(rows/2);
+    if (target && v.w){ // where you are walking to
+      const d = rel(v, target); const tx = ox+(cx+d[0])*t, ty = oy+(cy+d[1])*t;
+      if (Math.abs(d[0]) <= cx && Math.abs(d[1]) <= cy){ ctx.strokeStyle = "rgba(255,251,234,.5)"; ctx.lineWidth = Math.max(1,t*0.06);
+        ctx.setLineDash([t*0.15,t*0.12]); ctx.strokeRect(tx+t*0.12,ty+t*0.12,t*0.76,t*0.76); ctx.setLineDash([]); }
+    }
     for (const e of v.beings){
       const px = ox+(cx+e.dx)*t + t/2, py = oy+(cy+e.dy)*t + t/2, r = t*0.3;
       const glow = Math.min(1, e.light*4);
@@ -255,7 +286,13 @@
       else if (e.kind === "stranger"){ ctx.fillStyle = "#9a9fc0"; ctx.fillRect(px-r*0.85,py-r*0.85,r*1.7,r*1.7); }
       else { star(px,py,r*1.15,"#ffd98a"); }
     }
-    // you
+    if (v.speaker){ // the guide of this chapter, a real native
+      const px = ox+(cx+v.speaker.dx)*t + t/2, py = oy+(cy+v.speaker.dy)*t + t/2;
+      ctx.strokeStyle = "#d8cff8"; ctx.lineWidth = Math.max(1.5,t*0.06);
+      ctx.beginPath(); ctx.arc(px,py,t*0.44,0,7); ctx.stroke();
+      ctx.fillStyle = "#d8cff8"; ctx.font = `${Math.max(11, t*0.28)}px Georgia, serif`; ctx.textAlign = "center";
+      ctx.fillText(v.speaker.name, px, py - t*0.55);
+    }
     const px = ox+cx*t+t/2, py = oy+cy*t+t/2, halo = t*(0.45 + Math.min(1.2, v.light*3));
     const g = ctx.createRadialGradient(px,py,t*0.1,px,py,halo);
     g.addColorStop(0,"rgba(255,251,234,0.55)"); g.addColorStop(1,"rgba(255,251,234,0)");
@@ -270,6 +307,17 @@
     for (let i=0;i<10;i++){ const a = Math.PI/5*i - Math.PI/2, rr = i%2 ? r*0.45 : r; ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); }
     ctx.closePath(); ctx.fill(); }
 
+  // shortest wrapped offset from you to a world cell
+  function rel(v, p){ let dx = p[0]-v.x, dy = p[1]-v.y;
+    if (dx > v.w/2) dx -= v.w; if (dx < -v.w/2) dx += v.w; if (dy > v.h/2) dy -= v.h; if (dy < -v.h/2) dy += v.h; return [dx,dy]; }
+
+  function floatText(text, kind){
+    if (!geom) return;
+    const el = document.createElement("div"); el.className = "float k-" + kind; el.textContent = text;
+    el.style.left = (innerWidth/2) + "px"; el.style.top = (innerHeight/2 - 26) + "px";
+    $("game").appendChild(el); setTimeout(() => el.remove(), 1700);
+  }
+
   function hud(v){
     $("place").textContent = v.universe || ""; $("plane").textContent = v.plane || "";
     const sp = 100*Math.max(0,v.energy)/Math.max(v.capacity,1);
@@ -279,8 +327,18 @@
     $("day").style.width = (v.day*100)+"%"; $("dayT").textContent = `${v.streak} good in a row`;
     $("rank").textContent = `Rank: ${v.rung}`;
     $("season").textContent = `${v.season === "bright" ? "Bright season" : "Dark season"} · this land rises to ${v.ceiling}`;
-    $("crossBtn").disabled = !v.can_cross; $("crossBtn").title = v.can_cross ? "Pass through (C)" : "";
-    $("log").innerHTML = (v.messages || []).slice(-5).map(m => `<div>${m}</div>`).join("");
+    const u = v.underfoot || {gold:0, glimmer:0};
+    $("here").textContent = `Under you: ${u.gold > 0.02 ? "gold " + u.gold.toFixed(2) : "no gold"} · ${u.glimmer > 0.02 ? "glimmer " + u.glimmer.toFixed(2) : "no glimmer"}`;
+    $("eatA").classList.toggle("ready", u.gold > 0.02); $("eatB").classList.toggle("ready", u.glimmer > 0.02);
+    $("crossBtn").disabled = !v.can_cross; $("crossBtn").title = v.can_cross ? "Pass through (C)" : (v.cross_hint || "");
+    const s = v.story || {};
+    $("qt").textContent = s.key === "end" ? "Act I complete" : `Chapter ${s.chapter+1} of ${s.of} · ${s.title}`;
+    $("qo").textContent = s.objective || ""; $("qh").textContent = v.hint || "";
+    $("log").innerHTML = (v.messages || []).slice(-5).map(m => `<div class="k-${m.kind}">${m.text}</div>`).join("");
+    for (const m of (v.messages || [])) if (m.seq > lastSeq){
+      if (lastSeq && ["good","bad","warn"].includes(m.kind)) floatText(m.text.split(/\.\s|\.$/)[0], m.kind);
+      lastSeq = m.seq; }
+    if (s.key && s.key !== lastChapter){ const first = lastChapter === null; lastChapter = s.key; if (!first || s.chapter === 0) openJournal(); }
   }
 
   async function poll(){
@@ -289,41 +347,69 @@
     try { v = await api("/api/view?token=" + encodeURIComponent(token)); } catch(e) { return; }
     if (!v.ok){ stopPoll(); show("title"); $("titleErr").textContent = v.why || ""; return; }
     if (!v.inside){ stopPoll(); show("title");
-      $("titleErr").textContent = (v.messages || []).slice(-1)[0] || "You are awake."; return; }
-    last = v; hud(v); draw();
+      $("titleErr").textContent = (v.messages || []).slice(-1)[0]?.text || "You are awake."; return; }
+    if (last && lastPos && target){ // walking to a tapped spot
+      if (v.x === lastPos[0] && v.y === lastPos[1]) blockedCount++; else blockedCount = 0;
+    }
+    last = v; lastPos = [v.x, v.y]; hud(v); draw(); walk();
   }
-  function start(){ show("game"); resize(); stopPoll(); polling = setInterval(poll, 300); poll(); }
+  function start(){ show("game"); resize(); stopPoll(); polling = setInterval(poll, 200); poll(); }
   function stopPoll(){ if (polling) clearInterval(polling); polling = null; }
 
   // ---------- acting ----------
   function act(a){
     if (!token) return;
-    if (a === "cross"){ api("/api/act", {token, action:"cross"}).then(r => { if (!r.ok && last){ last.messages = (last.messages||[]).concat([r.why]); hud(last);} }); return; }
-    api("/api/act", {token, action:a});
+    if (a === "cross"){ api("/api/act", {token, action:"cross"}).then(r => { if (!r.ok && last) floatText(r.why, "warn"); }); return; }
+    api("/api/act", {token, action:a}).then(r => { if (!r.ok && r.why) floatText(r.why, "warn"); });
   }
-  function hold(a){ release(); held = a; act(a); holdTimer = setInterval(() => act(held), 260); }
-  function release(){ if (holdTimer) clearInterval(holdTimer); holdTimer = null; held = null; }
+  function hold(a){ release(); target = null; held = a; act(a); holdTimer = setInterval(() => act(held), 200); }
+  function release(){ if (holdTimer) clearInterval(holdTimer); holdTimer = null; held = null;
+    for (const b of document.querySelectorAll("button.pressed")) b.classList.remove("pressed"); }
+
+  function walk(){
+    if (!target || !last || held) return;
+    const [dx, dy] = rel(last, target);
+    if ((dx === 0 && dy === 0) || blockedCount > 6){ target = null; blockedCount = 0; draw(); return; }
+    const horiz = Math.abs(dx) >= Math.abs(dy);
+    let a = horiz ? (dx > 0 ? "east" : "west") : (dy > 0 ? "south" : "north");
+    if (blockedCount > 2){ a = horiz ? (dy > 0 ? "south" : dy < 0 ? "north" : (dx > 0 ? "east" : "west")) : (dx > 0 ? "east" : dx < 0 ? "west" : (dy > 0 ? "south" : "north")); }
+    act(a);
+  }
+  cv.addEventListener("pointerdown", e => {
+    if (!geom || !last) return;
+    const r = geom.r, gx = Math.floor((e.clientX*r - geom.ox)/geom.t), gy = Math.floor((e.clientY*r - geom.oy)/geom.t);
+    const cx = Math.floor(geom.cols/2), cy = Math.floor(geom.rows/2);
+    if (gx < 0 || gy < 0 || gx >= geom.cols || gy >= geom.rows) return;
+    target = [((last.x + gx - cx) % last.w + last.w) % last.w, ((last.y + gy - cy) % last.h + last.h) % last.h];
+    blockedCount = 0; draw();
+  });
+
   const KEYS = {ArrowUp:"north",w:"north",ArrowDown:"south",s:"south",ArrowLeft:"west",a:"west",ArrowRight:"east",d:"east",
                 "1":"eat_a","2":"eat_b",f:"sing"," ":"stay"};
   addEventListener("keydown", e => {
-    if (!$("game").classList.contains("on") || e.repeat) return;
+    if (!$("game").classList.contains("on")) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (k === "Escape") return closeAll();
-    if (k === "i") return openStone(); if (k === "m") return openMap(); if (k === "c") return act("cross");
-    if (KEYS[k]){ e.preventDefault(); hold(KEYS[k]); }
+    const open = document.querySelector(".overlay.on");
+    if (k === "Escape" || (open && (k === "Enter" || k === " "))){ e.preventDefault(); return closeAll(); }
+    if (open) return;
+    if (e.repeat) { if (KEYS[k]) e.preventDefault(); return; }
+    if (k === "i") return openStone(); if (k === "m") return openMap(); if (k === "j") return openJournal();
+    if (k === "c") return act("cross");
+    if (KEYS[k]){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); hold(KEYS[k]); }
   });
-  addEventListener("keyup", release);
+  addEventListener("keyup", e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (KEYS[k] === held) release(); });
   addEventListener("blur", release);
   for (const b of document.querySelectorAll("[data-act]")){
     const a = b.dataset.act;
     if (a === "cross"){ b.onclick = () => act("cross"); continue; }
-    b.addEventListener("pointerdown", e => { e.preventDefault(); hold(a); });
-    b.addEventListener("pointerup", release); b.addEventListener("pointerleave", release); b.addEventListener("pointercancel", release);
+    b.addEventListener("pointerdown", e => { e.preventDefault(); b.classList.add("pressed"); hold(a); });
+    for (const ev of ["pointerup","pointerleave","pointercancel"]) b.addEventListener(ev, release);
   }
 
   // ---------- overlays ----------
   function closeAll(){ for (const o of document.querySelectorAll(".overlay")) o.classList.remove("on"); }
   for (const c of document.querySelectorAll("[data-close]")) c.onclick = closeAll;
+  for (const o of document.querySelectorAll(".overlay")) o.addEventListener("pointerdown", e => { if (e.target === o) closeAll(); });
   async function openStone(){
     closeAll(); $("stone").classList.add("on");
     const r = await api("/api/inscription?token=" + encodeURIComponent(token));
@@ -331,12 +417,25 @@
     $("verseRef").textContent = r.ref || "";
     $("verseCopy").textContent = r.copyright || "";
   }
+  function openJournal(){
+    if (!last) return;
+    closeAll(); const s = last.story || {};
+    $("jn").textContent = s.key === "end" ? "Act I · The School of Servants" : `Act I · The School of Servants · Chapter ${s.chapter+1} of ${s.of}`;
+    $("jt").textContent = s.title || "";
+    $("ji").textContent = s.intro || "";
+    $("js").textContent = s.saying ? `“${s.saying}”` : "";
+    $("jw").textContent = s.speaker ? `— ${s.speaker}` : "";
+    $("jo").textContent = s.objective || "";
+    $("jh").textContent = last.hint || "";
+    $("jtaught").textContent = last.taught ? `Those who have learned from watching you: ${last.taught}.` : "";
+    $("journal").classList.add("on");
+  }
   async function openMap(){
     closeAll(); $("map").classList.add("on");
     const a = await api("/api/atlas"); const el = $("atlas"); el.innerHTML = "";
     for (const p of a.planes){
-      const d = document.createElement("div"); d.className = "plane-row";
-      d.innerHTML = `<h3>${p.title}</h3>` + p.universes.map(u =>
+      const d = document.createElement("div");
+      d.innerHTML = `<h3 style="font-weight:400;margin:14px 0 6px">${p.title}</h3>` + p.universes.map(u =>
         `<div class="u"><b>${u.title}</b><span>${u.population} living · ${u.foreigners} from elsewhere · rises to ${u.ceiling_name}${u.portal ? " · a way onward is open" : ""}</span></div>`).join("");
       el.appendChild(d);
     }
@@ -344,7 +443,7 @@
     s.textContent = `${a.crossings} have passed between worlds. ${a.left_the_su} have gone beyond all of them.`;
     el.appendChild(s);
   }
-  $("stoneBtn").onclick = openStone; $("mapBtn").onclick = openMap;
+  $("stoneBtn").onclick = openStone; $("mapBtn").onclick = openMap; $("journalBtn").onclick = openJournal; $("quest").onclick = openJournal;
   $("helpBtn").onclick = () => { closeAll(); $("help").classList.add("on"); };
   $("wakeBtn").onclick = async () => { const r = await api("/api/leave", {token}); stopPoll(); show("title");
     $("titleErr").textContent = r.rung ? `You wake. Rank ${r.rung}, light ${r.mu.toFixed(2)}. It stays with you.` : "You wake."; };

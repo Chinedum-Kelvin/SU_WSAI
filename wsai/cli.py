@@ -244,6 +244,11 @@ def cmd_data(a) -> None:
     elif a.action == "register":
         b = c.register(a.batch)
         print(f"registered block {b['header']['height']} ({b['block_hash'][:16]}…) with {b['header']['records']} records")
+    elif a.action == "improve":
+        from .su.improve import write
+
+        path = write(su, door, a.out if hasattr(a, "out") and a.out else "out")
+        print(path.read_text(encoding="utf-8"))
     elif a.action == "verify":
         print(f"chain verifies: height {c.verify()}, every link, record and signature checked")
     elif a.action == "status":
@@ -290,6 +295,8 @@ def cmd_su(a) -> None:
     from .su.server import Engine, load_world, save_world, serve
     from .su.word import ApiBible
 
+    if a.action == "key":
+        return cmd_su_key(a)
     state = Path(a.state)
     exists = (state / "world.pkl").exists()
     if a.action == "start":
@@ -297,8 +304,9 @@ def cmd_su(a) -> None:
             raise SystemExit(f"the SU already exists in {state}; it is started only once. Use `su serve` or `su update`.")
         word = None if a.offline else ApiBible.from_env()
         if word is None and not a.offline:
-            raise SystemExit("set WSAI_BIBLE_KEY (your API.Bible key) so the SU is founded on the text of the Word, "
-                             "or pass --offline to found it on the verse references only (marked unread)")
+            raise SystemExit("no API.Bible key yet. Run `python -m wsai su key set`, then `python -m wsai su key test`, "
+                             "then start again. (Or pass --offline to found it on the verse references only, marked unread; "
+                             "you can read the Word into it later with `su update --read-word`.)")
         su = SU.start(word)
         save_world(state, su, Door(su))
         read = all(w["read"] for w in su.founding)
@@ -344,9 +352,25 @@ def cmd_su(a) -> None:
                       f"gates {', '.join(u['gates']) or '-'}  founded on {u['founding']}")
         print(f"\ndoor open for humans: {door.status()['open']}")
     elif a.action == "update":
-        entry = su.update(_json.loads(Path(a.patch).read_text()))
+        if a.read_word:
+            word = ApiBible.from_env()
+            if word is None:
+                raise SystemExit("no API.Bible key: run `python -m wsai su key set` first")
+            entry = su.read_word(word)
+            save_world(state, su, door)
+            print(f"the Word is read: {entry['read']} founding verses now stand on their text "
+                  "(universes opened from now on are formed from it; those already open keep the seeds they were born with)")
+            return
+        if not a.patch:
+            raise SystemExit("give --patch FILE (a JSON update) or --read-word")
+        entry = su.update(_json.loads(Path(a.patch).read_text(encoding="utf-8-sig")))
         save_world(state, su, door)
         print("updated:", entry)
+    elif a.action == "improve":
+        from .su.improve import write
+
+        path = write(su, door, a.out if hasattr(a, "out") and a.out else "out")
+        print(path.read_text(encoding="utf-8"))
     elif a.action == "verify":
         n = su.verify()
         e = su.check_energy()
@@ -354,8 +378,52 @@ def cmd_su(a) -> None:
               f"(exported {e['exported']:.3f} = imported {e['imported']:.3f} + returned to earth {e['outflow']:.3f})")
 
 
+def cmd_su_key(a) -> None:
+    """Set, test or find the API.Bible key, without environment variables."""
+    import getpass
+
+    from .su.word import BIBLE_ID_FILE, ApiBible, diagnose, find_key, save_key
+
+    what = a.what or "test"
+    if what == "set":
+        key = a.value or getpass.getpass("Paste your API.Bible key (it will not show) and press Enter: ")
+        where = save_key(key)
+        if a.bible_id:
+            BIBLE_ID_FILE.write_text(a.bible_id.strip() + "\n", encoding="utf-8")
+        print(f"Saved in {where.resolve()} (this folder is never committed). Now run: python -m wsai su key test")
+        return
+    if what == "where":
+        key, src = find_key()
+        print(f"key found in {src}: {key[:4]}…{key[-2:]}" if key else src)
+        return
+    if what == "test":
+        key, src = find_key()
+        if not key:
+            raise SystemExit(src)
+        print(f"testing the key from {src} ({key[:4]}…{key[-2:]}) against rest.api.bible …")
+        rep = diagnose(ApiBible.from_env())
+        if rep["ok"]:
+            if not BIBLE_ID_FILE.exists():
+                BIBLE_ID_FILE.parent.mkdir(parents=True, exist_ok=True)
+                BIBLE_ID_FILE.write_text(rep["nasb1995"] + "\n", encoding="utf-8")
+            print(f"OK. {rep['bibles']} Bibles readable; NASB 1995 id {rep['nasb1995']}; "
+                  f"read {rep['sample']['ref']} ({rep['sample']['chars']} letters). {rep['sample']['copyright']}")
+            print("You can now run: python -m wsai su start   (or, if your SU already exists: su update --read-word)")
+        else:
+            print(f"Not working: {rep['problem']}\nFix: {rep['fix']}")
+            raise SystemExit(1)
+        return
+    raise SystemExit("use: su key set | su key test | su key where")
+
+
 def main(argv=None) -> None:
-    p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI (SU_WSAI v0.5)")
+    # Windows consoles default to an old code page; the SU prints names and marks it cannot show.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI and the Simulated Universe (SU_WSAI v0.7)")
     sub = p.add_subparsers(dest="cmd", required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--seed", default="data/seed.tsv", help="corpus file")
@@ -446,7 +514,12 @@ def main(argv=None) -> None:
     lf.set_defaults(f=cmd_life)
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
-    su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify"])
+    su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key"])
+    su.add_argument("what", nargs="?", help="key: set | test | where")
+    su.add_argument("--value", help="key set: the key itself (otherwise you are asked, and it is not shown)")
+    su.add_argument("--bible-id", help="key set: pin the API.Bible id of the NASB 1995")
+    su.add_argument("--read-word", action="store_true", help="update: read the founding verses' text now")
+    su.add_argument("--out", default="out", help="improve: where the report and proposals go")
     su.add_argument("--state", default="su_state", help="where the SU sleeps between runs")
     su.add_argument("--offline", action="store_true", help="start: found it on verse references only")
     su.add_argument("--host", default="127.0.0.1")
