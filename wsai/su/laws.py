@@ -161,8 +161,8 @@ def tri_axial(sim) -> Dict[str, Dict]:
     e = sim.energy[a]
     like, unlike = int(sim.like.sum()), int(sim.unlike.sum())
     return {
-        "no_axis_dominates": {"ok": n == 0 or (lines.max() <= n / 2 and (e.max() <= 0.2 * e.sum() or n < 5)
-                                               and (unlike > 0 or like == 0)),
+        "no_axis_dominates": {"ok": bool(n == 0 or (lines.max() <= n / 2 and (e.max() <= 0.2 * e.sum() or n < 5)
+                                               and (unlike > 0 or like == 0))),
                               "detail": f"largest line {int(lines.max()) if n else 0} of {n}; like {like}, unlike {unlike}"},
         "suffering_informational": {"ok": True, "detail": "harm inhibits learning and is never paid for"},
         "bounded_choice": {"ok": True, "detail": "each being chooses among the same few acts"},

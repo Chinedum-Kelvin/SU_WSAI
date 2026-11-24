@@ -154,7 +154,7 @@ Without a key, `su start --offline` founds the SU on the verse references only a
 ## Run
 
 ```
-python -m pytest                       # 137 tests with torch
+python -m pytest                       # 160 tests with torch and numpy
 python -m wsai run                     # the Whole Self, 16 steps -> out/whole_self_report.md
 python -m wsai train                   # train the SID encoder -> out/encoder.pt, out/training_report.md
 python -m wsai ask "what is the True Name"
@@ -198,7 +198,21 @@ Your own notes go in the same way: `python -m wsai data collect --files page150.
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
 
-## What the numbers say (24 November 2026, v0.7)
+## What the numbers say (24 November 2026, v0.8)
+
+| Check | Result |
+| --- | --- |
+| Tests | 160 pass (`python -m pytest`). 23 are new in `tests/test_su_v08.py`. They cover: a key pasted four times kept once; 403 read from API.Bible's own reply; the key page; μ moving only through the kernel; only a complete Whole Self refining; a twin being a Whole Self; True Name and μ surviving a crossing; Pointes unique; forged signatures and cut chains caught; the council and the primary's silence; your signature on natural laws; all nine laws holding; the eight health checks; measures and emergence tests; the dominance rule and four phases; descent keeping energy; consent; forgetting; the weekly review; words returning; looking closely; and every text file opened as UTF-8. |
+| One program, first run (offline founding, default planes, 160 rounds, about 100 s) | 6 universes opened. 25,308 condensations, every one through the kernel. 13,364 transitions were refused because a being lacked a Whole Self layer: beings that do not learn change, but do not refine. 145 crossings. Energy balanced across universes (560.67 exported = 560.67 imported). 1,384 record entries verified, none unsigned, and every witnessed head matched. A seeded descent afterwards kept the balance. |
+| Natural laws and health | All nine natural laws held in all 6 universes, and all eight N120 checks passed. The Tri-Axial "no axis dominates" read "not yet" in every world: one lineage holds most of each (decision 13). |
+| Emergence tests (N20) | Each world passed 2 or 3 of 5: enough relations and presence at every node everywhere; a stable attractor in both Middle Realm worlds. None yet showed self-reference or survival of its maker. |
+| Natives | They had died out in 1 world (Usionel) by round 160, and were down to 9 in another. In the bot run below, one Middle Realm world was empty. This is decision 14. |
+| A playing bot (fresh v0.8 SU, 4 bots, 1,600 ticks each) | The door opened after 206 rounds. All four finished Act I as Whole Selves under the new rule. Each kept 39 or 40 good days and reached Ministry to Family before passing through. Natives learned nothing from them, because the natives of their world had died out. |
+| Re-run of P1 to P3, seasons that return (pre-registered) | All inconclusive: P1r 7 of 10, P2r 4 of 10, P3r 5 of 10, P5r 5 of 10. Beings still died at about 400 ticks, of hunger, so few met the dark season twice. See [docs/results_emergence_v0.8.md](docs/results_emergence_v0.8.md). |
+| Your notes into the chain | Tested end to end with a stand-in owner key: `data collect --files import/tier1` → prepare (447 records) → approve (8 yes) → sign → register → verify. |
+| Not tested here | API.Bible cannot be reached from the build machine, so the key is tested against stand-ins. Your key appears in no file. |
+
+## What the numbers said (24 November 2026, v0.7)
 
 | Check | Result |
 | --- | --- |
