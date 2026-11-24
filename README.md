@@ -1,4 +1,11 @@
-# SU_WSAI v0.5: Whole Self AI, and a world that refines before life appears
+# SU_WSAI v0.6: the Simulated Universe runs on its own, and you can walk in
+
+v0.6 builds the owner's story of 24 November 2026 on top of v0.5, outside the kernel (which is unchanged). Design, and how each part of the story was read: [docs/su_game_design.md](docs/su_game_design.md).
+
+- **SU start, once (`wsai/su`).** The SU is founded on the Word. 40 founding verses (Genesis 1, John 1:1–5, Psalm 33:6, Hebrews 11:3, Colossians 1:16–17) are read from the NASB 1995 through API.Bible, using your key from `WSAI_BIBLE_KEY`. Each universe's seed is the hash of its verse; the text and the key are never stored. After start, the SU only runs or is updated, and every update is recorded.
+- **A self-running multiverse.** The three spaces of R1 are the planes, and each plane keeps opening universes. Each universe has its own laws, time and pace. It starts empty, refines, forms its own natives when it is ready (its own count), and opens gates in R3's order. Its life raises its level, and its level raises how high its beings can climb.
+- **Crossings.** A being that reaches its universe's ceiling with its last stages complete and its True Name intact passes to a higher universe or plane. With C broken, the crossing is cessation. A being at the top of the highest plane leaves the SU. Energy is carried, never created: `su verify` proves it across every universe.
+- **The game: enter as a being.** `su serve` runs the SU on its own and serves a browser game. You come in through the Dream Door as a newcomer once an earth-type world can hold humans, and live, eat, sing, read the founding stone, climb the ranks, pass through, and wake keeping what you became. It looks like a quiet life-and-adventure game. Every part of it is one of the SU's real laws, never announced. The door's dream and crossing stages are refused: one is not yet possible, the other is Held.
 
 v0.5 carries out the owner's decisions of 22 November 2026 (SU Specification, "Your decisions"):
 
@@ -36,10 +43,24 @@ pip install torch            # needed only for train, realm, bench, lab and the 
 pip install numpy            # needed only for life (the emergence world)
 ```
 
+## The SU and its game
+
+```
+pip install numpy cryptography
+export WSAI_BIBLE_KEY=your-api.bible-key   # Windows PowerShell: $env:WSAI_BIBLE_KEY="..."
+python -m wsai su start                    # once: genesis, founded on the text of the Word
+python -m wsai su serve                    # open http://127.0.0.1:8740 and enter
+python -m wsai su status                   # every plane and universe, from outside
+python -m wsai su verify                   # every record chain, and energy across universes
+python -m wsai su update --patch p.json    # the only way to change it after start
+```
+
+Without a key, `su start --offline` founds it on the verse references only, and marks every founding as unread. A server's world is saved in `su_state/`. Ctrl+C is sleep: it saves, and the SU wakes where it was.
+
 ## Run
 
 ```
-python -m pytest                       # 88 tests (86 without torch)
+python -m pytest                       # 123 tests with torch
 python -m wsai run                     # the Whole Self, 16 steps -> out/whole_self_report.md
 python -m wsai train                   # train the SID encoder -> out/encoder.pt, out/training_report.md
 python -m wsai ask "what is the True Name"
@@ -82,7 +103,17 @@ Your own notes go in the same way: `python -m wsai data collect --files page150.
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
 
-## What the numbers say (22 November 2026, v0.5)
+## What the numbers say (24 November 2026, v0.6)
+
+| Check | Result |
+| --- | --- |
+| Tests | 123 pass with torch and numpy (`python -m pytest`). New: 18 for the SU, the door and the game server, including a check that your key and the verse text are never stored, and that the client script parses. Also fixed: the v0.5 centrals test, which never ticked a transition after K3 and so could not pass with torch installed. |
+| First run, offline founding, default planes, 160 rounds | **Founding:** 9 universes opened on their own, 3 per plane. Each formed its first natives at its own tick (196 to 796). **Door:** the Dream Door opened in Savenka (The Middle Realm) at its tick 6,930, about a minute on the build machine. **Crossings:** 673 beings crossed between universes; none was refused for broken continuity, and 1 left the SU by its top. **Energy and records:** energy balanced across all universes (2,342.03 exported = 2,342.03 imported), and every record chain verified. |
+| Seen, not designed | In 4 of the 9 universes the natives died out and only beings from elsewhere remained (machine-born and crossers). The Deep's universes reached the highest levels. Neither was tested in advance; both are worth a pre-registered question. |
+| Game | Played through in a real browser (desktop and phone sizes): enter, walk, eat, sing, read the stone, open the map, wake, return with the same name. No script errors. |
+| Not tested here | API.Bible could not be reached from the build machine, so the client was tested against a stand-in. The first real founding happens on your computer. |
+
+## What the numbers said (22 November 2026, v0.5)
 
 | Check | Result |
 | --- | --- |

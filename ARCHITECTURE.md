@@ -122,6 +122,31 @@ Every faculty can be switched off (`Conditions`), so each claim about it can be 
 
 It never asks for a page it has already fetched. Web text stays tier 3. The default source is English Wikipedia, which declares CC BY-SA 4.0. To use other sources, change `wikipedia_url` or write requests by hand in the same file format.
 
+## The SU and its game (`python -m wsai su ...`), v0.6
+
+```
+ su start (once) ── reads the 40 founding verses (API.Bible, NASB 1995) ── keeps only their hashes
+        │
+        ▼
+ planes (R1):  The Bright Expanse · The Middle Realm · The Deep
+        │        each an endless row of universe seeds, opened one by one on its own schedule
+        ▼
+ universe = a v0.5 world with its own laws (plane profile varied by its verse's hash), own time, own pace
+        │   bare ground → refines at its seasons → natives after its own count → gates open in R3 order
+        │   level = its refinement + its life's mean identity → the rung it lets beings reach → its portal
+        ▼
+ crossings: sufficiency (rung at ceiling) + completion (3 condensed stages in a row) + continuity (True Name)
+        │   → a higher universe of the plane, or the plane above; broken C → cessation; top of the top → leaves the SU
+        ▼
+ the Dream Door (configurative plane): headset ✓ · dream ✗ (not yet possible) · crossing ✗ (Held)
+        │   opens only where the humans gate is open; a human twin is driven by its person, nothing else
+        ▼
+ su serve: engine thread (player universes at 4 ticks/s, the rest as fast as the machine allows)
+           + JSON API + the browser game; Ctrl+C is sleep: saved, and it wakes where it was
+```
+
+Energy: every universe checks its own ledger every tick. A crossing being's energy is exported from one ledger and imported into the next. A twin who wakes takes its energy back to earth (outflow). `su verify` proves exported = imported + outflow across the whole SU, and checks every record chain.
+
 ## Growing it
 
 The MVP is complete as a loop. Each item below makes it larger without changing its structure:
