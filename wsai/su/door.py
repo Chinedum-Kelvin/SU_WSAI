@@ -209,14 +209,19 @@ class Door:
             b.consent = {"version": CONSENT_VERSION, "at": int(time.time())}
             b.week_start = time.time()
         # a newcomer begins in the School of Servants, so prefer a world where its natives still live
-        u = max(ready, key=lambda v: (bool((v.sim.alive & (v.sim.origin == NATIVE)).any()), v.level(), -v.index))
-        rec = {"energy": max(u.sim.cfg.start_energy, TWIN_STRENGTH * u.sim.cfg.max_energy),
-               "capacity": u.sim.cfg.max_energy, "mu": b.mu,
-               "condensations": b.condensations, "genome": b.genome, "generation": 0,
-               "kernel_true_name": b.true_name}  # v0.8: the same True Name in the kernel
-        slot = u.sim.import_entity(rec, origin=HUMAN_TWIN if kind == "human" else AI_VISITOR)
+        # v0.8: if the best world is full, try the next one before turning anyone away
+        slot = None
+        for u in sorted(ready, key=lambda v: (bool((v.sim.alive & (v.sim.origin == NATIVE)).any()), v.level(), -v.index),
+                        reverse=True):
+            rec = {"energy": max(u.sim.cfg.start_energy, TWIN_STRENGTH * u.sim.cfg.max_energy),
+                   "capacity": u.sim.cfg.max_energy, "mu": b.mu,
+                   "condensations": b.condensations, "genome": b.genome, "generation": 0,
+                   "kernel_true_name": b.true_name}  # v0.8: the same True Name in the kernel
+            slot = u.sim.import_entity(rec, origin=HUMAN_TWIN if kind == "human" else AI_VISITOR)
+            if slot is not None:
+                break
         if slot is None:
-            return {"ok": False, "why": "that universe is full; try again soon"}
+            return {"ok": False, "why": "every world that can hold you is full just now; try again soon"}
         # The twin's energy comes with the person from outside the SU (inflow, not a crossing).
         u.sim.world.ledger.imported -= rec["energy"]
         u.sim.controlled[slot] = STAY

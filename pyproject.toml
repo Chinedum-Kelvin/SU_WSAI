@@ -1,6 +1,6 @@
 [project]
 name = "su-wsai"
-version = "0.6.0"
+version = "0.8.0"
 description = "Whole Self AI and the Simulated Universe: the SU kernel, the mind, PyTorch learning, the self-running multiverse and its game"
 requires-python = ">=3.11"
 dependencies = ["cryptography>=41"]

@@ -1,0 +1,9 @@
+10. The abstract cannot be inferred from the real, but the real could be possibly derived from the abstract. (GPT: The real does not uniquely determines its abstraction, because multiple valid abstraction may arise from the same reality. However, a sufficiently coherent abstraction can generate, explain, and predict aspects of reality).
+
+CORE THESIS (GPT assisted)
+
+Abstraction is not the arbitrary creation of ideas from reality. It is a lawful transformation whereby a host through an appropriate medium, extracts structural relations from reality into an abstract domain whose own laws become sufficiently real to reconstruct, explain, and extend the original reality.
+
+Abstraction, is the intentional isolation of identity-preserving structure from a richer reality, such that the isolated structure becomes capable of independent lawful existence while remaining reconstructively related to its origin.
+
+11. An abstraction remains ~~only~~ an abstraction only insofar as it preserves at least one identity-defining invariant of the reality from which it is derived. When no such invariant is preserved, the result is no longer an abstraction but an independent construction.

@@ -1,0 +1,41 @@
+**Top right, a key**
+
+E = energy; M = mass; c = speed of light; h = planck's constant; λ = wavelength; f = frequency; P = momentum
+
+E = mc²
+
+E = hf
+
+&#91;Boxed:\] λ = h/mc ✓
+
+λ = Compton wavelength; h = Planck's constant; m = mass of particle; c = speed of light
+
+~~h =~~ \[struck\]
+
+~~λ = hf~~ λ = h/p
+
+√(E/m) = (c ; h) = λ/f \[the middle "(c ; h)" is circled\]
+
+**Bounds of Reality** \[the following is inside a large outline\]
+
+- c - limit of space + time (max)
+- h - limit of space - time (min) \[a small ✱ above "space"\]
+- x - constrained space + time (normal)
+
+(x ≥ h/mc) \[circled\]
+
+&#91;Inside a smaller outline:\] √(E/m) > x > λ/f
+
+x = h/mc ✓ → Quantum-relativistic limit for a given mass
+
+&#91;Two lines, each crossed through with a long diagonal stroke:\]
+
+x > λ/P ≛ f < λ/x < λx⁻¹
+
+√(E/m) > x ≛ m < (±) E/x² < Ex⁻²
+
+**Below the outline**
+
+The message is encoded in/by the frequency of the energy.
+
+Rhythmic pulsations of energy is the message. The energy is at \[continues on N72\]

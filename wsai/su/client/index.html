@@ -96,7 +96,7 @@
     <div class="err" id="titleErr"></div>
     <div id="consentBox" style="display:none;text-align:left;margin-top:12px">
       <p class="small" id="consentText"></p>
-      <label class="small"><input type="checkbox" id="consentTick"> I understand and agree</label>
+      <label class="small" style="display:flex;gap:8px;align-items:center;justify-content:flex-start"><input type="checkbox" id="consentTick" style="width:auto;margin:0"> I understand and agree</label>
       <p><button class="primary" id="consentBtn">Agree and enter</button></p>
     </div>
     <p class="small">Arrows or WASD to walk, or tap where you want to go · 1 eat gold · 2 eat glimmer · F sing ·
@@ -453,7 +453,9 @@
     const r = await api("/api/measure", {token});
     if (!r.ok){ floatText(r.why, "warn"); return; }
     const b = r.being; closeAll();
-    $("lt").textContent = `Looking closely at ${b.origin === "native" ? "one born here" : "a " + b.origin}`;
+    const WHO = {"native":"one born here", "machine-born":"one made, not born", "crossed":"one who crossed from another land",
+                 "human twin":"a traveller like you", "ai visitor":"a visitor from outside", "seeded":"a seed from a higher land"};
+    $("lt").textContent = `Looking closely at ${WHO[b.origin] || "someone"}`;
     const rows = [["Address", b.pointe], ["Kind", b.class], ["Awareness (Translate)", b.translate], ["Strength it can hold (Transform)", b.transform],
       ["Form (Transfigure)", b.transfigure.form], ["Light", b.layers.medium.mu.toFixed(3)], ["Stage of learning", b.phase], ["Rank", b.rank],
       ["Will · Emotion · Mind", `${b.wem.will} · ${b.wem.emotion} · ${b.wem.mind}`], ["Whole", Object.values(b.whole_self).every(x => x) ? "yes" : "not yet"]];
@@ -464,7 +466,7 @@
     const r = await api("/api/review", {token}); if (!r.ok) return;
     closeAll();
     $("rvRule").textContent = `${r.rule} Your rung in life: ${r.real_rung}. Your twin's: ${r.twin_rung}.` + (r.due ? " A week has passed: time to review." : "");
-    $("rvGains").innerHTML = r.gains.length ? r.gains.map(g => `<label class="u" style="display:flex;gap:8px"><input type="checkbox" value="${g.id}" checked><span><b>${g.faculty}</b> ${g.text}</span></label>`).join("")
+    $("rvGains").innerHTML = r.gains.length ? r.gains.map(g => `<label class="u" style="display:flex;gap:10px;justify-content:flex-start;align-items:flex-start;text-align:left"><input type="checkbox" value="${g.id}" checked style="width:auto;margin:3px 0 0"><span><b>${g.faculty}</b> ${g.text}</span></label>`).join("")
       : `<p class="small">Nothing yet this week. Live a little first.</p>`;
     const d = await api("/api/mydata", {token});
     const carried = (d.reviews || []).flatMap(x => x.carried); const done = new Set((d.held || []).map(h => h.id));

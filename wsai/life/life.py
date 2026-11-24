@@ -148,6 +148,9 @@ class LifeConfig:
     # v0.8: seasons that return in a set order, e.g. (True, True, True, False): three bright, then the dark
     # comes back. Empty: bright and dark take turns, as before.
     season_pattern: tuple = ()
+    # v0.8: when True, a being's rung also needs the N48 promotion tests passed in order (su/measures.py).
+    # Off by default: it is an open decision (docs/decisions_v0.8.md, D-rung).
+    rung_tests: bool = False
     conditions: Conditions = field(default_factory=Conditions)
 
 

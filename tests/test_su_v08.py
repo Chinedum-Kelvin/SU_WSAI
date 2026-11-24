@@ -336,3 +336,12 @@ def test_no_text_file_is_opened_without_saying_its_encoding():
             if re.search(r"\.read_text\(\)|\.write_text\([^,()]*\)$|open\(\"[aw]\"\)", line):
                 bad.append(f"{p.name}:{n}")
     assert not bad, bad
+
+
+def test_a_twin_is_a_whole_self_because_its_person_is_its_consciousness():
+    su, d, u, t = entered()
+    s = u.sim
+    b = d.beings[t]
+    assert s.cfg.whole_self_required
+    assert s.selves.complete(s, b.slot) and s.selves.klass(s, b.slot) == "organic"
+    assert s.selves.names[b.slot] == b.true_name, "the twin's kernel identity is the being's True Name"

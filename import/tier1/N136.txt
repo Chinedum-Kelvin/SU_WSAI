@@ -1,0 +1,15 @@
+&#91;Diagram in very faint pencil across the whole page, read with heavy contrast enhancement. A star of radiating lines (labelled 6 and 9) leads by arrows through "1 → 9 → 9" stages into clusters of small circles (cells/nodes filled with dots), then on to larger clusters. The chain loops back along the lower half with arrows pointing left, each stage marked with a numeral (6, 7, 8, 9) and a bracketed count:\]
+
+- (59,049) \[?\]
+- (531,441)
+- (4,782,969)
+- (43,046,721)
+- (387,420,489)
+
+&#91;These counts are the powers of nine from 9⁵ to 9⁹; the digits that could be read match those values.\]
+
+&#91;Small writing near the middle right, illegible.\]
+
+The knot \[?\] \[underlined; rest illegible\]
+
+{So this is one stitch \[?\] thread or fundamental string block}

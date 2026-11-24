@@ -1,0 +1,5 @@
+|  |  |
+| --- | --- |
+| AUTHORITY | PRIEST |
+| POWER | KING |
+| WEALTH | PROPHET |

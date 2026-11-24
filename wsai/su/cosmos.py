@@ -139,7 +139,12 @@ class Universe:
         for the universe." A being's rung never passes its universe's ceiling; its light (mu) keeps
         growing, and to rise further it must cross somewhere higher."""
         earned = self.sim.total_condensations(slot) // CONDENSATIONS_PER_RUNG
-        return min(len(RUNGS) - 1, earned, self.ceiling())
+        rung = min(len(RUNGS) - 1, earned, self.ceiling())
+        if getattr(self.sim.cfg, "rung_tests", False):  # v0.8 option: N48's "what moves you up", rung by rung
+            from .measures import tested_rung
+
+            rung = min(rung, tested_rung(self.sim, slot))
+        return rung
 
     def summary(self) -> dict:
         s = self.sim

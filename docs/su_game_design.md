@@ -100,6 +100,9 @@ Because the key was pasted into a chat, it is worth generating a new one.
 
 ## Still open
 
+v0.8: all open decisions, with options and suggestions, are in [decisions_v0.8.md](decisions_v0.8.md).
+
+
 1. **The founding verses,** and whether each plane should draw from its own passages.
 2. **The ninth stage name (R2) and K1,** still open from v0.1.
 3. **Act II of the story** (docs/story_bible.md lists five outlines from your notes; choose or replace).
@@ -122,3 +125,12 @@ You asked for an artificial life form, not AGI, so neither list was built as wri
 - **Breaks your Framework:** its CEO agent, supervisor and global planner do, by your own Architectural laws: no global planner, no central arbitration, no reward.
 - **Stays outside:** computer control, email and money are actions on the real world. Under your safety rules they stay outside the SU and behind your signature.
 - **The AGI list:** universal learning, world models, meta-learning, a self-model and a value system are research problems. The SU approaches them the way your notes do, by letting beings refine under fixed laws and testing each claim. It does not claim them.
+
+## v0.8: one program, and the gaps closed
+
+- **In the game, hidden in plain sight.** L looks closely at whoever stands near you. The card shows their Pointe address, kind, awareness, strength, form, light, stage of learning, rank, Will, Emotion and Mind, and whether they are whole. Looking holds them still for a moment ("when a system is measured or observed it is arrested at that state", N40). Singing beside them changes you both (N51).
+- **Songs are words now.** Each goes out into the field, and when someone hears it, it returns to you ("Your song was heard"). Words typed with `/api/say` travel on the thought channel.
+- **The week's review (R).** What your twin gained in Will, Emotion and Mind. Choose what to carry back, then later say whether it held in your life. Only what held raises your rung in life.
+- **Consent first, and forget me.** The first time, the door shows what is kept and asks you to agree. The review screen has "What is kept about me" and "Forget me".
+- **The worn stone.** If the stone cannot be read because no key is set, it now offers "Restore the letters", which opens the key page (on your own computer only).
+- **End of Act I.** "You have passed through. Act I ends here; Act II is not written yet." The Starlight and Mara epilogue is removed.

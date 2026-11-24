@@ -1,0 +1,1 @@
+&#91;Diagram: an anchor labelled "Anchor" with "Identity" written in its ring, joined by a line to a cloud labelled "Vision". From Vision a line splits to "Strength" and "Weakness". Below, a patterned block labelled "Process". Below that, a row of small boxes labelled "Goals". At the bottom, a figure labelled "Execute".\]

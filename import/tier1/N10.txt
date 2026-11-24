@@ -1,0 +1,1 @@
+&#91;Diagram: a small circle labelled Source, joined by two lines to a larger circle labelled Medium, joined by two lines to a large circle labelled Display. Six petal shapes radiate from Display.\]

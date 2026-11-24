@@ -1,3 +1,9 @@
+# Doctrine note: v0.8, 24 November 2026 (no kernel change)
+
+The kernel is unchanged in v0.8. What changed is that the SU now uses it: every being's identity moves only through `wsai.kernel.condensation.try_condense`, with the doctrine guard's `assert_mu_monotonic` on every condensation (`wsai/life/whole.py`). The life engine's own line that raised μ was removed. `tests/test_su_v08.py::test_mu_moves_only_through_the_kernel` proves every condensation in a world went through the kernel, and that the mirror kept for speed always equals the kernel cell.
+
+---
+
 # Doctrine review: kernel v0.5, 22 November 2026
 
 The owner decided three of the kernel's open points on 22 November 2026 (SU Specification, "Your decisions"). The freeze notice requires a doctrine review and test updates for a kernel change; this section is that review. The v0.3 review follows it unchanged.

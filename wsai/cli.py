@@ -221,7 +221,10 @@ def cmd_data(a) -> None:
         print(f"searched: batch {bid}: {lg.kept} pages kept of {lg.fetched} fetched; "
               f"{len(lg.refused_by_robots)} refused by robots.txt; {len(lg.noindex)} noindex; {len(lg.errors)} errors")
     elif a.action == "collect":
-        bid = c.search(ch.collect_files(a.files, a.tier, a.ref), "files", f"{len(a.files)} files, tier {a.tier}")
+        files = []
+        for f in a.files:  # v0.8: a folder means every .txt file in it (Windows does not expand *.txt)
+            files += sorted(str(x) for x in Path(f).glob("*.txt")) if Path(f).is_dir() else [f]
+        bid = c.search(ch.collect_files(files, a.tier, a.ref), "files", f"{len(files)} files, tier {a.tier}")
         print(f"searched: batch {bid}")
     elif a.action == "prepare":
         r = c.audit(a.batch)
@@ -499,7 +502,7 @@ def main(argv=None) -> None:
             stream.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError):
             pass
-    p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI and the Simulated Universe (SU_WSAI v0.7)")
+    p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI and the Simulated Universe (SU_WSAI v0.8)")
     sub = p.add_subparsers(dest="cmd", required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--seed", default="data/seed.tsv", help="corpus file")

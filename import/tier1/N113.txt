@@ -1,0 +1,5 @@
+&#91;A matrix drawn at the top:\] k = \[ 0 1 ; 1 0 \] \[the lower-left entry is overwritten; reading uncertain \[?\]\]
+
+⇒ The space is matrix, \[above: arithmetics\] processes on the matrix give the direction of moment (time) like dot product, (~~\[struck\]~~ transformation) give a description of the 'motion' of moment \[beneath: records\] of a point in space
+
+All of space can be described ~~or~~ ~~\[struck\]~~ changed on a matrix. Transformation ~~\[struck\]~~ \[above: description of\] give the direction of time

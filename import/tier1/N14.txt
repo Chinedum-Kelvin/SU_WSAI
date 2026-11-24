@@ -1,0 +1,24 @@
+|  |  |
+| --- | --- |
+| lp = √(ħG/c⁵) | lp = Planck's length |
+| λ = h/mc | ħ = quantum of action |
+|  | G = Gravity |
+|  | c = speed of light |
+|  | λ = Compton wavelength |
+|  | m = mass of a particle |
+
+For my x - constrained "spacetime"
+
+x = h/mc | x ≥ h/mc
+
+λ = h/mc. Let x = λ. So x = h/mc
+
+c - Speed of light (max). For a given mass m, the maximum momentum is Pmax = mc.
+
+h - is the action quantum (min). It dictates that x·p ≥ h.
+
+Therefore, x (spacetime scale) is constrained by x ≥ h/mc.
+
+x·m·c = h - Space (x) slowed down by the speed limit (c) and weighed down by mass (m), can never be squeezed smaller than the quantum pixel (h)
+
+Note: Since m can vary, this is a relative bound. To get the absolute bound of reality, you need to add gravity (G), giving the planck's length lp = √(ħG/c³). ~~\[struck\]~~ → \[bracketed:\] Constrained spacetime

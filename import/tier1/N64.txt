@@ -1,0 +1,10 @@
+&#91;Diagram, read in a loop:\]
+
+- "Substrate": a cloud shape, with a small "Reactant" shape poured onto it.
+- Arrow: "Reactant poured over substrate".
+- A mound with hatching, then an arrow: "Catalyst introduced" \[a small drop above it is labelled "catalyst"\].
+- A shape with rising lines, then a long curved arrow down to: "The ~~catalyst~~ substrate is burnt up, then the reactant becomes changed and is the used up as the new specie finally revealed."
+- A small round shape (the new species), with three arrows out of it:
+  - to "CHILDREN BORN. AND THEY BECOME SUBSTRATES AND REACTANTS -", with an arrow back up to "Substrate";
+  - to "SEEDS SOWN (Case for next gen/iteration)";
+  - to "THE C invested ~~\[struck\]~~ with the Catalyst. The Catalyst is now intrinsic to the C."

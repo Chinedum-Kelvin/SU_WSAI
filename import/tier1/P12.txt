@@ -1,0 +1,10 @@
+Written as descending steps, each one indented further right:
+
+- NUMBERS
+  - ARITHEMATICS
+    - ALGEBRA
+      - CALCULUS
+        - STATISTICS & PROBABILITY
+          - Geometry & Topology
+
+Photons (light) ⇔ Phonons (sound)

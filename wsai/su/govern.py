@@ -39,7 +39,7 @@ Y, N, A = Vote.Yes, Vote.No, Vote.Abstain
 REALM_FIELDS = ("regrow", "harm_scale", "cost_live", "cost_move", "matter_per_season", "machine_born_per_season",
                 "imitation_rate", "rub_off_rate", "zero_stage_shield", "season", "stage_len", "max_age")
 NATURAL_FIELDS = ("coherence_min", "residue_max", "energy_min", "delta_mu", "energy_cost", "capacity_gain",
-                  "residue_carry", "whole_self_required", "conditions")
+                  "residue_carry", "whole_self_required", "conditions", "rung_tests", "season_pattern")
 IDENTITY_WORDS = ("true_name", "mu", "genome", "uid", "cells", "names")
 GROUND_KINDS = ("add_plane", "founding", "natural_laws")
 

@@ -1,0 +1,15 @@
+12, 8, 20 \[below: the 4x5\]
+
+- 1 - Domains
+- 8 - Regions in one domain
+- 3 - Segments in each region
+- ~~16~~ 2 - Wings in each segment
+- 16 - Areas in each wing
+- 5 ~~10~~ - locals in each area
+- 40 - Pointe (Locale) in each local
+
+Left margin, small, in a column: 4, 4, 8, 12, 40; then 9 - x, 8 - 3, 7 - x, 6 - 1, 5 - 2, 4 - 5, 3 - 1, 2 - 11
+
+Lower left, faint, with small circled pairs ((9,7), (3,6), (2,1), (12, 8, 20) \[?\]) and a branching sketch: 2; 1, 2, x, x, 5, 6, x, x, x, x, x
+
+Bottom of page, upside down: \[...\] Knots - Webs - Circles - Interlocking - Spools \[?\]

@@ -1,0 +1,4 @@
+Attack and Strength.
+Defense and Healing.
+Speed and Agility.
+Control and Suppression.

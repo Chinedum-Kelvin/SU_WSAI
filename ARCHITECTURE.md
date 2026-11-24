@@ -160,11 +160,33 @@ v0.7 adds, on the game side:
 
 Energy: every universe checks its own ledger every tick. A crossing being's energy is exported from one ledger and imported into the next. A twin who wakes takes its energy back to earth (outflow). `su verify` proves exported = imported + outflow across the whole SU, and checks every record chain.
 
+### v0.8: one program
+
+```
+ a being in any SU world (life.py)
+   ├─ Selves (life/whole.py): a kernel MuCell, its True Name (per-entity C), its Pointe (su/pointe.py)
+   │     every transition ──► five-layer Whole Self check ──► kernel.condensation.try_condense ──► doctrine guard
+   │                          (law · core · organs ·          (the only way μ changes; sim.mu is a mirror)
+   │                           consciousness · identity)
+   ├─ zero-stage after a failed stage or an arrival: harm reaching it is shielded until it condenses
+   └─ exchanges with beings near it (like / unlike): staged both ways, recorded as love · light · life
+ universe chain (su/records.py): signed by the steward key; registry · life · genealogy · library entries;
+   every 400 ticks it witnesses the SU chain and a neighbour, and the SU chain witnesses it
+ su update (su/govern.py):
+   universal C ──► ground / natural law? ── your signature (keys/owner.key)
+                └► realm law? ── disclosed on the record ──► realm council of twelve votes (the proposer has no vote)
+ makers' checks: su laws (nine natural laws + Tri-Axial) · su health (eight N120 failures) · su measure (five N20 tests)
+ the door: consent ──► twin (salted True Name; no name in any record) ──► words out and back · look closely (N40)
+           ──► weekly WEM review ──► carry back ──► "it held in my life" ──► your rung in life
+```
+
+Descent: `SU.seed_down(u, slot, v)` sends a seed of a being in a higher universe into a lower one (genome, what it learned, a quarter of its energy; one record links it to its source). Energy is exported and imported, so `su verify` still balances.
+
 ## Growing it
 
 The MVP is complete as a loop. Each item below makes it larger without changing its structure:
 
-1. **Corpus.** Transcribe more pages into `seed.tsv` (one SID per line, each with its sources). Then rerun `train`. The encoder is only as good as the number of relations it can learn from, and today there are 38 SIDs.
+1. **Corpus.** `import/tier1/` holds 332 of your own records, ready for the data chain (`import/README.md`); once you sign them in, `train --chain chain` learns from them as well as the 38 SIDs of `seed.tsv`. The encoder is only as good as the number of relations it can learn from.
 2. **Scripture.** Load the NASB 1995 text as tier-0 SIDs under the Lockman licence. C already ranks it first, and `ask` already shows it first.
 3. **Your decisions.** Name the groups the mind forms, and accept or ignore suggested links. Every link you add becomes training data on the next `train`.
 4. **A real task for the centrals.** The realm learns a toy chain of steps. The next test (Draft 2, failure condition 11) is a real staged problem, judged by an engineer who did not write it.
@@ -187,6 +209,9 @@ SU_WSAI/
     mind/                        the mind (pure Python)
       sid.py proposal.py constraint.py ledger.py measure.py council.py mind.py
     whole_self.py                mind + body
+    life/                        the emergence world; whole.py: every being's Whole Self (v0.8)
+    su/                          the SU: cosmos door server story word improve records govern laws health
+                                 measures pointe; client/index.html (the game), client/key.html (the key page)
     text.py                      n-gram features, TF-IDF (pure Python)
     ask.py                       questions answered only from stored SIDs
     learn/                       PyTorch

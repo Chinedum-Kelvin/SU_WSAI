@@ -1,4 +1,55 @@
-# SU_WSAI v0.7: the Simulated Universe, a game with a story, and a game that learns from its play
+# SU_WSAI v0.8: one program, and the gaps closed
+
+v0.8 answers the gap list from your PC session of 24 November 2026. What your notes define is built. What still needs your call is in [docs/decisions_v0.8.md](docs/decisions_v0.8.md): 27 decisions, each with options and a suggestion.
+
+- **One program.** Every being in the SU is now a Whole Self:
+  - Its identity (μ) moves only through the frozen kernel's condensation doctrine (`wsai/life/whole.py`).
+  - It carries its own C, its True Name.
+  - It refines only if all five Whole Self layers are present (Appendix C). A being without them still lives, but only changes.
+  - Changes to a realm's laws are voted by its council of twelve. The proposer discloses everything and does not vote (N146).
+  - The ground and the natural laws are yours, signed with your key (`wsai/su/govern.py`).
+- **Records you can trust** (`wsai/su/records.py`):
+  - Every entry is signed (Ed25519).
+  - Universes witness one another's chains, so a rewrite anywhere is caught.
+  - There are four kinds of record: registry, life, genealogy and library.
+  - Your name never enters a record.
+- **The natural laws and the makers' checks.**
+  - `su laws` runs the nine natural laws on every universe, plus the Tri-Axial laws.
+  - `su health` runs the eight N120 failure checks.
+  - `su measure` runs the five emergence tests of N20.
+- **What every being carries** (`wsai/su/measures.py`, `wsai/su/pointe.py`):
+  - a Pointe address (153,600 per domain);
+  - source, medium and display;
+  - Translate, Transform and Transfigure;
+  - its class (inorganic, organic or unclassified);
+  - Will, Emotion and Mind;
+  - memory, thought and imagination;
+  - Light to God, and Apprentice to 10 Star;
+  - the N48 rung tests;
+  - zero-stage.
+- **Beings learn from each other**, like and unlike, and every exchange is recorded as Love, Light and Life (N51, N52). A higher being can seed a lower world (N76).
+- **For people who enter:**
+  - consent first;
+  - see what is kept, and "forget me" (Nigeria Data Protection Act 2023);
+  - the weekly Will, Emotion and Mind review, where you choose what to carry back;
+  - your rung in life rises only by gains that held in real life.
+- **In the game:**
+  - L looks closely at a being; looking holds it still for a moment (N40).
+  - R opens the week's review.
+  - A song goes out as a word that returns to you when it is heard (N67).
+- **The key, made simple.** Any one of these works:
+  - double-click `Set Bible Key.bat`;
+  - run `python -m wsai su key` and paste once (you can see what you paste);
+  - open http://127.0.0.1:8740/key while the game runs.
+
+  Each one saves the key and tests it at once. A key pasted several times in a row is kept once. A 403 is now explained from what API.Bible actually said.
+- **Housekeeping.**
+  - Every text file is opened as UTF-8, which fixes the Windows test failures.
+  - Starlight city and Mara are removed, as you asked.
+  - `import/tier1/` holds 332 of your own records, ready for the data chain. Only your signature lets them in, and then the encoder learns from your notes and not only the 38 seed SIDs.
+- **The pre-registered re-run of P1 to P3**, with seasons that return, is in [docs/results_emergence_v0.8.md](docs/results_emergence_v0.8.md).
+
+## v0.7
 
 v0.7 answers the owner's notes of 24 November 2026 on v0.6. Details are in [docs/su_game_design.md](docs/su_game_design.md); the story and the source of every line are in [docs/story_bible.md](docs/story_bible.md).
 
@@ -57,34 +108,48 @@ Run these from the `SU_WSAI` folder (the one with `README.md` in it), in Command
 
 ```
 pip install -e . numpy cryptography
-python -m wsai su key set       # paste your API.Bible key when asked (nothing shows as you paste), Enter
-python -m wsai su key test      # should end with "OK ... NASB 1995 id ..."
+python -m wsai su key           # paste your API.Bible key ONCE and press Enter; it is saved and tested at once
 python -m wsai su start         # once: genesis, founded on the text of the Word
 python -m wsai su serve         # then open http://127.0.0.1:8740 in your browser and enter
 ```
+
+On Windows you can instead double-click **Set Bible Key.bat** in this folder. While the game runs, http://127.0.0.1:8740/key does the same in the browser.
 
 Other commands:
 
 ```
 python -m wsai su status                   # every plane and universe, from outside
-python -m wsai su verify                   # every record chain, and energy across universes
+python -m wsai su verify                   # every signature, every chain, what the chains witnessed, and energy
+python -m wsai su laws                     # the nine natural laws and the Tri-Axial laws, on every universe
+python -m wsai su health                   # the eight ways a space fails (N120), on every universe
+python -m wsai su measure                  # the five emergence tests (N20), on every universe
 python -m wsai su improve                  # what the game has learned from its play -> out/game_improvements.md
-python -m wsai su update --patch p.json    # the only way to change the SU after start
+python -m wsai su update --patch p.json    # a realm-law change goes to its council of twelve
+python -m wsai su update --patch p.json --sign keys/owner.key   # a ground or natural-law change, signed by you
 python -m wsai su update --read-word       # if you started it offline: found new universes on the Word's text
 python -m wsai su key where                # which key file it is using
 ```
 
-**If the key will not work:**
+**If the key will not work,** `python -m wsai su key test` tells you which of these it is:
 
-- Run `python -m wsai su key test`. It tells you which of these it is:
-  - **401:** the key is wrong. Copy it again from api.bible and run `su key set`.
-  - **403:** the key is real but not allowed. Check your API.Bible plan.
-  - **Could not reach:** an internet, VPN or firewall problem.
-  - **NASB 1995 not found:** add that Bible to your key on api.bible.
-- Paste only the key, with no quotes. If you paste quotes or spaces by accident, they are removed.
-- You can still use the environment variable `WSAI_BIBLE_KEY` instead of the key file. In PowerShell: `$env:WSAI_BIBLE_KEY="..."`; in Command Prompt: `set WSAI_BIBLE_KEY=...`. Either lasts only until that window closes, which is the usual reason it seems not to work. `setx WSAI_BIBLE_KEY "..."` keeps it, but only in windows you open afterwards.
+- **API.Bible does not recognise this key.** The answer was 401 or 403 with "Invalid API key". The saved key is not one API.Bible knows. Usually it was pasted more than once, or only part of it was copied. Run `su key` again and paste once. If the key was ever pasted into a chat or a document, make a new one on api.bible.
+- **Refused before it reached API.Bible.** The answer was a web page, not API.Bible's reply. A firewall, proxy, VPN or antivirus filter is in the way.
+- **A Bible outside your plan.** The answer was 403 with another message. Add the NASB 1995 to your app on api.bible.
+- **Could not reach rest.api.bible.** It is the internet connection.
 
-Without a key, `su start --offline` founds the SU on the verse references only and marks every founding as unread. A server's world is saved in `su_state/`; worlds saved by v0.6 wake in v0.7 unchanged. Ctrl+C is sleep: it saves, and the SU wakes where it was.
+The environment variable `WSAI_BIBLE_KEY` still works too, but the key file is simpler: it lasts.
+
+**Your folder as a git repository.** Your copy on the PC is not one yet. To make it one, from the folder that holds `SU_WSAI_v0.8.bundle`:
+
+```
+git clone SU_WSAI_v0.8.bundle SU_WSAI
+cd SU_WSAI
+git log --oneline                # every version, v0.3 to v0.8
+```
+
+Copy your `keys/` folder and your `su_state/` folder into it. Neither is ever committed.
+
+Without a key, `su start --offline` founds the SU on the verse references only and marks every founding as unread. A server's world is saved in `su_state/`, with its steward key `su_state/steward.key` beside it (keep both). Worlds saved by v0.6 and v0.7 wake in v0.8: their beings are given their Whole Selves, and new record entries are signed from then on. Ctrl+C is sleep: it saves, and the SU wakes where it was.
 
 ## Run
 
@@ -98,6 +163,7 @@ python -m wsai bench                   # linear vs network centres on a curved t
 python -m wsai lab                     # stage-skipping replication -> out/lab_results.md
 python -m wsai life run --ticks 4000   # watch a world refine, natives form, gates open
 python -m wsai life experiment         # the pre-registered v0.5 experiment -> out/emergence_results.md
+python -m wsai life experiment --returning   # the v0.8 re-run with seasons that return -> out/returning_results.md
 python -m wsai explore                 # what it does not know -> out/learning_requests.tsv
 python -m wsai explore --go            # go out, fetch, audit, approve; then waits for your signature
 ```
@@ -128,7 +194,7 @@ python -m wsai train --chain chain                 # train on your corpus + regi
 python -m wsai ask --chain chain "your question"
 ```
 
-Your own notes go in the same way: `python -m wsai data collect --files page150.txt --tier 1 --ref P150`.
+Your own notes go in the same way: `python -m wsai data collect --files page150.txt --tier 1 --ref P150`. A folder works too: `python -m wsai data collect --files import/tier1 --tier 1` takes in your 332 prepared records (see `import/README.md`).
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
 

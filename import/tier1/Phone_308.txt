@@ -1,0 +1,9 @@
+ministry >>> relationship
+ministry 
+politics
+education
+governance
+business
+military
+household (family)
+relationship (social)

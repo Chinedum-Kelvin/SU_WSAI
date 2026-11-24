@@ -1,0 +1,38 @@
+PLAYER
+Tiers
+Levels
+Realms of insights (Refinement and Truth realms)
+Combat techniques
+Attributes
+Skills
+Combat Equipment
+Weapon
+Sense
+Combat experience
+Knowledge (foresight)
+Talent
+Potential 
+War Tools
+Blood line
+Fortuitous encounter
+Mental strength
+Life Rating
+
+GUILD 
+Expert count and prowess
+Wealth
+Territory
+Database
+Growth potential
+Ability to nurture experts quickly
+Ally
+Versatility
+Ability to get/use multiple sources to (generate funds, resources, opportunities, etc)
+Enemy
+Network/Trade routes/Channels of access (for business, transportation, information etc)
+Holy Land access
+Authority/Level
+Influence (Reputation)
+Comrades
+Backing (Deterrent force)
+War

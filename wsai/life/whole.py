@@ -25,7 +25,8 @@ The five layers, and what each is in a world being (Fill, from the spec's table)
 | Organs / interfaces                  | sensing, acting, coupling                  | senses and actions in the world                       |
 | Consciousness layers                 | conscious, subconscious, unconscious        | three stores: memory (its last situation), working   |
 |                                      |                                            | thought (its policy), imagined futures (its world    |
-|                                      |                                            | model); present only in beings that learn            |
+|                                      |                                            | model); present in beings that learn, and in twins   |
+|                                      |                                            | and visitors, whose consciousness is the person's    |
 | Unique identity marker (mu)          | "This is the Whole Self proper"            | its kernel MuCell                                     |
 
 Entity classes (phone #42; spec Fill): inorganic (fixed: it does not learn), organic (it learns and
@@ -102,7 +103,9 @@ class Selves:
     # ---- the five layers ----
     def layers(self, sim, slot: int) -> Dict[str, bool]:
         g = sim.genomes[slot]
-        learns = g is not None and g.traits.get("lr", 0.0) > 0
+        # a twin or visitor driven from outside has the person's (or the outside mind's) consciousness:
+        # it does not learn by itself, but it is not a fixed thing either
+        learns = (g is not None and g.traits.get("lr", 0.0) > 0) or slot in sim.controlled
         return {
             "law": self.names[slot] is not None,
             "core": g is not None and sim.brains.W2[slot].size > 0 and sim.taste.shape[1] == 2 and sim.cfg.margin > 0,
@@ -116,7 +119,7 @@ class Selves:
 
     def klass(self, sim, slot: int) -> str:
         g = sim.genomes[slot]
-        if g is None or g.traits.get("lr", 0.0) <= 0:
+        if g is None or (g.traits.get("lr", 0.0) <= 0 and slot not in sim.controlled):
             return "inorganic"
         return "organic" if self.complete(sim, slot) else "unclassified"
 

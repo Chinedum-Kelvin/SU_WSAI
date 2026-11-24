@@ -1,0 +1,21 @@
+DIMENSIONS OF SPACE AND TIME \[underlined\]
+
+**SPACE**
+
+1D (a) \[Sketch: a straight line\] A straight line \[above: say\] (length)
+
+2D (b) \[Sketch: a square\] A Plane surface (length and breadth)
+
+3D (c) \[Sketches: a box drawn with a diagonal; a wire-frame cube\] A cube (length, breadth, and depth)
+
+4D (d) \[Sketch: a large cube with eight smaller cubes inside it\] A tesseract (length, breadth, depth, diagonals/inwards). NB: The 8 smaller cubes are closer and touching each other
+
+**TIME**
+
+1D (a) \[Sketch: parallel arrows all pointing one way\] A unidirectional flow with multiple parallels
+
+2D (b) \[Sketch: parallel arrows pointing both ways\] A bi-directional flow with multiple parallels
+
+3D (c) \[Sketch: parallel lines with one path zig-zagging and stepping between them; faint note above: "... \[?\] ... time-parallels \[?\]"\] A bi-directional flow with occassional time-parallels slips
+
+4D (d) \[Sketch: parallel arrows ending at a point, then several star-bursts of radiating lines\] A multi-directional flow with ~~\[struck\]~~ multiple centres
