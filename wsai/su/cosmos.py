@@ -1,0 +1,439 @@
+"""The SU as a running multiverse (v0.6).
+
+What it follows (SU Specification v0.1 and the owner's story of 24 November 2026):
+
+- "the moment I click SU start, the universe begins and just starts running on its own.
+  Anything I do, anything I add later will just be an update." -> `SU.start` once; then
+  `SU.advance` forever; changes only through `SU.update`, which is recorded.
+- R1: the three spaces of the cycle are the planes: creative (spiritual, heaven), configurative
+  (metaphysical, earth: where the Dream Door opens) and consumptive (material, hell).
+- "In each plane of existence there are many universes ... each universe is running on its own."
+  Each universe is a v0.5 world with its own laws, its own local time and its own pace. No
+  universe sees another's clock (Framework 8.1). Universes are unfolded only when needed: a
+  plane holds an endless row of seeds and opens the next one on its own schedule (bounded
+  infinity, spec "Infinity within bounds").
+- "After a certain number of iterations per universe, unique to each universe, life forms are
+  born inside of them" -> R3: each world refines from bare ground; natives form after its own
+  number of condensations; gates open in the owner's order.
+- "as life forms keep on evolving they are also developing the system ... which is also
+  developing them" -> a universe's level is its own refinement plus the identity (mu) of the
+  life in it; its level raises the rung its beings can reach and opens its portal.
+- "someone can grow and get to the highest level in their own universe and move to another
+  universe or to another higher realm" -> crossings: sufficiency (rung at the universe's
+  ceiling), continuity (True Name intact), completion (recent stages all condensed). A being at
+  the top rung of the highest plane leaves the SU: only its I goes on (Decided, tension 5);
+  its energy stays behind as heat.
+- The foundation is the Word: every universe's seed is the hash of its founding verse.
+
+Energy: every universe keeps its own ledger, checked every tick. Energy carried by a crossing
+being is exported from one ledger and imported into the next; `SU.check_energy` proves the
+totals match across the whole SU.
+"""
+
+from __future__ import annotations
+
+import pickle
+import random
+import time
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+import numpy as np
+
+from ..life.life import CROSSED, LifeConfig, Simulation
+from .records import Chainlet
+from .word import FOUNDING, read_founding, seed_from
+
+RUNGS = ("Revival", "Rebirth", "Military", "Business", "Government", "Academia", "Politics", "Ministry",
+         "World", "Society", "Family", "Marriage")  # N48, rung 0 to 11
+CONDENSATIONS_PER_RUNG = 3
+MU_PER_LEVEL = 0.05  # each 0.05 of mean identity in the living adds one level
+PORTAL_LEVEL = 4
+COMPLETION_STREAK = 3
+
+# Fill (the owner may change these by update): each plane's laws, around the v0.5 world.
+EARTH = dict(width=40, height=40, capacity=600, patches=(6, 8), regrow=0.04)
+
+
+@dataclass
+class Plane:
+    name: str
+    title: str  # what a player sees
+    meaning: str  # what it is (R1)
+    rank: int  # 0 lowest
+    profile: dict
+    first_universes: int = 1
+    max_active: int = 3
+    birth_every: int = 6000  # ticks of its first universe between new universes
+
+
+def default_planes() -> Dict[str, Plane]:
+    return {
+        "consumptive": Plane("consumptive", "The Deep", "consumptive space: material, hell (P32)", 0,
+                             dict(EARTH, regrow=0.03, harm_scale=1.5, season=120)),
+        "configurative": Plane("configurative", "The Middle Realm", "configurative space: metaphysical, earth (P32); "
+                               "the earth-type realm where humans enter (P34)", 1, dict(EARTH), first_universes=2),
+        "creative": Plane("creative", "The Bright Expanse", "creative space: spiritual, heaven (P32)", 2,
+                          dict(EARTH, regrow=0.05, harm_scale=0.5, season=180)),
+    }
+
+
+SYL = ["el", "ar", "in", "the", "sa", "lo", "mir", "ka", "ven", "or", "da", "ri", "na", "tal", "eth", "us", "ion", "ae"]
+
+
+def name_from(seed: int) -> str:
+    r = random.Random(seed)
+    s = "".join(r.choice(SYL) for _ in range(r.randint(2, 3)))
+    return s[:1].upper() + s[1:]
+
+
+def laws_for(plane: Plane, seed: int) -> LifeConfig:
+    """A universe's own laws: its plane's profile, varied by its founding seed."""
+    r = random.Random(seed)
+    base = LifeConfig(**plane.profile)
+    return replace(base,
+                   season=int(base.season * r.uniform(0.8, 1.25)),
+                   stage_len=int(base.stage_len * r.uniform(0.85, 1.2)),
+                   native_after=r.randint(2, 4),
+                   world_coherence_min=round(r.uniform(0.76, 0.84), 3))
+
+
+@dataclass
+class Universe:
+    id: str
+    plane: str
+    index: int
+    title: str
+    seed: int
+    word: dict
+    pace: float
+    sim: Simulation
+    chain: Chainlet
+    born_at: float  # SU wall-clock seconds since genesis (for display only; no shared clock inside)
+    seen: Dict[str, int] = field(default_factory=dict)  # events already recorded
+
+    # ---- co-development (the owner's story) ----
+    def life_mu(self) -> float:
+        """The identity the life in this universe has gathered, on average per being."""
+        s = self.sim
+        return float(s.mu[s.alive].mean()) if s.alive.any() else 0.0
+
+    def level(self) -> int:
+        """The universe's own refinement plus how far its life has come (Fill)."""
+        return self.sim.world_condensations // 4 + int(self.life_mu() / MU_PER_LEVEL)
+
+    def ceiling(self) -> int:
+        return min(len(RUNGS) - 1, 1 + self.level() // 2)
+
+    def has_natives(self) -> bool:
+        return self.sim.natives_born_tick is not None
+
+    def portal_open(self) -> bool:
+        return self.has_natives() and self.level() >= PORTAL_LEVEL
+
+    def rung_of(self, slot: int) -> int:
+        return min(len(RUNGS) - 1, self.sim.total_condensations(slot) // CONDENSATIONS_PER_RUNG)
+
+    def summary(self) -> dict:
+        s = self.sim
+        alive = s.alive
+        origins = np.bincount(s.origin[alive], minlength=5).tolist() if alive.any() else [0] * 5
+        return {"id": self.id, "title": self.title, "plane": self.plane, "tick": s.tick, "pace": self.pace,
+                "founding": self.word["ref"], "word_read": self.word["read"], "level": self.level(),
+                "ceiling": self.ceiling(), "ceiling_name": RUNGS[self.ceiling()], "portal": self.portal_open(),
+                "population": int(alive.sum()), "natives": origins[0], "foreigners": int(sum(origins[1:])),
+                "world_condensations": s.world_condensations, "natives_born_tick": s.natives_born_tick,
+                "gates": dict(s.gate_opened), "season": "bright" if s.world.b_good else "dark",
+                "records": len(self.chain.entries)}
+
+
+def true_name(universe_id: str, uid: int, genome: dict) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    h.update(f"{universe_id}:{uid}".encode())
+    h.update(np.asarray(genome["W1"], dtype=np.float64).tobytes())
+    h.update(np.asarray(genome["W2"], dtype=np.float64).tobytes())
+    return h.hexdigest()
+
+
+def genome_hash(genome: dict) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    h.update(np.asarray(genome["W1"], dtype=np.float64).tobytes())
+    h.update(np.asarray(genome["W2"], dtype=np.float64).tobytes())
+    return h.hexdigest()
+
+
+class SU:
+    """The whole Simulated Universe. Start it once; after that it only runs and is updated."""
+
+    VERSION = "0.6"
+
+    def __init__(self):
+        self.planes: Dict[str, Plane] = {}
+        self.universes: Dict[str, Universe] = {}
+        self.founding: List[dict] = []
+        self.chain = Chainlet("SU")
+        self.started = 0.0
+        self.exited: List[dict] = []  # beings who left the SU by its top (only their I goes on)
+        self.crossings: List[dict] = []
+        self.outflow = 0.0  # energy that left with twins waking up on earth
+        self.identities: Dict[int, dict] = {}  # id(rec) -> True Name record, for crossing continuity
+        self.names: Dict[Tuple[str, int], dict] = {}  # (universe, uid) -> identity carried in
+        self.updates: List[dict] = []
+
+    # ---------------- genesis ----------------
+    @staticmethod
+    def start(source=None, planes: Optional[Dict[str, Plane]] = None, founding_ids: List[str] = FOUNDING) -> "SU":
+        """SU start. The Word is read (or, offline, addressed), the planes are laid down, and each
+        plane opens its first universes. From here it runs on its own."""
+        su = SU()
+        su.planes = planes or default_planes()
+        su.founding = read_founding(source, founding_ids)
+        su.started = time.time()
+        su.chain.append(event="genesis", version=SU.VERSION, planes=list(su.planes),
+                        founding=[{k: w[k] for k in ("id", "ref", "sha256", "read")} for w in su.founding],
+                        word_read=all(w["read"] for w in su.founding))
+        for p in sorted(su.planes.values(), key=lambda p: p.rank):
+            for _ in range(p.first_universes):
+                su._open_universe(p.name)
+        return su
+
+    def _plane_universes(self, plane: str) -> List[Universe]:
+        return sorted((u for u in self.universes.values() if u.plane == plane), key=lambda u: u.index)
+
+    def _open_universe(self, plane: str) -> Universe:
+        p = self.planes[plane]
+        index = len(self._plane_universes(plane))
+        word = self.founding[(index * 7 + p.rank * 13) % len(self.founding)]
+        seed = seed_from(word["sha256"], plane, str(index))
+        cfg = laws_for(p, seed)
+        uid = f"{plane}:{index}"
+        u = Universe(uid, plane, index, name_from(seed), seed, word, round(random.Random(seed).uniform(0.6, 1.6), 2),
+                     Simulation(cfg, seed % (2 ** 32)), Chainlet(uid), time.time() - self.started)
+        u.chain.append(event="universe opened", plane=plane, index=index, founding=word["ref"],
+                       founding_sha256=word["sha256"], seed=seed, title=u.title)
+        self.universes[uid] = u
+        self.chain.append(event="universe opened", universe=uid, founding=word["ref"])
+        return u
+
+    # ---------------- running ----------------
+    def advance(self, u: Universe, ticks: int) -> None:
+        for _ in range(ticks):
+            u.sim.step()
+            self._record_events(u)
+            if u.sim.tick % 20 == 0:
+                self.cross_from(u)
+        self._maybe_birth(u)
+
+    def round(self, base_ticks: int = 50) -> None:
+        """One round for the host: every open universe moves on by its own pace."""
+        for u in list(self.universes.values()):
+            self.advance(u, max(1, int(round(base_ticks * u.pace))))
+
+    def _record_events(self, u: Universe) -> None:
+        ev = u.sim.events
+        k = u.seen.get("events", 0)
+        for e in ev[k:]:
+            u.chain.append(**{kk: (vv if not isinstance(vv, (np.floating, np.integer)) else vv.item()) for kk, vv in e.items()})
+        u.seen["events"] = len(ev)
+
+    def _maybe_birth(self, u: Universe) -> None:
+        p = self.planes[u.plane]
+        row = self._plane_universes(u.plane)
+        if u is row[0] and len(row) < p.max_active and u.sim.tick >= p.birth_every * len(row):
+            self._open_universe(u.plane)
+
+    # ---------------- crossings (ascent) ----------------
+    def destinations(self, u: Universe, rung: int) -> List[Universe]:
+        """Where a being at the top of `u` may go: a universe of the same plane whose ceiling is
+        higher and whose portal is open; failing that, a universe of the next plane up."""
+        same = [v for v in self._plane_universes(u.plane) if v is not u and v.portal_open() and v.ceiling() > rung]
+        if same:
+            return same
+        up = [p for p in self.planes.values() if p.rank == self.planes[u.plane].rank + 1]
+        return [v for p in up for v in self._plane_universes(p.name) if v.portal_open()]
+
+    def eligible(self, u: Universe, slot: int) -> Tuple[bool, str]:
+        s = u.sim
+        if not s.alive[slot]:
+            return False, "not alive"
+        if not u.portal_open():
+            return False, "the way out of this universe has not opened"
+        rung = u.rung_of(slot)
+        if rung < u.ceiling():
+            return False, f"rung {rung} is below this universe's ceiling {u.ceiling()} (sufficiency)"
+        if int(s.streak[slot]) < COMPLETION_STREAK:
+            return False, f"only {int(s.streak[slot])} stages completed in a row; {COMPLETION_STREAK} needed (completion)"
+        return True, "ready"
+
+    def cross(self, u: Universe, slot: int, dest: Optional[Universe] = None, force: bool = False) -> Optional[dict]:
+        ok, why = self.eligible(u, slot)
+        if not ok and not force:
+            return None
+        rung = u.rung_of(slot)
+        uid = int(u.sim.uid[slot])
+        rec = u.sim.export_entity(slot)
+        carried = self.names.pop((u.id, uid), None)
+        rec["true_name"] = carried["true_name"] if carried else true_name(u.id, uid, rec["genome"])
+        rec["genome_hash"] = carried["genome_hash"] if carried else genome_hash(rec["genome"])
+        rec["path"] = (carried["path"] if carried else []) + [u.id]
+        rec["controller"] = carried.get("controller") if carried else None
+        if genome_hash(rec["genome"]) != rec["genome_hash"]:  # continuity: C must survive the crossing
+            u.sim.world.ledger.exported -= rec["energy"]
+            u.sim.world.ledger.heat += rec["energy"]  # cessation: only its I goes in; energy stays as heat
+            event = {"event": "cessation at crossing", "from": u.id, "true_name": rec["true_name"][:16]}
+            u.chain.append(**event)
+            self.crossings.append(event)
+            return None
+        top = len(RUNGS) - 1
+        options = [dest] if dest is not None else self.destinations(u, rung)
+        if not options:
+            if rung >= top and self.planes[u.plane].rank == max(p.rank for p in self.planes.values()):
+                # Leaving the SU by its top: only the I goes on; the energy stays as heat (tension 5).
+                u.sim.world.ledger.exported -= rec["energy"]
+                u.sim.world.ledger.heat += rec["energy"]
+                event = {"event": "left the SU", "from": u.id, "true_name": rec["true_name"][:16], "rung": rung,
+                         "mu": rec["mu"], "path": rec["path"]}
+                self.exited.append(event)
+                u.chain.append(**event)
+                self.chain.append(**event)
+                return event
+            # nowhere to go yet: put it back exactly as it was
+            back = u.sim.import_entity(rec, origin=self._origin_code(rec))
+            u.sim.world.ledger.exported -= rec["energy"]
+            u.sim.world.ledger.inflow -= rec["energy"]
+            u.sim.world.ledger.imported -= rec["energy"]
+            self._restore(u, back, rec)
+            return None
+        v = options[0] if dest is not None else max(options, key=lambda x: (x.ceiling(), -x.index))
+        slot2 = v.sim.import_entity(rec, origin=self._origin_code(rec))
+        if slot2 is None:  # no room: it stays
+            back = u.sim.import_entity(rec, origin=self._origin_code(rec))
+            u.sim.world.ledger.exported -= rec["energy"]
+            u.sim.world.ledger.inflow -= rec["energy"]
+            u.sim.world.ledger.imported -= rec["energy"]
+            self._restore(u, back, rec)
+            return None
+        v.sim.streak[slot2] = 0
+        self.names[(v.id, int(v.sim.uid[slot2]))] = {"true_name": rec["true_name"], "genome_hash": rec["genome_hash"],
+                                                     "path": rec["path"], "controller": rec.get("controller")}
+        event = {"event": "crossed", "from": u.id, "to": v.id, "true_name": rec["true_name"][:16], "rung": rung,
+                 "mu": rec["mu"], "energy": rec["energy"], "slot": slot2, "uid": int(v.sim.uid[slot2])}
+        u.chain.append(**{k: event[k] for k in ("event", "from", "to", "true_name", "rung", "mu")})
+        v.chain.append(event="arrived", **{k: event[k] for k in ("from", "true_name", "rung", "mu")})
+        self.crossings.append(event)
+        return event
+
+    def _origin_code(self, rec: dict) -> int:
+        from ..life.life import ORIGINS
+
+        o = rec.get("origin", "crossed")
+        return ORIGINS.index(o) if o in ("human twin", "ai visitor") else CROSSED
+
+    def _restore(self, u: Universe, slot: Optional[int], rec: dict) -> None:
+        if slot is None:
+            return
+        u.sim.streak[slot] = rec.get("streak", 0)
+        self.names[(u.id, int(u.sim.uid[slot]))] = {"true_name": rec["true_name"], "genome_hash": rec["genome_hash"],
+                                                    "path": rec["path"][:-1], "controller": rec.get("controller")}
+
+    def cross_from(self, u: Universe) -> List[dict]:
+        """Natives and foreigners alike cross on their own when they are ready. Beings driven from
+        outside (players) cross only when their driver chooses."""
+        out = []
+        if not u.portal_open():
+            return out
+        s = u.sim
+        for slot in np.flatnonzero(s.alive):
+            slot = int(slot)
+            if slot in s.controlled or self.names.get((u.id, int(s.uid[slot])), {}).get("controller"):
+                continue
+            if self.eligible(u, slot)[0]:
+                e = self.cross(u, slot)
+                if e:
+                    out.append(e)
+        return out
+
+    # ---------------- the law, across the whole SU ----------------
+    def check_energy(self) -> dict:
+        exp = sum(u.sim.world.ledger.exported for u in self.universes.values())
+        imp = sum(u.sim.world.ledger.imported for u in self.universes.values())
+        total = 0.0
+        for u in self.universes.values():
+            L = u.sim.world.ledger
+            L.check(u.sim.world.cells_energy(), float(u.sim.energy[u.sim.alive].sum()))
+            total += u.sim.world.cells_energy() + float(u.sim.energy[u.sim.alive].sum())
+        # What left each universe with a crossing arrived in another, or left the SU with a twin
+        # waking on earth (outflow). Nothing appears or vanishes between universes.
+        if abs(exp - imp - self.outflow) > 1e-6 * max(1.0, exp):
+            raise RuntimeError(f"energy lost between universes: exported {exp}, imported {imp}, outflow {self.outflow}")
+        return {"exported": exp, "imported": imp, "outflow": self.outflow, "held": total}
+
+    # ---------------- updates (the only way the SU changes after start) ----------------
+    LIVE_FIELDS = ("regrow", "harm_scale", "cost_live", "cost_move", "matter_per_season", "machine_born_per_season")
+
+    def update(self, patch: dict) -> dict:
+        kind = patch.get("kind")
+        if kind == "plane_laws":
+            p = self.planes[patch["plane"]]
+            p.profile = dict(p.profile, **patch["set"])
+            if patch.get("scope") == "all":
+                bad = set(patch["set"]) - set(self.LIVE_FIELDS)
+                if bad:
+                    raise ValueError(f"these laws cannot change in a running universe: {sorted(bad)}")
+                for u in self._plane_universes(p.name):
+                    u.sim.cfg = replace(u.sim.cfg, **patch["set"])
+                    if "regrow" in patch["set"]:
+                        u.sim.world.regrow = patch["set"]["regrow"]
+                    u.chain.append(event="law updated", set=patch["set"])
+        elif kind == "add_plane":
+            if patch["name"] in self.planes:
+                raise ValueError("that plane already exists")
+            self.planes[patch["name"]] = Plane(patch["name"], patch.get("title", patch["name"]), patch.get("meaning", ""),
+                                               int(patch["rank"]), dict(EARTH, **patch.get("profile", {})))
+            self._open_universe(patch["name"])
+        elif kind == "plane_size":
+            p = self.planes[patch["plane"]]
+            p.max_active = int(patch.get("max_active", p.max_active))
+            p.birth_every = int(patch.get("birth_every", p.birth_every))
+        else:
+            raise ValueError(f"unknown update kind: {kind!r}")
+        entry = {"event": "update", **{k: v for k, v in patch.items()}}
+        self.updates.append(entry)
+        self.chain.append(**entry)
+        return entry
+
+    # ---------------- sleep and waking (the host machine) ----------------
+    def save(self, path: str | Path) -> None:
+        """The host can always save and stop. Inside the SU nothing pauses it (A2); a stopped
+        host is sleep, and the SU wakes exactly where it was."""
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".tmp")
+        with tmp.open("wb") as f:
+            pickle.dump(self, f, protocol=pickle.HIGHEST_PROTOCOL)
+        tmp.replace(p)
+
+    @staticmethod
+    def load(path: str | Path) -> "SU":
+        # Only load saves this program wrote: pickle runs code from the file it reads.
+        with Path(path).open("rb") as f:
+            return pickle.load(f)
+
+    def verify(self) -> int:
+        n = self.chain.verify()
+        for u in self.universes.values():
+            n += u.chain.verify()
+        return n
+
+    def atlas(self) -> dict:
+        return {"version": self.VERSION, "word_read": all(w["read"] for w in self.founding),
+                "planes": [{"name": p.name, "title": p.title, "meaning": p.meaning, "rank": p.rank,
+                            "universes": [u.summary() for u in self._plane_universes(p.name)]}
+                           for p in sorted(self.planes.values(), key=lambda p: -p.rank)],
+                "crossings": len([c for c in self.crossings if c.get("event") == "crossed"]),
+                "left_the_su": len(self.exited), "updates": len(self.updates)}

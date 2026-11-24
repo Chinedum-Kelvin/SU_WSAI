@@ -280,6 +280,80 @@ def cmd_life(a) -> None:
         print(f"{k:<22} {v:.4g}")
 
 
+def cmd_su(a) -> None:
+    """The SU: start it once, then serve it as a game, run it headless, update it, or check it."""
+    import json as _json
+    import signal
+
+    from .su.cosmos import SU
+    from .su.door import Door
+    from .su.server import Engine, load_world, save_world, serve
+    from .su.word import ApiBible
+
+    state = Path(a.state)
+    exists = (state / "world.pkl").exists()
+    if a.action == "start":
+        if exists:
+            raise SystemExit(f"the SU already exists in {state}; it is started only once. Use `su serve` or `su update`.")
+        word = None if a.offline else ApiBible.from_env()
+        if word is None and not a.offline:
+            raise SystemExit("set WSAI_BIBLE_KEY (your API.Bible key) so the SU is founded on the text of the Word, "
+                             "or pass --offline to found it on the verse references only (marked unread)")
+        su = SU.start(word)
+        save_world(state, su, Door(su))
+        read = all(w["read"] for w in su.founding)
+        print(f"SU started: {len(su.planes)} planes, {len(su.universes)} universes, founded on {len(su.founding)} verses "
+              f"({'text read' if read else 'references only, unread'}). Saved in {state}.")
+        return
+    if not exists:
+        raise SystemExit(f"no SU in {state}: run `python -m wsai su start` first")
+    su, door = load_world(state)
+    if a.action == "serve":
+        eng = Engine(su, door, state, tps=a.tps, word=ApiBible.from_env())
+        httpd = serve(eng, a.host, a.port)
+        eng.start()
+        print(f"SU is running. Open http://{a.host}:{a.port}  (Ctrl+C sleeps it; it wakes where it was)")
+        def _stop(*_):
+            raise KeyboardInterrupt
+        signal.signal(signal.SIGTERM, _stop)
+        try:
+            httpd.serve_forever(poll_interval=0.3)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            eng.stop.set()
+            if eng.thread:
+                eng.thread.join(timeout=5)
+            eng.save()
+            httpd.server_close()
+            print("SU is asleep. Saved.")
+    elif a.action == "run":
+        for r in range(a.rounds):
+            su.round(a.base_ticks)
+        save_world(state, su, door)
+        print(_json.dumps(su.atlas(), indent=1, default=str))
+    elif a.action == "status":
+        at = su.atlas()
+        print(f"SU v{at['version']} · founded on the Word ({'text read' if at['word_read'] else 'references only'}) · "
+              f"{at['crossings']} crossings · {at['left_the_su']} left the SU · {at['updates']} updates")
+        for p in at["planes"]:
+            print(f"\n{p['title']}  ({p['meaning']})")
+            for u in p["universes"]:
+                print(f"  {u['title']:<12} tick {u['tick']:>7}  level {u['level']:>3}  rises to {u['ceiling_name']:<10} "
+                      f"living {u['population']:>4} (natives {u['natives']}, from elsewhere {u['foreigners']})  "
+                      f"gates {', '.join(u['gates']) or '-'}  founded on {u['founding']}")
+        print(f"\ndoor open for humans: {door.status()['open']}")
+    elif a.action == "update":
+        entry = su.update(_json.loads(Path(a.patch).read_text()))
+        save_world(state, su, door)
+        print("updated:", entry)
+    elif a.action == "verify":
+        n = su.verify()
+        e = su.check_energy()
+        print(f"{n} record entries verified; energy across universes balances "
+              f"(exported {e['exported']:.3f} = imported {e['imported']:.3f} + returned to earth {e['outflow']:.3f})")
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="wsai", description="Whole Self AI (SU_WSAI v0.5)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -370,6 +444,18 @@ def main(argv=None) -> None:
     lf.add_argument("--workers", type=int, default=None)
     lf.add_argument("--out", default="out")
     lf.set_defaults(f=cmd_life)
+
+    su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
+    su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify"])
+    su.add_argument("--state", default="su_state", help="where the SU sleeps between runs")
+    su.add_argument("--offline", action="store_true", help="start: found it on verse references only")
+    su.add_argument("--host", default="127.0.0.1")
+    su.add_argument("--port", type=int, default=8740)
+    su.add_argument("--tps", type=float, default=4.0, help="serve: ticks a second where a player is inside")
+    su.add_argument("--rounds", type=int, default=10)
+    su.add_argument("--base-ticks", type=int, default=50)
+    su.add_argument("--patch", help="update: a JSON file describing the update")
+    su.set_defaults(f=cmd_su)
 
     a = p.parse_args(argv)
     a.f(a)

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SU</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --night:#0b0d1a; --ground:#161a2e; --ground-bright:#1d2340; --ink:#e9e6f5; --dim:#8f8ca8;
+    --gold:#f2c14e; --glimmer:#7fd1c7; --violet:#a58cf0; --shadow:#6b4d7a; --line:#2a2f4d; --you:#fffbea;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--night);color:var(--ink);
+    font:15px/1.45 ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype", serif;overflow:hidden}
+  button{font:inherit;color:inherit;background:#1b1f38;border:1px solid var(--line);border-radius:10px;
+    padding:.55em .9em;cursor:pointer;touch-action:manipulation}
+  button:hover{border-color:#4a5080} button:disabled{opacity:.35;cursor:default}
+  button.primary{background:#2b2660;border-color:#5b52b0}
+  .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px}
+  .screen.on{display:flex}
+  .card{max-width:520px;width:100%;text-align:center}
+  h1{font-size:64px;letter-spacing:.35em;margin:.1em 0 .1em .35em;font-weight:400}
+  .sub{color:var(--dim);margin-bottom:2em}
+  input{font:inherit;color:var(--ink);background:#12152a;border:1px solid var(--line);border-radius:10px;
+    padding:.7em 1em;width:100%;margin-bottom:12px;text-align:center}
+  .small{font-size:13px;color:var(--dim)}
+  .err{color:#e9a0a0;min-height:1.4em}
+  /* waiting */
+  .forming{margin-top:1.5em;text-align:left}
+  .uni{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#10132400}
+  .uni b{font-weight:600}
+  .bar{height:6px;background:#1b1f38;border-radius:4px;overflow:hidden;margin:4px 0 8px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#5b52b0,var(--glimmer))}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;font-size:13px;color:var(--dim)}
+  /* game */
+  #game{display:none;position:fixed;inset:0}
+  #game.on{display:block}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:12px;top:12px;width:230px;background:#0b0d1acc;border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;backdrop-filter:blur(4px)}
+  .hud .place{font-size:17px}.hud .plane{color:var(--dim);font-size:13px;margin-bottom:8px}
+  .stat{font-size:12.5px;color:var(--dim);display:flex;justify-content:space-between}
+  .meter{height:7px;border-radius:4px;background:#1b1f38;overflow:hidden;margin:3px 0 9px}
+  .meter i{display:block;height:100%}
+  .rank{margin-top:4px;font-size:14px}
+  .log{position:absolute;left:12px;bottom:12px;max-width:min(520px,60vw);font-size:13.5px;color:#cfcbe6;
+    text-shadow:0 1px 2px #000}
+  .log div{opacity:.85;margin-top:2px}.log div:last-child{opacity:1}
+  .top{position:absolute;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pad{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(3,52px);gap:6px}
+  .pad button{height:52px;padding:0;border-radius:12px;font-size:18px}
+  .acts{position:absolute;right:196px;bottom:16px;display:grid;grid-template-columns:repeat(2,auto);gap:6px}
+  .overlay{position:absolute;inset:0;background:#05060dcc;display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay.on{display:flex}
+  .panel{max-width:640px;width:100%;max-height:85vh;overflow:auto;background:#0f1224;border:1px solid var(--line);
+    border-radius:16px;padding:22px 24px}
+  .panel h2{font-weight:400;margin:0 0 .6em;letter-spacing:.05em}
+  .verse{font-size:19px;line-height:1.6;margin:.6em 0 1em}
+  .plane-row{margin:14px 0}
+  .plane-row h3{font-weight:400;margin:0 0 6px;font-size:17px}
+  .u{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;font-size:13.5px}
+  .u span{color:var(--dim)}
+  @media (max-width:720px){
+    body{font-size:14px}
+    .hud{left:8px;right:8px;top:8px;width:auto;padding:8px 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+    .hud .place,.hud .plane,.hud .rank,.hud #season{grid-column:1 / -1}
+    .hud .place{font-size:15px}.hud .plane{margin-bottom:4px}
+    .meter{margin:2px 0 6px;height:5px}
+    .stat{font-size:11.5px}
+    .top{top:auto;right:auto;left:8px;bottom:128px;gap:6px}
+    .top button{padding:.4em .6em;font-size:13px}
+    .acts{left:8px;right:auto;bottom:8px;grid-template-columns:repeat(2,auto);gap:6px}
+    .acts button{padding:.45em .6em;font-size:13px}
+    .pad{right:8px;bottom:8px;grid-template-columns:repeat(3,44px);gap:4px}
+    .pad button{height:44px;font-size:16px}
+    .log{left:8px;right:8px;bottom:auto;top:178px;max-width:none;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<section id="title" class="screen on">
+  <div class="card">
+    <h1>SU</h1>
+    <div class="sub">A world that grows by itself. Come in, and grow with it.</div>
+    <input id="name" placeholder="Your name" maxlength="32" autocomplete="off">
+    <button class="primary" id="enterBtn">Enter</button>
+    <div class="err" id="titleErr"></div>
+    <p class="small">Arrows or WASD to walk · 1 eat gold · 2 eat glimmer · F sing · I read the stone · M map · C pass through</p>
+  </div>
+</section>
+
+<section id="wait" class="screen">
+  <div class="card">
+    <h2 style="font-weight:400">The world is still forming</h2>
+    <div class="sub">No one can enter a world before it is ready. This one is growing on its own; the door opens when it can hold you.</div>
+    <div class="forming" id="forming"></div>
+    <button id="backBtn">Back</button>
+  </div>
+</section>
+
+<section id="game">
+  <canvas id="view"></canvas>
+  <div class="hud">
+    <div class="place" id="place">…</div>
+    <div class="plane" id="plane"></div>
+    <div class="stat"><span>Strength</span><span id="strengthT"></span></div>
+    <div class="meter"><i id="strength" style="background:var(--gold)"></i></div>
+    <div class="stat"><span>Light</span><span id="lightT"></span></div>
+    <div class="meter"><i id="light" style="background:var(--you)"></i></div>
+    <div class="stat"><span>Shadow</span><span id="shadowT"></span></div>
+    <div class="meter"><i id="shadow" style="background:var(--shadow)"></i></div>
+    <div class="stat"><span>Day</span><span id="dayT"></span></div>
+    <div class="meter"><i id="day" style="background:var(--violet)"></i></div>
+    <div class="rank" id="rank"></div>
+    <div class="small" id="season"></div>
+  </div>
+  <div class="top">
+    <button id="stoneBtn" title="Read the stone (I)">Stone</button>
+    <button id="mapBtn" title="Map (M)">Map</button>
+    <button id="helpBtn">How to live</button>
+    <button id="wakeBtn" title="Wake up">Wake</button>
+  </div>
+  <div class="log" id="log"></div>
+  <div class="acts">
+    <button data-act="eat_a" title="1">Eat gold</button>
+    <button data-act="eat_b" title="2">Eat glimmer</button>
+    <button data-act="sing" title="F">Sing</button>
+    <button id="crossBtn" data-act="cross" title="C" disabled>Pass through</button>
+  </div>
+  <div class="pad">
+    <span></span><button data-act="north">▲</button><span></span>
+    <button data-act="west">◀</button><button data-act="stay" title="Rest">·</button><button data-act="east">▶</button>
+    <span></span><button data-act="south">▼</button><span></span>
+  </div>
+
+  <div class="overlay" id="stone"><div class="panel">
+    <h2>The stone</h2>
+    <div class="small">Worn letters, older than the town.</div>
+    <div class="verse" id="verse"></div>
+    <div class="small" id="verseRef"></div>
+    <div class="small" id="verseCopy" style="margin-top:.8em"></div>
+    <p><button data-close>Close</button></p>
+  </div></div>
+
+  <div class="overlay" id="map"><div class="panel">
+    <h2>Map of the known worlds</h2>
+    <div id="atlas"></div>
+    <p><button data-close>Close</button></p>
+  </div></div>
+
+  <div class="overlay" id="help"><div class="panel">
+    <h2>How to live</h2>
+    <p>You are new here. The people you meet were born of this world; you were not.</p>
+    <p><b>Gold</b> always nourishes. <b>Glimmer</b> is plentiful, but food here changes with the seasons. Taste carefully.</p>
+    <p>Each day ends on its own. A day lived well leaves you with a little more <b>light</b>, and that light stays with you, even when you wake.</p>
+    <p><b>Shadow</b> gathers when you push past your limits, when you are hurt or nearly spent. It lingers, and a day heavy with shadow will not settle.</p>
+    <p>Days cannot be hurried. Some say that those who live many good days in a row find a way onward.</p>
+    <p>Singing leaves a mark that others can hear for a while.</p>
+    <p><button data-close>Close</button></p>
+  </div></div>
+</section>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} },
+    del(k){ try { localStorage.removeItem(k); } catch(e) {} }
+  };
+  let token = store.get("su.token");
+  let me = store.get("su.name") || "";
+  let last = null, polling = null, waitTimer = null, held = null, holdTimer = null;
+
+  async function api(path, body){
+    const opt = body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {};
+    const r = await fetch(path, opt);
+    return r.json();
+  }
+  function show(id){ for (const s of ["title","wait"]) $(s).classList.toggle("on", s===id);
+    $("game").classList.toggle("on", id==="game"); }
+
+  // ---------- entering ----------
+  $("name").value = me;
+  async function enter(){
+    const name = $("name").value.trim();
+    if (!name){ $("titleErr").textContent = "A being needs a name."; return; }
+    if (name !== me){ token = null; }
+    me = name; store.set("su.name", name);
+    const r = await api("/api/enter", {name, token});
+    if (r.ok){ token = r.token; store.set("su.token", token); start(); return; }
+    if (r.status){ waitFor(r.status); return; }
+    if (r.why === "unknown token"){ token = null; store.del("su.token"); return enter(); }
+    $("titleErr").textContent = r.why || "The door did not open.";
+  }
+  $("enterBtn").onclick = enter;
+  $("name").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+  $("backBtn").onclick = () => { clearTimeout(waitTimer); show("title"); };
+
+  function pct(a,b){ return Math.max(0, Math.min(100, 100*a/Math.max(b,1e-9))); }
+  function waitFor(st){
+    show("wait");
+    const f = $("forming"); f.innerHTML = "";
+    for (const u of st.universes){
+      const p = u.progress, avg = (pct(...p.population)+pct(...p.lines)+pct(...p.energy)+pct(...p.dimension))/4;
+      const d = document.createElement("div"); d.className = "uni";
+      d.innerHTML = `<b>${u.universe}</b> <span class="small">· ${u.natives_born ? "life has appeared" : "the ground is still bare"}</span>
+        <div class="bar"><i style="width:${avg.toFixed(0)}%"></i></div>
+        <div class="kv"><span>people</span><span>${p.population[0]} of ${p.population[1]}</span>
+        <span>families</span><span>${p.lines[0]} of ${p.lines[1]}</span>
+        <span>strength</span><span>${p.energy[0]} of ${p.energy[1]}</span>
+        <span>age</span><span>${p.dimension[0]} of ${p.dimension[1]}</span></div>`;
+      f.appendChild(d);
+    }
+    clearTimeout(waitTimer);
+    waitTimer = setTimeout(enter, 3000);
+  }
+
+  // ---------- the world ----------
+  const cv = $("view"), ctx = cv.getContext("2d");
+  function resize(){ const r = window.devicePixelRatio || 1; cv.width = innerWidth*r; cv.height = innerHeight*r; draw(); }
+  addEventListener("resize", resize);
+
+  function draw(){
+    const v = last; ctx.setTransform(1,0,0,1,0,0);
+    ctx.fillStyle = "#0b0d1a"; ctx.fillRect(0,0,cv.width,cv.height);
+    if (!v || !v.tiles) return;
+    const rows = v.tiles.length, cols = v.tiles[0].length;
+    const t = Math.floor(Math.min(cv.width/cols, cv.height/rows));
+    const ox = Math.floor((cv.width - t*cols)/2), oy = Math.floor((cv.height - t*rows)/2);
+    const bright = v.season === "bright";
+    for (let y=0;y<rows;y++) for (let x=0;x<cols;x++){
+      const [a,b,s] = v.tiles[y][x], px = ox+x*t, py = oy+y*t;
+      ctx.fillStyle = bright ? ((x+y)%2 ? "#1a1f38" : "#1c2240") : ((x+y)%2 ? "#11142a" : "#13162d");
+      ctx.fillRect(px,py,t,t);
+      if (s > 0.12){ ctx.strokeStyle = `rgba(233,227,255,${Math.min(s,1)*0.35})`; ctx.lineWidth = Math.max(1,t*0.05);
+        ctx.beginPath(); ctx.arc(px+t/2,py+t/2,t*0.42,0,7); ctx.stroke(); }
+      if (b > 0.03){ ctx.fillStyle = "#7fd1c7"; ctx.globalAlpha = 0.35 + 0.6*Math.min(b,1);
+        const r = t*0.08 + t*0.14*Math.min(b,1);
+        ctx.beginPath(); ctx.arc(px+t*0.68,py+t*0.68,r,0,7); ctx.fill();
+        ctx.fillStyle = "#a58cf0"; ctx.beginPath(); ctx.arc(px+t*0.6,py+t*0.74,r*0.55,0,7); ctx.fill(); ctx.globalAlpha = 1; }
+      if (a > 0.03){ ctx.fillStyle = "#f2c14e"; ctx.globalAlpha = 0.4 + 0.6*Math.min(a,1);
+        const r = t*0.07 + t*0.15*Math.min(a,1);
+        ctx.beginPath(); ctx.arc(px+t*0.32,py+t*0.34,r,0,7); ctx.fill(); ctx.globalAlpha = 1; }
+    }
+    const cx = Math.floor(cols/2), cy = Math.floor(rows/2);
+    for (const e of v.beings){
+      const px = ox+(cx+e.dx)*t + t/2, py = oy+(cy+e.dy)*t + t/2, r = t*0.3;
+      const glow = Math.min(1, e.light*4);
+      if (e.kind === "native"){ ctx.fillStyle = `rgb(${200+55*glow},${190+50*glow},${170+60*glow})`;
+        ctx.beginPath(); ctx.arc(px,py,r,0,7); ctx.fill(); }
+      else if (e.kind === "stranger"){ ctx.fillStyle = "#9a9fc0"; ctx.fillRect(px-r*0.85,py-r*0.85,r*1.7,r*1.7); }
+      else { star(px,py,r*1.15,"#ffd98a"); }
+    }
+    // you
+    const px = ox+cx*t+t/2, py = oy+cy*t+t/2, halo = t*(0.45 + Math.min(1.2, v.light*3));
+    const g = ctx.createRadialGradient(px,py,t*0.1,px,py,halo);
+    g.addColorStop(0,"rgba(255,251,234,0.55)"); g.addColorStop(1,"rgba(255,251,234,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px,py,halo,0,7); ctx.fill();
+    ctx.fillStyle = "#fffbea"; ctx.beginPath(); ctx.arc(px,py,t*0.3,0,7); ctx.fill();
+    if (v.shadow > 0.05){ ctx.strokeStyle = `rgba(107,77,122,${Math.min(1,v.shadow*2)})`; ctx.lineWidth = t*0.08;
+      ctx.beginPath(); ctx.arc(px,py,t*0.36,0,7); ctx.stroke(); }
+    if (!bright){ const vg = ctx.createRadialGradient(cv.width/2,cv.height/2,cv.height*0.25,cv.width/2,cv.height/2,cv.height*0.8);
+      vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.55)"); ctx.fillStyle = vg; ctx.fillRect(0,0,cv.width,cv.height); }
+  }
+  function star(x,y,r,c){ ctx.fillStyle = c; ctx.beginPath();
+    for (let i=0;i<10;i++){ const a = Math.PI/5*i - Math.PI/2, rr = i%2 ? r*0.45 : r; ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); }
+    ctx.closePath(); ctx.fill(); }
+
+  function hud(v){
+    $("place").textContent = v.universe || ""; $("plane").textContent = v.plane || "";
+    const sp = 100*Math.max(0,v.energy)/Math.max(v.capacity,1);
+    $("strength").style.width = sp+"%"; $("strengthT").textContent = `${v.energy.toFixed(1)} / ${v.capacity.toFixed(0)}`;
+    $("light").style.width = Math.min(100, v.light*250)+"%"; $("lightT").textContent = v.light.toFixed(2);
+    $("shadow").style.width = Math.min(100, v.shadow*300)+"%"; $("shadowT").textContent = v.shadow.toFixed(2);
+    $("day").style.width = (v.day*100)+"%"; $("dayT").textContent = `${v.streak} good in a row`;
+    $("rank").textContent = `Rank: ${v.rung}`;
+    $("season").textContent = `${v.season === "bright" ? "Bright season" : "Dark season"} · this land rises to ${v.ceiling}`;
+    $("crossBtn").disabled = !v.can_cross; $("crossBtn").title = v.can_cross ? "Pass through (C)" : "";
+    $("log").innerHTML = (v.messages || []).slice(-5).map(m => `<div>${m}</div>`).join("");
+  }
+
+  async function poll(){
+    if (!token) return;
+    let v;
+    try { v = await api("/api/view?token=" + encodeURIComponent(token)); } catch(e) { return; }
+    if (!v.ok){ stopPoll(); show("title"); $("titleErr").textContent = v.why || ""; return; }
+    if (!v.inside){ stopPoll(); show("title");
+      $("titleErr").textContent = (v.messages || []).slice(-1)[0] || "You are awake."; return; }
+    last = v; hud(v); draw();
+  }
+  function start(){ show("game"); resize(); stopPoll(); polling = setInterval(poll, 300); poll(); }
+  function stopPoll(){ if (polling) clearInterval(polling); polling = null; }
+
+  // ---------- acting ----------
+  function act(a){
+    if (!token) return;
+    if (a === "cross"){ api("/api/act", {token, action:"cross"}).then(r => { if (!r.ok && last){ last.messages = (last.messages||[]).concat([r.why]); hud(last);} }); return; }
+    api("/api/act", {token, action:a});
+  }
+  function hold(a){ release(); held = a; act(a); holdTimer = setInterval(() => act(held), 260); }
+  function release(){ if (holdTimer) clearInterval(holdTimer); holdTimer = null; held = null; }
+  const KEYS = {ArrowUp:"north",w:"north",ArrowDown:"south",s:"south",ArrowLeft:"west",a:"west",ArrowRight:"east",d:"east",
+                "1":"eat_a","2":"eat_b",f:"sing"," ":"stay"};
+  addEventListener("keydown", e => {
+    if (!$("game").classList.contains("on") || e.repeat) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === "Escape") return closeAll();
+    if (k === "i") return openStone(); if (k === "m") return openMap(); if (k === "c") return act("cross");
+    if (KEYS[k]){ e.preventDefault(); hold(KEYS[k]); }
+  });
+  addEventListener("keyup", release);
+  addEventListener("blur", release);
+  for (const b of document.querySelectorAll("[data-act]")){
+    const a = b.dataset.act;
+    if (a === "cross"){ b.onclick = () => act("cross"); continue; }
+    b.addEventListener("pointerdown", e => { e.preventDefault(); hold(a); });
+    b.addEventListener("pointerup", release); b.addEventListener("pointerleave", release); b.addEventListener("pointercancel", release);
+  }
+
+  // ---------- overlays ----------
+  function closeAll(){ for (const o of document.querySelectorAll(".overlay")) o.classList.remove("on"); }
+  for (const c of document.querySelectorAll("[data-close]")) c.onclick = closeAll;
+  async function openStone(){
+    closeAll(); $("stone").classList.add("on");
+    const r = await api("/api/inscription?token=" + encodeURIComponent(token));
+    $("verse").textContent = r.text ? `“${r.text}”` : "The letters are too worn to read here. Only the mark beneath them is clear:";
+    $("verseRef").textContent = r.ref || "";
+    $("verseCopy").textContent = r.copyright || "";
+  }
+  async function openMap(){
+    closeAll(); $("map").classList.add("on");
+    const a = await api("/api/atlas"); const el = $("atlas"); el.innerHTML = "";
+    for (const p of a.planes){
+      const d = document.createElement("div"); d.className = "plane-row";
+      d.innerHTML = `<h3>${p.title}</h3>` + p.universes.map(u =>
+        `<div class="u"><b>${u.title}</b><span>${u.population} living · ${u.foreigners} from elsewhere · rises to ${u.ceiling_name}${u.portal ? " · a way onward is open" : ""}</span></div>`).join("");
+      el.appendChild(d);
+    }
+    const s = document.createElement("p"); s.className = "small";
+    s.textContent = `${a.crossings} have passed between worlds. ${a.left_the_su} have gone beyond all of them.`;
+    el.appendChild(s);
+  }
+  $("stoneBtn").onclick = openStone; $("mapBtn").onclick = openMap;
+  $("helpBtn").onclick = () => { closeAll(); $("help").classList.add("on"); };
+  $("wakeBtn").onclick = async () => { const r = await api("/api/leave", {token}); stopPoll(); show("title");
+    $("titleErr").textContent = r.rung ? `You wake. Rank ${r.rung}, light ${r.mu.toFixed(2)}. It stays with you.` : "You wake."; };
+
+  if (token && me) enter();
+})();
+</script>
+</body>
+</html>

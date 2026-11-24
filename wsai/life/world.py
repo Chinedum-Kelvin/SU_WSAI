@@ -25,9 +25,13 @@ class Ledger:
     initial: float = 0.0
     inflow: float = 0.0
     heat: float = 0.0
+    # v0.6: energy that left this world with an entity crossing to another universe of the SU.
+    # (Energy arriving with a crossing entity is counted in `inflow` and in `imported`.)
+    exported: float = 0.0
+    imported: float = 0.0
 
     def check(self, cells: float, bodies: float) -> None:
-        expected = self.initial + self.inflow
+        expected = self.initial + self.inflow - self.exported
         actual = cells + bodies + self.heat
         if abs(actual - expected) > 1e-6 * max(1.0, abs(expected)):
             raise EnergyLawViolation(f"energy not conserved: {actual!r} != {expected!r}")

@@ -163,8 +163,9 @@ def test_identity_condenses_only_once_the_centrals_cohere():
                 42, load_thresholds(cfg))
     first = None
     for t in range(1, 601):
-        node.tick(t)
+        # v0.5 (K3): condensation is tried only when the entity transitions; here every 20 ticks.
+        node.tick(t, transition=(t % 20 == 0))
         if first is None and node.mu.density > 0:
             first = t
-    assert first is not None and first > 1
+    assert first is not None and first > 1 and first % 20 == 0
     assert node.field(FieldTarget.Informational).value[0] >= 0.8

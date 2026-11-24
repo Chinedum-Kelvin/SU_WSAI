@@ -43,6 +43,9 @@ TRAIT_RANGE = {"lr": (0.0, 0.1), "repro": (4.0, 14.0), "sigma": (0.005, 0.3)}
 # R3, in the owner's order. Only the first two can arrive in this world; the gates of the
 # other three are measured and their opening recorded, but nothing enters through them yet.
 GATES = ("machine-born", "matter", "consciousness", "other sims", "humans")
+# v0.6: who an entity is by origin (D1). Natives are born of this world; every other kind came in.
+ORIGINS = ("native", "machine-born", "crossed", "human twin", "ai visitor")
+NATIVE, MACHINE_BORN, CROSSED, HUMAN_TWIN, AI_VISITOR = range(5)
 BUILT_GATES = ("machine-born", "matter")
 
 
@@ -168,6 +171,11 @@ class Simulation:
         self.stage_limits = np.zeros(M)
         self.stage_ticks = np.zeros(M, dtype=np.int64)
         self.genomes: List[Optional[Genome]] = [None] * M
+        self.streak = np.zeros(M, dtype=np.int64)  # v0.6: transitions condensed in a row (completion)
+        self.carried = np.zeros(M, dtype=np.int64)  # v0.6: condensations brought from other worlds
+        # v0.6: entities driven from outside (a human twin or an AI visitor): slot -> next action.
+        # They sense and act through the same world laws as everyone else; only the choice is theirs.
+        self.controlled: Dict[int, int] = {}
         self.occ = np.full((c.height, c.width), -1, dtype=np.int64)
         self.tick = 0
         self.next_lineage = 0
@@ -234,6 +242,9 @@ class Simulation:
         self.buried[slot] = 0.0
         self.stage_residue[slot] = self.stage_limits[slot] = 0.0
         self.stage_ticks[slot] = 0
+        self.streak[slot] = 0
+        self.carried[slot] = 0
+        self.controlled.pop(slot, None)
         self.genomes[slot] = g
         self.brains.reset(slot, g.W1.copy(), g.W2.copy())
         self.occ[y, x] = slot
@@ -300,7 +311,7 @@ class Simulation:
         self.lives.append({
             "born": self.tick - int(self.age[slot]), "died": self.tick, "age": int(self.age[slot]), "cause": cause,
             "generation": int(self.generation[slot]), "lineage": int(self.lineage[slot]),
-            "origin": "native" if self.origin[slot] == 0 else "machine-born",
+            "origin": ORIGINS[int(self.origin[slot])], "uid": int(self.uid[slot]),
             "visited": int(self.visited[slot].sum()), "mu": float(self.mu[slot]),
             "condensations": int(self.condensations[slot]), "capacity": float(self.capacity_e[slot]),
             **{k: g.traits[k] for k in TRAITS}})
@@ -308,6 +319,7 @@ class Simulation:
         self.brains.has_prev[slot] = False
         self.occ[y, x] = -1
         self.genomes[slot] = None
+        self.controlled.pop(slot, None)
 
     def _reproduce(self, slot: int) -> bool:
         c = self.cfg
@@ -337,9 +349,12 @@ class Simulation:
         if ok:
             self.mu[i] += c.delta_mu  # mu only rises, and only here
             self.condensations[i] += 1
+            self.streak[i] += 1
             self.energy[i] -= c.energy_cost  # K5: it spends energy ...
             self.world.ledger.heat += c.energy_cost
             self.capacity_e[i] += c.capacity_gain  # ... and its capacity for energy grows
+        else:
+            self.streak[i] = 0  # a stage not completed breaks the run (completion, Core 5)
         if learner:
             self.brains.settle(i, condensed=ok)  # A1: kept if condensed, else set aside
         self.buried[i] = residue * c.residue_carry
@@ -426,6 +441,12 @@ class Simulation:
             learning = lr > 0
             cum = pi.cumsum(axis=1)
             acts = (cum < self.rng.random((len(idx), 1))).sum(axis=1).clip(0, N_ACT - 1)
+            if self.controlled:  # v0.6: an outside mind chooses for its own entity, nothing more
+                for k, i in enumerate(idx):
+                    a = self.controlled.get(int(i))
+                    if a is not None:
+                        acts[k] = a
+                        self.controlled[int(i)] = STAY  # one choice per tick; then it rests
             self.brains.remember(idx, x, h, acts, pi)
             state = (x[:, 2] > 0.1).astype(int) * 4 + (x[:, 7] > 0.1).astype(int) * 2 + (x[:, 22] < 0).astype(int)
             np.add.at(self.sa_counts, (state, acts), 1)
@@ -504,6 +525,71 @@ class Simulation:
     def living(self) -> List[dict]:
         """A row for every entity still alive (for measures at the end of a run)."""
         return [{"age": int(self.age[i]), "generation": int(self.generation[i]), "visited": int(self.visited[i].sum()),
-                 "origin": "native" if self.origin[i] == 0 else "machine-born", "mu": float(self.mu[i]),
+                 "origin": ORIGINS[int(self.origin[i])], "uid": int(self.uid[i]), "mu": float(self.mu[i]),
                  "condensations": int(self.condensations[i]), "capacity": float(self.capacity_e[i]),
                  **{k: self.genomes[i].traits[k] for k in TRAITS}} for i in np.flatnonzero(self.alive)]
+
+    # ---------- v0.6: crossing between universes, and entry from outside ----------
+    def export_entity(self, slot: int) -> dict:
+        """The entity leaves this world whole: genome, what it has learned, its identity and its
+        energy. Its energy is counted as exported so this world's ledger still balances."""
+        if not self.alive[slot]:
+            raise ValueError("no living entity in that slot")
+        g = self.genomes[slot]
+        rec = {
+            "uid": int(self.uid[slot]), "origin": ORIGINS[int(self.origin[slot])],
+            "generation": int(self.generation[slot]), "lineage": int(self.lineage[slot]),
+            "energy": float(self.energy[slot]), "capacity": float(self.capacity_e[slot]),
+            "mu": float(self.mu[slot]), "condensations": int(self.condensations[slot]) + int(self.carried[slot]),
+            "buried": float(self.buried[slot]), "streak": int(self.streak[slot]),
+            "genome": {"W1": g.W1.copy(), "W2": g.W2.copy(), "traits": dict(g.traits)},
+            "learned": {"W1": self.brains.W1[slot].copy(), "W2": self.brains.W2[slot].copy(),
+                        "Wm": self.brains.Wm[slot].copy()},
+        }
+        self.world.ledger.exported += rec["energy"]
+        x, y = int(self.px[slot]), int(self.py[slot])
+        self.energy[slot] = 0.0
+        self.alive[slot] = False
+        self.brains.has_prev[slot] = False
+        self.occ[y, x] = -1
+        self.genomes[slot] = None
+        self.controlled.pop(slot, None)
+        self.lives.append({"born": self.tick - int(self.age[slot]), "died": self.tick, "age": int(self.age[slot]),
+                           "cause": "crossed", "generation": rec["generation"], "lineage": rec["lineage"],
+                           "origin": rec["origin"], "uid": rec["uid"], "visited": int(self.visited[slot].sum()),
+                           "mu": rec["mu"], "condensations": int(self.condensations[slot]),
+                           "capacity": rec["capacity"], **{k: g.traits[k] for k in TRAITS}})
+        return rec
+
+    def import_entity(self, rec: dict, origin: int = CROSSED, near: Optional[tuple] = None) -> Optional[int]:
+        """An entity arrives from outside this world, keeping what it was. Its energy is inflow."""
+        slot = self._free_slot()
+        free_cells = np.flatnonzero(self.occ.ravel() < 0)
+        if slot is None or not len(free_cells):
+            return None
+        if near is not None:
+            nx, ny = near
+            cy, cx = np.divmod(free_cells, self.cfg.width)
+            d = np.minimum(abs(cx - nx), self.cfg.width - abs(cx - nx)) + np.minimum(abs(cy - ny), self.cfg.height - abs(cy - ny))
+            cell = int(free_cells[int(np.argmin(d))])
+        else:
+            cell = int(self.rng.choice(free_cells))
+        y, x = divmod(cell, self.cfg.width)
+        gd = rec["genome"]
+        g = Genome(np.array(gd["W1"]), np.array(gd["W2"]), dict(gd["traits"]))
+        self._place(slot, x, y, float(rec["energy"]), g, int(rec.get("generation", 0)), self.next_lineage, origin)
+        self.next_lineage += 1
+        self.capacity_e[slot] = max(float(rec.get("capacity", self.cfg.max_energy)), self.cfg.max_energy)
+        self.mu[slot] = float(rec.get("mu", 0.0))  # identity is kept across worlds; it never falls
+        self.carried[slot] = int(rec.get("condensations", 0))
+        self.buried[slot] = float(rec.get("buried", 0.0))
+        if "learned" in rec:
+            self.brains.W1[slot] = np.array(rec["learned"]["W1"])
+            self.brains.W2[slot] = np.array(rec["learned"]["W2"])
+            self.brains.Wm[slot] = np.array(rec["learned"]["Wm"])
+        self.world.ledger.inflow += float(rec["energy"])
+        self.world.ledger.imported += float(rec["energy"])
+        return slot
+
+    def total_condensations(self, slot: int) -> int:
+        return int(self.condensations[slot]) + int(self.carried[slot])
