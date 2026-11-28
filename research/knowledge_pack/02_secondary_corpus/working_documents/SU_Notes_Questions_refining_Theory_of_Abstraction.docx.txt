@@ -1,0 +1,161 @@
+Question A1
+
+Why is the abstract necessary?
+
+Why can't the virtual object simply be created directly from the real object?
+
+Why introduce the intermediate abstraction?
+
+What unique role does the abstraction play?
+
+This may become the central justification for the entire framework.
+
+Answer: The abstract is necessary so that a relational transfer and transformation link/expressway can be built, maintained, and improved. More in Question D2.
+
+B. Virtual object
+
+Question B1
+
+What is a virtual object?
+
+Not where it exists.
+
+What is it?
+
+Is it
+
+-   information?
+
+-   a system?
+
+-   a mathematical object?
+
+-   a living object?
+
+-   another identity?
+
+-   something else?
+
+Answer: In summary it is a system itself, but it is an entity/object within a Virtual/Secondary/Shadow/Abstract system
+
+Question B2
+
+Does the virtual object already possess identity?
+
+Or does it borrow identity from the real object?
+
+Answer: The virtual object maintains the exact same identity as the real object
+
+C. Evolution
+
+This is probably the biggest remaining unknown.
+
+Question C1
+
+What do you mean by
+
+evolution?
+
+Don't define it generally.
+
+Define it for your framework.
+
+When can we say
+
+Object A has evolved?
+Answer: When I say an object A has evolved I mean, Object A has acquired and made inherent/intrinsic a feature/attribute/ability that it did not previously have or had not initially fully realised.
+
+Question C2
+
+Can evolution decrease capability?
+
+Or must evolution always increase something?
+
+Answer: evolution should not decrease capability. I feel this is where my work on refinement comes into play. The work I have done on refinement should be adequately used and referenced here. True evolution = True refinement.
+
+D. Transfer
+
+This is probably the most difficult part of your vision.
+
+Question D1
+
+When the virtual object changes,
+
+what exactly is transferred?
+
+Knowledge?
+
+Information?
+
+Structure?
+
+Energy?
+
+Matter?
+
+Identity?
+
+All of them?
+Answer: All of the things that make for the existence of what has been realised or acquired. So, if it is everything here and more, then Yes, all is transferred. Basically, all that is required and necessary is transferred.
+
+Question D2
+
+Does transfer happen
+
+because
+
+the real and virtual objects remain the same identity?
+
+Or for another reason?
+
+Answer: The transfer happens because of the existence of the Abstract of the Real Object which contains the identity and important specific features of the Object as described in the WHOLESELF concept of a complete entity.
+
+E. The system
+
+Your big picture talks about
+
+"a system."
+
+Question E1
+
+Is the system
+
+part of reality,
+
+or
+
+a different domain?
+
+Answer: for the system to be possible and to be able to do what it is intended, it has to be part of reality, but it will have or exist in its own domain (a virtual, abstract, secondary, shadow domain), one that it is possible to travel to (materially and/or consciousnessly) from the Real, Main, Primary domain.
+
+Question E2
+
+Can the system exist without any real objects?
+
+Answer: No. But, if you mean, can the system exist without having within it any real object, but its native or virtual objects, then Yes.
+
+F. This current paper
+
+This is the most practical question.
+
+Question F1
+
+Should this paper stop at
+
+"how a real object becomes a virtual object"
+
+or
+
+should it also include
+
+"how evolution happens"
+
+and
+
+"how transfer back happens"?
+
+Those are very different scopes.
+
+I suspect trying to solve all three at once is one reason reviewers struggled.
+
+Answer: let this paper stop at how a real object becomes virtual, leaving enough context for the evolution and transfer back.

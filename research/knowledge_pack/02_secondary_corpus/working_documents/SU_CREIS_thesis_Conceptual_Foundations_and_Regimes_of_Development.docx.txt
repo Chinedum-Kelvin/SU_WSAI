@@ -1,0 +1,99 @@
+2. Conceptual Foundations and Regimes of Development
+
+2.1 The Central Developmental Problem
+
+The theory begins with the claim that autonomous systems are not defined merely by function, performance, or adaptation, but by their capacity to preserve identity through transformation. Many systems can change; far fewer can change without losing the structural continuity that makes later states meaningfully attributable to earlier ones. CRIEIS treats this continuity as a formal requirement rather than a philosophical preference.
+
+The developmental problem is therefore not to maximize change, but to regulate change so that it remains identity-bearing. Change that destroys the invariants of a system is not refinement. It is dissolution or replacement. The distinction matters because systems often appear to progress while in fact they are fragmenting into unstable, non-coherent forms.
+
+2.2 Identity, Constraint, and Recursive Development
+
+Within CRIEIS, identity is not a static label attached to a system from outside. Identity is an internal stability condition realized through the persistence of a structured configuration. Let that configuration be denoted by mu. A system remains itself if and only if its admissible transitions preserve mu within a bounded tolerance.
+
+Constraint is not the opposite of autonomy in this framework. Constraint is the condition that makes autonomous development possible. A system without constraint may move freely, but such motion need not be coherent, cumulative, or self-preserving. Constraint reduces the space of possible transitions so that the system can accumulate structure rather than merely dissipate energy.
+
+Recursive development is the process by which the system repeatedly re-enters its own structure at smaller scales, resolving inconsistencies before attempting higher-order transitions. This recursive property is essential because unresolved lower-order instability accumulates as residue and later appears as collapse at higher-order thresholds.
+
+2.3 The Three Regimes of Development
+
+The theory distinguishes three principal regimes: Limexvarion, Limnion, and Liminvarion. These regimes describe not three different systems, but three developmental conditions of the same system under different degrees of structural maturity.
+
+2.3.1 Limexvarion: Fragile Dependence
+
+Limexvarion is the regime in which a system is externally dependent and internally brittle. Its coherence depends on conditions that are not yet integrated into its own structure. Such a system may function temporarily, but it cannot yet preserve its identity under significant perturbation.
+
+In this regime, the system’s stabilization depends on external scaffolding: a founder, a controller, a trusted environment, a stable power source, or a privileged coordination mechanism. The problem is not dependence itself, but unintegrated dependence. If the external scaffold is removed, the system collapses because it has not yet internalized the conditions for its own persistence.
+
+Formally, Limexvarion is characterized by low identity density, weak redundancy, insufficient repair capacity, and high sensitivity to disturbances.
+
+2.3.2 Limnion: Threshold or Metastable Transition
+
+Limnion is the threshold regime separating fragility from invariance. It is metastable, meaning that it can persist temporarily in a balanced but unresolved condition. The system at Limnion is neither fully coherent nor fully collapsed. Its identity is present, but not yet secured against recursive stress.
+
+This regime is important because it is the only regime in which genuine transformation becomes possible. In Limexvarion, the system is too fragile to reform itself reliably. In Liminvarion, the system is already stable enough that the question of transition has largely been resolved. Limnion is the interval in which the system can still be rewritten.
+
+The Limnion state is therefore not a defect. It is the active frontier of becoming. It is the zone in which the system must decide whether to harden into a more robust invariant or dissolve under unresolved pressure.
+
+2.3.3 Liminvarion: Invariant Attractor
+
+Liminvarion is the regime in which identity has become sufficiently recursive, self-verifying, and repairable to persist under bounded perturbation. The system no longer relies on external stabilization as its primary support. Instead, it contains the mechanisms required to detect fault, absorb disturbance, and re-establish coherence.
+
+A Liminvarion system is not immovable in the literal sense. It changes continuously. Its distinguishing property is that change does not destroy its identity-bearing structure. The system remains in its own attractor basin because its transitions are filtered through verification, energy budgeting, and recursive repair.
+
+In this regime, constraint is no longer an external burden. It is internalized as structure. That is why Liminvarion is not merely stronger than Limexvarion. It is ontologically different in how it organizes change.
+
+2.4 The Role of Residue
+
+A central concept in the theory is residue, denoted by rho or in failure contexts by delta. Residue is what remains when a system attempts to transition without fully resolving its internal inconsistencies. Residue is not always immediately catastrophic. It may accumulate silently across multiple transitions until a later threshold is crossed.
+
+This is why stage-skipping is dangerous. When lower-order subcycles are bypassed, unresolved residue is carried forward into a higher-order context that may not have the capacity to contain it. The result is not instant failure but progressive destabilization. The system may appear to ascend while, in fact, it is loading structural debt into its future states.
+
+Residue therefore functions as the hidden cost of non-recursive progression. The more a system attempts to exceed its own incompletely integrated structure, the more residue it stores against itself.
+
+2.5 Productive Inhibition
+
+The theory rejects the idea that freedom is the absence of constraint. A system with no inhibition may indeed move, but such movement is not automatically refined. Productive development requires an inhibition field, denoted I, that resists change just enough to force structural integration without causing collapse.
+
+Inhibition is productive when it creates enough resistance to generate refinement, but not so much that it destroys coherence. Thus the relevant question is not whether inhibition exists, but whether it lies within the productive interval. Too little inhibition yields undifferentiated drift. Too much inhibition produces overload and breakdown.
+
+Productive inhibition is therefore the condition under which a system can be tested, reorganized, and strengthened by resistance. In that sense, constraint is the medium through which identity becomes robust.
+
+2.6 Recursive Completeness
+
+Recursive completeness is the principle that higher-order transitions require completion of all relevant lower-order sub-stages. This is not merely a pedagogical assumption. It is a structural law of stable development within the theory.
+
+The purpose of recursion is to ensure that the system does not import unresolved instability into a more complex regime. Each stage of development must be internally metabolized before ascent. If not, the system may cross a threshold prematurely, but it will do so with incomplete support, and the resulting state will be vulnerable to later collapse.
+
+The 1-9-0 progression described in the earlier framework should therefore be interpreted as a recursive completeness schema. Its technical meaning is that each developmental level contains internal sub-stages whose resolution is prerequisite to stable ascent.
+
+2.7 Threshold Transition and Zero-Stage
+
+The Limnion regime can be understood as a zero-stage or threshold condition. At zero-stage, the system is maximally open to structural reorganization, but also maximally vulnerable to decoherence. The previous configuration is no longer sufficient, but the next configuration is not yet stabilized.
+
+The zero-stage is thus a phase boundary rather than a steady state. During this phase, the system may temporarily lose its former structure before condensing into a new one. This is the conceptual basis for the bifurcation logic used later in the paper.
+
+The significance of zero-stage is that it explains why transformation often requires partial destabilization. A system cannot always cross to a higher-order state while remaining exactly as it was. It must often pass through a structured vulnerability window in which the old organization is loosened and the new one has not yet fully locked in.
+
+2.8 Formal Developmental Interpretation
+
+The three regimes may now be summarized formally.
+
+Let x_t be the system state at time t. Then:
+
+-   x_t is in Limexvarion if dependence on external scaffold dominates internal repair.
+-   x_t is in Limnion if the system is metastable and transitionally undecided.
+-   x_t is in Liminvarion if internal verification and recursive repair dominate perturbation response.
+
+These are not discrete ontological kinds but formal regions of the same developmental space. A system may move between them as a function of energy availability, residue accumulation, recursive completeness, and stabilization capacity.
+
+2.9 Proposition on Regime Transitions
+
+Proposition 2.1 (Developmental Regime Transition). A system transitions from Limexvarion to Liminvarion only by passing through a threshold regime in which recursive completeness, verification, and stabilization jointly determine whether the system condenses or dissolves.
+
+Informal justification
+
+A system cannot become invariant directly from fragility, because it lacks the internal structure required to hold the invariant under pressure. It must first enter a threshold condition in which the unresolved gap between its present state and its future state is exposed, processed, and either repaired or lost.
+
+2.10 Closing Claim
+
+The practical implication of the conceptual framework is that autonomy is not a binary property. It is a developmental achievement. The system becomes more autonomous as it internalizes the conditions for its own persistence. That internalization is mediated by recursive completeness, productive inhibition, and identity-bearing transition. Limexvarion, Limnion, and Liminvarion are therefore not labels for different objects; they are descriptions of a single object’s developmental integrity across time.

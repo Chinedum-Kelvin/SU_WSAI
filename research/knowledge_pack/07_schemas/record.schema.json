@@ -1,0 +1,114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "WSAI corpus record",
+ "type": "object",
+ "required": [
+  "id",
+  "tier",
+  "source_set",
+  "ref",
+  "text",
+  "voice",
+  "hold"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "description": "Unique id, e.g. N85, P12, Phone166, AudioA9, Work_..."
+  },
+  "tier": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 4
+  },
+  "source_set": {
+   "type": "string"
+  },
+  "ref": {
+   "type": "string",
+   "description": "How to cite it"
+  },
+  "title": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "YYYY-MM-DD"
+  },
+  "date_basis": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "author": {
+   "type": "string"
+  },
+  "voice": {
+   "type": "string",
+   "enum": [
+    "own",
+    "own_spoken",
+    "study_note_source_not_named",
+    "attributed",
+    "working_document",
+    "external_ai",
+    "external"
+   ]
+  },
+  "text": {
+   "type": "string"
+  },
+  "transcription": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string"
+  },
+  "status_tag": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "Held",
+    "Claim",
+    "Model",
+    "Test",
+    "Open",
+    null
+   ]
+  },
+  "hold": {
+   "type": "boolean"
+  },
+  "hold_reason": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "see_also": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "file": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "grade": {
+   "type": "object",
+   "description": "Added by add_source for new sources"
+  }
+ }
+}

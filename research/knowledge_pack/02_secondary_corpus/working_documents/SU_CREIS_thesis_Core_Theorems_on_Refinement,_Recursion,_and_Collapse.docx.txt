@@ -1,0 +1,204 @@
+6. Core Theorems on Refinement, Recursion, and Collapse
+
+6.1 Purpose of the Theorem Layer
+
+The axioms of Section 5 define the formal conditions under which CRIEIS is admissible. That is not yet enough to establish the theory’s main claims. The present section derives the central consequences of the axioms: when refinement is preserved, why recursive completeness is necessary, how stage-skipping produces cumulative residue, why threshold transitions are dangerous, and under what conditions the system converges to an invariant attractor rather than collapsing.
+
+The theorems below are stated at the level of formal system dynamics. They do not require a commitment to any specific implementation. They describe structural truths about any system satisfying the axioms of CRIEIS.
+
+6.2 Theorem of Refinement Preservation
+
+Theorem 6.1 (Refinement Preservation Theorem)
+
+If a system evolves through admissible transitions that satisfy energy feasibility, recursive completeness, and verification consistency, then the transition is refinement rather than dissolution. In particular, for every admissible refinement step,
+[
+\mu_{t+1} \ge \mu_t.
+]
+
+Proof sketch
+
+By Axioms 5.11, 5.14, 5.15, and 5.18, admissible refinement must preserve the identity-bearing structure while remaining internally coherent at all relevant recursive levels. If a transition reduces (\mu) below its continuity threshold, it fails Axiom 5.14 and is therefore not a refinement. Since refinement is defined as identity-preserving change, every admissible refinement transition must satisfy nondecreasing (\mu).
+
+Interpretation
+
+Refinement is not arbitrary mutation. It is lawful change under identity continuity.
+
+6.3 Theorem of Recursive Necessity
+
+Theorem 6.2 (Recursive Necessity Theorem)
+
+Any progression to a higher-order state without completion of the required lower-order sub-stages generates residue accumulation.
+
+Proof sketch
+
+By Axiom 5.15, higher-order development requires completion of lower-order sub-stages. If a stage is skipped, the unresolved structure does not disappear. Instead, it persists as residue (\rho) or incremental dissolution (\delta). Since the system has not metabolized the lower-order requirement, the missing work reappears as instability in later stages. Therefore, stage-skipping necessarily creates residual load.
+
+Interpretation
+
+A system can appear to move forward while secretly carrying unresolved debt from earlier stages. Recursive incompleteness is not neutral; it is cumulative.
+
+6.4 Theorem of Collapse Threshold
+
+Theorem 6.3 (Collapse Threshold Theorem)
+
+If cumulative residue exceeds a critical threshold (\tau), then the system can no longer preserve identity continuity and undergoes dissolution.
+
+Symbolically,
+[
+\rho_{\mathrm{cum}}(t) \ge \tau ;\Rightarrow; D(x_t).
+]
+
+Proof sketch
+
+Residue reduces the stabilization margin available to the system. As (\rho_{\mathrm{cum}}) increases, the system requires more energy, more verification, and more repair capacity to remain coherent. Once cumulative residue exceeds the critical threshold (\tau), the system’s available stabilization capacity is insufficient to preserve (\mu). The identity-bearing structure decays below survivability and the system enters dissolution.
+
+Interpretation
+
+Collapse is not caused by a single error alone. It occurs when unresolved errors accumulate beyond the system’s repair horizon.
+
+6.5 Theorem of Threshold Transition
+
+Theorem 6.4 (Threshold Transition Theorem)
+
+There exists a metastable regime, denoted Limnion, in which the system may either condense into a higher-order invariant state or collapse into dissolution, depending on the balance among energy, residue, verification, and recursive completeness.
+
+Proof sketch
+
+At the threshold regime, the former configuration is no longer fully sufficient and the new configuration is not yet stabilized. Therefore the system resides in a phase boundary where two outcomes are possible. If energy is adequate, residue is sufficiently low, verification remains intact, and recursive completeness holds, the system condenses into a more stable state. If these conditions fail, the system decoheres and falls into dissolution.
+
+Interpretation
+
+Limnion is not a stable resting place. It is the decision surface between becoming and breaking.
+
+6.6 Theorem of Inhibition Productivity
+
+Theorem 6.5 (Productive Inhibition Theorem)
+
+Refinement occurs only when inhibition lies within a productive interval. If inhibition is too low, the system drifts without refinement; if inhibition is too high, the system enters anti-refinement and destabilization.
+
+Proof sketch
+
+By Axiom 5.12, inhibition is necessary for refinement. However, Axiom 5.3 and the admissibility structure imply that both underconstraint and overconstraint are failure modes. If (I < I_{\min}), the system is not sufficiently constrained to force structural integration. If (I > I_{\max}), resistance exceeds the system’s capacity to assimilate it. Therefore refinement is possible only in the intermediate interval
+[
+I_{\min} \le I \le I_{\max}.
+]
+
+Interpretation
+
+Constraint is useful only when it is calibrated. Too little pressure produces drift. Too much pressure produces fracture.
+
+6.7 Theorem of Identity Conservation Under Refinement
+
+Theorem 6.6 (Identity Conservation Theorem)
+
+Within the refinement class, identity-bearing density is preserved or increased. Dissolution occurs exactly when identity-bearing density falls below the continuity threshold.
+
+Proof sketch
+
+This follows directly from Definition 3.10, Definition 3.11, and Axiom 5.14. Refinement is defined as a transition that preserves (\mu); dissolution is defined as a transition that fails to do so. Hence refinement and dissolution are mutually exclusive classes of transition.
+
+Interpretation
+
+The same visible change can either preserve identity or destroy it. The difference is not appearance; it is whether (\mu) survives.
+
+6.8 Theorem of Recursive Closure
+
+Theorem 6.7 (Recursive Closure Theorem)
+
+Any admissible refinement path must remain internally coherent at every recursive level relevant to the transition.
+
+Proof sketch
+
+By Axiom 5.18, recursive closure is required for admissibility. If a lower-order inconsistency remains unresolved, then the higher-order state is built on an unstable foundation. Therefore the system cannot be deemed recursively closed unless all necessary subordinate structures are simultaneously coherent.
+
+Interpretation
+
+A system may be locally stable yet globally incomplete. Recursive closure forbids that hidden incompleteness from counting as genuine progress.
+
+6.9 Theorem of Bounded Perturbation Stability
+
+Theorem 6.8 (Bounded Perturbation Stability Theorem)
+
+A system preserves identity continuity under disturbances that do not exceed its stabilization capacity.
+
+Proof sketch
+
+By Axiom 5.19, admissible systems tolerate bounded perturbation. If the disturbance magnitude remains below the capacity of the system’s repair and verification mechanisms, then (\mu) can be restored after temporary deviation. If the disturbance exceeds that capacity, identity continuity fails.
+
+Interpretation
+
+The theory does not require invulnerability. It requires structured resilience.
+
+6.10 Theorem of Invariant Attractor Formation
+
+Theorem 6.9 (Invariant Attractor Theorem)
+
+If the system maintains negative fragility drift, sufficient repair capacity, and recursive verification over time, then it converges toward an invariant attractor regime.
+
+In informal terms, if the system repeatedly reduces fragility while preserving identity-bearing structure, it enters Liminvarion.
+
+Proof sketch
+
+Let (V(x)) be a fragility functional. Suppose that along admissible transitions,
+[
+\Delta V \le 0
+]
+on average, except during controlled threshold windows. Then the system moves toward a lower-fragility basin. If that basin also preserves (\mu) and satisfies recursive closure, it functions as an attractor. Since the system remains within the identity-preserving basin under admissible perturbation, the attractor is invariant in the sense relevant to the theory.
+
+Interpretation
+
+An invariant attractor is not a static object. It is a stable regime in which change no longer destroys identity.
+
+6.11 Corollary of Stage-Skipping Fragility
+
+Corollary 6.10
+
+If a system repeatedly skips recursive sub-stages, then even if it occasionally appears to stabilize, its cumulative residue will eventually reduce its available identity margin and increase collapse probability.
+
+This corollary follows directly from Theorem 6.2 and Theorem 6.3.
+
+Interpretation
+
+A system can fake maturity for a while. It cannot fake recursive completeness forever.
+
+6.12 Corollary of Threshold Vulnerability
+
+Corollary 6.11
+
+The system is maximally vulnerable in the threshold regime, because the old stabilization structure has already loosened while the new one has not yet fully condensed.
+
+This follows from Theorem 6.4.
+
+Interpretation
+
+The most dangerous moment in transformation is not when the system is fully broken. It is when the old frame is gone and the new frame is not yet secure.
+
+6.13 Summary of Theorem Layer
+
+The theorem layer establishes six central claims:
+
+1.  refinement preserves identity,
+
+2.  recursive incompleteness generates residue,
+
+3.  residue accumulation produces collapse beyond threshold,
+
+4.  productive inhibition is necessary for refinement,
+
+5.  bounded perturbation can be survived without identity loss,
+
+6.  invariant attractor formation is possible when fragility is driven downward under recursive closure.
+
+These claims form the logical core of CRIEIS.
+
+6.14 Proposition on Theorem Sufficiency
+
+Proposition 6.1 (Theorem Sufficiency). The theorems stated in this section are sufficient to justify the existence of a threshold regime, the distinction between refinement and dissolution, and the possibility of invariant attractor formation under recursive constraint.
+
+Informal justification
+
+The theorems jointly explain why the system cannot become robust by mere accumulation of change, why stage-skipping is structurally dangerous, and why a properly constrained system may stabilize into a self-preserving regime.
+
+6.15 Closing Remark
+
+The present section converts the axiomatic framework into a dynamical one. The theory now has enough structure to distinguish lawful refinement from unstable drift, identity-preserving change from dissolution, and threshold transition from collapse. The next section can therefore specify how these dynamics are instantiated architecturally in a buildable system.

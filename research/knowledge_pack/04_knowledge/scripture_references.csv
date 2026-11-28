@@ -1,0 +1,203 @@
+book,chapter,verse_start,verse_end,record_id,source_set,tier,as_written
+Genesis,1,12,12,Phone97,phone_notes_tecno_spark_7p,3,Gen 1:12
+Genesis,3,9,11,Phone211,phone_notes_tecno_spark_7p,3,Gen 3:9-11
+Genesis,12,3,3,Phone71,phone_notes_tecno_spark_7p,3,Gen 12:3
+Genesis,13,14,14,Phone114,phone_notes_tecno_spark_7p,3,Gen 13:14
+Genesis,17,5,5,Phone47,phone_notes_tecno_spark_7p,3,Gen 17:5
+Genesis,24,63,63,Phone199,phone_notes_tecno_spark_7p,3,Gen 24:63
+Genesis,27,28,28,Phone273,phone_notes_tecno_spark_7p,3,Genesis 27:28
+Genesis,36,6,7,Phone275,phone_notes_tecno_spark_7p,3,Genesis 36:6-7
+Exodus,1,17,17,Phone114,phone_notes_tecno_spark_7p,3,Exodus 1:17
+Exodus,3,21,21,Phone157,phone_notes_tecno_spark_7p,3,Ex 3:21
+Exodus,11,1,1,Phone71,phone_notes_tecno_spark_7p,3,Exodus 11:1
+Exodus,14,13,14,Phone71,phone_notes_tecno_spark_7p,3,Exodus 14:13-14
+Exodus,22,18,18,Phone71,phone_notes_tecno_spark_7p,3,Exodus 22:18
+Exodus,23,22,22,Phone71,phone_notes_tecno_spark_7p,3,Exodus 23:22
+Exodus,33,13,16,Phone186,phone_notes_tecno_spark_7p,3,Exodus 33:13-16
+Numbers,10,10,10,Phone71,phone_notes_tecno_spark_7p,3,Numbers 10:10
+Numbers,23,19,19,Phone114,phone_notes_tecno_spark_7p,3,Num 23:19
+Deuteronomy,8,18,18,Phone275,phone_notes_tecno_spark_7p,3,Deuteronomy 8:18
+Deuteronomy,28,31,31,Phone108,phone_notes_tecno_spark_7p,3,Deut 28:31
+Deuteronomy,29,9,9,Phone274,phone_notes_tecno_spark_7p,3,Deuteronomy 29:9
+Deuteronomy,33,19,19,Phone273,phone_notes_tecno_spark_7p,3,Deuteronomy 33:19
+Joshua,1,8,8,Phone274,phone_notes_tecno_spark_7p,3,Joshua 1:8
+Joshua,5,11,12,Phone404,phone_notes_tecno_spark_7p,3,Josh 5:11-12
+1 Samuel,1,9,12,Phone228,phone_notes_tecno_spark_7p,3,1Sam 1:9-12
+1 Samuel,2,6,6,Phone71,phone_notes_tecno_spark_7p,3,1Sam 2:6
+1 Samuel,2,30,30,Phone157,phone_notes_tecno_spark_7p,3,1 Sam 2:30
+1 Samuel,12,23,23,AudioA14,audio_recordings_2022,3,1 Samuel 12:23
+2 Samuel,23,8,9,Phone230,phone_notes_tecno_spark_7p,3,2Sam 23:8-9
+1 Kings,10,10,10,Phone273,phone_notes_tecno_spark_7p,3,1 Kings 10:10
+1 Kings,18,41,41,Phone273,phone_notes_tecno_spark_7p,3,1 Kings 18:41
+2 Kings,4,2,2,Phone404,phone_notes_tecno_spark_7p,3,2Kgs 4:2
+2 Chronicles,1,12,12,Phone275,phone_notes_tecno_spark_7p,3,2 Chronicles 1:12
+2 Chronicles,17,5,5,Phone273,phone_notes_tecno_spark_7p,3,2 Chronicles 17:5
+2 Chronicles,32,29,29,Phone273,phone_notes_tecno_spark_7p,3,2 Chronicles 32:29
+Nehemiah,2,20,20,Phone274,phone_notes_tecno_spark_7p,3,Nehemiah 2:20
+Nehemiah,9,25,25,Phone273,phone_notes_tecno_spark_7p,3,Nehemiah 9:25
+Job,5,8,9,Phone228,phone_notes_tecno_spark_7p,3,Job 5:8-9
+Job,32,8,8,Phone20,phone_notes_tecno_spark_7p,3,Job 32:8
+Job,36,11,11,Phone274,phone_notes_tecno_spark_7p,3,Job 36:11
+Psalms,1,3,3,Phone274,phone_notes_tecno_spark_7p,3,Psalms 1:3
+Psalms,7,9,13,Phone71,phone_notes_tecno_spark_7p,3,Psalm 7:9-13
+Psalms,47,7,7,Phone114,phone_notes_tecno_spark_7p,3,Psalms 47:7
+Psalms,66,12,12,Phone275,phone_notes_tecno_spark_7p,3,Psalms 66:12
+Psalms,72,7,8,Phone273,phone_notes_tecno_spark_7p,3,Psalms 72:7-8
+Psalms,81,1,5,Phone71,phone_notes_tecno_spark_7p,3,Psalm 81:1-5
+Psalms,112,1,3,Phone275,phone_notes_tecno_spark_7p,3,Psalms 112:1-3
+Psalms,122,6,7,Phone274,phone_notes_tecno_spark_7p,3,Psalms 122:6-7
+Psalms,145,2,2,Phone114,phone_notes_tecno_spark_7p,3,Psalms 145:2
+Proverbs,1,32,32,Phone274,phone_notes_tecno_spark_7p,3,Proverbs 1:32
+Proverbs,4,18,18,Phone157,phone_notes_tecno_spark_7p,3,Prov 4:18
+Proverbs,10,12,12,Phone404,phone_notes_tecno_spark_7p,3,Prov 10:12
+Proverbs,10,15,15,Phone275,phone_notes_tecno_spark_7p,3,Proverbs 10:15
+Proverbs,11,22,22,Phone65,phone_notes_tecno_spark_7p,3,Prov 11:22
+Proverbs,13,11,11,Phone275,phone_notes_tecno_spark_7p,3,Proverbs 13:11
+Proverbs,13,22,22,Phone275,phone_notes_tecno_spark_7p,3,Proverbs 13:22
+Proverbs,18,1,1,Phone199,phone_notes_tecno_spark_7p,3,Prov 18:1
+Proverbs,19,4,4,Phone275,phone_notes_tecno_spark_7p,3,Proverbs 19:4
+Proverbs,25,2,2,Phone20,phone_notes_tecno_spark_7p,3,Prov 25:2
+Ecclesiastes,5,19,20,Phone275,phone_notes_tecno_spark_7p,3,Ecclesiastes 5:19-20
+Ecclesiastes,7,14,14,Phone274,phone_notes_tecno_spark_7p,3,Ecclesiastes 7:14
+Ecclesiastes,8,11,11,Phone71,phone_notes_tecno_spark_7p,3,Ecclesiastes 8:11
+Isaiah,7,14,14,Phone12,phone_notes_tecno_spark_7p,3,Isaiah 7:14
+Isaiah,8,18,18,Phone159,phone_notes_tecno_spark_7p,3,Isaiah 8:18
+Isaiah,11,1,3,Phone108,phone_notes_tecno_spark_7p,3,Isa 11:1-3
+Isaiah,11,1,3,Phone60,phone_notes_tecno_spark_7p,3,Isaiah 11:1-3
+Isaiah,14,12,12,Phone230,phone_notes_tecno_spark_7p,3,Isa 14:12
+Isaiah,27,6,6,Phone114,phone_notes_tecno_spark_7p,3,Isa 27:6
+Isaiah,30,21,21,Phone101,phone_notes_tecno_spark_7p,3,Isa 30:21
+Isaiah,30,21,21,Phone84,phone_notes_tecno_spark_7p,3,Isaiah 30:21
+Isaiah,40,1,11,Phone12,phone_notes_tecno_spark_7p,3,Isaiah 40:1-11
+Isaiah,40,29,31,Phone230,phone_notes_tecno_spark_7p,3,Isa 40:29-31
+Isaiah,40,31,31,Phone101,phone_notes_tecno_spark_7p,3,Isa 40:31
+Isaiah,41,4,4,Phone99,phone_notes_tecno_spark_7p,3,Isa 41:4
+Isaiah,43,18,19,Phone229,phone_notes_tecno_spark_7p,1,Isa 43:18-19
+Isaiah,43,26,26,Phone116,phone_notes_tecno_spark_7p,3,Isa 43:26
+Isaiah,46,8,10,Phone97,phone_notes_tecno_spark_7p,3,Isa 46:8-10
+Isaiah,53,4,6,Phone204,phone_notes_tecno_spark_7p,3,Isa 53:4-6
+Isaiah,54,13,13,Phone159,phone_notes_tecno_spark_7p,3,Isaiah 54:13
+Isaiah,55,11,11,Phone71,phone_notes_tecno_spark_7p,3,Isaiah 55:11
+Isaiah,58,6,6,Phone101,phone_notes_tecno_spark_7p,3,Isa 58:6
+Isaiah,58,6,14,Phone101,phone_notes_tecno_spark_7p,3,Isa 58: 6-14
+Isaiah,58,8,8,Phone101,phone_notes_tecno_spark_7p,3,Isa 58:8
+Isaiah,58,9,9,Phone101,phone_notes_tecno_spark_7p,3,Isa 58:9
+Isaiah,60,5,5,Phone273,phone_notes_tecno_spark_7p,3,Isaiah 60:5
+Isaiah,61,2,2,Phone204,phone_notes_tecno_spark_7p,3,Isa 61:2
+Isaiah,61,2,3,Phone71,phone_notes_tecno_spark_7p,3,Isaiah 61:2-3
+Isaiah,61,2,2,Phone71,phone_notes_tecno_spark_7p,3,Isaiah 61:2
+Isaiah,61,4,5,Phone71,phone_notes_tecno_spark_7p,3,Isaiah 61:4-5
+Isaiah,65,8,10,Phone159,phone_notes_tecno_spark_7p,3,Isaiah 65:8-10
+Isaiah,66,11,11,Phone273,phone_notes_tecno_spark_7p,3,Isaiah 66:11
+Jeremiah,15,16,16,Phone75,phone_notes_tecno_spark_7p,3,Jer 15:16
+Jeremiah,20,9,9,Phone75,phone_notes_tecno_spark_7p,3,Jer 20:9
+Jeremiah,33,9,9,Phone274,phone_notes_tecno_spark_7p,3,Jeremiah 33:9
+Daniel,6,10,10,Phone211,phone_notes_tecno_spark_7p,3,Dan 6:10
+Daniel,11,32,32,Phone108,phone_notes_tecno_spark_7p,3,Dan 11:32
+Daniel,12,3,3,Phone59,phone_notes_tecno_spark_7p,3,Dan 12:3
+Daniel,12,32,32,Phone230,phone_notes_tecno_spark_7p,3,Dan 12:32
+Amos,9,15,15,Phone114,phone_notes_tecno_spark_7p,3,Amos 9:15
+Micah,2,10,10,Phone65,phone_notes_tecno_spark_7p,3,Micah 2:10
+Nahum,1,2,2,Phone71,phone_notes_tecno_spark_7p,3,Nahum 1:2
+Haggai,2,6,8,Phone228,phone_notes_tecno_spark_7p,3,Haggai 2:6-8
+Zechariah,1,17,17,Phone274,phone_notes_tecno_spark_7p,3,Zechariah 1:17
+Malachi,2,2,2,Phone114,phone_notes_tecno_spark_7p,3,Mal 2:2
+Malachi,2,7,7,AudioA14,audio_recordings_2022,3,Malachi 2:7
+Malachi,2,7,7,Phone303,phone_notes_tecno_spark_7p,3,Mal 2:7
+Matthew,3,11,11,Phone228,phone_notes_tecno_spark_7p,3,Matt 3:11
+Matthew,6,5,5,Phone157,phone_notes_tecno_spark_7p,3,Matt 6:5
+Matthew,6,9,9,Phone157,phone_notes_tecno_spark_7p,3,Matt 6:9
+Matthew,7,11,11,Phone157,phone_notes_tecno_spark_7p,3,Matt 7:11
+Matthew,11,3,5,Phone12,phone_notes_tecno_spark_7p,3,Matt 11:3-5
+Matthew,15,29,29,Phone199,phone_notes_tecno_spark_7p,3,Matt 15:29
+Matthew,16,18,18,Phone114,phone_notes_tecno_spark_7p,3,Matt 16:18
+Matthew,18,18,20,Phone228,phone_notes_tecno_spark_7p,3,Matt 18:18-20
+Matthew,24,36,39,Phone204,phone_notes_tecno_spark_7p,3,Matt 24:36-39
+Matthew,25,31,33,Phone204,phone_notes_tecno_spark_7p,3,Matt 25:31-33
+Matthew,26,36,41,Phone209,phone_notes_tecno_spark_7p,3,Matt 26:36-41
+Matthew,28,20,20,Phone84,phone_notes_tecno_spark_7p,3,Matt 28:20
+Mark,9,1,1,Phone159,phone_notes_tecno_spark_7p,3,Mark 9:1
+Mark,11,14,14,Phone71,phone_notes_tecno_spark_7p,3,Mark 11:14
+Mark,11,23,23,Phone47,phone_notes_tecno_spark_7p,3,Mk 11:23
+Mark,11,24,24,Phone157,phone_notes_tecno_spark_7p,3,Mark 11:24
+Mark,11,24,24,Phone98,phone_notes_tecno_spark_7p,3,Mark 11:24
+Mark,16,15,18,Phone12,phone_notes_tecno_spark_7p,3,Mark 16:15-18
+Luke,4,18,20,Phone71,phone_notes_tecno_spark_7p,3,Luke 4:18-20
+Luke,5,1,1,Phone114,phone_notes_tecno_spark_7p,3,Luke 5:1
+Luke,6,38,38,Phone157,phone_notes_tecno_spark_7p,3,Luke 6:38
+Luke,18,1,8,Phone47,phone_notes_tecno_spark_7p,3,Lk 18:1-8
+Luke,18,27,27,Phone159,phone_notes_tecno_spark_7p,3,Luke 18:27
+John,1,1,5,Phone12,phone_notes_tecno_spark_7p,3,John 1:1-5
+John,1,14,14,Phone12,phone_notes_tecno_spark_7p,3,John 1:14
+John,3,2,2,Phone63,phone_notes_tecno_spark_7p,3,John 3:2
+John,3,16,16,Phone12,phone_notes_tecno_spark_7p,3,John 3:16
+John,5,7,7,Phone199,phone_notes_tecno_spark_7p,3,John 5:7
+John,5,19,24,Phone63,phone_notes_tecno_spark_7p,3,John 5:19-24
+John,8,32,32,Phone101,phone_notes_tecno_spark_7p,3,John 8:32
+John,10,10,10,Phone84,phone_notes_tecno_spark_7p,3,John 10:10
+John,13,17,17,Phone15,phone_notes_tecno_spark_7p,3,John 13:17
+John,14,1,3,Phone63,phone_notes_tecno_spark_7p,3,John 14:1-3
+John,14,2,3,Phone199,phone_notes_tecno_spark_7p,3,John 14:2-3
+John,14,15,17,Phone195,phone_notes_tecno_spark_7p,3,John 14:15-17
+John,14,16,17,Phone58,phone_notes_tecno_spark_7p,3,John 14:16-17
+John,14,16,16,Phone84,phone_notes_tecno_spark_7p,3,John 14:16
+John,15,5,5,Phone63,phone_notes_tecno_spark_7p,3,John 15:5
+John,16,23,24,Phone228,phone_notes_tecno_spark_7p,3,John 16:23-24
+John,18,9,9,Phone114,phone_notes_tecno_spark_7p,3,John 18:9
+Acts,1,8,8,Phone228,phone_notes_tecno_spark_7p,3,Acts 1:8
+Acts,1,11,11,Phone204,phone_notes_tecno_spark_7p,3,Acts 1:11
+Acts,2,24,24,Phone12,phone_notes_tecno_spark_7p,3,Acts 2:24
+Acts,2,40,47,Phone114,phone_notes_tecno_spark_7p,3,Acts 2:40-47
+Acts,5,5,5,Phone71,phone_notes_tecno_spark_7p,3,Acts 5:5
+Acts,7,1,12,Phone228,phone_notes_tecno_spark_7p,3,Acts 7:1-12
+Acts,10,38,38,Phone116,phone_notes_tecno_spark_7p,3,Acts 10:38
+Acts,10,38,38,Phone58,phone_notes_tecno_spark_7p,3,Acts 10:38
+Acts,13,11,11,Phone71,phone_notes_tecno_spark_7p,3,Acts 13:11
+Acts,20,24,24,Phone12,phone_notes_tecno_spark_7p,3,Acts 20: 24
+Acts,20,24,24,Phone12,phone_notes_tecno_spark_7p,3,Acts 20:24
+Acts,26,22,22,Phone195,phone_notes_tecno_spark_7p,3,Acts 26:22
+Romans,4,18,20,Phone47,phone_notes_tecno_spark_7p,3,Rom 4:18-20
+Romans,4,25,25,Phone12,phone_notes_tecno_spark_7p,3,Rom 4:25
+Romans,5,6,8,Phone12,phone_notes_tecno_spark_7p,3,Rom 5:6-8
+Romans,6,23,23,Phone12,phone_notes_tecno_spark_7p,3,Rom 6:23
+Romans,8,9,9,Phone12,phone_notes_tecno_spark_7p,3,Rom 8:9
+Romans,8,16,16,Phone157,phone_notes_tecno_spark_7p,3,Rom 8:16
+Romans,10,9,9,Phone12,phone_notes_tecno_spark_7p,3,Rom 10:9
+Romans,11,24,24,Phone65,phone_notes_tecno_spark_7p,3,Rom 11:24
+Romans,12,11,11,Phone211,phone_notes_tecno_spark_7p,3,Rom 12:11
+Romans,13,11,11,Phone114,phone_notes_tecno_spark_7p,3,Rom 13:11
+1 Corinthians,4,1,4,Phone15,phone_notes_tecno_spark_7p,3,1 Cor 4:1-4
+1 Corinthians,13,1,2,Phone151,phone_notes_tecno_spark_7p,3,1Cor 13:1-2
+1 Corinthians,14,2,2,Phone12,phone_notes_tecno_spark_7p,3,1Cor 14:2
+1 Corinthians,14,14,14,Phone12,phone_notes_tecno_spark_7p,3,1Cor 14:14
+1 Corinthians,14,15,15,Phone228,phone_notes_tecno_spark_7p,3,1Cor 14:15
+1 Corinthians,15,1,3,Phone12,phone_notes_tecno_spark_7p,3,1Cor 15: 1-3
+1 Corinthians,16,13,13,Phone230,phone_notes_tecno_spark_7p,3,1Cor 16:13
+Galatians,3,29,29,Phone71,phone_notes_tecno_spark_7p,3,Gal 3:29
+Galatians,5,16,18,Phone214,phone_notes_tecno_spark_7p,3,Galatians 5:16-18
+Galatians,5,19,21,Phone204,phone_notes_tecno_spark_7p,3,Gal 5:19-21
+Ephesians,1,13,13,Phone12,phone_notes_tecno_spark_7p,3,Eph 1:13
+Ephesians,3,20,20,Phone84,phone_notes_tecno_spark_7p,3,Eph 3:20
+Ephesians,5,16,16,Phone199,phone_notes_tecno_spark_7p,3,Eph 5:16
+Ephesians,6,10,12,Phone84,phone_notes_tecno_spark_7p,3,Eph 6:10-12
+Ephesians,6,16,16,Phone84,phone_notes_tecno_spark_7p,3,Eph 6:16
+Philippians,1,14,14,Phone65,phone_notes_tecno_spark_7p,3,Phil 1:14
+Philippians,4,8,8,Phone84,phone_notes_tecno_spark_7p,3,Phil 4:8
+Colossians,3,23,24,Phone404,phone_notes_tecno_spark_7p,3,Col 3:23-24
+Colossians,4,2,2,Phone47,phone_notes_tecno_spark_7p,3,Col 4:2
+1 Timothy,1,18,18,Phone71,phone_notes_tecno_spark_7p,3,1Tim 1:18
+Hebrews,4,16,16,Phone157,phone_notes_tecno_spark_7p,3,Heb 4:16
+Hebrews,6,12,12,Phone404,phone_notes_tecno_spark_7p,3,Heb 6:12
+Hebrews,11,6,6,Phone157,phone_notes_tecno_spark_7p,3,Heb 11:6
+James,1,5,7,Phone47,phone_notes_tecno_spark_7p,3,Jas 1:5-7
+James,5,16,18,Phone228,phone_notes_tecno_spark_7p,3,Jas 5:16-18
+1 John,5,13,13,Phone63,phone_notes_tecno_spark_7p,3,1 John 5:13
+Revelation,1,18,18,Phone12,phone_notes_tecno_spark_7p,3,Rev 1:18
+Revelation,2,25,26,Phone211,phone_notes_tecno_spark_7p,3,Revelation 2:25-26
+Revelation,3,7,7,Phone114,phone_notes_tecno_spark_7p,3,Rev 3:7
+Revelation,5,10,10,Phone63,phone_notes_tecno_spark_7p,3,Rev 5:10
+Revelation,7,15,17,Phone228,phone_notes_tecno_spark_7p,3,Rev 7:15-17
+Revelation,13,8,8,Phone199,phone_notes_tecno_spark_7p,3,Rev 13:8
+Revelation,16,15,15,Phone211,phone_notes_tecno_spark_7p,3,Rev 16:15
+Revelation,21,8,8,Phone204,phone_notes_tecno_spark_7p,3,Rev 21:8
+Revelation,22,3,3,Phone71,phone_notes_tecno_spark_7p,3,Rev 22:3

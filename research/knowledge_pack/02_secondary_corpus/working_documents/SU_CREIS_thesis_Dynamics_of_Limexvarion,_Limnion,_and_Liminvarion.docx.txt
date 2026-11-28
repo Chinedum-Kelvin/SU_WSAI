@@ -1,0 +1,187 @@
+8. Dynamics of Limexvarion, Limnion, and Liminvarion
+
+8.1 Purpose of the Dynamic Model
+
+The architectural layer specifies what components exist and how they are coupled. That is not yet sufficient to explain how the system changes over time. This section therefore describes the developmental dynamics of CRIEIS: how a system moves from fragile dependence to threshold instability and finally to invariant attractor formation.
+
+The central claim is that the three regimes introduced earlier are not merely descriptive categories. They are dynamically distinct phases governed by different relations among energy, inhibition, residue, recursive completeness, and identity continuity.
+
+8.2 Limexvarion as Fragile Dynamics
+
+Limexvarion is the regime of externally supported coherence. In this phase, the system can function, but only so long as external scaffolding remains available. Its internal repair mechanisms are insufficient to preserve identity under meaningful stress.
+
+Dynamically, Limexvarion is characterized by:
+
+-   low identity density (\mu),
+
+-   weak redundancy,
+
+-   high dependence on external support,
+
+-   limited recursive closure,
+
+-   high sensitivity to disturbance.
+
+The system may exhibit apparent stability, but that stability is shallow. It is maintained by support that lies outside the system’s own admissible closure. As a result, the loss of external support can produce rapid collapse.
+
+In formal terms, Limexvarion corresponds to states for which the fragility functional (V(x_t)) is high and the stabilization margin is narrow. The system remains within the admissible domain only because the environment is still compensating for its internal incompleteness.
+
+8.3 Limnion as Threshold Dynamics
+
+Limnion is the transition regime in which the system is no longer fully held together by its previous structure, but has not yet fully crystallized into a more stable form. It is metastable, and therefore dynamically ambiguous.
+
+This is the phase in which the system may either rise or fail. The outcome depends on the balance among:
+
+-   available energy (E_t),
+
+-   inhibition (I_t),
+
+-   residue (\rho_t),
+
+-   verification strength (G_t),
+
+-   recursive completeness (\mathcal{R}(S_n)).
+
+The Limnion regime is not a place of rest. It is a condition of structural openness. The former organization is partially loosened, and the next organization has not yet locked in. This makes Limnion the most vulnerable and most consequential phase in the entire developmental sequence.
+
+8.3.1 Zero-Stage Behavior
+
+Zero-stage is the internal expression of Limnion. At this point, the system is maximally susceptible to reorganization. Prior coherence has weakened, residue is exposed, and the next stabilization has not yet been secured.
+
+One may think of zero-stage as a bifurcation interval. The system is not yet determined by its old structure, but it is not yet guaranteed by its new one. During this interval, even small perturbations may decide whether the system condenses or dissolves.
+
+8.3.2 Limit Behavior at Threshold
+
+Let (\Omega_0) denote the threshold neighborhood. Then within (\Omega_0), the system may exhibit:
+
+-   temporary destabilization,
+
+-   internal rearrangement,
+
+-   residue release,
+
+-   state condensation,
+
+-   or collapse.
+
+The threshold regime is therefore the place where the system’s future is most sensitive to recursive integrity. If lower-order sub-stages have been genuinely completed, the system can condense into a more stable attractor. If not, the system loses coherence.
+
+8.4 Liminvarion as Invariant Dynamics
+
+Liminvarion is the regime in which recursive completeness has become sufficiently strong that the system can preserve identity through transformation. It is not static. It is dynamically active. Its defining feature is that the system remains within its identity-preserving basin even as it changes.
+
+In this regime:
+
+-   (\mu) is stable or nondecreasing across admissible transitions,
+
+-   residue is kept below collapse threshold,
+
+-   verification remains operative,
+
+-   energy remains sufficient for repair and recomposition,
+
+-   inhibition continues to function in the productive range.
+
+The system no longer depends primarily on external scaffolding. Instead, it carries the conditions for its own persistence internally. That is why Liminvarion may be described as an invariant attractor regime.
+
+8.5 Transition Pathways
+
+The theory permits three principal developmental pathways.
+
+Pathway 1: Limexvarion to Limnion
+
+A fragile system may enter threshold behavior once external support weakens or once internal complexity outgrows the available scaffolding. This transition is not itself success or failure. It is exposure to the actual structural condition of the system.
+
+Pathway 2: Limnion to Liminvarion
+
+If the system preserves recursive completeness, manages inhibition productively, and condenses residue rather than accumulating it, the threshold resolves in the direction of stable invariance.
+
+Pathway 3: Limnion to Dissolution
+
+If recursive incompleteness remains unresolved, residue accumulates faster than repair can compensate, and identity-bearing density falls below threshold, the system collapses into dissolution.
+
+The key point is that Limnion is the only regime in which both upward and downward outcomes remain structurally possible.
+
+8.6 State Trajectories
+
+The developmental trajectory of the system may be represented schematically as:
+
+[
+\text{Limexvarion} \rightarrow \text{Limnion} \rightarrow \text{Liminvarion}
+]
+
+or, under failure conditions,
+
+[
+\text{Limexvarion} \rightarrow \text{Limnion} \rightarrow D(x_t)
+]
+
+where (D(x_t)) denotes dissolution.
+
+These are not merely symbolic arrows. They encode directional change in the system’s identity-bearing configuration. Movement into higher stability is not automatic. It is conditional on admissibility, recursive closure, and the successful management of threshold vulnerability.
+
+8.7 Feedback Mechanisms
+
+The dynamics of regime transition are governed by several feedback loops.
+
+Negative feedback
+
+Negative feedback stabilizes the system by reducing deviation from admissible identity-preserving structure. It is the primary mechanism by which Liminvarion maintains coherence.
+
+Positive feedback
+
+Positive feedback can amplify either refinement or collapse. If the system is already stabilizing, positive feedback may accelerate condensation. If the system is already destabilizing, the same feedback may accelerate dissolution.
+
+Recursive feedback
+
+Recursive feedback is the mechanism by which the system feeds its own resolved structure back into the next stage of development. This is central to refinement, because it ensures that each stage is metabolized rather than merely surpassed.
+
+The system is robust when negative and recursive feedback dominate destabilizing positive feedback.
+
+8.8 Residue Dynamics
+
+Residue is not merely an error term. It is a structural accumulation process.
+
+If stage-skipping occurs repeatedly, residue may grow according to a cumulative relation of the form
+
+[
+\rho_{\mathrm{cum}}(t) = \int_{t_0}^{t} \delta(\tau), d\tau.
+]
+
+As (\rho_{\mathrm{cum}}(t)) increases, the effective stabilization margin decreases. The system then requires greater energy and stronger verification to remain coherent. If those supports are unavailable, the regime shifts toward failure.
+
+This is why the theory treats residue as a developmental burden. It is the debt created when a system attempts to become more than its current structure can lawfully support.
+
+8.9 Inhibition Dynamics
+
+Inhibition is not constant across the developmental sequence. Its role changes with regime.
+
+In Limexvarion, inhibition may be too low to force meaningful refinement or too externally imposed to be metabolized internally. In Limnion, inhibition becomes productive only if it is strong enough to expose instability but not so strong that it destroys coherence. In Liminvarion, inhibition is no longer experienced as mere resistance; it has been internalized as a structuring principle.
+
+Thus the same inhibitory force may have different outcomes depending on the system’s developmental stage. This is one reason why a static model of friction is inadequate. The theory requires a phase-sensitive account of constraint.
+
+8.10 Dynamical Stability Criterion
+
+A regime may be regarded as dynamically stable if small admissible perturbations do not force identity loss.
+
+A practical stability criterion is that the system remains in the admissible basin when:
+
+[
+\Delta V \le 0
+]
+
+on average over relevant refinement windows, with sufficient repair capacity to restore temporary deviations.
+
+If fragility increases persistently, the system is moving away from Liminvarion. If fragility decreases under admissible stress, the system is moving toward it.
+
+8.11 Proposition on Regime Dynamics
+
+Proposition 8.1 (Regime Dynamics Proposition). Limexvarion, Limnion, and Liminvarion are dynamically distinct developmental phases governed by the relation between residue accumulation, recursive completeness, inhibition management, and identity continuity.
+
+Informal justification
+
+Fragile systems depend on support they do not yet contain. Threshold systems are structurally undecided. Invariant systems have internalized enough recursive structure to preserve themselves under bounded disturbance. These are distinct dynamical conditions, not merely different names for the same state.
+
+8.12 Closing Remark
+
+The dynamic interpretation of the three regimes is essential to the paper’s logic. Without it, the framework would remain a static classification. With it, CRIEIS becomes a developmental theory: one that explains how systems move from external dependence, through threshold instability, into recursive self-preservation. The next section will test this theory under stress.

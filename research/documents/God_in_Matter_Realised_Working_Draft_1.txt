@@ -1,0 +1,798 @@
+God in Matter Realised: Working Draft
+
+
+
+
+  God in Matter Realised: Working Draft
+     Nov 11, 2026 · ​@stephen
+
+  This draft connects the work from its 2022 beginning to its state on 11 November 2026,
+  and it is built to keep growing as more notes arrive. It is version 0.1: every part can be
+  changed, split, renamed or removed.
+
+
+  How to use this draft
+  Every statement in this draft carries one of five tags, so that faith, claims, pictures and
+  tests are never mixed.
+
+
+     Tag             Meaning                                How it is handled
+
+     Held            Held by faith                          Never given a deadline or a test
+
+     Claim           Your statement about how things are    Must say what it forbids
+
+     Model           A picture or analogy from science or   Judged by how well it explains, not as
+                     computing                              proof
+
+     Test            Something another person can mark      Carries a date, a judge and a
+                     pass or fail                           consequence
+
+     Open            Not yet decided                        Listed under Open decisions until you
+                                                            choose
+
+
+  Three working rules:
+
+     1. Your own words come first. The generated dissertations are reference material, not
+        the source.
+     2. Every change to this draft gets one line in the change log.
+     3. Every part ends with one next step that can be done in a week.
+
+
+  Where the work stands on 11 November 2026
+  The source notes are now readable and the parts are named, but nothing has yet been
+  tested and several choices are open.
+
+
+
+
+                                                                                                Page 1 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+     Piece of the work                  State today                        Next step
+
+     Handwritten                        43 pages photographed and          Photograph and add the rest
+     notebooks                          typed; more pages not yet
+                                        photographed
+
+     Short typed notes                  About 15 notes on identity,        Fold each into its part below
+                                        abstraction, language and sets
+
+     The triad (Spirit, Soul,           Stable across the notebooks;       Confirm which version is
+     Body)                              the version typed on 11            canonical
+                                        November differs
+
+     Light to Light (the                Written as eight steps             Turn into a practice log
+     path)
+
+     3PCE and the Cycle                 Written in your own notation       Define each symbol once, in
+                                                                           the glossary
+
+     Theory of Abstraction              Draft plus two critical reviews;   Narrow to one paper: how a
+                                        three theorems unproven            real object becomes virtual
+
+     CRIEIS and Whole Self              Long generated texts; not peer     Extract only the claims that
+     manuscripts                        reviewed                           are yours
+
+     WSAI kernel                        About 780 lines of Rust in one     Run the stage-skipping
+                                        commit; the identity value         experiment
+                                        cannot fall by construction
+
+     Failure conditions                 A ladder of ten drafted; none      Choose two per track and
+                                        chosen or dated                    date them
+
+     Mission statement                  Critiqued by three models; no      Rewrite with verbs, dates and
+                                        failure condition                  a judge
+
+     Ventures (SCS, Pros-               Outside this draft                 Keep in their own documents
+     Techtic, WDN)
+
+
+
+
+  Timeline
+  The work began in prayer in 2022 and was first set out as a structured index on 13
+  September 2026. Most notebook pages carry no date, so this table has gaps for you to fill.
+
+
+
+
+                                                                                                      Page 2 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+     When                               What happened                              Where it is
+                                                                                   recorded
+
+     11 November 2026                   43 handwritten pages photographed          Transcript; this
+                                        and typed; nine parts drawn out of the     draft
+                                        notes; failure-condition ladder drafted
+
+     5 October 2026                     Research companion on language,            Notes folder
+                                        reality and CTMU written
+
+     26 September 2026 [date            "God said to himself" page: the soul as    Transcript, photo
+     uncertain]                         image and likeness, the seed of God in     35
+                                        man
+
+     13 September 2026                  "Good Morning Holy Spirit": index of       Transcript, photos 1
+                                        nine structures written between about      to 16
+                                        04:30 and 05:28
+
+     5 July 2026                        Simulated Universe archive compiled:       Notes folder
+                                        theory documents, Rust kernel and
+                                        business proposal in one file
+
+     1 February 2026                    Peer Review Thesis version 1.0 and the     Notes folder
+                                        business proposal dated
+
+     2024                               "Breakthrough"                             Transcript, photo
+                                                                                   39
+
+     2022                               "Beginning": prayer, worship, fasting,     Transcript, photo
+                                        waiting, knowledge, understanding,         39
+                                        wisdom
+
+     Undated                            The sense of "a concrete part of a         Typed note
+                                        person that holds all of the person",
+                                        named identity and then equated with
+                                        mass
+
+     Undated                            Inspiration during prayer that             Q&A notes
+                                        geometry, calculus and linear algebra
+                                        are enough "to find the core" of reality
+
+
+  Open item: put a year beside each ChemBiosm page (photos 20 to 43) while you still
+  remember the order they were written in.
+
+
+
+
+                                                                                                      Page 3 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+  Ground: what is held, not tested
+  These statements are the ground the work stands on. They are tagged Held and are never
+  given failure conditions; what gets tested is your claims and your conduct.
+
+          Jesus is God. The Bible is an abstract of God, which can be referenced to realise Jesus
+          in this world. (typed note)
+          "The nature of this entire process is based on the finished work of the Christ." (photo
+          37)
+          "We are not inventing but realising/recognizing and becoming aware and aligning to
+          the processes already at work in us." (photo 37)
+          God made man to be His temple, "where He will descend in His fullness and dwell
+          forever." (photo 36)
+          "The path is transformation by the renewal of your mind." (photo 22)
+
+  Scriptures your notes quote or lean on: Genesis 1:26, John 1:14, Romans 10:17, Romans 12:2,
+  1 Corinthians 6:19, Proverbs 4:18, Colossians 2:12.
+
+
+  The work in one page
+  The one question. How does what is believed, imagined or spoken come to pass in
+  matter? You first asked it about answered prayer, and your own name for the answer is
+  "god in matter realised".
+
+  The triad. This is the version that repeats across the notebooks (photos 13, 18, 20, 21) and
+  is treated as canonical until you decide otherwise.
+
+
+                   Is             Shows as   Form               Reach (photo 22)
+
+     Spirit        Life           Energy     Wave               Specific states, one reality at a given
+                                                                moment (time-bound)
+
+     Soul          Love           Space-     The link between   Lives in the cycles
+                                  time       the two
+
+     Body          Light          Matter     Particle           Collapsed to one state (space-bound)
+
+
+  Christ, in your notes, is the state that exists in any phase and affects all realities at once.
+  The person's end is "manifesting Christ, God in the body" (photo 23).
+
+
+
+
+                                                                                                     Page 4 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+  The chain. Nine parts, each answering one question. Parts 1 to 6 are the theory; 7 to 9 are
+  how a person lives inside it.
+
+
+     #           Part                   Question it       Claim in one line                  Tag
+                                        answers
+
+     1           Conserved              What persists?    Every entity carries one unique    Claim
+                 Marker                                   marker that survives all change
+
+     2           Language of            In what           Reality has a grammar; the         Claim
+                 Creation               medium?           word forms and shapes the
+                                                          world
+
+     3           3PCE and the           By what           Creative, consumptive and          Claim
+                 Cycle                  engine?           configurative phases turn, and
+                                                          each turn yields new
+                                                          information
+
+     4           Round Trip             How is a thing    A real object's abstract makes a   Claim
+                                        lifted?           virtual twin whose gains return
+                                                          to the real
+
+     5           Refinement             By what path?     Change comes in complete           Claim,
+                                                          stages; a skipped stage            testable
+                                                          destroys
+
+     6           Light to Light         Into what?        The seed in the soul matures       Held and
+                                                          until Christ is manifest in the    Claim
+                                                          body
+
+     7           Moments                When?             Future is the first moment,        Model
+                                                          present the last moment, past
+                                                          the created moment
+
+     8           WEM                    What is mine to   Absolute control over your will,   Claim
+                                        govern?           emotion and mind; relative
+                                                          control over the shared world
+
+     9           Realm and              Among whom?       An ordered community of            Open
+                 Fatherhood                               fourteen roles, and nine names
+                                                          to master on the way to
+                                                          fatherhood
+
+
+
+
+                                                                                                     Page 5 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+  Part by part
+  Each part gives the claim in your words, where it is written, what it forbids, its weakest
+  point, and one next step. Add to any part as new pages come in.
+
+
+  1. Conserved Marker
+          In your words: "There is a concrete part of a person that holds all of the person." Later:
+          identity is "a unique specific information-energy wave-particle complex, which is the
+          specific marker for a particular entity."
+          Source: typed identity note; Q&A notes; Whole Self manuscript.
+          Forbids: an entity gaining a real capacity while losing its marker.
+          Weak point: identity = mass does not hold. All electrons share one mass, and your
+          mass changes daily while you stay you.
+          Open question: for one concrete object, how would anyone check that two of its
+          states share the same marker?
+          Next step: write that one-page test (rung 1 of the ladder).
+
+
+  2. Language of Creation
+          In your words: "The word forms/shapes the world." "The language of living souls
+          through sounds (the vibration of matter at certain frequencies, transmitting waves of
+          information across and through space-time)." Living soul is wave; dead object is
+          particle; "a unique 'code' common on both sides."
+          Source: photos 22 and 39; language and set-theory typed notes; T.O.E. note of 11
+          November.
+          Forbids: any law or observer standing outside the whole.
+          Weak point: most of the T.O.E. wording comes from Langan's CTMU, and the note on
+          English as an "upturned codebase" has no worked example yet.
+          Open question: your own: can a finite entity contain all the sets it belongs to? (The
+          Yoneda lemma in mathematics is the nearest existing result.)
+          Next step: photo 39 ends "continued on next page". Find and photograph that page.
+
+
+  3. 3PCE and the Cycle
+          In your words: three phases of creation and existence. A-Virtual: creative space, fluid
+          state, information (I), life. B-Real: consumptive space, matter state, particle (P), death.
+          Mixed (M): configurative phase, the "Virtual Real" or truth state. "There is a loss-gain
+
+
+
+                                                                                                Page 6 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+          relationship between the Real (death) and Virtual (life) cycles." The new information
+          follows one of three patterns: dominance, symbiosis or trinity.
+          Source: photos 31, 32, 35, 38.
+          Forbids: nothing yet. "Information and energy cannot be created or destroyed but
+          transformed" is the only constraint stated.
+          Weak point: the symbols (I-E, i-e, Me, Mi, A-VF, B-RM, M-TS) are used before they are
+          defined, and photo 38 labels Real as A-VF and Virtual as B-RM, the reverse of photos
+          31 and 32.
+          Open question: what decides which of the three patterns a given cycle follows?
+          Next step: fix one definition per symbol in the glossary, then redraw photo 31 cleanly.
+
+
+  4. Round Trip (abstraction)
+          In your words: "An abstract can be made of a real object. The abstract is then
+          referenced to instantiate an initial version for a virtual object", which evolves, and its
+          changes are "carried back to the real space and affected instantly, simultaneously,
+          and directly on the real object." Also: "The abstract cannot be inferred from the real,
+          but the real could be derived from the abstract."
+          Source: "Math" note (ten conditions); big-picture note; photo 28 (real and virtual
+          sharing the same natural laws); photo 33 ("materialized as in the flesh, translated as in
+          the spirit").
+          Forbids: any transfer without the abstract as the link.
+          Weak point: two reviews found identity is assumed, not checked, and three theorems
+          are unproven. "Instantly" and "everything" are the strong claims with no support yet.
+          Open question: what exactly returns: knowledge, structure, energy, matter?
+          Next step: the narrow paper you already chose: how a real object becomes virtual,
+          and no further.
+
+
+  5. Refinement
+          In your words: "True evolution = true refinement." Evolution "should not decrease
+          capability." Three regimes: Limexvarion (fragile), Limnion (threshold), Liminvarion
+          (invariant). "9 stages and subcycles."
+          Source: Q&A notes; Refinement text; photo 14; CRIEIS predictions chapter.
+          Forbids: lasting gain from a skipped stage.
+
+
+
+
+                                                                                                Page 7 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+          Weak point: the kernel enforces that identity never falls, so it cannot yet show the
+          claim is true.
+          Open question: what are the nine stages, by name?
+          Next step: the stage-skipping experiment with the identity value allowed to fall (rung
+          2). This is the most testable part of the whole work.
+
+
+  6. Light to Light (realisation)
+          In your words: eight steps: receive the Word; be translated into a new space; the rules
+          change; acclimatise and give up old patterns; perspective and possibilities evolve;
+          accumulate power to ignite the god resident within; master it through encounters;
+          "achieve transfiguration ... manifesting Christ, God in the body." The vessel is the soul;
+          the seed is the spirit; "how far each man develops Christ (seed) in them will affect
+          their position, power and prosperity in God."
+          Source: photos 23, 33, 35, 36, 37; hypothesis of 10 November.
+          Forbids: outward change not preceded by inward change.
+          Weak point: the genome and quantum-cryptographic language added on 10
+          November is not in the notebook and fails if taken literally. The Greek word for the life
+          given is zoe, which your notebook already uses, not bios.
+          Open question: realisation or escape (see Open decisions 1 and 2).
+          Next step: keep the practice log under Practice, one line a week against the eight
+          steps.
+
+
+  7. Moments
+          In your words: "Your future is your first moment. Your present is the last moment
+          before you meet your future. Your past is the moment born in your present." Child,
+          fruit, unknown. Youth, tree, free will. Elder, seed, predictable. "In that present you can
+          create your past."
+          Source: photo 21.
+          Tag: Model. It is a way of seeing time, not yet a claim that forbids anything.
+          Open question: how does this connect to the Cycle's "new information"? The notes
+          do not say.
+          Next step: one worked example from your own life, written in these terms.
+
+
+
+
+                                                                                               Page 8 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+  8. WEM (Will, Emotion, Mind)
+          In your words: "You have absolute control over the state of your WEM, and you have
+          relative control over the shared principle of the world." Your share "comes from how
+          much you contribute" and from your "agreeability (beliefs), alignment (conforming),
+          authority (understanding)." Will poses space by light; emotion poses time by space;
+          mind poses light by time.
+          Source: photo 22; photo 26 (will, emotion and mind matched to spirit, soul, body).
+          Forbids: blaming the shared world for the state of your own will, emotion or mind.
+          Weak point: photo 26 and photo 40 assign mind, will and emotion differently.
+          Next step: this is the part most directly lived. Use it as the frame for the weekly
+          review.
+
+
+  9. Realm and Fatherhood
+          In your words: a realm of fourteen roles in six orders: Lovers (Saints), Sons (Pillars),
+          Creators (Guardians), Family (Watchers), Royalty (Intercessors), Servants. Authority,
+          power and wealth matched to priest, king and prophet. Nine names (Creator, Lord,
+          Friend; God, King, Lover; Father, Saviour, Help): "Master each item as each presents
+          itself to you."
+          Source: photos 2, 6, 8, 10, 15, 16.
+          Tag: Open. These pages are lists with no explanation yet.
+          Open question: is this a picture of the church, of a company, or of a person's inner
+          order?
+          Next step: write three sentences on what the realm is for.
+
+
+  Open decisions
+  In eight places the notes pull two ways, and the work cannot be made consistent until you
+  choose. Write your call in the last column and date it in the change log.
+
+
+
+
+                                                                                                Page 9 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+     #           Decision               Reading A                     Reading B                   Your
+                                                                                                  call
+
+     1           Realisation or         God comes into matter:        Matter is a mental
+                 escape                 temple, seed, "the Word       construct that beings
+                                        became flesh" (photos         escape, "what Jesus
+                                        36, 43)                       achieved" (photos 28, 29,
+                                                                      34)
+
+     2           Participation or       The person manifests          "My Spirit is the Holy
+                 identity               Christ and hosts God          Spirit" (photo 43)
+                                        (photos 23, 33)
+
+     3           Which triad is         Notebook: Spirit is Life      Typed 11 November:
+                 canonical              and Energy; Soul is Love;     energy is Soul;
+                                        Body is Light and Matter      information is Spirit;
+                                                                      vibration is Body
+
+     4           What the marker is     Mass                          An invariant not yet
+                                                                      named, defined by what
+                                                                      it prevents
+
+     5           Is the cycle guided    "An unguided system"          A founder, formator and
+                                        (typed 11 November)           conductor direct it
+                                                                      (photo 27)
+
+     6           Science words          Mechanism: the genome         Picture: these are models
+                                        is rewritten, the soul is a   that help explain
+                                        quantum system
+
+     7           What Christ is in      The Dao: a state, neither     "The first new matter
+                 the model              wave nor particle (photo      created from the cycle"
+                                        27)                           (typed 11 November)
+
+     8           Enhancement by         A second route for those      Unneeded, since "Christ
+                 technology             who do not reach the          has done all the heavy
+                                        spiritual ideal (mission      lifting" (photo 37)
+                                        statement)
+
+
+  Notes on the first two. Reading B of decision 1 is the Gnostic pattern, which the early
+  church rejected because it treats the body as a prison. Reading B of decision 2 goes past
+  Romans 8:16, where the Spirit bears witness with our spirit. Your own title for the work,
+  and the weight of the notebook pages, sit with reading A in both.
+
+
+
+                                                                                                   Page 10 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+  Practice: how this is lived and built
+  The work advances only when three things happen each week, and your notebook already
+  names them (photo 37): Christ living is WORK, Christ thinking is STUDY, Christ speaking is
+  TEACH.
+
+
+     Strand            What counts in a week                       Proof it happened
+
+     STUDY             New pages photographed and typed;           A change-log line
+                       one part of this draft revised; one term
+                       fixed in the glossary
+
+     WORK              One build step: the kernel experiment,      A file, a commit or a record someone
+                       the one-page identity test, or a venture    else can open
+                       rung
+
+     TEACH             One part explained to one person, and       The objection, in their words
+                       their strongest objection written down
+
+
+  Weekly log. One row each week. The last column uses the 8 steps of Light to Light or the
+  WEM frame: what changed in you, not in the document.
+
+
+     Week of                        Studied                Built               Taught    What changed
+                                                                                         in me
+
+     9 November                     43 pages typed; nine   Working draft
+     2026                           parts named            created
+
+
+
+
+  Failure conditions
+  A failure condition is a sentence another person can mark pass or fail. Template: if [claim]
+  is true, then by [date], [named person] will be able to observe [specific thing]; if not, I will
+  [drop, narrow or change].
+
+  Put your honest odds beside each rung. The ones you rate between 40 and 60 percent are
+  your real conditions. Choose at most two per track.
+
+
+
+
+                                                                                                    Page 11 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+    #           Track         By the date, this is true         Judge                      My     Date   If missed, I
+                                                                                           odds          will
+
+    1           Theory A one-page test decides, for             A named mathematician or
+                       one object, whether two                  philosopher
+                       states share an identity
+
+    2           Theory Stage-skipping experiment                Anyone reading the
+                       written in advance, run over             repository
+                       100 seeds with identity
+                       allowed to fall, code and
+                       results public
+
+    3           Theory A preprint with one narrow               The arXiv endorser
+                       claim is on arXiv
+
+    4           Theory A short paper is accepted at a           The reviewers
+                       peer-reviewed workshop
+
+    5           Theory One outsider reproduces the              The reproducer and the
+                       kernel result publicly; a full           editor
+                              paper is under review
+
+    6           Work          25 patients fitted, each with a   The clinicians
+                              clinician's signed three-month
+                              follow-up
+
+    7           Work          10 of those are paying            Bank statements
+                              customers
+
+    8           Work          NAFDAC application formally       NAFDAC's
+                              submitted                         acknowledgment
+
+    9           Work          100 patients fitted, unit cost    The hospital and cost
+                              under $500, one hospital          records
+                              partnership signed
+
+    10          Work          300 patients fitted, outside      An outside accountant
+                              funding closed, 30 days run
+                              without me
+
+
+  The patient counts and the 100-seed figure are suggestions; set them from your real
+  capacity. A spiritual track is deliberately absent: God is not put on a deadline. What can be
+  dated there is your own conduct, which belongs in the weekly log.
+
+
+  Next actions
+          Photograph the remaining notebook pages and add them to the transcript
+          Correct the [illegible] and [?] marks in the transcript against the notebooks
+
+
+
+                                                                                                              Page 12 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+          Make the eight calls under Open decisions, starting with 1, 2 and 3
+          Write the one-page identity test (rung 1)
+          Define every 3PCE symbol once in the glossary
+          Put odds on the ten rungs and choose two per track
+          Name one person who will hold the dated conditions
+          Rewrite the mission statement with verbs, dates and a judge
+
+
+  Adding new notes
+  Every new page goes through the same five steps, so nothing is lost and nothing enters
+  the draft unexamined.
+
+     1. Capture. Photograph the page, or paste the typed note. Write the date it was written
+          if you know it.
+     2. Transcribe. Add it to the transcript word for word, before interpreting it.
+     3. Place. Decide which of the nine parts it belongs to. If none fits, it may be a tenth part;
+        leave it in the inbox until a second page supports it.
+     4. Compare. Does it confirm, extend or contradict what the part already says? A
+        contradiction goes to Open decisions, not into the part.
+     5. Record. Tag it (Held, Claim, Model, Test, Open), update the part, and add a change-log
+        line.
+
+  Inbox. Pages and notes not yet placed.
+
+
+     Added                        Source                          What it says, in one line     Likely
+                                                                                                part
+
+     11 November                  Notebook pages not yet          Unknown until captured
+     2026                         photographed
+
+     11 November                  The page that continues photo   The example of living souls   2
+     2026                         39                              expressed as flesh
+
+     11 November                  The page that continues photo   How information crosses       4
+     2026                         28                              between real and virtual
+
+     11 November                  The piece of paper titled       Unknown until captured        6
+     2026                         "Realization" named on photo
+                                  34
+
+
+
+
+                                                                                                    Page 13 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+     Added                        Source                              What it says, in one line        Likely
+                                                                                                       part
+
+     11 November                  Photo 24: telling a child the       People grow toward what is       2 or 8
+     2026                         truth through praise                spoken over them
+
+     11 November                  Photo 14: 11 dimensions, 12         Number structures with no
+     2026                         apostles, 9 stages, 8 domains       explanation yet
+
+
+
+
+  Glossary
+  These are your terms as your notes use them. Where the notes disagree, the entry says
+  so; fix one meaning per term and note the change.
+
+
+     Term                                              Meaning as written                           Source
+
+     3PCE                                              The three phases of creation and             Photo 31
+                                                       existence
+
+     A-VF                                              A-Virtual, fluid state: the creative space   Photos 31,
+                                                       ("spirit"), which enters the cycle of life   32
+
+     B-RM                                              B-Real, matter state: the consumptive        Photos 31,
+                                                       space ("material"), which enters the         32
+                                                       cycle of death
+
+     M-TS                                              Mixed-Truth State: the configurative         Photos 31,
+                                                       phase, said to have the strongest effect     38
+                                                       within the cycle
+
+     Creative, configurative,                          Heaven, Earth and Hell; where new            Photo 36
+     consumptive space                                 information is translated, transformed
+                                                       and transfigured
+
+     I-E and i-e                                       Information and energy as one unit; i-e      Photos 31,
+                                                       is its "seeded" form that enters the         38
+                                                       cycle whole
+
+     Me and Mi                                         Me is a virtual energy with no effect;       Photo 38
+                                                       cycled independently it becomes Mi,
+                                                       which has effect
+
+
+
+
+                                                                                                             Page 14 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+     Term                                 Meaning as written                          Source
+
+     I-type, P-type, M-type information   New information from the God-seed,          Photo 35
+                                          from the self, and from the soul
+
+     Nt, Nm, Nw                           New information from Nature                 Photo 32
+                                          (emotion), Name (will) and News (mind)
+
+     The Cycle                            The turning of life and death in which      Photos 32,
+                                          the soul resides; also called Christ and    35
+                                          the transition phase
+
+     Force, Formator, Dao, Form,          Ether or energy; thought frequencies;       Photo 27
+     Founder                              the dual-nature medium (Christ); the
+                                          result (Jesus); the Father who initiates
+
+     WEM                                  Will, Emotion, Mind                         Photo 22
+
+     EGE                                  Evolution, Growth, Enlightenment            Photo 21
+
+     First, last and created moment       Future, present and past                    Photo 21
+
+     Vessel, seed, heart                  The soul; the spirit of God in man; the     Photo 36
+                                          seed when matured
+
+     Zoe                                  "The everlasting life ... the God kind of   Photo 36
+                                          life, that life of Christ"
+
+     Mental construct                     The universe as built in the mind of an     Photos 28,
+                                          independent, intelligent being              29
+
+     UMIPS                                Unified Multiversal Information             Photo 28
+                                          Processing System; also called universal
+                                          consciousness
+
+     Matter's trinity                     Field, wave and particle, drawn as a        Photo 41
+                                          tetrahedron
+
+     Pointe                               Where an identity can be found; given       Typed note
+                                          as x ≥ h/mc
+
+     N.O.N.E.                             New Origins Nexus Emergence:                Typed
+                                          emergent structures that are the first      notes
+                                          of their line
+
+     Limexvarion, Limnion, Liminvarion    The fragile, threshold and invariant        Notes
+                                          regimes of development                      folder
+
+
+
+                                                                                               Page 15 of 16
+God in Matter Realised: Working Draft
+
+
+
+
+     Term                                              Meaning as written                           Source
+
+     μ (mu)                                            Identity density: a value that only rises,   CRIEIS;
+                                                       through "condensation"                       kernel
+
+     CRIEIS, CCS, WSAI                                 The formal thesis; the Coherent              Notes
+                                                       Constraint System; the Whole Self AI         folder
+                                                       kernel
+
+
+
+
+  Change log
+
+     Date                               Change
+
+     11 November 2026                   Version 0.1 created from the notes folder, the 43
+                                        typed notebook pages and the working session of
+                                        10 to 11 November
+
+
+
+
+  Sources
+          Handwritten Notes: Typed Transcript: the 43 photographed pages; "photo N" in this
+          draft refers to its numbering.
+          Notes folder ("New folder" archive, 130 files): the typed notes, Q&A notes, Theory of
+          Abstraction drafts and reviews, CRIEIS chapters, the WSAI kernel and the three "Case
+          Against" documents.
+          Photo archive ("LazyList", 46 images): the originals behind the transcript.
+
+
+
+
+                                                                                                              Page 16 of 16
+

@@ -1,0 +1,26 @@
+Math:
+A. Calculus
+B. Algebra
+C. Geometry
+D. Statistics & Probability
+E. Arithmetic
+F. Numbers
+
+Theory of Abstraction
+
+Reality basic
+i. Geometry
+ii. Calculus
+iii. Linear Algebra
+
+
+1. There has to be something real to be abstracted upon.
+2. There must exist laws within the real to be abstracted upon.
+2. There has to be a linking relationship that, directly or at least indirectly, connects the real and the abstract.
+4. There has to be something capable of hosting (perceiving, understanding, & applying) that which is real.
+5. There has to be a medium or faculty (basically a tool) for abstraction.
+6. There has to be freedom of expression (though under law), both in the real and abstract.
+7. The laws in the real do not necessarily have to apply to the abstract, but the laws of the real must be reasonably inferred from the laws of the abstract.
+8. The laws of the abstract must be real to create their reality.
+9. The realness of the laws depends on: what is abstracted upon, who is abstracting, and what type/kind of medium is the abstraction done on.
+10. The abstract cannot be inferred from the real, but the real could be derived from the abstract.

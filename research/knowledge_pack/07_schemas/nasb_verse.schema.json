@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "NASB 1995 verse",
+ "type": "object",
+ "required": [
+  "book",
+  "chapter",
+  "verse",
+  "ref",
+  "text"
+ ],
+ "properties": {
+  "book": {
+   "type": "string"
+  },
+  "chapter": {
+   "type": "integer"
+  },
+  "verse": {
+   "type": "integer"
+  },
+  "ref": {
+   "type": "string"
+  },
+  "text": {
+   "type": "string"
+  },
+  "translation": {
+   "const": "NASB1995"
+  }
+ }
+}

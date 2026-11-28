@@ -1,0 +1,11 @@
+source_set,tier,provenance,scripture_agreement,kind,transcription,records,hold_records,notes
+added_note,1,B,not yet graded,model,exact,1,0,Undated
+audio_recordings_2022,1,A,not yet graded,testimony / doctrine,low,13,1,Machine transcription; A14 attributed to Pst. Shedrach Christ; A10 on hold
+audio_recordings_2022,3,A,not yet graded,testimony / doctrine,low,1,0,Machine transcription; A14 attributed to Pst. Shedrach Christ; A10 on hold
+handwritten_set1,1,A,not yet graded,mixed,high,41,0,Notebook photos typed word for word
+handwritten_set2,1,A,not yet graded,mixed,high,165,0,Notebook photos typed word for word; N88 and N89 are one sheet
+phone_notes_tecno_spark_7p,1,A or B,not yet graded,mixed,exact,115,0,Tier 1 = his own notes (115); tier 3 = study notes with source not named (60) and attributed notes (16). Private notes were left out.
+phone_notes_tecno_spark_7p,3,A or B,not yet graded,mixed,exact,76,0,Tier 1 = his own notes (115); tier 3 = study notes with source not named (60) and attributed notes (16). Private notes were left out.
+working_documents_notes_folder,2,B,not yet graded,model / method,as extracted,85,0,"Tier 2 = theses, plans, WSAI code (may include AI-assisted text); tier 3 = AI-generated critiques, all on hold. Personal letters left out; email addresses removed."
+working_documents_notes_folder,3,B,not yet graded,model / method,as extracted,11,11,"Tier 2 = theses, plans, WSAI code (may include AI-assisted text); tier 3 = AI-generated critiques, all on hold. Personal letters left out; email addresses removed."
+NASB 1995 (to be loaded),0,A,—,scripture,exact,0,0,Load a licensed copy into 01_primary_NASB1995/

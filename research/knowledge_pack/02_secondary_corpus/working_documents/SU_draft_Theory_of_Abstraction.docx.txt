@@ -1,0 +1,221 @@
+Part IX — Theory of Abstraction (A Companion Framework)
+
+Working title: A Theory of Abstraction — Towards an Axiomatic Ontology of Representation Author: Chidalu Kelvin Chinedum (pen name: LEOR)
+
+IX.0 Status and Provenance
+
+This part is a companion framework to CRIEIS and the Coherent Constraint System (CCS), developed independently from a set of handwritten jotter notes and refined across two rounds of external colleague review. It is presented here at its current stage of maturity: a stabilizing axiomatic core, not yet a fully formalized mathematical theory. Where a claim is settled, it is stated as a Definition, Axiom, or Theorem. Where a claim is still open, it is explicitly marked as a Conjecture or an Open Problem. This distinction is maintained deliberately throughout, per the project’s existing standard (see Part III.13, Limitations) of not overstating the maturity of unformalized claims.
+
+Iteration history: original handwritten notes → first reconstruction and organization → axiomatic draft (ten axioms, formal μ/φ/ψ apparatus) → first colleague review (identified: missing formal treatment, undefined primitives, no validity criteria, no mechanics, no examples, no comparative positioning) → revision incorporating all six gaps → second colleague review (identified: compression wrongly promoted to a criterion, Observer under-specified, Reality left unexamined, and — the central finding — no definition of abstraction itself, only of “a lawful transformation”) → this chapter, which resolves the second round in full and applies the colleague’s suggested refinement pathway (definitional audit, dependency graph, axiom independence check, one worked theorem).
+
+IX.1 Reconstructed Original Notes
+
+The founding jotter notes contain three distinct layers, kept separate here because conflating them was the source of most early ambiguity:
+
+Layer 1 — Inventory. Mathematics as commonly taught divides into Arithmetic, Numbers, Algebra, Geometry, Calculus, and Statistics & Probability. This layer is background inventory, not axiomatic content — it names the object domain the theory must eventually explain the discovery of.
+
+Layer 2 — The primitive/derived partition. A separate, unordered note — “Reality basic: i. Geometry, ii. Calculus, iii. Linear Algebra” — is read here not as a sequence (“reality is built from Geometry, then Calculus, then Linear Algebra”) but as a claim about which formalizations in Layer 1 are primitive to reality itself versus derived from the abstraction process described in Layer 3. Geometry (structure), Calculus (change), and Linear Algebra (relation between structures) are treated as the primitive side of that partition; Arithmetic, Numbers, Algebra, and Statistics are treated as derived, either as compositions of the primitive three or as products of the abstraction mechanism itself operating on reality.
+
+Layer 3 — The ten numbered principles. These are the actual axiomatic content and are carried forward, refined, into IX.4 below.
+
+IX.2 Primitive Terms
+
+Two terms are declared primitive by design, in the manner of Euclid’s “point” or Hilbert’s “point, line, lies on” — not defined, but constrained by the axioms that govern them:
+
+-   Reality. Never pinned to “physical.” It is whatever satisfies Axioms A1 (existence), A2 (lawfulness), and A6 (lawful freedom) below. This is a deliberate methodological choice, not a gap: it is what permits mathematical, social, informational, and logical reality to each qualify as instances of Reality, provided they satisfy the axioms — making the framework ontologically pluralist rather than strictly physicalist.
+
+-   Identity. The relation that answers “what makes two real states count as the same kind of thing.” Left primitive because a full theory of identity is its own philosophical and mathematical problem, not one this framework needs to solve in order to use the relation. Declaring it primitive rather than silently presupposing it (as the first draft did) is the direct fix for the second-round finding that identity “is doing almost all the work” while remaining undefined.
+
+All other terms below are explicitly defined in terms of these two primitives and each other; none are left ambiguously between “primitive” and “defined” (see the audit table in IX.7.1).
+
+IX.3 Definitions
+
+Definition IX.1 (Law). A law on Reality is a restriction on which transitions between real states are admissible — a constraint on the transition structure of Reality, not a description of it.
+
+Definition IX.2 (Observer). An entity capable of identifying, interpreting, and preserving structural invariants through interaction with Reality. Identifying is perceptual; interpreting is meaning-making, not mere computation; preserving is the capacity to hold an identified invariant stable across the observer’s own subsequent states (this is what allows the invariant to outlive the moment of perception — without it, every abstraction would vanish the instant it was noticed). This definition deliberately leaves room for humans, AI systems, scientific communities, and evolutionary processes alike.
+
+Definition IX.3 (Medium). The representational substrate through which an extracted invariant is re-expressed — language, mathematics, symbol systems, a neural network’s weight space. The medium constrains which representations are even expressible.
+
+Definition IX.4 (Structure). The relational skeleton of a domain — which elements relate to which, independent of what fills the relations.
+
+Definition IX.5 (Coherence). The internal non-contradiction of an abstract domain’s laws under its own rules of composition. This is the condition Axiom A8 requires before an abstract domain can be said to possess reality at all.
+
+Definition IX.6 (Identity relation and selection operator — the decomposition of μ). Earlier drafts used a single symbol, μ, to simultaneously extract an invariant, preserve identity, enable prediction, enable recovery, and distinguish genuine abstraction from fiction — overloading one symbol with work that belongs to two distinct concepts. It is decomposed here as follows: - Let ~ᵢ ⊆ Reality × Reality be an identity relation — a (possibly partial) relation stating which real states count as the same kind of thing for the purposes of a given abstraction. Per IX.2, ~ᵢ is grounded in the primitive Identity relation and is not itself given further definition. - Let S: Reality → V be a selection operator — the specific extraction function an Observer, through a Medium, chooses to compute. - S is identity-respecting relative to ~ᵢ when x ~ᵢ y implies S(x) = S(y). - μ is retired as a primitive symbol and used only as shorthand for “an identity-respecting selection operator S relative to some ~ᵢ.” This resolves the overloading directly: choosing an invariant (S, an operational act) is now visibly distinct from the invariant being identity-defining (~ᵢ, a primitive-grounded relation it must respect).
+
+Definition IX.7 (Representation, abstraction map, residue). Let 𝒜 be an abstract domain equipped with its own admissible transformations L_𝒜. Let ψ: V → 𝒜 be a representation. The abstraction map is φ = ψ ∘ S. The residue of the abstraction at x is the fiber S⁻¹(S(x)) minus {x} — every real state sharing the same extracted value, and therefore discarded. Since φ factors through S, φ(x) is necessarily a projection of x and contains no more information than x — this is a structural fact of Definition IX.7, not a mark of quality, and is the reason compression is not listed as a validity criterion in IX.5 (see IX.3.1).
+
+IX.3.1 — Why compression is not a criterion. An abstraction’s image can exceed, in generative content, the observation that produced it — General Relativity’s deductive closure vastly exceeds the information contained in Mercury’s perihelion precession, the datum that helped confirm it. What compresses is the invariant extraction step (S(x) is, tautologically, a projection of x); what can expand is the abstract domain’s own deductive closure once S(x) is handed to a coherent L_𝒜. Because the first fact is forced by Definition IX.7 and cannot fail, it is not a usable criterion for validity; the second fact is exactly Criterion 3 in IX.5 (Generative Surplus) and is retained there.
+
+Definition IX.8 (Fidelity and conservativity). φ is faithful relative to S if S(x) = S(y) implies φ(x) = φ(y) (this holds automatically given IX.7). φ is conservative if L_𝒜, applied to φ(x), never licenses a conclusion that contradicts L_Reality applied to any x′ in the residue of x — i.e., the abstract domain’s laws never authorize something reality forbids for any real state indistinguishable under S.
+
+Definition IX.9 (Abstraction — revised). A transformation φ: Reality → 𝒜 is an abstraction, rather than a mere transformation, if and only if:
+
+1.  Identity-preservation. Its selection operator S is identity-respecting relative to an identity relation ~ᵢ that is identity-defining for the class of real states it is drawn from — i.e., S(x) answers “what x must retain to still count as the kind of thing it is,” not an arbitrary preserved quantity.
+
+2.  Closure. The image φ(x) belongs to a domain 𝒜 whose admissible transformations L_𝒜 are defined independently of the generating Reality — 𝒜 is closed under its own operations without needing to reference Reality for their definition or evaluation. (This replaces the earlier, philosophically-worded “independent lawful existence” with the mathematically operational criterion the second review requested: the emphasis is closure, not existence.)
+
+3.  Recoverability. There exists a recovery relation (see IX.6) by which statements about φ(x) can be cashed back out as constraints on x.
+
+Corollary IX.9.1 (Non-abstractions). A transformation satisfying Axioms A1–A10 but whose selection operator is not identity-respecting for its source (condition 1 fails) is not an abstraction. It is an independent construction — fiction, noise, hallucination, or simulation-without-referent — regardless of how internally lawful or coherent it is. This corollary absorbs what an earlier draft proposed as a freestanding eleventh axiom; it is retained here as a corollary of Definition IX.9 rather than a new axiom, since it adds no independent constraint beyond condition 1 (see the independence analysis in IX.7.3, which accordingly still lists exactly ten axioms).
+
+Rotation, encryption, and simulation, checked against Definition IX.9. Rotating an object fails condition 2: a rotated object has no independent lawful existence apart from the object itself, so rotation is a transformation, not an abstraction. Encryption with a retrievable key satisfies condition 3 for the key-holder (recovery exists, of the constructive kind, IX.6) but a one-way hash fails condition 3 outright — it is not an abstraction of its preimage, it is a destruction of it, correctly separated by this framework from genuine abstraction.
+
+IX.4 The Ten Axioms
+
+A1 — Existence of Reality. Abstraction requires the prior existence of something real.
+
+A2 — Existence of Law. Reality possesses intrinsic laws or regularities; abstraction depends on discoverable structure rather than complete randomness.
+
+A3 — Structural Correspondence. A correspondence, direct or indirect, exists between Reality and the abstract domain, preserving sufficient structural information for meaningful representation.
+
+A4 — Existence of an Observer. An entity exists capable of identifying, interpreting, and preserving structural invariants (Definition IX.2).
+
+A5 — Existence of a Medium. The Observer requires a representational medium through which abstraction is performed (Definition IX.3).
+
+A6 — Lawful Freedom. Both Reality and the abstract domain permit freedom of expression while remaining constrained by law; complete determinism prevents expressive richness, complete randomness prevents meaningful abstraction.
+
+A7 — Independence of Laws. The laws governing the abstract domain need not be identical to those governing Reality; nevertheless, Reality’s laws must be reasonably inferable from a coherent abstract domain’s laws.
+
+A8 — Reality of Abstract Laws. Abstract laws must possess genuine logical/structural coherence (Definition IX.5) if they are to produce valid explanations or predictions about Reality.
+
+A9 — Contextual Reality. The degree of reality achieved by a given abstraction depends jointly and irreducibly on three factors: what is abstracted, who performs the abstraction, and the medium through which it is performed. No abstraction’s validity is context-free.
+
+A10 — Asymmetric Inference. Reality does not uniquely determine its abstraction — multiple coherent abstractions may arise from the same reality — but a sufficiently coherent abstraction can generate, explain, and predict aspects of reality beyond the data that produced it.
+
+IX.5 Validity Criteria
+
+An abstraction is valid to the degree that it satisfies, in decreasing order of importance:
+
+1.  Structural preservation — faithfulness relative to S (Definition IX.8).
+
+2.  Conservativity — L_𝒜 never contradicts Reality’s laws on any element of the residue (Definition IX.8).
+
+3.  Generative surplus — L_𝒜’s deductive closure produces true statements about Reality not used in constructing φ. This is where an abstraction’s content can exceed its origin (General Relativity from Mercury’s orbit; Maxwell’s equations predicting radio waves; Dirac’s equation predicting antimatter) — the corrected home for what an earlier draft mistakenly filed under “compression” (see IX.3.1).
+
+4.  Inter-subjective stability — independent observers, through different admissible media, converge on abstractions whose selection operators are mutually recoverable (formalized as Theorem IX.7.4 below).
+
+IX.6 Recovery Relations, Taxonomized
+
+The second colleague review correctly identified the recovery relation as under-developed relative to its importance — science, engineering, programming, and language all work specifically because recovery exists, which makes it arguably the feature that makes abstraction useful rather than merely valid. It is promoted here from a single clause in Definition IX.9 to an object of study with five recognized kinds:
+
+-   Exact recovery. A function exists that fully reconstructs x from φ(x), up to residue provably irrelevant to all admissible further transitions (e.g., recovering physical distance from a coordinate abstraction).
+
+-   Approximate recovery. Recovery holds within a bounded tolerance (e.g., Newtonian mechanics recovering planetary trajectories to high but non-perfect precision, later corrected by General Relativity).
+
+-   Probabilistic recovery. Recovery yields a distribution over possible real states rather than a single reconstruction (e.g., statistical mechanics recovering microstates from a macrostate abstraction).
+
+-   Constructive recovery. Recovery is achieved by an explicit, executable procedure rather than merely asserted to exist (e.g., a compiler translating an abstract syntax tree back into executable operations; a decryption key).
+
+-   Impossible / blocked recovery. The recovery relation is provably empty or deliberately severed (a one-way hash function; adversarially encrypted content without the key). Per Corollary IX.9.1, this is the boundary at which a transformation stops being an abstraction of the original x and becomes, at best, an abstraction of something else entirely (the key; the hash’s domain assumptions) — or ceases to be an abstraction and becomes a destruction.
+
+IX.7 Applying the Suggested Refinement Pathway
+
+The second review proposed a specific four-step pathway — audit every definition, draw the dependency graph, prove axiom independence, prove one non-trivial theorem — in preference to adding further concepts. All four are carried out below.
+
+IX.7.1 Definitional Audit
+
+Every term used above is classified as Primitive, Defined, or Derivable. No term is left ambiguously between categories.
+
+  ---------------------------------------------------------------------------------------------
+  Term                               Status
+  ---------------------------------- ----------------------------------------------------------
+  Reality                            Primitive
+
+  Identity                           Primitive
+
+  Law                                Defined (IX.3, Def. IX.1)
+
+  Observer                           Defined (Def. IX.2)
+
+  Medium                             Defined (Def. IX.3)
+
+  Structure                          Defined (Def. IX.4)
+
+  Coherence                          Defined (Def. IX.5)
+
+  Identity relation (~ᵢ)             Defined, grounded in primitive Identity (Def. IX.6)
+
+  Selection operator (S)             Defined (Def. IX.6)
+
+  Representation (ψ)                 Defined (Def. IX.7)
+
+  Abstraction map (φ)                Derivable — φ := ψ∘S (Def. IX.7)
+
+  Abstract domain (𝒜, L_𝒜)           Defined (Def. IX.7)
+
+  Residue                            Derivable — S⁻¹(S(x)) − {x} (Def. IX.7)
+
+  Fidelity / Conservativity          Defined (Def. IX.8)
+
+  Abstraction (the concept itself)   Defined (Def. IX.9), built from all terms above
+
+  Recovery relation (5 kinds)        Defined (IX.6)
+
+  Validity                           Derivable — a judgment computed from Criteria 1–4 (IX.5)
+  ---------------------------------------------------------------------------------------------
+
+IX.7.2 Dependency Graph
+
+The figure below traces every concept back to the two primitives, with the ten axioms shown as the constraints that bind the primitives and their immediate derivations. No concept in the graph points to a concept defined later than itself.
+
+[Dependency graph of the Theory of Abstraction: primitives, axioms, and derived concepts]
+
+Dependency graph of the Theory of Abstraction: primitives, axioms, and derived concepts
+
+IX.7.3 Axiom Independence
+
+The framework is more defensible if no axiom is derivable from the other nine. What follows are independence sketches — informal countermodels, appropriate to the theory’s current stage of formalization, not mechanized proofs in a fixed logic. Each shows a model satisfying the other nine axioms while failing the one under test.
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Axiom   Countermodel showing independence
+  ------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  A1      A purely formal, self-contained game with invented rules and no external referent can satisfy A2–A10 in a degenerate, self-referential sense (internally lawful, has an “observer,” a “medium”) while having no prior reality behind it at all — it is invention, not abstraction.
+
+  A2      A reality stipulated to exist (A1) but consisting of maximal, structureless noise: other axioms can be stipulated to hold, but no selection operator can detect any invariant, since nothing repeats — abstraction becomes vacuous.
+
+  A3      Applying a fully coherent, internally lawful formal system (e.g., CRIEIS’s own apparatus) to a reality it was never built to describe: A2, A6–A9 hold for the formal system on its own terms, but no correspondence exists to the reality in question.
+
+  A4      An uninstantiated, perfectly law-correspondent mathematical structure existing prior to any mind perceiving it: A1–A3, A6–A10 can be stipulated to hold, but without a host, no abstraction occurs — only the potential for one.
+
+  A5      An observer perceiving structure directly (A1, A2, A4 hold) but with no representational apparatus to encode what is perceived — correspondence may exist implicitly, but nothing can be carried into a domain, because no medium exists to carry it.
+
+  A6      A perfectly deterministic reality with exactly one possible state trajectory: A1, A2 hold in a degenerate sense, but there is no room for expression — abstraction collapses into replication, since there is only one way anything could be.
+
+  A7      A symbolic system that is internally coherent (A8) and stipulated to correspond to some data (A3), whose predictions are nevertheless not inferable back to any real regularity — a pseudoscientific symbolic system satisfies the other axioms in form while failing the inferability clause specifically.
+
+  A8      A trivial or inconsistent formal system (one from which anything is derivable) can be stipulated to correspond to reality (A3) and have an observer/medium (A4, A5), yet its “laws” have no coherent existence of their own — A8 fails distinctly from correspondence failing.
+
+  A9      A model asserting an abstraction’s validity is absolute and context-free (e.g., treating Newtonian mechanics as unconditionally “true” independent of observer, scale, or medium) can otherwise satisfy A1–A8, A10 while denying that reality, observer, and medium jointly and irreducibly determine validity.
+
+  A10     A model positing a strict, unique bijection between reality and its one “correct” abstraction — a God’s-eye 1:1 dictionary — is consistent with A1–A9 (full correspondence, full coherence, full lawfulness) while denying the asymmetry A10 asserts; the historical record of multiple valid geometries arising from one space, and one theory (General Relativity) generating many independently verifiable predictions, is the inductive case against this countermodel actually holding of our reality — which is exactly why A10 is asserted as an axiom rather than proved from the others.
+  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+IX.7.4 A Worked Theorem: Mutual Recoverability
+
+Theorem IX.1 (Mutual Recoverability). Let φ: Reality → 𝒜 and φ′: Reality → 𝒜′ be two abstractions of the same reality (per Definition IX.9), with selection operators S, S′ and representations ψ, ψ′. Then S and S′ are mutually recoverable — there exist maps ρ: V → V′ and ρ′: V′ → V such that ρ(S(x)) and S′(x) generate identical conservativity-checkable predictions about x, and symmetrically for ρ′ — if and only if the generative closures of L_𝒜 and L_𝒜′, cashed back through their respective recovery relations, agree on every conservativity-checkable prediction about Reality.
+
+Proof sketch.
+
+(⇒) Suppose ρ, ρ′ exist and are inverse-compatible. Any prediction derivable in L_𝒜 about S(x) transports via ρ into a claim about S′(x). By conservativity (Definition IX.8), neither φ nor φ′ may license a real-state transition Reality forbids for any element of the shared residue. If the transported prediction disagreed with the one obtained directly through 𝒜′, at least one of the two abstractions would be licensing something Reality forbids for a state indistinguishable under its own selection operator — violating conservativity for that abstraction. Hence agreement follows.
+
+(⇐) Suppose the generative closures agree on every conservativity-checkable prediction. Define ρ(v) = S′(x) for any x with S(x) = v. This is well-defined: if x, y share a value under S but were assigned different values under S′, the two abstractions would license different admissible-transition predictions for real states that S cannot distinguish — contradicting the closure-agreement hypothesis. The symmetric construction gives ρ′. These maps witness mutual recoverability. ∎ (sketch — a fully rigorous proof requires Reality and 𝒜 to first be fixed as objects of a specified mathematical category; this is flagged as future work in IX.8, consistent with the project’s existing standard for proof-sketch-stage results, cf. Part III.13.)
+
+Interpretation. This is the formal cash-out of Validity Criterion 4 (Inter-subjective Stability). It says two independently constructed, independently valid abstractions of the same reality are always inter-translatable on the portion of their content that is actually checkable against reality — even when their vocabularies, media, and observers share nothing in common. “Different observers may construct different yet equally valid abstractions of the same reality” is no longer just an assertion; it now has a specific, falsifiable condition attached to it.
+
+IX.8 Open Problems and Conjectures
+
+Carried forward explicitly rather than resolved prematurely, per the second review’s recommendation to prioritize precision over expansion:
+
+Open Problem 1 — A theory of Identity. Identity is declared primitive here (IX.2) rather than defined. A rigorous account of “what makes something the same thing” would strengthen every downstream definition that currently relies on the identity relation ~ᵢ, but is a substantial project in its own right and is deliberately deferred.
+
+Open Problem 2 — Reality as a primitive, formally. Reality is left undefined by design (IX.2), characterized only through A1, A2, A6. A full ontology of Reality is not attempted here; this is noted as a stated methodological choice rather than a silent gap.
+
+Conjecture IX.1 (Compositionality of Abstraction). If φ₁: Reality → 𝒜₁ and φ₂: 𝒜₁ → 𝒜₂ each independently satisfy Definition IX.9, does φ₂ ∘ φ₁: Reality → 𝒜₂ also satisfy Definition IX.9, provided the selection operator of φ₂ factors through that of φ₁? This is motivated by the observation that real abstraction chains are rarely single jumps (Reality → Observation → Measurement → Representation → Model → Theory), and would, if provable, establish that abstractions compose — plausibly into a categorical structure. It is left open here because recovery relations of different kinds do not obviously compose: an approximate recovery composed with a probabilistic recovery has no agreed-upon meaning yet, and composing two approximate recoveries can in principle degrade below any usable tolerance. Resolving this conjecture requires first fixing how the five kinds of recovery in IX.6 compose with one another — proposed as the next concrete piece of technical work.
+
+Open Question — Abstraction vs. Representation. The ingredients assembled here — Reality, Observer, Medium, an invariant, a representation, an independently-closed domain, a recovery relation — are arguably the ingredients of representation in general, not of abstraction specifically. It is possible this framework is better understood as an axiomatic theory of representation, with abstraction as the particular subclass satisfying Definition IX.9’s three conditions (identity-preservation, closure, recoverability). The project is not renamed on this basis at this stage, per the second review’s own recommendation, but the possibility is recorded here for future reconsideration once the axiomatic core is fully stable.
+
+Deferred — Synthesis with CRIEIS / CCS. An earlier working note observed that Definition IX.9’s identity-preservation condition uses the same underlying concept as CRIEIS’s identity-bearing invariant μ_CRIEIS, and speculated that abstraction could be framed as a special case of CRIEIS’s refinement operator, with Reality as the “system” undergoing transition into an abstract domain. This remains an explicit hypothesis, not a claim, and — per the second review’s advice — is intentionally not pursued further until the axiomatic core above (IX.1–IX.7) is independently stable on its own terms.
+
+IX.9 Status Summary
+
+Definitional audit: complete (IX.7.1). Dependency graph: complete (IX.7.2). Axiom independence: sketched for all ten axioms (IX.7.3) pending full mechanization. One worked theorem: complete, at proof-sketch strength (IX.7.4, Theorem IX.1). Per the second review’s own closing assessment, the remaining work is not the addition of further concepts but continued precision: resolving Conjecture IX.1, developing a formal account of Identity, and only then reconsidering the deferred CRIEIS/CCS synthesis.

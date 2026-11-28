@@ -1,0 +1,745 @@
+{
+ "built": "2026-11-16",
+ "files": [
+  {
+   "path": "00_source_policy/grading_rubric.md",
+   "bytes": 1328,
+   "sha256": "e0dc1c140a39d7613676ab5401d95be37daa42a0dfbd61556c50760c4dd58dfe"
+  },
+  {
+   "path": "00_source_policy/source_hierarchy.md",
+   "bytes": 2725,
+   "sha256": "6ed585d2a520cb0835e52d54c4e33545a12a82c32b994c17cee4438f027a3e2d"
+  },
+  {
+   "path": "00_source_policy/sources_registry.csv",
+   "bytes": 1657,
+   "sha256": "8d5a423d860cbbfcf80e997a60197255b53831ca7f079af6f35cecf44dcbd393"
+  },
+  {
+   "path": "01_primary_NASB1995/README.md",
+   "bytes": 1549,
+   "sha256": "60bc2214669166262e4fc65da222f4622ee195ca58b54e0fe3ea2b7eb8083d64"
+  },
+  {
+   "path": "01_primary_NASB1995/books.json",
+   "bytes": 828,
+   "sha256": "43def37062ce69dad6070bae6284ce51db5ccb2b69cd5d2da6ed87da87edf71d"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_115427_soundtools-transcription-1794467937754.txt",
+   "bytes": 55798,
+   "sha256": "df15a9e2161565f8c78ef7f76ad83b9db8761669b5e164d0f1b14679a839a540"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_124723_soundtools-transcription-1794482029955.txt",
+   "bytes": 47112,
+   "sha256": "34c036cefed21dd96c1cabf758a4fa8712c04e6ce5af6be9ff46f9943a7b0b56"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_132025_soundtools-transcription-1794524486985.txt",
+   "bytes": 25826,
+   "sha256": "4610803e92dacda168209e26db11389a8987079d10db31b650f01a07b551e207"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_132103_soundtools-transcription-1794524703750.txt",
+   "bytes": 477,
+   "sha256": "2e06768c33aee454685ab7ea253b97ca2678d2f1adc9a06860d579877f97d017"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_143456.txt",
+   "bytes": 58828,
+   "sha256": "c067cd9b5c8e9fe2601968bd28dffc6ead960ddcbdc5409b3021844e49877886"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_154147.txt",
+   "bytes": 46307,
+   "sha256": "737cd29152e51394961bf61fcb2c94f869084d78797961505682447a47e8cd50"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_161115_soundtools-transcription-1794554368852.txt",
+   "bytes": 13589,
+   "sha256": "ba719277239b1761584498116b1f29aa030fe0b887c99d28824194bf723adb79"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_164309_soundtools-transcription-1794557624813.txt",
+   "bytes": 24191,
+   "sha256": "5048e5e2c625ca030d7790e9ab520cc49e103cee832ec15ec453bdbfabea626f"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_165909_soundtools-transcription-1794562885290.txt",
+   "bytes": 8571,
+   "sha256": "61ac42c10b48c8bf27b3263e06c80ce0548d703e9d9ba3e7130cdc36926ab6df"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_192330_soundtools-transcription-1794793281762.txt",
+   "bytes": 126302,
+   "sha256": "6f383712288fd1ec4cd9be55b15ea82c78e495414fe35d2afbb7873520db7875"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_01292022_193723_soundtools-transcription-1794572781968.txt",
+   "bytes": 8934,
+   "sha256": "7905fc2e640cc5feccafa8a04fd216e445868c51451814047886b3b2a10ff50e"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_02052022_095237_soundtools-transcription-1794579939475.txt",
+   "bytes": 8116,
+   "sha256": "b0ab69ed1cf2066ac582012e8416f40bd62c214d104b8b163baf775573f44b54"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_02052022_095954_soundtools-transcription-1794581632804.txt",
+   "bytes": 7290,
+   "sha256": "968081019f5fe1ee0588aaae20aba6ca054c257605d5279da381e04de41262be"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_02052022_100615_soundtools-transcription-1794711186559.txt",
+   "bytes": 2020,
+   "sha256": "49d486f4750fff458592d24648bfc21f1dcd9eb645c29c1cc686be6ac5920bd8"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_03052022_161804_soundtools-transcription-1794713988251.txt",
+   "bytes": 23115,
+   "sha256": "d004cd58d26a59354ec02d8d828b6e578913acef58514302ff95aee6d1bacff1"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_03052022_164504_soundtools-transcription-1794716860034.txt",
+   "bytes": 20000,
+   "sha256": "a093254b7165ba8516c943feb57130895102bf39abf8b1d2d6fe38af37f14400"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_03232022_092716_soundtools-transcription-1794718454260.txt",
+   "bytes": 16396,
+   "sha256": "75bdc3b76e857351df9781cfe7e4da4d238b8a8608ab1a59dd3fbf2d48554928"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_03232022_094121_soundtools-transcription-1794720461532.txt",
+   "bytes": 13998,
+   "sha256": "5d1aabc6ba9c43ef65cb35a8fdf5870d68e4332988e01c6824cf6d9a48c44a59"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_03232022_100001_soundtools-transcription-1794763624102.txt",
+   "bytes": 20189,
+   "sha256": "4d3c49e5500f50d258b7e01964648861299af9e18fa13b4a4313862cc74a8321"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_03232022_100437_soundtools-transcription-1794764908009.txt",
+   "bytes": 4444,
+   "sha256": "92e999080f9c84b233e99b66fed34da245f2deab2915759c600c1b44494f8373"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_03232022_105442_soundtools-transcription-1794776172278.txt",
+   "bytes": 52011,
+   "sha256": "2178ed08de9749dff668b7de51d162a461671fd42ba121442360c1febee2e059"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_12172022_175256_soundtools-transcription-1794776757571.txt",
+   "bytes": 150,
+   "sha256": "1fd028dc2fca7fdb4f22ee93af0b62bd82e475928cf13628b593afcb1d1ae2b8"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_12172022_175319_soundtools-transcription-1794776841476.txt",
+   "bytes": 312,
+   "sha256": "36024b6a6aba4c04c17d44c9a724593116657a4d0e77cf6b0959c0c7b7f9745d"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_12172022_175336_soundtools-transcription-1794776897896.txt",
+   "bytes": 84,
+   "sha256": "418fd65f3610da8115b756ea9a796921060365656a730990d34c97eaed0500eb"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_12172022_175417_soundtools-transcription-1794776989672.txt",
+   "bytes": 533,
+   "sha256": "32f3add58189fd3c5d9de72306da5068aa2bb3835fe182d9cc0b38f1268057b0"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_12172022_175506_soundtools-transcription-1794777104532.txt",
+   "bytes": 1484,
+   "sha256": "bcdb28bca9ecaff43e0fb58e616b8f4f7da36bb8edb38cddb3793fce465ac09a"
+  },
+  {
+   "path": "02_secondary_corpus/audio_raw_machine_text/note_12172022_180538_soundtools-transcription-1794777220573.txt",
+   "bytes": 201,
+   "sha256": "b1a953088da663d5d2c36dbe7805908e332eadbd776f33168d80064dc1e868ea"
+  },
+  {
+   "path": "02_secondary_corpus/corpus.jsonl",
+   "bytes": 3454993,
+   "sha256": "92834bf764325f8dc80ca5ad0dbb845573d96950afa55ce97a9fdc982fd05284"
+  },
+  {
+   "path": "02_secondary_corpus/transcripts/Added_Note_undated.txt",
+   "bytes": 4622,
+   "sha256": "7410925ecba7e39b2dcd9f5624e3ac17b8da3767da278e774d24ec5e51884aa5"
+  },
+  {
+   "path": "02_secondary_corpus/transcripts/Handwritten_Set1_P1-P43.md",
+   "bytes": 54980,
+   "sha256": "cfabedf7b6128b4e9ee5804b4aeeaaea89bdfa1e6909a13326968c651174b326"
+  },
+  {
+   "path": "02_secondary_corpus/transcripts/Handwritten_Set2_N1-N166.md",
+   "bytes": 193555,
+   "sha256": "9bebd1b015bbc4850ebd65ede831d594416b8caf2bfca8df26898df5913b0658"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Case_against_me_Analysis_on_Convention_of_all_three_models.docx.txt",
+   "bytes": 16655,
+   "sha256": "a74ae9fbd0c3120e7ff43021113c9fac529118f973bdbc5adb406166f86bb1e4"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Case_against_me_Model_Council_Synthesis_The_Case_Against_My_Life's_Mission.docx.txt",
+   "bytes": 23965,
+   "sha256": "487b54a78605a6e7932d14797e88b73b78023256d4dc7fc7b532c19f04f1d7b4"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Case_against_me_The_Case_Against_My_Life's_Mission_GPT_5.6_Sol.docx.txt",
+   "bytes": 43377,
+   "sha256": "1d39f13a558e5d4460fd577f1a0f18b5a6d9b55d52745b672661cc6c69ff937b"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Case_against_me_The_Case_Against_My_Life's_Mission__Claude_Opus_5.docx.txt",
+   "bytes": 44320,
+   "sha256": "f55c2d4678d0431aa6ff21f47b7c2e2f9043457fac57dc0754d75780bfc4207d"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Case_against_me_The_Case_Against_My_Life's_Mission__Gemini_3.1_Pro.docx.txt",
+   "bytes": 19532,
+   "sha256": "640d4588d1815593deb09aee971006eab8e23d5feb7cb3a2c0ed3d17d6cdc3c7"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/New_folder_3.txt.txt",
+   "bytes": 12,
+   "sha256": "11b76e87798f8abae127f0428528265ffc7b8d81e9cceaf4ee3890738674d16a"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/New_folder_Executive_Summary.docx.txt",
+   "bytes": 40520,
+   "sha256": "f8206cd3e43dfabff0b87d0642f8ebcc1807f8471aa84c6744a0be38e56e4b15"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/New_folder_Language_Reality_CTMU_Research_Companion.docx.txt",
+   "bytes": 41274,
+   "sha256": "4ed01314d17e71136adbff022712cd7295ad9ccf1272e827858007dacead8bc7"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/New_folder_Path_of_Ascent_-_Path_of_least_Action.docx.txt",
+   "bytes": 2367,
+   "sha256": "39f23dfd7f1a52e919ed7981a1c0e316079fd262c9c408ba6739344177d7f93e"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/New_folder_Technologies_to_build.txt.txt",
+   "bytes": 1115,
+   "sha256": "9749d2e066c1b2507bb510baf63fb93f49b54b020d8826c4a59d90517fe2f177"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/New_folder_What_are_the_properties_of_an_item,.txt.txt",
+   "bytes": 451,
+   "sha256": "84de03a467a09ccb7df00fa36668dd4a4192da990da9ea72f5dd2dc69eb8ff0a"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/New_folder_What_is_the_ONE_least_productive_ac.txt.txt",
+   "bytes": 308,
+   "sha256": "5ccd63ee721e6f3a04e7d0ebe13230a92c7740dcb9d4fbacc57e814dc77f3c6b"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_All_the_long_talk_I_have_been_sayin.txt.txt",
+   "bytes": 1082,
+   "sha256": "b866e1c3260e9dc3c259342d75e978eed20af88a4588319853d381cccea142bc"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_Chidalu_Kelvin_Chinedum_is_a_Nigeri.txt.txt",
+   "bytes": 3697,
+   "sha256": "673054ab553dec37d0cae50fdddfd2ff9eee59918ae93468f25ad34512fc6a32"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_Hey,_help_me_with_my_personal_growt.txt.txt",
+   "bytes": 6983,
+   "sha256": "7cbc29a1aea11783b1c5f5ce3f9766ee4be17c223bc17f447604fae16935fac8"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_I_have_had_the_feeling_that_there_i.txt.txt",
+   "bytes": 1695,
+   "sha256": "041124d26b46440df614876c024f0850ae3195a65b2b2beef90e8f0a042f9ae7"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_If_physicists_are_going_to_solve_th.txt.txt",
+   "bytes": 2500,
+   "sha256": "0730b3613e4995511f287bd657258f0eeba8305eb4a7f9c89db7921b8021c4f0"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_Jesus_is_GOD;_The_holy_bible_is_an.txt.txt",
+   "bytes": 125,
+   "sha256": "da9ee0cd410e694f0391c2a42c22051956ca94fae6083c54272c298a08bbd230"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_Language_is_a_system_of_communicati.txt.txt",
+   "bytes": 310,
+   "sha256": "32ab259617d183866d585207b7abb5826eb340a2612025c9e8b354e8186218a3"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_Math.txt.txt",
+   "bytes": 1158,
+   "sha256": "df680217fb3624714d88f2b6280b8ebdfa2716298a920b509781cbd08a48f660"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_Merdica_Bay.txt.txt",
+   "bytes": 954,
+   "sha256": "8c6bd89c7db669a0382677ccdf46b3087722544a4c170c9a3f261220e1ec00c0"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_To_answer_these_new_questions_mass.txt.txt",
+   "bytes": 343,
+   "sha256": "024d84b3b43f3a53ed9a58430720c16ff2ad26e312b7ca2e60b658efdba1f030"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/Opened_We_will_rework_everything_step_by_s.txt.txt",
+   "bytes": 2891,
+   "sha256": "ae47b60f3fb6281f23f120a462434c8849875bf0cafb2ac78f5b0b36d5c034c6"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_A_Foundational_Theory_of_Systemic_Evolution.docx.txt",
+   "bytes": 22011,
+   "sha256": "41d0f8ba630631579febf274088f037162a781ba62ef9a2dd5cbb8352eaae474"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Anodar_teory_of_abtraczion.docx.txt",
+   "bytes": 17677,
+   "sha256": "4b628e9325ad1fc3ab57a0d72b1bbb7b067e7f4eebc88153512962f508dc52aa"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Business_Proposal_for_Thesis.docx.txt",
+   "bytes": 34362,
+   "sha256": "2dda01826e981dd82fa4944126895602ab54ac27e249ac91c718b8f533373441"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_First_try_for_New_thesis.docx.txt",
+   "bytes": 15842,
+   "sha256": "22c1f1fbf5ac3b7dfb899db29ded9a97cc5059ff17333e83ad41691594a008a3"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_Formal_Thesis_for_RCIS.docx.txt",
+   "bytes": 9709,
+   "sha256": "d9ed19605f47a5e78dcbc8f6361dc1936dcc106ea6d39a91b2380e149464ded0"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_Formal_Thesis_for_RCIS_2.docx.txt",
+   "bytes": 13573,
+   "sha256": "43e1f88bd82196b1ef279a980eb04ac255cd989f8ebcc15b5e5832b04b0bb4fa"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Applications.docx.txt",
+   "bytes": 10863,
+   "sha256": "d885c78928eba770905158466aa17b70f39925c7821cbb9a432d58d7e097cc27"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Axiomatic_Framework.docx.txt",
+   "bytes": 10408,
+   "sha256": "94bdbc83b4d6c293d824108b95cf1fcfc73df3dae1dfe336fbae0d4774fb1cfa"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_CRIEIS_Introduction.docx.txt",
+   "bytes": 7714,
+   "sha256": "e80bdc02f0dc6f9ec68df20f4f36fba25d973cf49904d9a06c379b78dce4f803"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_CRIEIS_journal_manuscript.docx.txt",
+   "bytes": 16247,
+   "sha256": "c821885463812c89eef57aee31b0af40b4b775059c283d7f138bd539ca5178b8"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Comparison_with_Existing_Paradigms.docx.txt",
+   "bytes": 11442,
+   "sha256": "3788298f87b304054b370b6a1d48db9b00c7f44376b81602bfa4052936ecfb7f"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Compiled_document.docx.txt",
+   "bytes": 149895,
+   "sha256": "dc508386651479d0612eec1d2e4e6d42d313f08b3b1b9d4b05d90ec5b89e66cc"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Conceptual_Foundations_and_Regimes_of_Development.docx.txt",
+   "bytes": 10510,
+   "sha256": "0da2f340436d7b90d992ffefd0b87784ae17c523b2a9a8909d13ae5ab7e4a278"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Conclusion.docx.txt",
+   "bytes": 6185,
+   "sha256": "fd849a437d4143bdd03d1c394ec79ad18071fcb2469a4adc53c53b87b41b31b0"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Core_Theorems_on_Refinement,_Recursion,_and_Collapse.docx.txt",
+   "bytes": 10562,
+   "sha256": "5ea137a81fbdf39995fec0cdc477f8f21d2371592008a3f8bdf70221c3cb2df7"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Discussion.docx.txt",
+   "bytes": 10883,
+   "sha256": "67bee6cfe8c247cca46277be03200f8dd6817d9a1bce41abf192152648636c22"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Dynamics_of_Limexvarion,_Limnion,_and_Liminvarion.docx.txt",
+   "bytes": 9852,
+   "sha256": "29dee89d630a28e1addd74fd9eff04e9b83c323dc1715f1dca5192d5dc7e7173"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Experimental_and_Falsifiable_Predictions.docx.txt",
+   "bytes": 11466,
+   "sha256": "fc73716b0c92891184755c1be3dfbc4c4dc0335d932301a9310b6e6bea791f77"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Formal_Primitives_and_Definitions.docx.txt",
+   "bytes": 9441,
+   "sha256": "671493757a81f3641657c03b56eecec5e57c03b71e7aa0c81eb2d40dffe730df"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Limitations.docx.txt",
+   "bytes": 9675,
+   "sha256": "d9104fe74b72a0a507b2f3baa29a56386949914de940b760666bdccee8759e0c"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Notation_and_State_Variables.docx.txt",
+   "bytes": 8116,
+   "sha256": "b575b71b21b847400c9c306f02cdc859a2db3a6ec03fe9c01ebeddb4b8da2981"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_Stress_Conditions_and_Failure_Analysis.docx.txt",
+   "bytes": 11407,
+   "sha256": "94164f14e8fa9063f6b00f32fe484f3cf153c8da6bd87039afa492ebeac128b0"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_CREIS_thesis_System_Architecture.docx.txt",
+   "bytes": 11357,
+   "sha256": "d87a36365c66172af8c27bbba4d51e2696811c7cf0eafb459ae1da10fa35e956"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Critical_Review_of_the_Theory_of_Abstraction_Draf1.docx.txt",
+   "bytes": 40784,
+   "sha256": "f631f62fa586c9555d666876f00bc3fd62cfe44b681e84a6f020948daa8fccc1"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Critical_Review_of_the_Theory_of_Abstraction_Draft.docx.txt",
+   "bytes": 43685,
+   "sha256": "9463a7606dc46bee93aa2a84e1a9b5108626e32fa57251f6046183dc74be11d2"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Critical_Review_of_the_Theory_of_Abstraction_Draft_-_Copy.docx.txt",
+   "bytes": 42648,
+   "sha256": "1ab0d1a28486f788e33701e04bed32580aa57812d4955a0b6a6200f0ec03e43e"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Framework_for_Simulated_Universe.docx.txt",
+   "bytes": 10553,
+   "sha256": "4141d986cdbeb0e8be8571449e752d3eb33d7bbe9a781e46d6cb1f6ffaaca2fa"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Framework_for_Simulated_Universe.txt.txt",
+   "bytes": 11701,
+   "sha256": "9a2ebcadd6b604b20e9a0f61f6c7134bd996d5c0a3a4a78823e22aa427050925"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Liminvarion_Limnion,_Limexvarion.txt.txt",
+   "bytes": 27274,
+   "sha256": "1100c5427cc8d7c492b4f53a02af6d4030da4489899778b04773f7b24c5d0acf"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Notes_Questions_refining_Theory_of_Abstraction.docx.txt",
+   "bytes": 3634,
+   "sha256": "33c87637efb6516bf841b7276e4ba6a4c0e191e0646c2255c33eb3b1567eccb7"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Notes_Questions_to_get_back_to_in_needed_for_refining_Theory_of_Abstraction.docx.txt",
+   "bytes": 7020,
+   "sha256": "2a91ab42f8d02ca1bdcc828fcd530738f710a98c4ca29614ae23c354c8c7574a"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Notes_To_answer_ASAP_on_Theory_direction.docx.txt",
+   "bytes": 1723,
+   "sha256": "e6067fd07001c450b53e19cb4086f2dc16df56f6b40614c458f0ca6c65edd4c4"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Notes_Work_on_draft.docx.txt",
+   "bytes": 13535,
+   "sha256": "0b401f5ca5c07abacc69d2dd4f8b5e6b1869dc9d847a6005bab581c995fba0d4"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Peer_Review_Thesis.docx.txt",
+   "bytes": 48917,
+   "sha256": "19d4f167ee524f9c2885ef79431da0676b5358c6fcd17cf7de036a5a1a01e593"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Peer_Review_Thesis.txt.txt",
+   "bytes": 44080,
+   "sha256": "8c00acbeb8b509c50c8f02e28c5b30c49611f5a4ceecf4f6d578fb223bcde215"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Poor_draft_on_A_Structural_and_Operational_Framework_for_Systems,_Entities,_and_Refinement_Dynamics.docx.txt",
+   "bytes": 31802,
+   "sha256": "b914cbaac4b3a6bdbb71e983653252a26a89a5af6fa52bc37fe7886122abc1ec"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Refinement.txt.txt",
+   "bytes": 7518,
+   "sha256": "6e279b1277c20ed9c83271899c72b46022ee912dc963ccdd01f0ce5e41e09bc8"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_THE_COHERENT_CONSTRAINT_SYSTEM_(CCS).txt.txt",
+   "bytes": 15888,
+   "sha256": "35d378cb92921662fcb22930860c561125db02e106353c3bcc4a20c9dbf7f231"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_THE_FATE.txt.txt",
+   "bytes": 22893,
+   "sha256": "923c1ada2df76649f8e3797529e4122c24b681be12b73fdbb63cc15873480e5e"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_THE_LOVE.txt.txt",
+   "bytes": 18188,
+   "sha256": "102b1a0e5a0d79f93f62d103507eb2f8311010475dcb104146d1b0fcc7a8ff5a"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_THE_TRI-AXIAL_WORLD_ORDER_AND_ITS_MATHS_FORMALIZATION.txt.txt",
+   "bytes": 13134,
+   "sha256": "567b378778d96b1d9706be316eddba51cbcf1e352a033ae566da3b5de0f9d6f2"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_THE_WHOLE_SELF.docx.txt",
+   "bytes": 36246,
+   "sha256": "cfd00e3faf801def882b5a3cca78b63654f13f179c14de0a14154e5bec764569"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_THE_WHOLE_SELF.txt.txt",
+   "bytes": 36028,
+   "sha256": "c57922bb13c5f5e8cd0e5ef1a03913c9eaaba2cd48d0843b447a9d5a887b8b24"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_The_Simulated_Universe_-_Compiled_Research_Archive.docx.txt",
+   "bytes": 672038,
+   "sha256": "b86b62a48592479cd425a5c29982e14f01861453b33f188f38179597193860b7"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_The_Simulated_Universe_-_Compiled_Research_Archive_(New).docx.txt",
+   "bytes": 693556,
+   "sha256": "6eb92037aa6d4ff10a05491f8c4e7d8835113f881230234610b0294977b01ef8"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Theory_of_Abstraction.docx.txt",
+   "bytes": 15598,
+   "sha256": "3d5c6cdc319dca963d43daec285b8c5871e91e2ace53041327b77cf5bb9ea1df"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Theory_of_Abstraction_duplicate.docx.txt",
+   "bytes": 16057,
+   "sha256": "1321619431ce0924023db08743969a5b06bb5025b2e9a4f83e6d1b3b8d50252d"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Theses_Main.docx.txt",
+   "bytes": 11895,
+   "sha256": "f225a474f938541f9d24f4cbbce4e0c5ebfc641e44eca76c1fb59af11e70ee56"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_README.md.txt",
+   "bytes": 251,
+   "sha256": "6c164961b9bce13a3ad2d799b8ac2f3a8ab07596508b945de9e15dd3df047e8c"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_config_condensation.toml.txt",
+   "bytes": 71,
+   "sha256": "6bbf32ef8ae9af77291b1e7507ce90d5df063f3c20b64514d4674351d858aa79"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_Cargo.toml.txt",
+   "bytes": 371,
+   "sha256": "cabad4826aca58ee7f540d8f8359aaad6cb4ef4d4771465eabf0c3caf11ec0f5"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_agency.rs.txt",
+   "bytes": 1736,
+   "sha256": "4a4e7eae978adf050c0893445a894504a823d2ed46047dcf5713a32a2165292e"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_condensation.rs.txt",
+   "bytes": 2463,
+   "sha256": "fd76be340dba537437785bf73001f9176a8a646dfcb17e72eea64c08fb2da875"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_doctrine_guard.rs.txt",
+   "bytes": 2241,
+   "sha256": "d7df17466dde599836155795957e07264edb67de776ae46f0aacca543c433f8f"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_expression.rs.txt",
+   "bytes": 514,
+   "sha256": "f5f385f88746e08885c352480ed9e3744b8a82d235d8bf088786d9759950144a"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_field.rs.txt",
+   "bytes": 1527,
+   "sha256": "95b52a5d88db5ebb254d3e603df9821954cb79e029eb03e2f080647cefbcf2c2"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_lib.rs.txt",
+   "bytes": 320,
+   "sha256": "fff4cf09540c787c1f838f740688af788fdff8a2af6b719ee5b15646dadb442b"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_node.rs.txt",
+   "bytes": 4982,
+   "sha256": "fad828051590c13d4c33bd06a080cc24041b64ab65a6cceebd5ef8140e96765c"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_perturbation.rs.txt",
+   "bytes": 399,
+   "sha256": "022e12696d7a8eec70255eceae7388fd982cbae7504ce3a9557efba3f90d5a29"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_src_types.rs.txt",
+   "bytes": 3061,
+   "sha256": "44388a461138fb75f3804ed45330106f4a0bc7b8b27288f71a55b1e8934f8956"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_WSAI_SU_WSAI_kernel_tests_doctrine_harness.rs.txt",
+   "bytes": 4643,
+   "sha256": "4cabae6ad30ae2443bcca8463f1661e781fbb0d415825fe813b4b2ac69c1118d"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_Working_Draft_for_A_Foundational_Theory_of_Systemic_Evolution_A_Cybernetic_Ontology_of_Information-Energy_Dynamics.docx.txt",
+   "bytes": 11977,
+   "sha256": "b61aefd3f454799f4e987d8dddd798107101f78cc03d3c3bc9c9df146c38691f"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_draft_Theory_of_Abstraction.docx.txt",
+   "bytes": 29751,
+   "sha256": "167fd485ac2c273f96bdf7ad568b5a33e947de59a6d69fbd453406644ee4149e"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_files_CAPABILITIES.md.txt",
+   "bytes": 6949,
+   "sha256": "24727abd82618ed5cb1a1707fa7b66969bdce8c104d10f24f11cfafc376f7708"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_files_MEMORY.md.txt",
+   "bytes": 14175,
+   "sha256": "60e59ef68297cc9cac93a670474ea7a220cb4d71a0691164c27d10876a880b7f"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_mini_Audit_on_draft_Theory_of_Abstraction.docx.txt",
+   "bytes": 17658,
+   "sha256": "0aadedbbf1af6bfec4af94a41aa0e8ad97fe61dc8df014ca283dd629aed13696"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/SU_public_fake_thesis.docx.txt",
+   "bytes": 7287,
+   "sha256": "f1d674af47d31b09398c731cb4c0bb5396e2b3cfd4793cb82cebe784f4ef0fd2"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/WDN_Socials,_World_Doctors_Network.txt.txt",
+   "bytes": 245,
+   "sha256": "7d8f7877f99cac64b94b71099d7d12f565d53b4bf2c12c9a3eb61301efecb27f"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/WDN_Some_things_to_know_about_WDN.txt.txt",
+   "bytes": 10196,
+   "sha256": "724e8a1e78d8aef20bcc2c4c55411cbd608275a64ff8b8bb3017f7c9c308c4ab"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/WDN_WDN_-_World_Doctors_Network.txt.txt",
+   "bytes": 2851,
+   "sha256": "b02c4ae73db6bbb80e487cfe5a424b0af0652c1706d1f9b84729705f1c10e5ef"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/WDN_World_Dentistry_News_Roadmap.docx.txt",
+   "bytes": 7487,
+   "sha256": "fb331069165b398741c08780f12ca8c5a3feb7c2fab8581dad4185efcc9020b7"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/World_Doctors_Network_Draft_Plan_of_Working.docx.txt",
+   "bytes": 5267,
+   "sha256": "aa1b2822b1ef1f21bbd793f0020f7c504f024426107e6a046bc83aa3f55d4c5f"
+  },
+  {
+   "path": "02_secondary_corpus/working_documents/World_Doctors_Network_Introducing_World_Doctors_Network.docx.txt",
+   "bytes": 4378,
+   "sha256": "0d7933c4288e4c5f81939b7c65a24497093ae78a7c99968f841cf891481b6cd4"
+  },
+  {
+   "path": "03_derived_compilations/Audio_Transcripts_Compilation_2022.md",
+   "bytes": 45670,
+   "sha256": "7ea49a653bc8bb51af6f319d50f3167fdbf05af2b674878adfbd1a11fd78acf0"
+  },
+  {
+   "path": "03_derived_compilations/Compilation_of_All_Notes.md",
+   "bytes": 121631,
+   "sha256": "1ed08d2be124843ad6093a223d781839ea2e4501048ac98768eecef75b3a76d5"
+  },
+  {
+   "path": "03_derived_compilations/God_in_Matter_Realised_Working_Draft_2.md",
+   "bytes": 40303,
+   "sha256": "8944812f526583eaa6c3c82ad77607258a41940050fc4a120c8c0359b7f8257c"
+  },
+  {
+   "path": "03_derived_compilations/Phone_Notes_Research_Extract.md",
+   "bytes": 82041,
+   "sha256": "c69d8cab119fea38bf3a083f48db62141d9d2bcf215271840e609ca1d25fb8fc"
+  },
+  {
+   "path": "04_knowledge/concepts_first_dated_appearance.csv",
+   "bytes": 1789,
+   "sha256": "055adc0ffc3912b57e65c659c470e40c56b34954722fcb9b1fb32ceaa574690d"
+  },
+  {
+   "path": "04_knowledge/glossary.json",
+   "bytes": 9962,
+   "sha256": "2685ccd1d9b407691808781e1622b924b40b234f9d76b4511ceb207e8432e25d"
+  },
+  {
+   "path": "04_knowledge/open_decisions.md",
+   "bytes": 3236,
+   "sha256": "d5eda5449ea8254286f09cdd5d2e1c75309018f2e9161e2da88bdbdf23dfc1fd"
+  },
+  {
+   "path": "04_knowledge/scripture_references.csv",
+   "bytes": 13362,
+   "sha256": "dcf8c46cc2f7f18d1e482047ec72212ac1a25e10aa5ad33f8eb7a90265b4cb49"
+  },
+  {
+   "path": "05_memory/core_summary.md",
+   "bytes": 5525,
+   "sha256": "9154f8ef47f12b35a3324340cdf2bdb17f695609a9cde5265ce211ab21b6bd35"
+  },
+  {
+   "path": "05_memory/profile.md",
+   "bytes": 974,
+   "sha256": "e3d5aaedd5cfaecb0f5996afb7e71dd5d13f7d42eae58a3165152a021cea6ac3"
+  },
+  {
+   "path": "05_memory/system_prompt.md",
+   "bytes": 1562,
+   "sha256": "c168cdf549df7f8a5548037a314f6e04b26aceafd69cc0679df1d59dc9320c15"
+  },
+  {
+   "path": "05_memory/voice_and_style.md",
+   "bytes": 1024,
+   "sha256": "b79a0b13d0d02c70b002b561be03941f825af5b11253d07fc556c9b08e2db05e"
+  },
+  {
+   "path": "06_tools/wsai_kb.py",
+   "bytes": 8579,
+   "sha256": "9d971bbbff20cd10145da256c120873b1ad1486fd913aad2bd8e0e8cd972b283"
+  },
+  {
+   "path": "07_schemas/nasb_verse.schema.json",
+   "bytes": 438,
+   "sha256": "03d10753c73cf0e07c8e739cdd86643f4239df4e292fc9edec742fd5708f95f9"
+  },
+  {
+   "path": "07_schemas/record.schema.json",
+   "bytes": 1600,
+   "sha256": "b9727c14385917df50776f0ec9b55a859534c068e733bdb7b43527214a8ffb3a"
+  },
+  {
+   "path": "README.md",
+   "bytes": 4873,
+   "sha256": "09d5be6254d91eeaf5abf9dda9f8675a244795924c9ee97859379abe9a46a78f"
+  }
+ ]
+}

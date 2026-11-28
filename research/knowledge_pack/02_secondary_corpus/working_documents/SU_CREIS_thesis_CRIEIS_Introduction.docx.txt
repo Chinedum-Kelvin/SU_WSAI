@@ -1,0 +1,105 @@
+Constraint-Recursive Identity-Preserving Energy-Information Substrate (CRIEIS)
+
+Proposed Thesis Split
+
+1.  Introduction and Problem Statement
+2.  Conceptual Foundations and Regimes of Development
+3.  Formal Primitives and Definitions
+4.  Notation and State Variables
+5.  Axiomatic Framework
+6.  Core Theorems on Refinement, Recursion, and Collapse
+7.  System Architecture
+8.  Dynamics of Limexvarion, Limnion, and Liminvarion
+9.  Stress Conditions and Failure Analysis
+10. Comparison with Existing Paradigms
+11. Applications
+12. Experimental and Falsifiable Predictions
+13. Discussion
+14. Limitations
+15. Conclusion
+
+1. Introduction and Problem Statement
+
+1.1 Motivation
+
+Autonomous systems are commonly engineered around optimization, control, or replication. These paradigms are useful but incomplete. Optimization can drive a system toward narrow local gains while degrading long-term coherence. Centralized control can stabilize behavior temporarily, but it introduces a single point of failure. Replication can improve resilience, but replication alone does not explain how a system preserves identity while undergoing substantive transformation.
+
+The deeper unresolved problem is not merely how a system survives. It is how a system remains itself while changing, especially under constraint, perturbation, and partial failure. This problem appears across multiple domains: artificial intelligence, distributed computing, blockchain systems, autonomous agents, simulation substrates, and adaptive energy networks. In each case, the same structural question reappears: what persists when everything else changes?
+
+1.2 Core Problem
+
+The present thesis begins from the hypothesis that durable autonomy requires a conserved identity-bearing structure, not merely a stable output policy. Let the identity-bearing structure be denoted by (). The central claim is that a system can undergo meaningful refinement only if its transitions preserve () within admissible bounds. If transitions are not identity-preserving, the system may change, but it will not refine; it will instead drift, fragment, or collapse.
+
+This thesis therefore rejects the assumption that improvement is equivalent to unconstrained adaptation. Adaptation without identity constraints may increase short-term flexibility while eroding coherence. The relevant question is not whether a system can change. The question is whether it can change lawfully, recursively, and without losing the invariant that makes it the same system across time.
+
+1.3 Thesis Statement
+
+This paper proposes that a durable autonomous system is one in which energy, information, verification, and repair are recursively coupled so that all admissible transitions preserve an identity-bearing invariant () under bounded perturbation.
+
+Formally, if (x_t) denotes the system state at time (t), then evolution is governed by a transition operator
+
+[ x_{t+1} = T(x_t, u_t, d_t), ]
+
+where (u_t) represents admissible internal control actions and (d_t) represents disturbances, faults, or adversarial inputs. The system is said to refine rather than dissolve when the transition preserves identity continuity:
+
+[ _{t+1} _t ]
+
+A transition is failure-inducing when recursive completeness is violated and cumulative residue exceeds the system’s recovery threshold.
+
+1.4 Conceptual Regimes
+
+To formalize system development, the paper distinguishes three regimes.
+
+Limexvarion denotes a fragile regime in which the system is origin-bound, externally dependent, and structurally brittle. In this regime, survival depends on conditions outside the system’s internal closure.
+
+Limnion denotes the threshold regime. It is metastable and indeterminate: the system is neither fully fragile nor fully invariant. At this boundary, the system may either condense into a more stable attractor or collapse into dissolution.
+
+Liminvarion denotes the invariant regime. Here the system is self-verifying, self-repairing, recursive, and robust under bounded perturbation. It has internalized enough constraint to preserve identity through change.
+
+These are not merely poetic labels. They name distinct structural phases of identity-bearing evolution.
+
+1.5 Research Gap
+
+Existing frameworks address fragments of the problem. Machine learning addresses adaptation but often neglects identity continuity. Blockchain addresses verification but not recursive development. Distributed systems address resilience but not self-formation. Artificial life and active inference address emergence, but usually without an explicit identity invariant that governs admissible change.
+
+What is missing is a unifying formalism in which:
+
+1.  identity is treated as a first-class state variable,
+2.  constraint is productive rather than merely restrictive,
+3.  recursion is necessary rather than optional,
+4.  verification is internal to state evolution,
+5.  resilience is linked to admissible transformation rather than static preservation.
+
+CRIEIS is proposed as that formalism.
+
+1.6 Contributions
+
+This paper makes six contributions.
+
+First, it defines identity-preserving evolution as a formal property of a state-transition system.
+
+Second, it introduces a recursive refinement model in which higher-order development requires completion of lower-order subcycles.
+
+Third, it formalizes productive inhibition as the constraint field that enables rather than prevents refinement.
+
+Fourth, it distinguishes three developmental regimes—Limexvarion, Limnion, and Liminvarion—as mathematically interpretable states of system maturity.
+
+Fifth, it proposes a layered architecture that couples energy, verification, agency, and simulation without centralized control.
+
+Sixth, it derives a collapse condition showing that stage-skipping and recursive incompleteness generate residue that can exceed the system’s stabilization capacity.
+
+1.7 Scope and Interpretation
+
+The present framework is formal and constructive. It is intended as a substrate theory for autonomous information-energy systems, not as a replacement for established physics. Its claims should be interpreted at the level of state dynamics, system design, and recursive organization. Where the paper uses terms such as identity, threshold, or condensation, these terms are defined operationally within the framework rather than assumed to have ordinary metaphysical meanings.
+
+The central interpretive discipline of the paper is simple: do not confuse naming with proof. The symbolic language of Limexvarion, Limnion, and Liminvarion is retained because it tracks distinct structural regimes, but the technical content lies in the formal definitions, admissibility conditions, and transition rules that follow.
+
+1.8 Roadmap
+
+Section 2 establishes the conceptual foundations of the three developmental regimes. Section 3 defines the formal primitives, including state space, identity, inhibition, residue, and recursive completeness. Section 4 introduces notation. Section 5 presents the axiomatic framework. Section 6 states the principal theorems on refinement, recursion, collapse, and attractor formation. Section 7 specifies the system architecture. Sections 8 and 9 analyze dynamics and stress conditions. Section 10 compares CRIEIS with adjacent paradigms. Sections 11 and 12 identify applications and falsifiable predictions. Sections 13 through 15 provide discussion, limitations, and conclusion.
+
+Section 1 Summary Proposition
+
+Proposition 1.1 (Problem of Identity-Preserving Autonomy). A system is not fully autonomous unless it can undergo lawful internal transformation while preserving the invariant that makes it the same system across time.
+
+This proposition is the conceptual starting point for the remainder of the paper.

@@ -1,0 +1,125 @@
+Theory of Abstraction
+
+This framework treats abstraction as a precise, law-governed transformation from reality to an abstract domain. It is built on a set of axioms and definitions that ensure abstract models retain the essential structure of the original system. We begin with the primitives and axioms, then define the formal abstraction map, prove a key stability theorem, and illustrate with examples—including the new hierarchical domain idea.
+
+1. Primitive Concepts and Axioms
+
+-   Reality (R): A set of states describing the system of interest. Each state has lawful transitions (denoted (L_R)) to other states. We postulate an identity equivalence (\sim_R) on (R) (primitive, undefined) meaning “(x) and (y) are the same kind of entity.”
+
+-   Axiom 1 (Existence): Reality (R) is nonempty. (There is something to abstract.)
+
+-   Axiom 2 (Lawfulness): Reality admits nontrivial laws. Formally, (L_R) is a strict subset of all possible state transitions, so not everything can happen arbitrarily. (Reality has structure.)
+
+-   Axiom 3 (Structural Correspondence): A mapping must exist between real states and abstract states if abstraction is to occur. Concretely, we posit some transformation (\varphi) linking (R) to an abstract domain (\mathcal{A}).
+
+-   Observer: An entity capable of identifying invariants in reality. The observer perceives and selects which aspects of (R) to preserve. (This need not be a human; it could be any system or process that “frames” or “measures” reality.)
+
+-   Medium: The representational language or system (e.g. mathematics, diagrams, languages) used to express the abstraction. The medium constrains what can be represented.
+
+-   Axiom 4 (Observer): At least one observer exists to host the abstraction process.
+
+-   Axiom 5 (Medium): A medium or symbolic system exists so the observer can represent the invariant.
+
+-   Axiom 6 (Lawful Freedom): Both reality and abstraction must allow freedom under law. Reality is not completely rigid (some change is possible), nor completely random (there are constraints). Likewise, (\mathcal{A}) must have internal structure (so abstraction is meaningful) but not be so unrestricted that it permits anything.
+
+-   Identity‑Defining Invariant (Postulate): We treat identity as primitive. An invariant (\mu: R \to V) (into some value space (V)) is identity-defining iff [ \mu(x) = \mu(y) ;\iff; x \sim_R y ] for all (x,y\in R). That is, (\mu) exactly captures “what must remain the same for something to be the same entity.” This sharpens the notion that an abstraction preserves identity rather than arbitrary attributes.
+
+-   Axiom 7 (Independence of Laws): The laws of the abstract domain ((L_{\mathcal{A}})) need not coincide with (L_R). However, abstract laws must be conservative: any conclusion in (\mathcal{A}) should correspond to some valid behavior in (R). (Abstract theories can have new structure, but they cannot predict impossible things in reality.)
+
+-   Axiom 8 (Coherence): The abstract domain (\mathcal{A}) must be internally coherent. Its laws (L_{\mathcal{A}}) should not be contradictory (i.e. they form a consistent deductive system). Only then does (\mathcal{A}) have its own “reality.”
+
+-   Axiom 9 (Contextual Reality): The realness of an abstraction depends on the trio (reality, observer, medium). Different observers or media may produce different abstractions from the same reality. The highest validity comes when independent observers (using different media) converge on compatible abstractions. This underpins our later stability theorem.
+
+-   Axiom 10 (Asymmetric Inference): Reality underdetermines its abstraction (many abstractions can come from one reality), but a chosen abstraction can, in turn, generate predictions about reality. We refine this as: after fixing a valid abstraction (selecting (\mu)), its consequences (laws in (\mathcal{A})) may extend beyond the original data to predict new real phenomena. This is why, for example, Maxwell’s equations (an abstraction of electromagnetism) predicted radio waves before they were seen.
+
+In sum, abstraction is only possible if reality has structure, if an observer and medium exist to capture part of it, and if the abstract model remains faithful and recoverable back to reality.
+
+2. Formal Abstraction Map
+
+Let (R) be the real state space and (\mathcal{A}) the abstract domain (each can be treated as a set or a category with their own morphisms). We define:
+
+-   Invariant map (\mu: R \to V). (\mu) extracts from each real state an identity-defining label or “descriptor” (into some set (V)). By construction, (\mu) is surjective onto its image and factors through the identity equivalence on (R).
+
+-   Representation map (\psi: V \to \mathcal{A}). (\psi) re-expresses the invariant value as an element of the abstract domain. We require (\psi) to be injective on (\mu(R)) so that no information about (\mu) is lost in the representation step.
+
+-   Abstraction map (\varphi = \psi \circ \mu: R \to \mathcal{A}).
+
+This decomposition means: first select the invariant (\mu(x)) of the real state (x), then map that value into the abstract model via (\psi). Any given abstract state (a\in\mathcal{A}) corresponds to one (or more) possible invariants in (V), which in turn correspond to one or more real states.
+
+We impose the following validity criteria on (\varphi):
+
+-   Faithfulness (Axiom 3 restated): If (\mu(x)=\mu(y)), then (\varphi(x)=\varphi(y)). In other words, (\varphi) identifies exactly the equivalence classes that (\mu) identifies. Equivalently, (\varphi) factors through the identity-quotient (R/\sim); it never conflates two states that have different invariants.
+
+-   Conservativity: For any abstract transition (a \to_{L_{\mathcal{A}}} b) in the domain, there must be a real transition consistent with it. Formally: if (\varphi(x)=a), and (a) can evolve to (b) under (L_{\mathcal{A}}), then there exists a real state (y) such that (x) can reach (y) in (R) (via (L_R)), and (\varphi(y)=b). Intuitively, (\mathcal{A}) cannot “hallucinate” impossible transitions. This is the precise version of Axiom 7.
+
+-   Recovery relation ((\rho)): We define a relation (\rho \subseteq \mathcal{A}\times R) where ((a,x)\in\rho) means “(x) is a real concretization of abstract state (a).” A perfect recovery means that for each real state (x), (\rho(\varphi(x))) yields exactly the identity class ([x]_{\sim_R}). That is, given the abstract description (\varphi(x)), you can recover all real states equivalent to (x).
+
+In summary: An abstraction (\varphi: R\to\mathcal{A}) is valid if it proceeds by an identity-defining invariant (\mu), yields a coherent abstract domain, and satisfies faithfulness and conservativity. The abstract model can then be used to reason about reality, as long as we account for the recovery relation (\rho).
+
+3. Inter-Subjective Stability Theorem
+
+The centerpiece of the theory is that if two observers construct abstractions of the same reality, agreement on predictive content implies mutual recoverability of their abstractions.
+
+Definitions: Two abstractions (\varphi:R\to\mathcal{A}) and (\varphi':R\to\mathcal{A}') are mutually recoverable if each can recover the same identity classes of real states from the other. Formally, for every (x\in R):
+
+[ \rho'(\varphi(x)) \cap \varphi'(R) ;=; {\varphi'(y)\mid y\sim_R x}, \quad \rho(\varphi'(x)) \cap \varphi(R) ;=; {\varphi(y)\mid y\sim_R x}. ]
+
+That is, using (\varphi)'s abstract state you can find exactly those (\varphi')-states that correspond to the same real identity, and vice versa.
+
+Let (C(\varphi)) be the deductive closure of the abstraction: all statements in the language of (\mathcal{A}) that can be derived from (L_{\mathcal{A}}) together with the facts ({\varphi(x)=a\mid x\in R}). These are the “predictions” or consequences of the abstract model.
+
+Theorem (Inter-Subjective Stability). Suppose (\varphi) and (\varphi') are both faithful, conservative abstractions of the same (R), each with perfect recovery. Then (\varphi) and (\varphi') are mutually recoverable if and only if they yield the same predictions about (R).
+
+-   (⇒) If they are mutually recoverable, each abstraction encodes exactly the same identity information. Therefore any statement about reality expressed in (\mathcal{A}) has the same truth-value (after recovery) as it does when expressed in (\mathcal{A}'). Hence their deductive closures coincide in content.
+
+-   (⇐) Conversely, assume they make the same conservative predictions. For any (x\in R), the statement “the real state is in ([x]_{\sim})” is answered identically by (C(\varphi)) and (C(\varphi')). From this one constructs relations (\rho, \rho') that map (\varphi(x)) to exactly those (\varphi'(y)) with (y\sim x), and vice versa. The matching predictions force this relation to align identity classes, yielding mutual recoverability.
+
+This theorem shows that convergence of predictions (even in independent media) is equivalent to convergence on identity structure. It formalizes the intuition that different successful abstractions of the same system must preserve the same core structure (the “invariants” that define identity).
+
+4. Hierarchical Domain Abstraction (New Postulate)
+
+A key idea from the audit is to build abstractions at multiple scales:
+
+Postulate (Hierarchical Abstraction): Reality (R) admits a hierarchy of abstractions by refining invariants. Concretely, there is a chain of invariants [ \mu_1, \mu_2, \dots, \mu_k: R \to V_1, V_2, \dots, V_k, ] where each (\mu_{i+1}) refines (\mu_i) (i.e. (\mu_i(x)=\mu_i(y)\implies \mu_{i+1}(x)=\mu_{i+1}(y))). The corresponding abstract domains (\mathcal{A}_1, \dots, \mathcal{A}k) are nested (each (\mathcal{A}{i+1}) is a fine-graining of (\mathcal{A}_i)), and their recoveries compose. This models concepts like:
+
+Domain → Region → Segment → Wing → Area → Local → Pointe.
+
+For example, in a geographic context, (\mu_{\text{Domain}}) maps a location to a country, (\mu_{\text{Region}}) to a state/province, …, (\mu_{\text{Pointe}}) to a precise street address or grid cell. Each level preserves the finer level’s identity: two points in the same Pointe are in the same Area, Wing, etc. Such a lattice of abstractions is mathematically an inverse system of quotients of (R).
+
+This postulate acknowledges that abstraction often comes in layers. It implies we can vary the granularity of the invariant to suit our purposes, systematically moving from coarse to fine descriptions.
+
+5. Key Consequences and Examples
+
+-   Definition (Abstraction): A map (\varphi= \psi\circ\mu) as above is an abstraction if (\mu) is identity-defining and (\psi(\mu(R))) is closed under its internal laws (L_{\mathcal{A}}). In other words, the image of (R) in (\mathcal{A}) forms a self-consistent system that remains connected to the original states by recovery. If an invariant is not identity-defining, the result is not an abstraction but rather an unrelated construction (a simulation or arbitrary model).
+
+-   Information and Compression: The invariant (\mu(x)) can be seen as a compressed description of (x). Its “size” (e.g. Kolmogorov complexity) is at most that of (x). In ideal cases, (\mu(x)) is much shorter than encoding all features of (x). The theory parallels algorithmic information: Kolmogorov complexity measures the length of the shortest program describing an object. In this sense, a valid abstraction is like an optimal compressed model of the data. The Mandelbrot image below illustrates this: storing raw pixel data takes millions of bytes, but a tiny program (the Mandelbrot formula) reproduces it, so its true complexity is far smaller.
+
+Figure: A zoom of the Mandelbrot fractal. Though the raw image is 23 MB, a short program can generate it, illustrating how a complex structure can have low Kolmogorov complexity.
+
+-   Category-Theoretic View: Each abstraction (\varphi) behaves like a functor from a (hypothetical) category of real states to a category of abstract states. Different valid abstractions are distinct functors from (R), and mutual recoverability corresponds to natural transformations aligning them. (For example, different coordinate grids or naming schemes on the same set of points.)
+
+-   Examples:
+
+    -   Geospatial Addressing: Reality (R) = points in the plane (or globe). (\mu) = a geocode (e.g. latitude/longitude truncated, or a what3words string). (\mathcal{A}) = set of location codes. Laws (L_{\mathcal{A}}) might encode adjacency or postal routing rules. Recovery (\rho) maps a code back to a region of space (bounding box). Two systems (what3words vs GPS) are mutually recoverable: each code can be translated to the other by computing coordinates (they predict the same spatial facts).
+
+    -   Logistics and Networks: Reality (R) = packages moving through a network. (\mu) = destination zip code (coarse) or address (fine). (\mathcal{A}) = postal codes or routing nodes. Laws = delivery rules. Recovery = mapping a code to a set of possible houses.
+
+    -   Physics: (R) = states of particles in an accelerator. (\mu) = conserved quantities (energy, momentum, charge). (\mathcal{A}) = classes of events or Feynman diagrams. Laws = conservation laws. Recovery = mapping an abstract event back to physical outcomes (often probabilistic).
+
+    -   Databases: (R) = database records. (\mu) = primary key or normalized tuple. (\mathcal{A}) = table of keys. Laws = functional dependencies. Recovery = join queries reconstruct full records.
+
+These examples show abstraction as information preservation (via (\mu)), plus inference in (\mathcal{A}) to make new predictions about (R).
+
+6. Independence of Axioms and Redundancy
+
+Each axiom is conceptually independent. For instance, Axiom 10 (Asymmetric Inference) ensures no single abstraction is forced by (R); many exist (underdetermination). Conversely, it guarantees an abstraction can generate new consequences about (R). If Axiom 10 were removed, an abstraction would collapse to mere labeling with no predictive power beyond (R). The Independence Theorem shows none of A1–A10 follow from the others.
+
+Corollary (Fiction vs Reality): If a map (\varphi= \psi\circ\mu) satisfies all axioms except that (\mu) is not identity-defining, then (\varphi) is not an abstraction. It may be a consistent model, but it fails to preserve what makes things “the same,” so it describes a different universe (fiction, noise, or simulation without referent). This follows directly from requiring the identity condition in the definition of abstraction.
+
+7. Conclusions and Outlook
+
+This axiomatic theory captures abstraction as a structured, law-driven process. It unites ideas from structural realism (only invariant structure is preserved), information theory, and formal logic. By explicitly including the observer and medium, it also aligns with perspectives from epistemology and computer science (different schemas or data models). The new hierarchical domain postulate ensures our theory can model nested categories like geography or system architecture in a principled way.
+
+With these foundations, one can now develop concrete theorems (e.g. “factorization theorem for invariants,” categorical semantics, or complexity bounds). But even at this stage, the framework already explains why mathematics and science work: they capture the invariant structure of reality. When successful, an abstraction becomes its own mini-reality—a coherent model that realizes and extends the original world.
+
+Sources: The above draws on philosophy of science and information theory. Notably, structural realism holds that what survives theory change is structure, echoing our emphasis on invariants. The notion of Kolmogorov complexity illustrates formal compression. Much here is an original synthesis, but it aligns with ideas in category theory (functors as structure-preserving maps) and cognitive science (invariants as concepts).

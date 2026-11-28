@@ -1,0 +1,620 @@
+1. Ontological Commitments (What This AI Is and Is Not)
+
+What the System Is
+
+-   A field-coordinated artificial organism, not a controller.
+
+-   A distributed system of local agencies whose coordination emerges exclusively through continuous fields.
+
+-   A system in which learning is refinement, not optimization or accumulation.
+
+-   A system in which identity persists through μ (identity density), which gates and constrains all change.
+
+-   A system designed to remain structurally stable under partial failure, with failure propagating only as degraded information.
+
+-   A system that can support persistent simulated worlds and allow entities to refine within them without centralized oversight.
+
+What the System Is Not
+
+-   Not a global planner.
+
+-   Not a reward-maximizing agent.
+
+-   Not a reinforcement learning system.
+
+-   Not a system with a global state, global memory, or global optimizer.
+
+-   Not a modular pipeline with explicit control flow between modules.
+
+-   Not a system that allows direct agency-to-agency state access.
+
+-   Not a system that allows unrestricted self-modification.
+
+Architectural Exclusions (First-Class Constraints)
+
+-   No global controller or scheduler.
+
+-   No global coherence metric.
+
+-   No reward signal or objective function.
+
+-   No centralized training loop.
+
+-   No direct writing to μ by agencies.
+
+-   No shared hidden state between agencies.
+
+-   No structural failure propagation.
+
+2. Fundamental Entities and State Space
+
+2.1 Global Runtime State (Conceptual, Not Centralized)
+
+The total system state is the union of local states across nodes.
+There is no authoritative global snapshot.
+
+Each node hosts:
+
+-   Local field integrators
+
+-   One or more agencies
+
+-   Local μ cells (per parameter island)
+
+-   Local noise processes
+
+-   Local stability monitors
+
+2.2 Fields
+
+Fields are the only shared coordination medium.
+
+General Field Definition
+
+A field ( F ) is defined locally as:
+
+[
+F := { \text{name}, d, F(\tau) \in \mathbb{R}^d, [l,u], \gamma_F, \text{integrator}, \sigma_F }
+]
+
+Dynamics (local):
+
+[
+dF/dt = -\gamma_F \cdot F + \sum_i \Delta F_i + \sigma_F \cdot dW_t
+]
+
+Properties:
+
+-   Continuous or high-resolution discrete time
+
+-   Superposition of bounded contributions
+
+-   Decay-enforced
+
+-   Noise-injected
+
+-   Locally integrated
+
+-   Bounded at every step
+
+Canonical Fields
+
+F_E — Energetic Field
+
+Represents available capacity and recovery.
+
+Components may include:
+
+-   available_compute
+
+-   metabolic_budget
+
+-   fatigue_gradient
+
+-   recovery_rate
+
+Functions:
+
+-   Gates agency activity
+
+-   Enforces physical scarcity
+
+-   Prevents runaway computation
+
+F_C — Circulatory / Material Field
+
+Represents bandwidth, storage, and saturation.
+
+Functions:
+
+-   Models queuing, backpressure, and resource contention
+
+-   Encodes attenuation of remote field effects
+
+-   Enforces locality via latency and saturation
+
+F_I — Informational Field
+
+Represents informational quality and consistency.
+
+Canonical components:
+
+-   contradiction_density
+
+-   model_coherence_score
+
+-   signal_to_noise_ratio (SNR)
+
+Used for:
+
+-   Action gating
+
+-   μ condensation predicates
+
+-   Stability adaptation
+
+F_A — Affective / Derived Field
+
+Derived locally from other fields (not primary).
+
+Functions:
+
+-   Represents strain, tension, readiness
+
+-   Influences agency emission amplitudes
+
+-   No independent dynamics
+
+2.3 Agencies
+
+Agency Structure
+
+An agency is defined as:
+
+Agency := {
+
+id,
+
+S_i: AgencyState,
+
+f_i: AgencyFunction,
+
+permitted_output_fields,
+
+failure_thresholds
+
+}
+
+AgencyState (Private, Opaque)
+
+AgencyState := {
+
+capacity,
+
+load,
+
+error (residue),
+
+latency
+
+}
+
+Properties:
+
+-   Entirely private
+
+-   Not readable by other agencies
+
+-   Only indirectly observable via emitted field modulations
+
+Agency Function
+
+[
+f_i: (F_E, F_C, F_I, S_i) \rightarrow \Delta F
+]
+
+Constraints:
+
+-   Output-only (ΔF)
+
+-   Bounded amplitude
+
+-   No direct writes to fields
+
+-   No reads of other agency states
+
+-   Deterministic or stochastic, but local
+
+Agency Failure Regimes
+
+-   Strain: reduced emission amplitude
+
+-   Distortion: noisy or incoherent emissions
+
+-   Collapse: near-zero emission
+
+Failure only affects information quality, never system structure.
+
+2.4 μ — Identity Density
+
+μ Semantics
+
+-   μ is a monotonic, non-decreasing scalar per parameter island.
+
+-   Represents condensed refinement history.
+
+-   Encodes identity persistence under change.
+
+μ Invariants
+
+-   μ cannot decrease.
+
+-   μ cannot be directly written by agencies.
+
+-   μ increments are bounded.
+
+-   μ increments only occur via condensation predicates.
+
+μ Storage
+
+MuCell := {
+
+id,
+
+density,
+
+last_condensation_stamp
+
+}
+
+2.5 Conscious / Subconscious / Unconscious Roles
+
+These are functional distinctions, not modules:
+
+-   Unconscious: field dynamics, noise, decay, stability enforcement
+
+-   Subconscious: agency internal processing, simulation, residue tracking
+
+-   Conscious: action emission and reportable behavior mediated through fields
+
+No layer has privileged access or control.
+
+3. Mechanics of Interaction
+
+3.1 Agency ↔ Field Interaction
+
+Agencies may:
+
+-   Read local field values (possibly stale)
+
+-   Emit ΔF contributions to permitted fields
+
+Agencies may not:
+
+-   Modify fields directly
+
+-   Inspect integrators
+
+-   Inspect other agencies
+
+3.2 Field Evolution
+
+At each local integration step:
+
+-   Aggregate ΔF contributions
+
+-   Apply decay
+
+-   Inject bounded noise
+
+-   Clamp to bounds
+
+-   Update derived fields
+
+Superposition is enforced mechanically.
+
+3.3 Inhibition, Energy, Latency
+
+-   Low F_E → agencies must self-reduce load
+
+-   High latency → reduced emission amplitude
+
+-   High contradiction_density → action gating and damping
+
+3.4 Non-Interference Enforcement
+
+-   No direct agency calls
+
+-   No shared memory
+
+-   No global synchronization
+
+-   All coordination passes through fields with decay and noise
+
+4. Learning as Refinement
+
+4.1 Refinement Cycle
+
+1.  Local simulation or action attempt
+
+2.  Residue detected (error, contradiction)
+
+3.  Residue eliminated locally
+
+4.  Coherence rises and stabilizes
+
+5.  Condensation predicate evaluated
+
+6.  If satisfied → μ increments
+
+7.  Only then → parameter updates permitted
+
+4.2 Residue
+
+Residue is any persistent mismatch between:
+
+-   Prediction and observation
+
+-   Constraint satisfaction
+
+-   Internal consistency
+
+Residue must be reduced, not ignored.
+
+4.3 Condensation Predicate (Local)
+
+Requires sustained satisfaction over window (T_{cond}):
+
+-   Coherence_local ≥ threshold
+
+-   F_E.available_compute ≥ threshold
+
+-   Residue ≤ threshold
+
+-   No collapse/distortion flags
+
+Only LocalMuIntegrator may act.
+
+4.4 What Learning Cannot Do
+
+-   Cannot occur continuously
+
+-   Cannot maximize reward
+
+-   Cannot bypass μ
+
+-   Cannot globally synchronize
+
+-   Cannot overwrite identity
+
+5. Coherence, Stability, and Noise (Resolved Issues)
+
+5.1 Local Coherence Metrics
+
+[
+C_{local} = [C_{logic}, C_{behavior}, C_{temporal}]
+]
+
+-   Logic: contradiction density
+
+-   Behavior: divergence between prediction and observation
+
+-   Temporal: variance of state change
+
+Scalar coherence:
+[
+Coherence_{local} = \sum_i \alpha_i(\mu_{local}) C_i
+]
+
+All local, bounded, windowed.
+
+5.2 Numerical Stability
+
+-   CFL-like constraints on Δτ
+
+-   Spectral norm bounds on operators
+
+-   Local Lyapunov function:
+    [
+    \Delta V \le -\eta ||F||^2 + \epsilon_{noise}
+    ]
+
+Violations trigger damping, not optimization.
+
+5.3 Noise Models
+
+-   Gaussian (perceptual)
+
+-   Poisson (event-driven)
+
+-   Tempered heavy-tailed (innovation)
+
+All noise:
+
+-   Locally parameterized
+
+-   μ-modulated
+
+-   Bounded and clipped
+
+6. Action Emergence and Behavior
+
+6.1 How Actions Occur
+
+Actions are field emissions that:
+
+-   Are permitted by energy
+
+-   Are not inhibited by contradiction
+
+-   Emerge from local agency dynamics
+
+No planning, no maximization.
+
+6.2 When No Action Is Viable
+
+-   Agency emits near-zero ΔF
+
+-   System remains quiescent
+
+-   No forced behavior
+
+6.3 Intent Without Maximization
+
+Intent is expressed as directional field modulation, not goal pursuit.
+
+7. Failure, Robustness, and Recovery
+
+7.1 Failure Types
+
+-   Agency collapse
+
+-   Field saturation
+
+-   Learning stall (μ stagnation)
+
+7.2 Failure Propagation
+
+-   Informational only
+
+-   Attenuated by decay and bounds
+
+-   No cascading structural collapse
+
+7.3 Safeguards
+
+-   Emission caps
+
+-   Energy starvation
+
+-   Stability damping
+
+-   Lease-based parameter access
+
+No single point of failure exists.
+
+8. World-Simulation Alignment
+
+8.1 Persistent Worlds
+
+-   Worlds are implemented as field-coupled simulation agencies
+
+-   State evolves continuously
+
+-   No central world clock
+
+8.2 Real Refinement
+
+-   Entities refine locally
+
+-   μ encodes history
+
+-   Change is gated and persistent
+
+8.3 Identity Beyond a World
+
+-   μ and parameter islands can be exported
+
+-   Identity continuity is preserved via μ constraints
+
+-   No global migration required
+
+9. Explicit Prohibitions and Invariants
+
+Must Never Be Added
+
+-   Global reward
+
+-   Global planner
+
+-   Central memory
+
+-   Cross-agency state reads
+
+-   Direct μ writes
+
+Must Never Be Violated
+
+-   Field-only coordination
+
+-   μ monotonicity
+
+-   Locality of learning
+
+-   Informational-only failure
+
+Invalid Extensions
+
+Any mechanism requiring:
+
+-   Global inspection
+
+-   Central arbitration
+
+-   Unbounded self-modification
+
+10. Open Parameters and Verification Tasks
+
+Parameters (Numeric Choice Required)
+
+-   Decay rates γ
+
+-   Noise scales σ
+
+-   Thresholds for coherence, energy, residue
+
+-   Window lengths
+
+-   Δμ bounds
+
+Empirical Tasks
+
+-   Stability stress tests
+
+-   μ condensation frequency tuning
+
+-   Noise sensitivity analysis
+
+Formal Proof Obligations
+
+-   Boundedness of field dynamics
+
+-   Stability under superposition
+
+-   μ safety bounds
+
+11. Canonical Summary
+
+WSAI — Canonical Architecture Snapshot (Phase Closure)
+
+-   Field-mediated organism, not a controller
+
+-   Local opaque agencies only
+
+-   No global state or optimizer
+
+-   Energy-constrained behavior
+
+-   Informational coherence gates action
+
+-   Learning is refinement, not training
+
+-   μ enforces identity persistence
+
+-   Change is gated and monotonic
+
+-   Failure propagates informationally only
+
+-   Noise is local and bounded
+
+-   Stability is enforced mechanically
+
+-   Actions emerge without reward
+
+-   Worlds persist without central clocks
+
+-   Identity can outlive a world instance
+
+-   Any global mechanism is invalid by design
+
+Phase closed.

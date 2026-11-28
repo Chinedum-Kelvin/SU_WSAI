@@ -1,0 +1,12 @@
+All the long talk I have been saying about identity still holds, and the summary of it is: mass=identity.
+And for the hierarchy (new idea), Pointe (locale) is given as x>=h/mc. Where x-the Compton wavelength, h-planck's constant, m-mass of a given particle, c-speed of light.
+Which gives you an expression of "constrained spacetime" for a particle: x.m.c=h
+
+Mass (m) pushing against the cosmic speed limit (c) defines the smallest piece of spacetime (x) you can ever assign to it, with Planck's constant (h) standing guard as the irreducible quantum toll.
+
+Note:  "Bounds of Reality" equation:
+c (The Max / The Horizon): For a given mass m, the quantity m⋅c is the absolute maximum momentum that mass can have before its velocity hits the universal speed limit. You cannot push mass harder than this.
+
+h (The Min / The Pixel): Planck's constant is the smallest quantum of action in the universe. It is the "pixel size" of phase space—you cannot have an action smaller than this.
+
+x (The Constrained Spacetime): Because x⋅(mc)=h, this forces spacetime into a strict trade-off.

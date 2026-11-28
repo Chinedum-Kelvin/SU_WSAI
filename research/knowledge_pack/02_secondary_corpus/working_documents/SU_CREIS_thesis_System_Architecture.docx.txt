@@ -1,0 +1,125 @@
+7. System Architecture
+
+7.1 Architectural Objective
+
+The architectural problem addressed by CRIEIS is how to instantiate an identity-preserving recursive substrate in a way that is operationally buildable. The theory is not complete until its abstract variables can be organized into a concrete system of interacting components. This section therefore translates the formal structure into an implementable architecture.
+
+The guiding design principle is that no single module may be allowed to dominate the entire system. Identity must be protected by distributed verification, energy must be accounted for explicitly, agency must be bounded, and simulation must remain subordinate to admissibility. The architecture is therefore layered, recursive, and failure-tolerant rather than monolithic.
+
+7.2 High-Level Layering
+
+The architecture consists of five coupled layers:
+
+1.  an energy layer,
+
+2.  a verification layer,
+
+3.  an agency layer,
+
+4.  a simulation layer,
+
+5.  a governance layer.
+
+These layers are not sequential in the sense of a linear pipeline. They are mutually constraining subsystems. Energy constrains feasibility, verification constrains validity, agency constrains action, simulation constrains interpretation, and governance constrains permission.
+
+The architecture is therefore best understood as a nested control ecology rather than a centralized stack.
+
+7.3 Energy Layer
+
+The energy layer is responsible for producing, storing, allocating, and conserving usable operational capacity. It corresponds to the variable (E_t) in the formal model.
+
+Its functions are fourfold. First, it harvests or receives energy from available sources. Second, it stores energy in bounded reservoirs. Third, it allocates energy to compute, memory, communication, and repair. Fourth, it enforces energy feasibility by preventing transitions that exceed the system’s available capacity.
+
+The energy layer is not merely a power supply. It is a structural gatekeeper. In CRIEIS, no state transition is admissible unless it can be supported by sufficient energy. This prevents the architecture from treating computation as free or from allowing simulated development to outpace physical support.
+
+7.4 Verification Layer
+
+The verification layer corresponds to the governance and integrity structures represented by (G_t). Its purpose is to distinguish valid state transitions from invalid ones and to preserve identity continuity across change.
+
+This layer performs checks on state authenticity, transition legality, structural coherence, and consensus among distributed nodes or modules. It may use cryptographic signatures, commitments, local proofs, redundant checking, or other validation mechanisms. The precise mechanism is implementation-dependent. What matters is the function: a transition must be accepted only if it satisfies the system’s admissibility conditions.
+
+The verification layer is what prevents the system from drifting into uncontrolled mutation. It also prevents local components from unilaterally redefining identity. In CRIEIS, identity is not editable by arbitrary agents. It is protected by structured verification.
+
+7.5 Agency Layer
+
+The agency layer corresponds to (A_t). It contains the bounded sub-processes that generate local action, analysis, simulation, prediction, and adaptation.
+
+Agencies are not sovereign. They do not directly alter the identity-bearing state (\mu). Their outputs are constrained by verification, energy, and admissibility. Each agency may pursue local objectives, but only within the envelope permitted by the whole system.
+
+This layer is necessary because a system without agency cannot refine itself. Static verification alone can preserve structure, but it cannot generate developmental movement. Agencies provide the local dynamism required for recursive adaptation.
+
+In the fully developed architecture, agencies should be multiple, partially specialized, and distributed across the system. They should not share unrestricted direct access to one another’s internal states. Coordination should occur through fields, messages, or verified outputs rather than through hidden global privilege.
+
+7.6 Simulation Layer
+
+The simulation layer is the internal world-maintenance subsystem. It generates the environment in which agents act, learn, and adapt. It corresponds to the paper’s broader claim that a system can host an internal reality whose evolution is recursively coupled to identity-bearing refinement.
+
+The simulation layer is not merely graphical. It is ontological within the system. It defines the state of the world as experienced by embedded agents and determines what kinds of transitions are meaningful inside that world.
+
+In a practical implementation, this layer may host physical simulation, social simulation, economic simulation, or synthetic environments for autonomous learning. In the larger theory, it is the substrate through which external disturbance becomes internal transformation.
+
+The key point is that simulation does not exist independently of identity. It is one of the media through which identity is tested, reconfigured, and preserved.
+
+7.7 Governance Layer
+
+The governance layer is the topological boundary of admissible action. It includes permissions, vetoes, emergency constraints, recovery rules, and structural boundaries. It is not synonymous with centralized control. In fact, its purpose is to prevent any single component from becoming a hidden global authority.
+
+The governance layer determines which transitions can proceed, which must be delayed, which must be rejected, and which must trigger repair. It is the layer that enforces the rule that no agency may directly overwrite identity.
+
+In the present architecture, governance is distributed. It is partly local, partly consensus-based, and partly threshold-driven. A transition may be valid in one context and invalid in another depending on whether it preserves identity continuity and recursive closure.
+
+7.8 Component Coupling
+
+The architecture is built on controlled coupling rather than direct domination.
+
+Energy constrains what can be done. Verification constrains what may be accepted. Agency generates candidate actions. Simulation supplies the context in which actions acquire meaning. Governance arbitrates conflicts and enforces the admissibility domain.
+
+This coupling is recursive. Agencies operate within simulation, simulation is constrained by governance, governance depends on verification, verification depends on energy-supported computation, and energy allocation depends partly on governance and system priority.
+
+The result is a closed but nontrivial circuit of mutual constraint. No component can be entirely autonomous without becoming unsafe. No component can be entirely subordinate without becoming inert. The architecture therefore seeks a balance between local initiative and global admissibility.
+
+7.9 Data and State Flow
+
+A simplified state-flow description is as follows.
+
+First, the system receives energy, information, or perturbation from the environment. Second, the verification layer evaluates whether incoming conditions are admissible. Third, agencies generate candidate responses within local bounds. Fourth, the simulation layer updates the internal world model in response to these outputs. Fifth, governance decides whether the resulting state transition preserves identity continuity and recursive closure. Sixth, the energy layer reallocates resources to support the next cycle.
+
+This flow is not strictly linear in implementation, but it is conceptually useful because it shows the dependency structure of the system. Energy enables action; action modifies simulation; simulation feeds back into verification; verification protects identity; identity determines admissibility.
+
+7.10 Modular Redundancy and Fault Tolerance
+
+The architecture must include redundancy at every critical layer. A single failure point would violate the theory’s resistance to collapse. Redundancy should therefore exist in energy storage, verification checks, agency outputs, and recovery pathways.
+
+Fault tolerance in CRIEIS is not the illusion that failure cannot occur. It is the ability to localize failure so that it does not propagate into identity loss. A module may fail, but the system should remain within the admissible basin. That requires backup logic, replication, fallback modes, and threshold-based degradation.
+
+The system should therefore degrade gracefully. Nonessential functions may be suspended under stress, but identity-preserving functions must remain active as long as possible.
+
+7.11 Recursive Architecture
+
+The architecture is recursive in two senses.
+
+First, each layer may contain sublayers that reproduce the same logic at smaller scales. For example, a local agency may itself contain internal evaluators, validators, and repair routines.
+
+Second, the system as a whole may be replicated across multiple nodes or domains, each preserving the same admissibility logic while adapting to local conditions. This fractal property is essential to CRIEIS. It allows the same identity-preserving logic to function at multiple scales.
+
+Recursive architecture is also what makes the system evolutionary. A non-recursive system can only repeat itself. A recursive system can inspect, revise, and preserve itself as it changes.
+
+7.12 Implementation Correlates of the Formal Variables
+
+The formal quantities introduced earlier can be mapped onto architecture as follows.
+
+The identity-bearing density (\mu) corresponds to the state variables and structural commitments that must survive across transitions. The framework state (\phi) corresponds to system configuration, logic, and interpretation rules. The inhibition field (I) corresponds to constraint pressure and friction. Residue (\rho) corresponds to unresolved inconsistency or accumulated fault. Energy (E) corresponds to available operational capacity. Governance (G) corresponds to validation, veto, and permission logic. Agency (A) corresponds to local actors and adaptive modules.
+
+This mapping makes the theory buildable. It also makes clear that the architecture is not a metaphor. Each formal variable has a concrete organizational correlate.
+
+7.13 Proposition on Architectural Sufficiency
+
+Proposition 7.1 (Architectural Sufficiency). A system comprising an energy layer, a verification layer, an agency layer, a simulation layer, and a governance layer is sufficient to instantiate the formal dynamics of CRIEIS, provided that the layers are recursively coupled and that identity-bearing transitions are admissibility-gated.
+
+Informal justification
+
+The energy layer provides feasibility, the verification layer preserves validity, the agency layer generates action, the simulation layer supplies context, and the governance layer maintains admissibility. Together they can realize the core dynamics of refinement, recursive closure, and threshold transition.
+
+7.14 Closing Remark
+
+The architecture section completes the bridge from theory to implementation. It shows how the abstract variables of the formal model can be instantiated in a buildable system without requiring centralized control or unrestricted self-modification. The next section will use this architecture to analyze the developmental dynamics of the three regimes: Limexvarion, Limnion, and Liminvarion.

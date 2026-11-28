@@ -1,0 +1,637 @@
+Suggestions and Improvements for the Notes
+
+
+
+
+  Suggestions and Improvements for the Notes
+    Nov 12, 2026 · ​@stephen
+
+
+
+  What this document is
+  The compilation keeps only your words. Everything I would add, question or change is
+  here instead, so the two are never mixed. Nothing here has been applied to the notes, the
+  compilation or Draft 2 unless Draft 2 says so. Take what helps and strike the rest.
+
+  Page marks follow the compilation: P1 to P43 for the first set, N1 to N166 for the second,
+  "typed" for your typed notes.
+
+
+  Readings to check against the notebooks
+  These readings were uncertain in the photos, and some carry weight in the compilation.
+  Ten minutes with the notebooks in hand would settle them.
+
+
+     Page                  What to check
+
+     N142                  The weekly earnings figure, read as ₦50,000
+
+     N12                   The name read as Chizaram, and the year of that
+                           week in 2025
+
+     N164                  The meeting date, read as 07/06/2026
+
+     P35                   The date over the header, read as 26/09/2026
+
+     N52                   The name read as Chiamaka, and the year of
+                           Sunday 29 September (2024 is the only recent year
+                           it fits)
+
+     N143                  The third heading, read as "Learator" (possibly
+                           "Creator")
+
+     N129                  Whether the last word is LEGION or LEGEND (P24
+                           and N91 have LEGEND)
+
+     N148                  The right column (boxes A to D) was mostly
+                           unreadable
+
+
+
+
+                                                                                          Page 1 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     Page                  What to check
+
+     N150                  Most of this page was unreadable in the photo; a
+                           clearer photo would recover a whole argument on
+                           time tracks
+
+     N136, N137            The faint counts of knots and threads, and the
+                           words along the spiral edge
+
+     N41, N4               Both photos were blurred; retaking them would
+                           help
+
+     N139                  The faint heading before "Like a lipid bilayer"
+
+     N138                  The short column in the margin ("my name / is one
+                           … one – Lord") reads like a verse; is it yours, or
+                           copied?
+
+
+  The pages also never say where the page that continues P28 ("continued on the next
+  sheet") and P39 ("continued on next page") went, or what is written on the paper titled
+  "Realization" named on P34. If they exist, photograph them next.
+
+
+  Where the notes disagree with each other
+  With 209 pages now side by side, some mappings change from page to page. None of
+  these is an error in itself: thinking moves. But the theory cannot be checked until you
+  choose one version of each, so each row below ends with the choice to make. Draft 2 lists
+  them as open decisions.
+
+
+     #          Topic                        Version A                 Version B (and C)         Choice to make
+
+     1          Spirit, soul, body           Spirit is life, soul is   Spirit is love, soul      Which mapping is
+                against life, love,          love, body is light       is life, body is light    canonical
+                light                        (P18, P20, P21)           (P19, N82). C: spirit
+                                                                       is light, soul is life,
+                                                                       body is love (N52)
+
+
+
+
+                                                                                                              Page 2 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     #          Topic                        Version A                Version B (and C)        Choice to make
+
+     2          Information and              Information is spirit,   Information is           Which carries
+                energy against               energy is soul (N87,     spirit, field is soul,   information, and
+                spirit and soul              objects list)            energy is body           which is the core
+                                                                      (N85). And on N87
+                                                                      itself the "new
+                                                                      species" line
+                                                                      makes new
+                                                                      information the
+                                                                      soul and new
+                                                                      energy the spirit
+
+     3          The core of the              Translation first:       Transform is the         Which process is
+                man                          core, true, manifest     core (N85)               the centre
+                                             (typed hypothesis)
+
+     4          Teacher and                  Teacher: air, algebra;   Teacher: earth,          One element and
+                pastor                       pastor: earth,           geometry; pastor:        one branch of
+                                             statistics (N57)         air, statistics          maths for each
+                                                                      (N100)                   office
+
+     5          Prophet's branch             Prophet: geometry        Prophet: algebra         As above
+                of maths                     (N57)                    (N100)
+
+     6          The fifth gem                Brick red, earth, is     The pastor and           Whether the fifth
+                                             left without an          teacher share the        gem belongs to the
+                                             office (N55)             golden-orange            pastor
+                                                                      gem
+
+     7          Is the cycle                 "An unguided             A formator and           Guided, unguided,
+                guided?                      system" (N87)            conductor direct it      or self-organising
+                                                                      (P27); God's will is     inside God's will
+                                                                      its aim (N85)
+
+     8          Real and Virtual             Real is B-RM,            Real is A-VF,            One label each
+                labels                       Virtual is A-VF (P31,    Virtual is B-RM
+                                             P32)                     (P38)
+
+
+
+
+                                                                                                                Page 3 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     #          Topic                        Version A                Version B (and C)    Choice to make
+
+     9          What identity is             The True Name, the       C: the Name, the     Whether these are
+                                             unique identity          mark of God in       one idea at four
+                                             marker (N2, N5, N7)      man (N118). D:       depths, or one
+                                                                      mass (N15, typed).   replaces the
+                                                                      E: "what prevents    others
+                                                                      you from
+                                                                      becoming
+                                                                      something else"
+                                                                      (the Whole Self
+                                                                      document)
+
+     10         Domains                      "8 domains               One domain           Which counting of
+                                             (covenant,               holding 8 regions    domains belongs
+                                             association)" (P14)      (N73, N74); twelve   to which system
+                                                                      domains of life
+                                                                      (N48)
+
+     11         Numbered                     Dimensions of            Domains of life      Keep them as
+                dimensions                   string theory, 0 to 11   numbered 0 to 11     separate scales,
+                                             (N50)                    (N48); 11            and name each
+                                                                      dimensions in the
+                                                                      index (P14); four
+                                                                      dimensions each
+                                                                      of space and time
+                                                                      (N152)
+
+
+  One place that looks like a conflict but is not: Christ is the Dao and the cycle (P27, N87)
+  while Jesus is the Form and "the first new matter created from the cycle" (P27, N87). Read
+  together, these keep the medium and the result apart. That is worth stating once, in one
+  sentence, in Draft 2.
+
+
+  Science checks
+  Where a page uses a physics or biology term, this is how the term is used in those fields
+  today. Keeping your idea while fixing the term usually costs one word. Each row says
+  which.
+
+
+
+
+                                                                                                          Page 4 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     Page             What the note says         What the field says         Suggested fix
+
+     N14              Planck length written      √(ħG/c³) is the Planck      Keep c³ for length; if you
+                      once as √(ħG/c⁵) and       length; √(ħG/c⁵) is the     want a time bound too,
+                      once as √(ħG/c³)           Planck time                 name it Planck time
+
+     N14              "x·p ≥ h"                  Heisenberg's bound is       Use ħ/2, or say "of the
+                                                 Δx·Δp ≥ ħ/2                 order of h"
+
+     N14,             x = h/mc as "constrained   h/mc is the Compton         Your reading is close; call
+     N15              spacetime"                 wavelength, the length      x the Compton scale of
+                                                 below which a particle of   the identity
+                                                 mass m cannot be
+                                                 located without creating
+                                                 new particles
+
+     N15,             Mass = identity            Every electron has          Mass may be the
+     typed                                       exactly the same mass,      measure of an identity's
+                                                 and your own mass           scale, but not what
+                                                 changes daily while you     makes it unique; see
+                                                 stay you                    disagreement 9
+
+     N132,            Higher frequency light     In a vacuum all light       Say "in a medium"; then
+     N133             travels slower             travels at c whatever the   the note matches real
+                                                 frequency. In glass or      optics
+                                                 water, higher
+                                                 frequencies usually
+                                                 travel slower
+                                                 (dispersion)
+
+     N132             Faster than light, "you    Relativity gives no         Mark it as your
+                      cease to exist"            description for massive     interpretation
+                                                 objects at or above c; it
+                                                 does not say they cease
+                                                 to exist
+
+
+
+
+                                                                                                    Page 5 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     Page             What the note says         What the field says        Suggested fix
+
+     N108,            Gravity imparts mass       The Higgs field gives      Keep "force protocol" as
+     N87              through the Higgs field;   elementary particles       a model of gravity,
+                      gravitons                  their mass; most of the    separate from the Higgs
+                                                 mass of ordinary matter    mechanism
+                                                 comes from strong-
+                                                 force binding energy.
+                                                 Gravity responds to
+                                                 mass and energy.
+                                                 Gravitons are predicted
+                                                 but not observed
+
+     N109             The weak force describes   Correct in spirit: the     Keep; this is one of your
+                      the rate of decay and      weak force drives          closest matches
+                      formation                  radioactive decay and
+                                                 changes one kind of
+                                                 particle into another
+
+     N110             The strong force fixes     It binds quarks into       Keep as a model; it fits
+                      matter in a state          protons and neutrons,      "state fixer"
+                                                 and those into nuclei
+
+     N149             The universe is ~70%       About 68% dark energy,     Use these figures; the
+                      "water" (dark energy)      27% dark matter, 5%        pattern you noticed
+                                                 ordinary matter. Earth's   largely survives
+                                                 surface is about 71%
+                                                 water; the body is about
+                                                 60% water; air is about
+                                                 78% nitrogen and 21%
+                                                 oxygen
+
+     N85,             Transfigure is a Bose-     A BEC forms only near      Decide whether the
+     typed            Einstein condensate        absolute zero, and its     transfigured person
+                                                 particles lose their       stays a distinct person
+                                                 individual identity
+
+
+
+
+                                                                                                  Page 6 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     Page             What the note says        What the field says           Suggested fix
+
+     N84              528, the frequency of     The "Solfeggio"               Record it as something
+                      love, same on the sound   frequencies were              you read, not as a finding
+                      and light spectra         proposed in the 1970s to
+                                                1990s, not in the original
+                                                hymn, and have no
+                                                measured effect. Green
+                                                light is about 540 trillion
+                                                hertz, though its
+                                                wavelength is near 528
+                                                nanometres
+
+     N50              Neurons form up to 11D    A 2017 Blue Brain study       Keep, with that qualifier
+                      structures                found network patterns
+                                                that are 11-dimensional
+                                                in a mathematical
+                                                (topological) sense, not
+                                                spatial
+
+     N40              Pulling quarks apart      Pulling quarks apart          Your "newly created
+                      produces a copy           creates new quark pairs,      quarks" reading
+                                                so new particles appear       matches; keep
+                                                rather than free quarks
+
+     P26              "These 8 natural laws"    The Kybalion lists seven      Check which list you
+                      (Hermetic)                Hermetic principles           meant
+
+     N95,             The dodecahedron as the   The "earth grid" is a         Keep as the shape you
+     N94              earth grid                speculative idea, not         saw; drop the earth-grid
+                                                geology                       source
+
+
+  A health note on two pages. N117 says cancer "is not to be destroyed but taught, guided
+  and trained." As a metaphor for unmastered potential this is yours to explore, but as a
+  dental surgeon you will meet patients for whom a delay in treatment costs lives. Consider
+  marking the page "metaphor, not clinical" so no reader takes it otherwise. N141 plans to
+  "go and stay where God dwells, no food, no water, no shelter." Going without water
+  becomes dangerous within about three days. If you fast this way, set a limit beforehand
+  and keep water.
+
+
+
+
+                                                                                                     Page 7 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+  Theology checks
+  These are the places where the notes meet a long-standing teaching of the church. You
+  may decide to depart from it, but it helps to depart knowingly.
+
+     1. "Jesus Christ is the first new matter created from the cycle" (N87). The creeds hold
+        that the Son is uncreated (John 1:3). Your notes already contain the classic way
+        through: Christ as the Dao and the cycle, "in whom all things hold together"
+        (Colossians 1:17), and Jesus' risen body as "firstborn from the dead" and "firstfruits"
+         (Colossians 1:18, 1 Corinthians 15:20). Saying "Jesus' risen body is the first new matter"
+         keeps your idea and the creed.
+     2. Escape from the mental construct and the pocket space (P29, P34, N119 to N122).
+         Matter as a prison that the enlightened escape is the Gnostic pattern, which the early
+         church rejected because it makes the body evil. Elsewhere you write the opposite:
+         God makes man His temple and the Word becomes flesh (P36, P43). Decision 1 in Draft
+         2 asks you to choose.
+     3. "My Spirit is the Holy Spirit" (P43) and "each vessel-god is fully God" (N145).
+        Romans 8:16 has the Spirit bearing witness with our spirit, two and not one. The
+        Eastern tradition of theosis ("partakers of the divine nature", 2 Peter 1:4) is the closest
+         established teaching to your "ascension to godhood": union by participation, never
+         identity of essence.
+     4. "In God there is good and evil … light and dark" (N59). 1 John 1:5 says "in him is no
+         darkness at all"; James 1:13 says God tempts no one. Isaiah 45:7 ("I form the light, and
+         create darkness") is the verse on your side. Consider "over" rather than "in": God over
+         light and dark.
+     5. "Rheuak, breath of God" (P35). The Hebrew word is ruach; the Greek is pneuma. A
+         correct spelling makes the note easier to search.
+     6. "Bios" in the typed hypothesis. In the New Testament the divine life given to
+        believers is zoe (John 10:10), which your notebook already uses on P36. Bios is
+         ordinary life and livelihood.
+     7. Others "use the grace-blessed individuals (saints) to manipulate the REALM"
+        (N42), and "bonded devils" as players (N118, N122). These pages describe spiritual
+        opposition; it may help to tie each claim to a passage (Ephesians 6:12, 2 Corinthians
+         2:11) so it can be weighed.
+     8. "Magic" as the reverse of the creative process (N143). Deuteronomy 18:10 to 12 is
+        direct about sorcery. If you mean "working from the result back to the thought", a
+         word like "reverse engineering" says it without the overtone.
+
+
+
+                                                                                              Page 8 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     9. Films as sources (N119, N121, N165). The "Blue Guy" is the lead of Free Guy (2021); the
+        pocket space is from Ready Player One (the page writes "Four"); and the four
+         elements and the true mind and heart on N165 are close to a lesson in Avatar: The Last
+         Airbender. They are good illustrations. Mark them as illustrations, so a reader does not
+         take them as revelation or as your own wording.
+
+
+  Your growth as the notes show it
+  Read in order, the pages show four movements. They describe what is on the page, not a
+  judgement of you.
+
+
+     Season                           What the pages are doing              What it shows
+
+     2022: beginning                  Prayer, fasting, worship; a dream     Ideas arrive whole, often as
+                                      turned into an invention (Sample      images, and are written down at
+                                      D); a notebook of inventions          once
+
+     2024:                            Dated goals; a daily checklist for    Discipline appears: dated goals,
+     breakthrough                     seeking God; algorithms; the four     checklists, definitions
+                                      forces; heart and mind; the 29
+                                      September experience
+
+     2025                             Dentistry completed; the matrix as    The theory takes a stable
+                                      relationships between light           vocabulary: light, matrix, cycle
+                                      particles; space-time; SNAGC
+
+     2026                             The 13 September index; the           The work becomes a programme
+                                      cycles and the vessel; abstraction,   with named parts and a stated
+                                      identity, WSAI and SU; the            goal
+                                      research programme
+
+
+  Strengths the pages show. You see structure quickly and in threes. You return to old
+  ideas and refine them rather than discarding them (Translate, Transform, Transfigure
+  appears on N85, N90 and in the typed notes, sharper each time). You date and plan when
+  it matters (N141, N142). You record experience honestly, including what surprised you
+  (N52).
+
+  Patterns to watch.
+
+
+
+
+                                                                                                               Page 9 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+         Many beginnings, few finishes. The ideas list has 25 entries and the inventions
+         notebook a dozen more; the pages do not say which one was carried through. Draft 2's
+         "one next step a week" rule is meant for exactly this.
+         Undated pages. About nine in ten pages carry no date, which makes your own growth
+         hard to read later. A date in the corner of every new page costs five seconds.
+         Borrowed words at the centre. The core thesis of abstraction is marked "GPT
+         assisted" (N19), and much of the T.O.E. wording echoes Langan's CTMU. Your
+         handwritten pages are more original than the generated documents built on them.
+         Keep your own sentence as the canonical one, and the assisted one beside it.
+         The goals of February 2024. Six months on, some were met and some were not. One
+         cannot be: adult height does not increase after the growth plates close. Replacing it
+         with a posture or strength goal keeps the intention. A short review of all ten, in your
+         own hand, would make a strong page for the next notebook.
+
+  A question only you can answer. The 2024 goals put seeing God first and earning second.
+  The 2026 pages put the research programme first. Was that a change of order, or the
+  same first thing pursued by a new road? Writing one paragraph on it would anchor the
+  whole compilation.
+
+
+  Ventures: what to keep, merge or drop
+  The notes hold more than forty venture ideas. A suggested sorting, for you to overrule:
+
+
+     Group                               Ideas in the notes                    Suggestion
+
+     Health platform                     World Doctors Network; Doctor–        Merge into one: WDN as the
+                                         Patient–Hospital Net; Merdica Bay;    community, Merdica Bay as the
+                                         Prognosis database; Mobile clinics;   service, the prognosis database
+                                         Cover Professionals                   as its later engine. This is where
+                                                                               your training gives you an
+                                                                               advantage no one else on the
+                                                                               list has
+
+     Corporate                           Stephen Corporate Service;            Already running as SCS; fold
+                                         Stephen Corporate Academy;            Watchers and Onboarding
+                                         Systems Builders and Planners;        Guides in as service lines
+                                         Onboarding Guides; Watchers
+
+
+
+
+                                                                                                            Page 10 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     Group                               Ideas in the notes                    Suggestion
+
+     Research                            WSAI; SU; Sample D; the               Keep as research, not as a
+                                         Brain/Intelligence Systems design     business, until the kernel
+                                                                               experiment has a result
+
+     Community and                       Reboot Camp (Robo School);            Pick one to pilot with a small
+     learning                            Logos Village; Common Ted/X;          group; Reboot Camp has the
+                                         Academia                              most complete design
+
+     Infrastructure                      WiFi for All; nuclear dynamos;        Park. Each needs licences,
+                                         cables in waterways; artificial sun   capital and engineering teams;
+                                         battery; kinetic battery              revisit once a venture above
+                                                                               produces income
+
+     Products                            Artificial egg shell; convenience     Park, except Pro-Thetic, which
+                                         form; TAGS; Pro-Thetic; self-         sits close to your dental work
+                                         charging devices
+
+     Networks                            Farmers Network; I Know               Park, or hand to the friends
+                                         Somebody; Mercenaries; Bridge;        named on N27 and N28 if they
+                                         Pure water                            fit their work
+
+
+  Whatever you choose, write the choice on a dated page so it shows in the next
+  compilation.
+
+
+
+  How to keep the notes from now on
+     1. Date every page in the top corner, even with only the month.
+     2. Number the notebook pages before you write, so a "continued on next page" can
+        always be found.
+     3. Photograph flat, in daylight, one page per photo, with the page the right way up.
+         About a third of this set was sideways, upside down or blurred, which is where most
+         of the [?] marks came from.
+     4. Mark the source of anything copied: a film, a book, a video, an AI answer. One letter is
+        enough (F, B, V, AI).
+     5. Write "settled" beside a mapping once you choose it (for example, spirit is life). Later
+        pages can then build on it, and the disagreements above will stop growing.
+     6. Send new pages in batches of about 40, so each batch can be transcribed, added to
+         the compilation and folded into the next draft in one sitting.
+
+
+
+                                                                                                            Page 11 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+  Suggestions from the phone notes (added 13 November 2026)
+  These come from reading the 320 phone notes and the added note. They are suggestions
+  only; nothing here has been put into the compilation or Draft 2.
+
+     1. Secure the private notes first. Some of the left-out notes hold account numbers and
+        a wallet recovery key in plain text, and they now also sit in a backup file. Move them to
+        a password manager, delete them from the Notes app, and treat that wallet key as
+         exposed: move any funds to a new wallet.
+     2. Confirm four dates. Four notes carry an earlier date in their title than the phone's
+        saved date: #166 (1 March 2022), #171 (19 March 2022), #236 (30 August 2022) and
+         #257 (25 September 2022). If the titles are right, the seven ways a King gets a domain
+         and the four phases of learning are a year and a half older than they look.
+     3. Reconcile the Realm lists. "PARTS OF THE REALM" (#128) names fourteen roles, but
+        separate notes also describe SAINTS, BELIEVER, ELDERS, SPECIAL MESSENGERS
+         and "THREE NEW PARTS" (Kingdom, Spirit, Truth). One master list, with where each
+         Part came from, would help answer Draft 2's open question in Part 9: what the realm is
+         for.
+     4. Finish what was left open. #145 leaves the SPIRITUAL type and the CLASSES of
+        peace blank. #401 on gravity stops mid-sentence ("respectively, of the"). #379 stops
+        at "4.". Each is a short, clear next page.
+     5. Mark which unattributed notes are yours. Sixty study notes name no source. A tick
+        against the ones that are your own words would let them move into the compilation.
+     6. Test the lactic acid idea (#344). The question of clearing lactic acid faster during
+        exercise is answerable from the sports-medicine literature. A one-page review would
+         show whether the idea is new or already known, and fits your dental and medical
+         training.
+     7. Join the two gravity notes. #401 (general and specific gravity from wills,
+         consciousness and DNA) and N108 describe gravity differently. Placing them side by
+         side in Part 11 would show whether they are one idea or two.
+     8. Give the added note a date. It is the only undated text in this batch. Its "Well of
+        Possibility" (Will, Emotion, Mind) matches WEM in Part 8, so its date matters for the
+         timeline.
+
+
+
+
+                                                                                           Page 12 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+  Suggestions from the audio recordings (added 16 November
+  2026)
+  These come from reading the 29 audio transcripts. As before, they are suggestions only
+  and nothing here has been put into the compilation or Draft 2.
+
+     1. Re-transcribe the five longest recordings. The machine text loops and mishears
+        badly (A9 alone is about 25,600 words, much of it repetition). Run the original audio
+         files for A1, A2, A4, A5 and A9 through a stronger speech-to-text model (for example
+         Whisper large-v3, which runs offline) and compare. Many bracketed guesses in the
+         audio compilation would then settle themselves.
+     2. Confirm the bracketed readings. Each ["x" probably "y"] note is a guess. The ones
+         that change meaning most: "poverty" or "powerful" (A6), "species" or "space" (A5,
+         A8), "debt" or "death" (A13), "cynical" or "soulical" (A9).
+     3. Review the 5 February passage before it goes into your AI. One sentence in A10
+         (09:59), as transcribed, names Yoruba and Hausa people and "some Hebrews" as
+         partners of the "Kingdom of Seton" (probably Satan). The transcript is unreliable, but
+         if the AI learns from it as written it may treat whole ethnic or religious groups as
+         spiritual enemies. That would conflict with your own words elsewhere: "Christianity is
+         an invitation to walk with LOVE (a person)" (Phone #30) and the gospel's aim "That All
+         Men Be Saved" (Phone #171). The resource pack marks this passage "hold: review
+         before use". Restate it in your own considered words, or leave it out.
+     4. Move the start date of Translate, Transform, Transfigure. The recordings put the
+        idea's first spoken form on 29 January 2022 (A9) and its full form on 5 March 2022
+        (A12). This is ten days to a month earlier than the phone note "TRANSES" (#152). Draft
+        2's Decision 10 can now be dated from its origin.
+     5. Tag "time is packed in quanta" as a Claim. In A2 and A5, time comes in packets and
+        every packet of time carries a packet of light. Established physics treats energy and
+        light as coming in quanta, but time as continuous. A smallest unit of time (the
+         "chronon") is only proposed, not shown. Keep the idea, but tag it Claim or Model, not
+         Held, and write what observation would support it.
+     6. Write the five classes on one page. A13 sets out fatherhood, lordship, sonship,
+         kingship and godship, each passed by a death (as transcribed: "flesh lost debt", "spirit
+         debt", "the death of a God"). Phone #188 lists seven names (Father, God, King, Lord,
+         Saviour, Master, Creator). One page placing the two lists side by side, with the
+         Scripture behind each, would make this usable.
+
+
+
+
+                                                                                           Page 13 of 14
+Suggestions and Improvements for the Notes
+
+
+
+
+     7. Ground the typology rule in Scripture. In A13 you say every person in the Bible is a
+        type of Jesus, and that faith comes by seeing Him in them. Luke 24:27 and John 5:39
+         state the same principle. Citing them makes the rule checkable against your primary
+         source.
+     8. Record future notes the way you did on 23 March. That morning you spoke the date
+        and time at the start. Do that every time, add the topic, keep to one topic per file, and
+         record somewhere quiet. Transcripts will then come out cleaner and easier to place.
+
+
+
+
+                                                                                            Page 14 of 14
+

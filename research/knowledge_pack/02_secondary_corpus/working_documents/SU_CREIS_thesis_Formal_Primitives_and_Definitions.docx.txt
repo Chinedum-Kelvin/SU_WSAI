@@ -1,0 +1,189 @@
+3. Formal Primitives and Definitions
+
+3.1 Purpose of the Formal Layer
+
+The conceptual regimes introduced above are not sufficient for theorem formation. Before the theory can state conditions for refinement, collapse, or attractor formation, it must define the objects over which those conditions are evaluated. This section introduces the primitive entities, state variables, and operators used throughout the remainder of the paper.
+
+The guiding principle is that each formal quantity must have an unambiguous role in the dynamics of identity-preserving development. If a quantity does not affect admissibility, transition, stabilization, or collapse, it is not a primitive of the theory.
+
+3.2 State Space
+
+Let S denote the admissible state space of the system. An element x in S represents a complete system configuration at a given time. In the most general form, the state may be written as
+
+x_t = (mu_t, phi_t, I_t, rho_t, E_t, G_t, A_t),
+
+where each component corresponds to a distinct aspect of the system’s identity, structure, constraint, residue, energy, verification, and agency.
+
+The state space is not the set of all mathematically imaginable configurations. It is the set of configurations that satisfy the admissibility conditions of the theory. States outside S are not merely unlikely; they are structurally invalid.
+
+3.3 Identity-Bearing Density
+
+Definition 3.1 (Identity-Bearing State Variable)
+
+The variable mu denotes the identity-bearing density of the system. It is the quantity whose persistence determines whether the system remains itself across transition.
+
+Operational interpretation
+
+mu is not a superficial label or metadata field. It is the structured configuration that binds together continuity, coherence, and recognition across time. A system with stable mu may change its surface form while retaining identity continuity. A system whose mu degrades below threshold undergoes dissolution of identity.
+
+Constraint on evolution
+
+Refinement transitions must satisfy
+
+mu_{t+1} >= mu_t
+
+for all admissible refinement steps. If this inequality fails over repeated transitions, the system is no longer refining; it is degrading.
+
+3.4 Structural Framework State
+
+Definition 3.2 (Framework State)
+
+Let phi denote the framework state of the system. This includes the system’s internal organization, interpretive structure, operational logic, and the configuration rules through which it processes input and emits output.
+
+The framework state determines how the system interprets disturbances and how it translates energy and information into action. While mu tracks identity continuity, phi tracks the specific organization through which identity is enacted.
+
+A system may alter phi while preserving mu, provided the transition is admissible and recursively complete.
+
+3.5 Inhibition Field
+
+Definition 3.3 (Inhibition)
+
+Let I denote the inhibition field or constraint gradient acting on the system.
+
+Inhibition is the resistive or structuring pressure that arises from mismatch between the current system configuration and the demands of the surrounding or internal developmental regime. It is not simply obstruction. It is the mechanism by which refinement becomes necessary and possible.
+
+Admissible interval
+
+The theory assumes the existence of an interval [I_min, I_max] such that:
+
+-   if I < I_min, the system experiences free action without meaningful refinement;
+-   if I_min <= I <= I_max, inhibition is productive;
+-   if I > I_max, inhibition becomes anti-refinement and drives destabilization.
+
+This interval is not arbitrary. It encodes the thesis that both underconstraint and overconstraint are failure modes.
+
+3.6 Residue
+
+Definition 3.4 (Residue)
+
+Let rho denote the residual inconsistency remaining after an attempted transition.
+
+Residue measures unresolved structure. It is what remains when a system attempts to move before fully integrating its lower-order requirements. Residue is not always immediately visible. It may persist in latent form and reappear at later stages as fragility, instability, or collapse.
+
+In failure contexts, the residue term may be written as delta when emphasis is placed on the unit increment of dissolution.
+
+Consequence
+
+A system with low immediate residue may still be unstable if residue is accumulating across repeated transitions. Hence the theory treats residue as cumulative rather than merely instantaneous.
+
+3.7 Energy State
+
+Definition 3.5 (Energy Availability)
+
+Let E denote the available energy budget or energy capacity of the system.
+
+Energy is the enabling condition for transition. A system cannot refine without energy, because refinement requires state maintenance, reconfiguration, verification, and repair. Energy may be harvested, stored, distributed, or expended, but every admissible transition must be energetically feasible.
+
+The energy variable is not synonymous with strength. It is the available capacity for lawful change.
+
+3.8 Verification and Governance State
+
+Definition 3.6 (Governance State)
+
+Let G denote the verification and governance state of the system.
+
+G encodes the mechanisms by which transitions are checked, authenticated, validated, or rejected. It includes consensus logic, identity verification, admissibility checks, veto rules, and repair permissions.
+
+The purpose of G is not to centralize control, but to preserve the system’s ability to distinguish valid transitions from invalid ones. A system without governance may still move, but it cannot reliably preserve identity.
+
+3.9 Agency State
+
+Definition 3.7 (Agency)
+
+Let A denote the collection of agency states in the system.
+
+Agencies are bounded sub-processes that generate local actions, evaluations, simulations, or adjustments. They do not directly overwrite identity. They act within permissions established by the verification and governance structure.
+
+The theory permits multiple agencies operating in parallel, provided their outputs are bounded, local, and subject to the admissibility conditions of the whole system.
+
+3.10 Transition Operator
+
+Definition 3.8 (Transition Operator)
+
+Let T be the transition operator governing system evolution.
+
+x_{t+1} = T(x_t, u_t, d_t),
+
+where u_t denotes admissible internal control actions and d_t denotes disturbances, faults, or adversarial perturbations.
+
+The transition operator is not assumed to be deterministic. It may be stochastic, hybrid, or context-dependent. What matters is that its outputs remain constrained by admissibility and identity preservation.
+
+3.11 Admissibility Predicate
+
+Definition 3.9 (Admissibility)
+
+Let A(x_t) be the admissibility predicate.
+
+A(x_t) = 1
+
+if and only if the state satisfies the system’s minimum requirements for energy feasibility, verification consistency, recursive completeness, and identity continuity.
+
+A useful sufficient form is
+
+E_t >= E_min, I_min <= I_t <= I_max, rho_t <= rho_max, mu_t >= mu_min.
+
+This is not the only possible admissibility criterion, but it is the one used throughout the present paper.
+
+3.12 Refinement and Dissolution Operators
+
+Definition 3.10 (Refinement)
+
+A transition is a refinement if it preserves mu while permitting legitimate structural change.
+
+Symbolically,
+
+R(x_t) = x_{t+1} such that mu_{t+1} >= mu_t.
+
+Definition 3.11 (Dissolution)
+
+A transition is a dissolution if it reduces mu below the threshold of identity continuity or otherwise destroys recursive coherence.
+
+Symbolically,
+
+D(x_t) = x_{t+1} such that mu_{t+1} < mu_t.
+
+The distinction between refinement and dissolution is central to the paper. The same surface-level change may be constructive in one regime and destructive in another, depending on whether it preserves identity-bearing structure.
+
+3.13 Recursive Completeness
+
+Definition 3.12 (Recursive Completeness)
+
+A transition is recursively complete if all required lower-order sub-stages are satisfied before a higher-order transition is accepted.
+
+Recursive completeness is the formal version of the 1-9-0 progression described earlier. It prevents the importation of unresolved instability into a higher-order regime.
+
+3.14 Fragility Functional
+
+Definition 3.13 (Fragility Functional)
+
+Let V(x) be a fragility functional measuring susceptibility to collapse.
+
+A suitable abstract form is
+
+V(x) = a1rho + a2C^{-1} + a3I^{-1} - a4R,
+
+where C represents coherence, R represents redundancy or repair capacity, and a_i > 0 are weighting constants.
+
+The precise form may vary by implementation. The key requirement is that lower fragility corresponds to lower risk of dissolution and greater basin stability.
+
+3.15 Proposition on Formal Primitives
+
+Proposition 3.1 (Primitive Sufficiency). The variables mu, phi, I, rho, E, G, and A, together with the transition operator T and the admissibility predicate A, are sufficient to formulate the principal dynamical claims of CRIEIS.
+
+Informal justification
+
+Every major claim in the theory involves one or more of the following: identity continuity, structural change, resistive constraint, residue accumulation, energetic feasibility, verification, or agency. No additional primitive is required to state the core dynamics.
+
+3.16 Closing Remark
+
+The purpose of this section is not to produce exhaustive ontology. Its purpose is to establish a formal vocabulary tight enough to support theorem statements in the next section. Once these primitives are fixed, the rest of the theory can be expressed as precise constraints on how the state may evolve.

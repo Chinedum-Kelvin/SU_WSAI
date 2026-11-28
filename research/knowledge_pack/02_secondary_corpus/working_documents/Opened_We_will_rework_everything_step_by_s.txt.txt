@@ -1,0 +1,41 @@
+We will rework everything step by step, either introducing/changing/correcting/advancing/removing ideas/perspectives/theorem/laws/equations/frameworks/theory/tools or whatever is necessary or not necessary to achieve the goal.
+
+
+
+But to continue, I want to restate the goal for my recollection and to ensure we are driving towards something.
+
+
+
+BIG PICTURE:
+
+To build a system that is built to support/advance evolution. The system is an environment in-built with a guiding roadmap for the  continuous and fast evolution of real objects, through the interactions of their virtual  object in and with the system (virtual space) on their own choiced path not limited by anything but the choices they make. Their present limitation can be overcome by evolution so there are no limitations ab initio. It is the path, the current choices an object makes that starts to limit their further choices.
+
+
+
+THE SPECIFIC PICTURE:
+
+What I am currently working on (while bearing in mind my other works), is to derive a framework of application. Where an abstract can be made of a real object. The abstract is then referenced to instantiate an initial version for a virtual object of the real object, in the system. Such that the virtual object can progressively adjust (based on its interaction in the system) to match the real object and continuously evolve based on its own choiced path; and the changes/evolutions (knowledge, skills, inputs, information, energy, etc,.) happening to the virtual object is carried back to the real (main) space and affected  instantly, simultaneously, and directly on the real object.
+
+
+
+
+
+Now to answer some of the questions you posed me:
+
+IDENTITY: 
+
+All the long talk I have been saying about identity still holds, and the summary of it is: mass=identity.
+
+And for the hierarchy (new idea), Pointe (locale) is given as x>=h/mc, and from there you can go up and derive the other Local(s), Area(s), Wing(s), Segment(s), Region(s), Domain(s), within the system. Where x-the Compton wavelength, h-planck's constant, m-mass of a given particle, c-speed of light.
+
+Which gives you an expression of "constrained spacetime" for a particle: x.m.c=h
+
+Mass (m) pushing against the cosmic speed limit (c) defines the smallest piece of spacetime (x) you can ever assign to it, with Planck's constant (h) standing guard as the irreducible quantum toll.
+
+Note:  "Bounds of Reality" equation:
+
+c (The Max / The Horizon): For a given mass m, the quantity m⋅c is the absolute maximum momentum that mass can have before its velocity hits the universal speed limit. You cannot push mass harder than this.
+
+h (The Min / The Pixel): Planck's constant is the smallest quantum of action in the universe. It is the "pixel size" of phase space—you cannot have an action smaller than this.
+
+x (The Constrained Spacetime): Because x⋅(mc)=h, this forces spacetime into a strict trade-off.

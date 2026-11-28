@@ -1,5 +1,7 @@
 # SU_WSAI v0.8: one program, and the gaps closed
 
+> New here? Read [START_HERE.md](START_HERE.md) first: what this repository holds, where everything stands, and how to continue.
+
 v0.8 answers the gap list from your PC session of 24 November 2026. What your notes define is built. What still needs your call is in [docs/decisions_v0.8.md](docs/decisions_v0.8.md): 27 decisions, each with options and a suggestion.
 
 - **One program.** Every being in the SU is now a Whole Self:

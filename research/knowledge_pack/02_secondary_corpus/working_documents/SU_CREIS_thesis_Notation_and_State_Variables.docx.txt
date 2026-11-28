@@ -1,0 +1,277 @@
+4. Notation and State Variables
+
+4.1 Purpose of the Notation Layer
+
+The preceding sections introduced the conceptual regimes and the primitive objects of the theory. This section standardizes the notation used to express the dynamics of CRIEIS. The goal is not stylistic convenience alone. The notation must make explicit which quantities are state variables, which are operators, which are thresholds, and which are derived measures. Without this separation, the later theorems would be ambiguous or non-falsifiable.
+
+Throughout this paper, the notation is chosen to support three requirements:
+
+1.  identity-preserving evolution must be expressible as a formal transition,
+
+2.  failure modes must be distinguishable from valid refinement,
+
+3.  threshold behavior must be measurable in symbolic form.
+
+4.2 Core State Vector
+
+The full system state at time (t) is represented by
+
+[
+x_t = (\mu_t, \phi_t, I_t, \rho_t, E_t, G_t, A_t).
+]
+
+Each component carries a distinct role:
+
+-   (\mu_t): identity-bearing density,
+
+-   (\phi_t): structural framework state,
+
+-   (I_t): inhibition or constraint field,
+
+-   (\rho_t): residue or unresolved inconsistency,
+
+-   (E_t): energy availability,
+
+-   (G_t): governance and verification state,
+
+-   (A_t): agency state.
+
+This vector is the minimal state description used in the theory. Other quantities may be introduced later as derived variables, but they must reduce to this structure or its lawful extensions.
+
+4.3 Indices and Regime Symbols
+
+The theory uses indices to distinguish developmental level, activity level, and recursive depth.
+
+Developmental level
+
+Let (D_n) denote the (n)-th degree of order. This refers not to geometric dimension in the narrow mathematical sense, but to a level of organized relational complexity.
+
+Activity level
+
+Let (E_n) denote the (n)-th degree of activity. This refers to the level of energy-state complexity a system can regulate.
+
+Recursive stage
+
+Let (S_n) denote a recursive stage in the internal progression of the system. Each (S_n) may itself contain sub-stages.
+
+Threshold state
+
+Let (S_0) denote the zero-stage or threshold condition. This is the metastable interval in which prior stabilization has loosened and new stabilization has not yet fully formed.
+
+The regime labels are therefore not decorative. They index real structural transitions in the model.
+
+4.4 Transition and Control Variables
+
+The state transition law is written as
+
+[
+x_{t+1} = T(x_t, u_t, d_t),
+]
+
+where:
+
+-   (T) is the transition operator,
+
+-   (u_t) is the set of admissible internal control actions,
+
+-   (d_t) is the set of disturbances, faults, or adversarial inputs.
+
+The control term (u_t) represents only actions that remain within admissibility constraints. It does not mean arbitrary intervention. The disturbance term (d_t) includes both random and structured perturbations. It is important to include both, because the theory is intended to remain valid under ordinary noise as well as hostile interference.
+
+4.5 Admissibility and Validity
+
+The admissibility predicate is written as
+
+[
+\mathcal{A}(x_t) \in {0,1}.
+]
+
+A state is admissible if and only if it satisfies the minimum conditions for identity continuity, energy feasibility, verification consistency, and recursive completeness.
+
+A sufficient admissibility condition is
+
+[
+E_t \ge E_{\min}, \quad I_{\min} \le I_t \le I_{\max}, \quad \rho_t \le \rho_{\max}, \quad \mu_t \ge \mu_{\min}.
+]
+
+This sufficient condition is not claimed to be necessary in every implementation, but it is the canonical form used in the manuscript.
+
+4.6 Refinement and Dissolution Operators
+
+The refinement operator is written as
+
+[
+R(x_t) = x_{t+1},
+]
+
+subject to
+
+[
+\mu_{t+1} \ge \mu_t.
+]
+
+The dissolution operator is written as
+
+[
+D(x_t) = x_{t+1},
+]
+
+subject to
+
+[
+\mu_{t+1} < \mu_t.
+]
+
+The distinction between (R) and (D) is essential. Both may involve visible change. Only one preserves identity continuity. This formal distinction is one of the central claims of CRIEIS.
+
+4.7 Residue and Dissolution Measures
+
+Residue is denoted by (\rho_t), but in some contexts the theory also uses (\delta_t) to emphasize unit increments of structural loss. The relation is:
+
+[
+\delta_t \subseteq \rho_t
+]
+
+conceptually, where (\delta_t) represents incremental dissolution and (\rho_t) represents the cumulative unresolved remainder.
+
+A useful cumulative residue measure is
+
+[
+\rho_{\mathrm{cum}}(t) = \int_{t_0}^{t} \delta(\tau), d\tau.
+]
+
+This cumulative form is important because failure may not occur at the moment of a single error. It often occurs when repeated small errors exceed the system’s stabilization capacity.
+
+4.8 Inhibition Regimes
+
+The inhibition field (I_t) is treated as a bounded structural pressure. Its regime is defined by two thresholds:
+
+[
+I_{\min} \le I_{\max}.
+]
+
+The theory distinguishes three intervals:
+
+[
+\text{Free action} \quad \text{if} \quad I_t < I_{\min},
+]
+
+[
+\text{Productive inhibition} \quad \text{if} \quad I_{\min} \le I_t \le I_{\max},
+]
+
+[
+\text{Anti-refinement} \quad \text{if} \quad I_t > I_{\max}.
+]
+
+This notation is critical because later results depend on showing that productive refinement occurs only within the middle interval.
+
+4.9 Fragility Functional
+
+A general fragility functional is written as
+
+[
+V(x_t) = a_1 \rho_t + a_2 C_t^{-1} + a_3 I_t^{-1} - a_4 R_t,
+]
+
+where:
+
+-   (C_t) denotes coherence,
+
+-   (R_t) denotes redundancy or repair capacity,
+
+-   (a_1, a_2, a_3, a_4 > 0).
+
+This is not the unique possible fragility measure, but it is sufficient for the abstract theory. The only required property is monotonicity: higher residue, lower coherence, and lower repair capacity should increase fragility.
+
+4.10 Recursive Completeness Operator
+
+Recursive completeness is represented by a condition, not just a variable. For a transition from stage (S_n) to stage (S_{n+1}), define
+
+[
+\mathcal{R}(S_n) = 1
+]
+
+if and only if all required lower-order sub-stages have been satisfied.
+
+A stage-skipping transition is then one for which
+
+[
+\mathcal{R}(S_n) = 0.
+]
+
+This notation will later support the collapse theorem, because the theorem relies on the claim that unresolved sub-stage omission produces cumulative instability.
+
+4.11 Threshold Transition Variables
+
+For the zero-stage or Limnion regime, the theory uses a threshold notation of the form
+
+[
+x_t \in \Omega_0,
+]
+
+where (\Omega_0) denotes the threshold neighborhood.
+
+Within (\Omega_0), the system may experience:
+
+-   temporary destabilization,
+
+-   residue exposure,
+
+-   potential accumulation,
+
+-   condensation into a new stable configuration,
+
+-   or collapse into dissolution.
+
+This notation will support the bifurcation logic later in the paper.
+
+4.12 Summary of Notation
+
+For clarity, the main symbols are summarized below:
+
+[
+x_t = (\mu_t, \phi_t, I_t, \rho_t, E_t, G_t, A_t)
+]
+
+[
+T(x_t, u_t, d_t) = x_{t+1}
+]
+
+[
+\mathcal{A}(x_t) \in {0,1}
+]
+
+[
+R(x_t): \mu_{t+1} \ge \mu_t
+]
+
+[
+D(x_t): \mu_{t+1} < \mu_t
+]
+
+[
+V(x_t) = a_1 \rho_t + a_2 C_t^{-1} + a_3 I_t^{-1} - a_4 R_t
+]
+
+[
+I_{\min} \le I_t \le I_{\max}
+]
+
+[
+\rho_{\mathrm{cum}}(t) = \int_{t_0}^{t} \delta(\tau), d\tau
+]
+
+This notation is sufficient to support the axioms and theorems that follow.
+
+4.13 Proposition on Notational Sufficiency
+
+Proposition 4.1 (Notational Sufficiency). The notation introduced in this section is sufficient to express the admissibility conditions, transition rules, recursive completeness constraints, fragility dynamics, and regime distinctions of CRIEIS.
+
+Informal justification
+
+Every major theoretical claim in the manuscript can be written using the state vector, the transition operator, the admissibility predicate, the residue measure, the inhibition bounds, and the recursive completeness condition. No additional symbolic layer is required at the present level of abstraction.
+
+4.14 Closing Remark
+
+The purpose of notation in CRIEIS is not merely descriptive. It is to make the theory calculable, testable, and structurally coherent. Once the notation is fixed, the axioms can be stated in a form suitable for theorem derivation. The next section therefore turns from symbols to axioms.

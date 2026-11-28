@@ -1,0 +1,8 @@
+What is the ONE least productive act to do with LLM?
+
+A more productive framing is always:
+define objective → define constraints → define success criteria → then query.
+
+If reduced to a single sentence:
+Using an LLM without a defined target for validation is the least productive possible interaction.
+

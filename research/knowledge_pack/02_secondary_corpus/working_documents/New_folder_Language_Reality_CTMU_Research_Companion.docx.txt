@@ -1,0 +1,557 @@
+5 October 2026
+
+The working idea is that distinction, relation and transformation rules might provide a common conceptual foundation for describing reality. CTMU offers a related metaphysical proposal. Turning either framework into physics requires precise definitions, explicit derivations and contact with observation.
+
+This companion follows the original thought process: language, grammar, reality, the conditions for differentiation, and the place of observers within the universe. Part One develops the CTMU connection. Part Two specifies the mathematical and empirical work. Part Three offers optional research routes and tools for producing tangible results.
+
+Reading routes
+
+Part One The conceptual framework and CTMU
+
+Part Two Mathematical and empirical development
+
+Part Three Flexible research guidance
+
+Research worksheet
+
+Terms and reading references
+
+For orientation, read this page and the opening page of each part. For a focused study session, choose one subsection and write a definition, example and objection before moving on. Use the references when a particular question requires them.
+
+The aim is ambitious inquiry with a manageable next step. A useful intermediate result may be a sharper concept, a counterexample, a theorem, a simulation or a testable physical model; it need not be a completed theory of everything.
+
+How to read claims
+
+Definition fixes how a word is used. Hypothesis proposes how reality works. Derivation follows from stated premises. Empirical result depends on measurement. Analogy suggests a connection but does not establish it. Keep these roles visible as your framework develops.
+
+PART ONE
+
+The conceptual framework and CTMU
+
+Your five questions form a progression close to several concerns in Christopher Langan’s Cognitive-Theoretic Model of the Universe. The central shift is from language as a description of reality to language as the proposed intrinsic organization of reality itself.
+
+CTMU calls that organization a Self-Configuring Self-Processing Language, or SCSPL. In Langan’s account, syntax, state and processing belong to one reality rather than a language running on an external computer. This is a metaphysical proposal to investigate, not a result established by the linguistic analogy. [1]
+
+1 The progression of questions
+
+1. What constitutes language? Distinctions, symbols, structure, interpretation and context make symbolic representation possible.
+
+2. What does grammar contribute? It governs admissible combinations, relations and transformations within a language.
+
+3. How do language and grammar relate to physical reality? They can encode objects, events, spatial relations and lawful changes.
+
+4. What must be presupposed for differentiated reality to be described? At least distinguishability and relations are needed for a differentiated description. Whether potentiality exists independently is a further hypothesis.
+
+5. How might CTMU connect these questions to a TOE? It proposes that the universe itself supplies the language, rules and processing rather than merely being described by them.
+
+A conceptual sequence
+
+Possibility → distinction → relation → constraint
+
+Information → grammar → process → physical organization
+
+These arrows mark proposed dependencies and questions. They do not yet represent a sequence of physical events or a mathematical proof. In particular, “before reality” can mean logical priority; temporal priority would already presuppose time.
+
+In CTMU, unconstrained potential is called Unbound Telesis, or UBT. Treat the comparison with our “possibility” as a conceptual correspondence. A defined mathematical space of alternatives already has structure and therefore cannot simply be equated with completely unconstrained UBT.
+
+Distinction relation and grammar
+
+2 Distinction and syndiffeonesis
+
+A description needs differences such as this versus that, one state versus another, or one event versus another. Without any differences that a description can express, it cannot specify distinct objects or outcomes.
+
+CTMU’s term syndiffeonesis concerns difference within a shared basis or medium. The useful question for your framework is: what common structure makes two things comparable while allowing them to differ? This is a comparison with CTMU, not an identity between the concepts. [1]
+
+A ≠ B;   D(A, B)
+
+Here D names a relation of distinction. The expression assumes terms, a comparison and a logic in which the comparison makes sense. It does not explain how the terms came into existence.
+
+Distinction can be represented as a relation. Additional relational structure can then support a grammar. However, the existence of a relation does not uniquely determine its laws: many different systems can contain the same elementary distinction. Finding which rules follow, and which must be assumed, is a central research problem.
+
+3 Grammar as a general constraint
+
+In ordinary language, “John killed Peter” and “Peter killed John” use the same principal words but assign different agent and affected roles. Grammar changes the represented event by changing the relations.
+
+A physical law similarly constrains which histories or transformations a model permits. This motivates a generalized use of grammar: a specification of admissible structures and transformations. The comparison is structurally useful, while linguistic meanings and physical causes still require separate definitions.
+
+Symbols + grammatical rules → admissible expressions
+
+Physical states + dynamical laws → admissible histories
+
+The next question is therefore precise: can your proposed relational grammar select a physical law rather than merely rename an existing law? A rule that reproduces only the desired answer because it was inserted by hand has represented that answer, not derived it.
+
+Language and internal models
+
+4 Language beyond words
+
+Human language uses symbols, grammar and interpretation. A broader formal use of language may describe distinguishable configurations and rules that relate them. In that use, specify which ingredients are present: syntax, content, interpretation, processing, memory and representations.
+
+Syntax states what is permitted. Content identifies a configuration. Semantics connects formal expressions with an interpretation. Processing describes change. Memory concerns persistent records. Self-reference concerns a representation directed toward the system that contains it.
+
+These properties need not occur together. A transformation rule can operate without an internal model, and a structure can be described as a formal language without having human meanings. CTMU proposes a stronger synthesis in its SCSPL account. [1]
+
+5 Reality contains descriptions of itself
+
+A scientist, their brain, equations and written records occur within the universe they study. Thus, physical representations of a universe can be subsystems of that universe. This supports an account of observers as internal physical systems.
+
+O ⊆ R;   M_(O)(R) is physically encoded within R
+
+R denotes the universe, O an observer, and Mₒ an internal model. The formula concerns the physical encoding of the model; abstract mathematical objects require an explicit philosophical interpretation.
+
+Containment does not imply identity. A map can be contained in the region it depicts without becoming the entire region. Similarly, an internal model can be partial, approximate or mistaken. The existence of models does not by itself prove that reality is its own complete model, or that it selects its own laws.
+
+CTMU’s identification of model and reality is an additional thesis. It would require a precise sense of identity or equivalence and an argument establishing it. Scientific unification can include observers without requiring a theory to encode every fact about itself or to prove its own consistency.
+
+The defensible starting point is internal representation. Stronger claims about universal self-description, self-execution or complete reflexivity remain available as hypotheses to examine.
+
+A proposed architecture of reality
+
+6 From potentiality to physical organization
+
+The following stages preserve the earlier conceptual architecture. Each stage introduces a research question; none follows automatically from the previous stage.
+
+Potentiality. What alternatives are being considered, and is potentiality an ontological claim or a space used by a model? CTMU’s UBT motivates the question of unconstrained potential.
+
+Distinction. How are alternatives separated? Specify identity, difference and equivalence rather than assuming every mathematical label is physically different.
+
+Relation. How do distinguishable terms connect? Candidate structures include graphs, orders, algebras and compositional systems.
+
+Constraint. Which configurations or histories are permitted? Distinguish impossibility from low probability and from something not yet observed.
+
+Grammar. How are constraints organized into transformation rules? Identify what is fixed and what may change.
+
+Process. How do configurations transform? Define an update, amplitude or global condition rather than assuming that every process is an ordinary computation.
+
+Space and time. Can relational structure approximate geometry and causal order? Ordered changes suggest temporality, but a sequence alone does not yield relativistic spacetime.
+
+Matter. Can persistent relational patterns behave as physical objects? Persistence alone does not establish particle properties, inertia or interactions.
+
+Life and cognition. Can some physical subsystems maintain themselves, register information, adapt and construct internal models? These are separate explanatory tasks.
+
+Reflexivity. Can a subsystem model aspects of itself and the larger system? Finite self-modelling is possible without complete self-knowledge.
+
+The architecture gives a sequence of problems to investigate. Its principal value is organizational: it exposes where explanations are needed instead of filling the gaps with a verbal chain.
+
+Recursion selection and the TOE hypothesis
+
+7 The chain and its feedback
+
+Potentiality → distinction → relation → constraint
+
+Grammar → process → spacetime and matter → observers
+
+Observers → internal models → actions within reality
+
+The last line describes an ordinary physical feedback possibility: an observer’s model can influence their actions. It does not establish that a universe is a closed informational system in CTMU’s stronger sense, or that all models feed back into fundamental law.
+
+8 Telic recursion
+
+The selection question remains: why a particular state, law or universe rather than another? CTMU introduces telic recursion as the joint refinement of syntax and state, associated with generalized self-selection or utility. [1]
+
+One possible mathematical comparison is a variational principle. The comparison becomes useful only when the quantity being varied, its allowed domain and the selection rule are explicit. Self-containment does not logically compel optimization, agency or a purpose. Those would be additional premises to justify.
+
+If a theory constrains entire histories rather than only advancing a state from past to future, it must specify boundary conditions and explain how ordinary causal predictions are recovered. A statement about the whole system is not automatically evidence of backward physical causation.
+
+9 A candidate statement
+
+A possible hypothesis is that physical reality admits a common relational description whose constraints govern transformations, whose persistent structures support matter, and whose subsystems can develop internal models.
+
+The stronger CTMU-like hypothesis is that reality is itself a self-configuring, self-processing and reflexive language. Both formulations invite work on definitions and consequences. Neither is established by giving physical laws the name “grammar”.
+
+The earlier phrase “Reality is possibility learning to distinguish, structure, transform and represent itself” can be retained as an exploratory metaphor. “Learning” would need a mechanism and observable meaning before the phrase could function as a physical proposition.
+
+Scope and the primitive research question
+
+10 Metaphysical scope and physical unification
+
+A metaphysical theory asks what reality, laws, observers and explanation ultimately are. A physical TOE aims at a consistent fundamental account incorporating gravitation and quantum interactions, with the established theories recovered in appropriate regimes. The Standard Model describes strong, weak and electromagnetic interactions; gravity is outside it. [2]
+
+A metaphysical architecture can motivate physical work without already supplying its equations. Explaining why there are relations is different from deriving the numerical predictions of a scattering experiment or the dynamics of spacetime.
+
+11 Where the CTMU comparison leaves work to do
+
+For this research programme, CTMU’s terms help identify questions about potentiality, syntax and state, internal processing, selection and reflexivity. Their usefulness must be assessed through clear definitions and explicit arguments. Alignment with the vocabulary is not evidence that a physical derivation has been completed.
+
+The necessary bridge is a specified formal model, recovery of tested physics, and empirical consequences. A model’s success must be assessed on those results rather than on its resemblance to CTMU or its explanatory breadth.
+
+12 A compact primitive formulation
+
+P, D, R, Γ, S, T
+
+P is a candidate possibility domain; D a distinction criterion; R a relational structure; Γ admissibility rules; S a state space; and T a transformation structure. The notation separates roles that the earlier chain sometimes blended.
+
+T: S → S   ;   T ⊆ S × S
+
+A function gives deterministic evolution. A relation permits multiple possible transitions; amplitudes or probabilities need further structure. Internal models can be introduced later as subsystems with defined encoding and prediction maps.
+
+The next research question is: what is the smallest explicit object that represents distinction, relation and transformation without assuming the spacetime or matter it is supposed to explain? There need not be a unique answer. Comparing several candidates may be more informative than selecting one immediately.
+
+PART TWO
+
+Mathematical and empirical development
+
+Yes. Following your progression, the next task is to make each conceptual term correspond to a mathematical object, then connect the object to physical observations. Preserve the sequence as a guide while allowing definitions, dependencies and proposed arrows to change when they fail.
+
+Concept → definition → model → consequence → observation
+
+Not every ontological term must be directly measurable. The model’s empirical claims must nevertheless have an operational route to evidence. Likewise, a conceptual dependency need not be a function; it may instead become an axiom, relation, inference or limiting argument.
+
+Translation map
+
+  ----------------------------------------------------------------------------------------------------------------------
+  Concept                CTMU comparison                       Mathematical task
+  ---------------------- ------------------------------------- ---------------------------------------------------------
+  Potentiality           UBT and telesis                       Define alternatives and disclose the structure assumed
+
+  Distinction            Syndiffeonesis                        Specify equality, equivalence and distinguishability
+
+  Relation               SCSPL organization                    Define connectivity, composition and causal candidates
+
+  Grammar and state      Syntax and content                    Specify admissible states and explicit laws
+
+  Self-processing        SCSPL                                 Define evolution and its physical implementation
+
+  Self-configuration     Telic recursion                       Specify any law selection or joint state selection
+
+  Spacetime and matter   Conspansion and syntactic operators   Recover geometry, fields and interactions
+
+  Quantum behaviour      Infocognition                         Recover quantum states, probabilities and correlations
+
+  Observers              Telors and agents                     Define physical subsystems and internal representations
+
+  Reflexivity            Model and reality identification      Separate encoding, equivalence and literal identity
+  ----------------------------------------------------------------------------------------------------------------------
+
+This map is a set of proposed research correspondences. The CTMU terms do not supply the mathematical tasks merely by being placed beside them.
+
+Potentiality and measurable distinction
+
+1 Define a possibility structure
+
+“Potentiality of what?” is the first question. A candidate Ω may contain configurations, histories, relational structures or models. State whether Ω is a set, class, category, algebra, graph family or another defined object. Then disclose any topology, measure, metric or composition rule you add.
+
+Ω = {admissible candidate configurations}
+
+A mathematical domain already assumes a logic and some organization. It can model alternatives without pretending to be absolutely structureless. “Pre-geometric” means that spacetime geometry is not an input; it does not mean that no mathematics is assumed.
+
+If you claim that the framework produces probability, avoid quietly inserting a probability measure. If you claim that it produces time, distinguish a construction index from physical time. Foundational assumptions are acceptable when they are visible and their role is acknowledged.
+
+2 Make distinction operational
+
+D(a, b) = 0 for equivalent or indistinguishable states
+
+Specify what D measures. Label difference, mathematical nonidentity and experimental distinguishability are different notions. Distinguishability can depend on which measurements and resources are available.
+
+|⟨ψ|φ⟩|²
+
+For normalized pure quantum states, the squared overlap is related to distinguishability: identical rays have overlap one; orthogonal states have overlap zero and can be perfectly distinguished by an appropriate measurement. General mixed states require a broader treatment, such as trace distance.
+
+Your proposal could ask whether quantum distinguishability follows from a more primitive operational distinction. To count as a derivation, identify which axioms enforce the quantum structure and show why classical or other probabilistic structures are excluded. The informational reconstruction by Chiribella, D’Ariano and Perinotti is an example of such a strategy under specified axioms. [4]
+
+Useful first output: a definition of D, two worked examples and one example where mathematical difference does not permit perfect physical discrimination.
+
+Relations geometry and dynamical grammar
+
+3 Generate geometry from relations
+
+Begin, if useful, with relations Rᵢⱼ rather than points already placed in a spacetime manifold. Ask whether this structure permits a topology, a notion of distance, dimension and causal order. Many graphs and orders do not approximate a smooth spacetime, so identify the extra conditions required.
+
+Relational structure → candidate topology and geometry
+
+A recovery of general relativity would require an appropriate large-scale limit with metric g, matter content and dynamics. A representative target is Einstein’s field equation:
+
+$$G_{\mu\nu}\  + \ \Lambda g_{\mu\nu}\  = \ \frac{8\pi G}{c^{4}}T_{\mu\nu}$$
+
+G with indices μν denotes the Einstein tensor; the G in the coefficient is Newton’s gravitational constant. Λ is the cosmological constant, c the speed of light and T the stress-energy tensor. A derivation must explain the limit and its domain. Gravity tests provide quantitative constraints, not just qualitative resemblance. [3]
+
+Causal set theory supplies one optional comparison: it investigates spacetime through locally finite partial orders. Its definitions are useful examples of explicit relational starting points; its existence does not validate our proposed framework. [5]
+
+4 Turn grammar into dynamics
+
+δI[Φ] = 0
+
+I is an action and Φ the collection of fields or configurations. An action principle is one possible form of physical grammar. Stationarity is the relevant condition; an action need not be a utility that is maximized.
+
+Γ(s_(t)) = s_(t + Δt)
+
+A deterministic update is another possible form. Quantum models may instead supply amplitudes between configurations or histories. Explain how admissibility, conservation and symmetries enter, and which structures the grammar selects. Not every consistent relation determines a unique equation of motion.
+
+The earlier path-integral shorthand expresses a further possibility: sum weighted histories with phase exp(iI/ℏ). A real model must define its measure, variables and treatment of constraints; the shorthand alone does not define a quantum theory.
+
+Selection and quantum structure
+
+5 Specify any telic selection rule
+
+A CTMU-inspired selection proposal could introduce a functional U of grammar Γ and state Ψ. To make it mathematical, define its domain, values, dependencies, boundary conditions and the rule for choosing solutions.
+
+(Γ^(*), Ψ^(*)) ∈ arg extremum U[Γ, Ψ]
+
+The expression is only a template. You must establish whether an extremum exists, whether it is unique and why it has the proposed physical interpretation. If the model contains feedback between law and state, write the coupled equations or global consistency condition.
+
+Freeze the rule before comparing with the target data, or clearly label changes as model development. A utility function that can be freely redesigned to match any observation has little discriminating power. Also ask whether an ordinary dynamical or constraint-based account yields the same results with fewer assumptions.
+
+6 Recover quantum behaviour
+
+$$|\psi\rangle\  \in \ \mathcal{H};\ \ \ i\hslash\ \frac{\partial|\psi\rangle}{\partial t}\  = \ H|\psi\rangle$$
+
+P(a) = |⟨a|ψ⟩|²
+
+ℋ is a Hilbert space, H a Hamiltonian and ℏ the reduced Planck constant. The second equation is the Born rule for an appropriate normalized state and projective outcome. A general account must also handle mixed states and general measurements.
+
+A successful quantum limit must reproduce interference, entanglement, incompatible observables and measured correlations. It must specify composite systems, probabilities and dynamics. The words “potential distinction” do not establish superposition, and “relational constraint” does not establish quantum entanglement.
+
+The earlier analogies remain useful questions: can alternatives support amplitudes; can composition generate nonclassical correlations; can interactions produce reliable outcome records? Quantum reconstruction studies show how such questions can be addressed using explicit additional assumptions. They do not derive quantum theory from mere possibility. [4]
+
+Matter and physical unification
+
+7 Recover the Standard Model regime
+
+SU(3)_(C) × SU(2)_(L) × U(1)_(Y)
+
+The Standard Model’s gauge structure, matter representations and interactions are targets for a proposed deeper grammar. The target includes quarks, leptons, gauge bosons and the Higgs field, with the symmetry-breaking and quantum dynamics that produce their tested behaviour. [2]
+
+The earlier ambition was to derive rather than insert this structure. That remains a strong explanatory goal. However, a physical theory can be scientific while retaining measured parameters or justified assumptions; deriving every constant is not a prerequisite for beginning legitimate physics.
+
+Distinguish three achievements: embedding the known structure, recovering it as an effective limit, and explaining why that structure is selected over alternatives. The third is stronger than the first two. Additional goals include chirality, generations, masses, couplings, mixing and neutrino properties. Treat each as a separate question with its own evidence.
+
+8 Recover quantum theory and gravity together
+
+One specified framework → quantum and gravitational limits
+
+The unifying framework must make both limits compatible, identify where each approximation holds and describe their overlap. Putting unrelated equations in one notation does not establish unification.
+
+Check mathematical consistency, physical degrees of freedom, symmetries, the treatment of divergences and the relation between microscopic and macroscopic quantities. In relevant limits, predictions must match successful quantum and gravitational tests within their uncertainties. If the model violates a well-tested symmetry, it must quantify the violation and meet the experimental bounds.
+
+The objective is not to demand every calculation at the outset. A student can begin by deriving one limited result correctly. A claim to a completed fundamental unification, however, requires substantially more than that local success.
+
+A useful first output may be a recovery of one familiar equation or one controlled limit. State which assumptions were used, which quantity was calculated and what remains unresolved. This makes progress reviewable without overstating its scope.
+
+Self reference cognition and emergence
+
+9 Control self-reference
+
+Specify whether self-reference means feedback, an internal code, a fixed point, a model of a subsystem, or identity between a theory and its universe. These are different mathematical constructions. Use types or other distinctions to prevent an object, its representation and a statement about that representation from being silently substituted for one another.
+
+A model need not prove its own unrestricted consistency to be scientific. For sufficiently expressive formal systems, internal consistency proofs face important logical limits. The practical task is to give explicit semantics, establish relevant consistency results where possible, and expose rather than conceal assumptions.
+
+A subsystem’s ability to encode part of the universe does not guarantee that it can encode every detail, predict every outcome or include a perfect representation of itself.
+
+10 Define cognition by observable roles
+
+  -------------------------------------------------------------------------------------------
+  Proposed level   Working meaning          Question to resolve
+  ---------------- ------------------------ -------------------------------------------------
+  C₀               Response to a change     What physical response is measured?
+
+  C₁               Information processing   What input, operation and output are defined?
+
+  C₂               Internal modelling       What is represented and how is accuracy tested?
+
+  C₃               Adaptive agency          What changes with feedback or experience?
+
+  C₄               Conscious cognition      What operational evidence supports this claim?
+  -------------------------------------------------------------------------------------------
+
+These are optional working categories, not an established universal scale. If “infocognition” refers only to physical responsiveness or processing, say so. Such a use does not establish human-like thinking or consciousness in the universe.
+
+11 Define emergence
+
+To claim that spacetime and matter emerge, define a map from primitive configurations to effective geometry and fields, the approximation involved and its errors. The absence of geometry in the primitive vocabulary is insufficient. The map must recover geometric and physical properties rather than merely rename relations.
+
+Primitive configurations → effective spacetime geometry and fields
+
+Empirical consequences and scientific progress
+
+12 Connect the model to evidence
+
+Define the observable, experimental procedure, units, uncertainty and prediction. Identify which parameters are fixed from prior evidence and which are being tested. Compare with existing data before proposing a new experiment, then seek a result that could favor or disfavor your model relative to alternatives.
+
+P_(new)(X) versus P_(comparison)(X)
+
+A distinctive quantitative prediction is especially valuable for discriminating a new framework. A theory can still do scientific work by making independently testable predictions already supported by data, recovering known results under fewer assumptions, or proving a useful equivalence. Novel numerical disagreement is not the only boundary between physics and metaphysics.
+
+Possible testing domains include precision quantum experiments, gravitational observations, cosmology, neutrinos or a proposed low-energy effect. Choose a domain from the model’s actual consequences rather than attaching it to a fashionable unsolved problem. The Planck scale is not an automatic requirement.
+
+A numerical prediction must carry its derivation, parameter dependence and uncertainty. A qualitative phrase such as “greater coherence” is insufficient until a quantity and measurement procedure are specified.
+
+Three complementary goals
+
+-   Reproduce tested behaviour in the regimes where existing physics succeeds.
+
+-   Explain a structure or regularity with explicit assumptions and fewer unresolved choices.
+
+-   Predict observable consequences that could expose a failure or distinguish alternatives.
+
+The refined research objective
+
+(P, D, R, Γ, S, T) → specified physical limits and tests
+
+The central bridge remains CTMU-inspired concepts → explicit mathematics → physical interpretation → evidence. The most useful next step is a small formal ontology with one worked consequence. Keep the wider TOE ambition visible while allowing partial results, failed conjectures and changes of formalism to count as productive research.
+
+PART THREE
+
+Flexible research guidance
+
+Choose a question that can move
+
+Begin with the claim that currently feels both central and unclear. Rewrite it as a question that admits more than one answer. For example: “Which additional assumptions are needed for distinguishable states to have quantum rather than classical probabilities?” This preserves the ambition while making an investigation possible.
+
+Work in two connected modes. In exploration, generate analogies, alternative ontologies and thought experiments freely. In examination, isolate one claim, define its terms, expose its assumptions and look for a failure. Do not require every speculative idea to be complete before recording it.
+
+Optional routes and tangible outputs
+
+  ----------------------------------------------------------------------------------------------------------------------------
+  Route                    When it is useful                         First output
+  ------------------------ ----------------------------------------- ---------------------------------------------------------
+  Conceptual analysis      A key term has several meanings           A one-page definition with examples and counterexamples
+
+  Logic and axioms         A chain is presented as necessary         Premises and a proof or a countermodel
+
+  Relational modelling     You want a concrete ontology              A small graph, order or algebra with explicit rules
+
+  Quantum reconstruction   Distinction and probability are central   A comparison of classical and quantum assumptions
+
+  Emergent geometry        Relation is meant to produce spacetime    An effective distance, dimension or causal calculation
+
+  Empirical modelling      A physical effect is proposed             A prediction with units, uncertainty and a comparison
+  ----------------------------------------------------------------------------------------------------------------------------
+
+You can pursue more than one route and return to an earlier one. A formalism is a tool to compare, not a commitment to defend. Choose by the work it permits: clear definitions, manageable calculations and consequences that reveal something you did not build into the answer.
+
+Keep one active question and a short list of other ideas. If a new idea does not change the current result, record it for later. If it exposes a missing assumption, revise the question immediately.
+
+From an intuition to a worked model
+
+A small illustrative starting point
+
+As a deliberately limited toy model, choose a finite set V of distinguishable sites and a relation E connecting them. A configuration includes a state assignment q. Define an update rule F. None of these ingredients is asserted to be fundamental reality.
+
+s = (V, E, q);   F: S → S
+
+State the assumptions: finiteness, the kind of connection, the permitted values of q and whether F is fixed. Decide whether a label change produces a new physical configuration or only a new description. Do not interpret an update count as physical time until you have defined a clock or effective temporal relation.
+
+Now calculate something small: a conserved quantity, a repeated pattern, an invariance under relabelling, or a count of possible histories. Compare two update rules on the same states. The differences show that states and relations alone did not uniquely select the dynamics.
+
+For self-configuration, extend the toy model to include a rule variable and a meta-rule that changes it. Then disclose that the meta-rule remains assumed. Iterating rules does not by itself explain the ultimate origin of all rules. For self-modelling, add a subsystem that stores a prediction and test its error. Neither extension establishes consciousness or CTMU.
+
+A session that yields a result
+
+1. Write the current claim in one sentence. Mark whether it is a definition, hypothesis, analogy or theorem to prove.
+
+2. Give one example and one near-counterexample. List the assumptions that separate them.
+
+3. Make one calculation, proof attempt or explicit comparison. Record a failure as carefully as a success.
+
+4. End with a concrete next action: change a definition, test another case, read one relevant passage or ask a specialist a specific question.
+
+A useful stopping point is one result and one next question. A failed derivation that identifies an extra premise is a tangible result, because it changes what you need to investigate.
+
+Reading observation and intellectual ambition
+
+Read to answer a defined question
+
+Search one concept at a time. Useful phrases include “operational distinguishability quantum reconstruction”, “graph geometry continuum limit”, “causal order spacetime reconstruction”, “self-reference fixed point formal semantics”, and “variational principle inverse problem”. Add “counterexample”, “assumptions” or “no-go theorem” when you want to test a claim.
+
+For each paper, record the problem, definitions, assumptions, result and limits. Note exactly what it contributes to your question. Read original technical work beside interpretations, including CTMU beside competing accounts. Agreement of vocabulary is weaker evidence than agreement of derived consequences.
+
+Keep a short evidence record: what was measured or proved, what you infer from it, and what else could explain it. In an experiment, define the apparatus and calibration; in mathematics, define the examples and proof obligations. Observation is most useful when the record lets another person disagree precisely.
+
+Develop the skills the question needs
+
+Definitions and proofs draw on logic and discrete mathematics. Distinction and quantum models draw on linear algebra and probability. Dynamics draw on calculus and differential equations. Geometry and unification may require differential geometry, quantum field theory and specialized physics. Learn the next tool when it resolves a current obstacle; you need not master the entire list before beginning.
+
+Use exemplars as methodological prompts
+
+Your comparison with Newton, Euclid, Einstein, Jesus Christ and Langan can guide the scale and character of the questions you permit yourself. It cannot establish an IQ, and the figures do not form a single psychometric category. You can ask what you want to emulate: axiomatic clarity, explanatory ambition, thought experiments, attention to meaning, or an attempt at comprehensive synthesis.
+
+Scientific, philosophical and theological questions can inform one another while retaining their distinct standards of argument and evidence. If a claim concerns moral purpose or spiritual meaning, develop that argument explicitly. If it predicts a physical outcome, define its physical test.
+
+Treat the depth of the question as permission to investigate it. Evaluate each proposed answer by what it defines, proves or explains. Seek demanding feedback on a precise claim, and let revision increase the work’s quality without making it a judgment about your intelligence.
+
+A reusable research worksheet
+
+Copy this page for one active idea. Short answers are sufficient; expand only the fields that expose a useful problem.
+
+Working question
+
+What do I want to understand, derive or measure? What would a useful answer look like?
+
+________________________________________________________________________________
+
+Claim and status
+
+Write one sentence. Is it a definition, analogy, hypothesis, conjecture, derivation or empirical result?
+
+________________________________________________________________________________
+
+Terms and assumptions
+
+Define the important terms. What am I assuming about logic, states, relations, time, probability or observers?
+
+________________________________________________________________________________
+
+Example and challenge
+
+Give one worked example. What counterexample, alternative model or observation would challenge the claim?
+
+________________________________________________________________________________
+
+Formal object
+
+What mathematical structure represents the idea? What quantities, maps and constraints are explicit?
+
+________________________________________________________________________________
+
+Consequence and physical interpretation
+
+What follows without being inserted? If it is a physical claim, what observable, units and measurement procedure connect to it?
+
+________________________________________________________________________________
+
+Evidence and alternatives
+
+What source, calculation or measurement supports the claim? What rival account explains the same result?
+
+________________________________________________________________________________
+
+Result and next move
+
+What changed in my understanding? What is the smallest action that would reduce the remaining uncertainty?
+
+________________________________________________________________________________
+
+A clear request for feedback
+
+“Given assumptions A and B, I obtain result C using definition D. Does the derivation follow, or have I introduced an additional premise? Here is the smallest worked example.”
+
+Terms and reading references
+
+Working terms
+
+CTMU — Cognitive-Theoretic Model of the Universe. SCSPL — Self-Configuring Self-Processing Language. UBT — Unbound Telesis, CTMU’s proposed unconstrained potential. Infocognition — CTMU’s synthesis of informational and cognitive aspects. Syndiffeonesis — difference within a shared basis. Telic recursion — CTMU’s proposed joint configuration of syntax and state. These are framework-specific terms, not interchangeable with established physical quantities.
+
+TOE — theory of everything; specify whether you mean metaphysical completeness or fundamental physical unification. GR — general relativity. QM — quantum mechanics. QFT — quantum field theory. SM — Standard Model. Emergence — an explicitly demonstrated effective description under a stated map and approximation. Operational — connected to a defined procedure for discrimination or measurement.
+
+Reading references
+
+Use these selectively. Start with the reference that answers your current question rather than reading the list as a compulsory curriculum.
+
+[1] Langan, C. M. (2002). The Cognitive-Theoretic Model of the Universe A New Kind of Reality Theory. Full paper republished by the author in 2024. Primary source for CTMU terminology; examine its premises and proposed mechanisms directly.
+
+Read the author’s paper
+
+[2] CERN. The Standard Model. An institutional overview of the particle framework and its scope, including gravity’s absence. Use for orientation before technical field theory.
+
+Read the CERN overview
+
+[3] Particle Data Group (2025). Experimental Tests of Gravitational Theory. A review of quantitative gravitational tests. Use to connect a proposed gravity limit to actual observational constraints.
+
+Read the gravity tests review
+
+[4] Chiribella, G., D’Ariano, G. M., and Perinotti, P. (2011). Informational derivation of quantum theory. Physical Review A 84, 012311. An explicit reconstruction under informational axioms; useful for distinguishing a derivation from an analogy.
+
+Read the quantum reconstruction paper
+
+[5] Surya, S. (2019). The causal set approach to quantum gravity. Living Reviews in Relativity 22, 5. A pedagogical review of relational spacetime research, including results and unresolved problems.
+
+Read the causal set review

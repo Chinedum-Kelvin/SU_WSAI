@@ -1,0 +1,325 @@
+Author: LEOR
+
+Affiliation: UNTH
+
+Correspondence: [email left out of this pack]
+
+Abstract
+
+This paper formalizes a recursive substrate in which identity-bearing systems persist through energy-feasible, verifiable, and locally repairable transitions. The framework defines identity as a state-carrying invariant, μ, refinement as admissible transformation that preserves μ, and dissolution as failure of recursive completeness under constraint. A layered architecture is proposed that couples energy management, verification, agency, and simulation without centralized control. The theory introduces a threshold regime, Limnion, between fragile dependence and invariant attractor formation, and it derives conditions under which systems converge toward a Liminvarion regime characterized by robustness under bounded perturbation. The resulting framework is intended as a formal basis for autonomous AI infrastructure, distributed verification systems, and simulation environments capable of sustained self-organization.
+
+Keywords: identity preservation; recursive refinement; energy-information systems; distributed verification; threshold dynamics; autonomous infrastructure.
+
+1. Introduction
+
+Autonomous systems typically fail by one of four mechanisms: loss of identity under transformation, dependence on centralized control, collapse under perturbation, or local optimization that erodes long-term coherence. Existing AI architectures address learning, distributed systems address resilience, and blockchains address verification, but these domains are rarely integrated under a single theory of identity-preserving evolution. This paper proposes such an integration.
+
+The central thesis is that a durable autonomous system must satisfy four conditions simultaneously: transitions must be energy-feasible, state changes must be verifiable, identity must be preserved through change, and recovery must remain local and recursive. The framework is designed to remain formal rather than metaphorical, while still accommodating the architectural intuition that motivated the earlier Limexvarion–Limnion–Liminvarion sequence.
+
+1.1 Contributions
+
+-   A formal definition of identity-bearing persistence via the invariant variable μ.
+
+-   A recursive refinement model that distinguishes admissible transformation from dissolution.
+
+-   A threshold-transition model describing the Limnion regime as a metastable boundary state.
+
+-   A layered architecture coupling energy, verification, agency, and simulation without centralized control.
+
+-   A collapse theorem showing that non-recursive progression generates residue accumulation and eventual instability.
+
+-   A prototype-ready specification for distributed autonomous infrastructure.
+
+2. Conceptual Foundations
+
+2.1 Regimes of Development
+
+The framework distinguishes three qualitative regimes of development. Limexvarion denotes a fragile, origin-bound state in which the system depends on external supports. Limnion denotes the threshold regime, in which the system is metastable and capable of transition in either direction. Liminvarion denotes the invariant attractor regime, in which the system preserves identity under bounded perturbation and internalizes constraint as structure.
+
+These regimes are not merely labels. They are intended as coarse-grained descriptors of the admissible state trajectories of a recursive system. The distinction matters because the same system may be dynamically positioned in different regimes depending on energy, residue, verification integrity, and recursive completeness.
+
+2.2 Core Principle
+
+The core principle is that stability is not obtained by escaping constraint, but by internalizing constraint into the form of the system. In other words, admissible transformation is not free change; it is change whose cost, verification, and identity conditions are jointly satisfied.
+
+3. Formal Primitives and Definitions
+
+Definition 3.1 (State Space).
+
+Let S be the nonempty admissible state space of the system.
+
+Definition 3.2 (System State).
+
+A system state at time t is denoted x_t and may be decomposed as x_t = (μ_t, φ_t, I_t, ρ_t, E_t, G_t, A_t).
+
+Definition 3.3 (Identity-Bearing State).
+
+A state x ∈ S is identity-bearing if it contains a configuration μ that remains stable under admissible transitions.
+
+Definition 3.4 (Refinement).
+
+A transition x_t → x_{t+1} is a refinement if it preserves μ while allowing structural reconfiguration.
+
+Definition 3.5 (Dissolution).
+
+A transition is a dissolution if it reduces μ below a survivability threshold or destroys recursive coherence.
+
+Definition 3.6 (Inhibition).
+
+I denotes the resistive or constraining gradient that regulates admissible change and makes refinement possible.
+
+Definition 3.7 (Recursive Completeness).
+
+A transition is recursively complete if all required internal sub-stages are satisfied before higher-order advancement.
+
+Definition 3.8 (Threshold Transition).
+
+The Limnion regime is a metastable threshold state in which the system may either condense into a higher-order invariant state or collapse.
+
+3.1 State Transition Equation
+
+x_{t+1} = T(x_t, u_t, d_t)
+
+where u_t denotes internal control inputs and d_t denotes disturbances, faults, or adversarial perturbations.
+
+3.2 Admissibility Predicate
+
+A(x_t) = 1 iff E_t ≥ E_min ∧ I_min ≤ I_t ≤ I_max ∧ ρ_t ≤ ρ_max ∧ μ_t ≥ μ_min
+
+3.3 Refinement and Dissolution Operators
+
+R(x_t) = x_{t+1} such that μ_{t+1} ≥ μ_t
+
+D(x_t) = x_{t+1} such that μ_{t+1} < μ_t
+
+4. Axiomatic Framework
+
+4.1 General Axioms
+
+-   Axiom 1 (State Space): There exists a nonempty admissible state space S.
+
+-   Axiom 2 (Degrees of Freedom): Each admissible state is parameterizable by a finite or countable set of coordinates.
+
+-   Axiom 3 (Constraint): Not all configurations are admissible; admissibility is constrained.
+
+-   Axiom 4 (Energy): Transitions require accounted energy.
+
+-   Axiom 5 (Transition Logic): Transitions are rule-governed.
+
+-   Axiom 6 (Symmetry): Some transformations preserve relevant properties.
+
+-   Axiom 7 (Information): The system admits uncertainty and update.
+
+-   Axiom 8 (Dynamics): The system evolves through structured trajectories.
+
+-   Axiom 9 (Consistency): Valid transitions preserve admissibility and identity continuity.
+
+4.2 Domain Axioms
+
+-   Axiom 10 (Structural Totality): A durable autonomous entity is non-reducible and composed of interacting functional layers.
+
+-   Axiom 11 (Systemic Persistence): Identity persistence is mediated by μ.
+
+-   Axiom 12 (Productive Inhibition): Constraint is necessary for refinement.
+
+-   Axiom 13 (Interactional Asymmetry): Productive change requires nonzero difference between interacting states.
+
+-   Axiom 14 (Identity Conservation under Refinement): Refinement preserves μ; dissolution does not.
+
+-   Axiom 15 (Recursive Progression): Higher-order growth requires recursive completion of lower-order sub-stages.
+
+-   Axiom 16 (Dimensional Scaling): Advancement to D_{n+1} requires sufficient stabilization at D_n.
+
+-   Axiom 17 (Activity Scaling): Advancement to E_{n+1} requires sufficient energy-state acclimatization.
+
+5. Main Theoretical Results
+
+Theorem 5.1 (Refinement Preservation Theorem).
+
+If a state x_t evolves through admissible transitions that satisfy energy feasibility, recursive completeness, and verification consistency, then the identity-bearing variable μ is non-decreasing over the refinement class.
+
+Proof sketch. Admissible transitions, by definition, exclude invalid or identity-breaking updates. Therefore, the remaining transformations are either μ-preserving or μ-condensing. Hence μ_{t+1} ≥ μ_t under refinement.
+
+Theorem 5.2 (Recursive Necessity Theorem).
+
+Any progression to a higher-order state without completion of the required recursive sub-stages generates residue accumulation.
+
+Proof sketch. Skipped sub-stages leave unresolved structural mismatches. These mismatches appear as residue ρ or dissolution increment δ, thereby reducing stabilization margin.
+
+Theorem 5.3 (Collapse Threshold Theorem).
+
+If cumulative residue exceeds a critical threshold τ, then the system can no longer preserve identity continuity and undergoes dissolution.
+
+Proof sketch. As residue accumulates, the effective repair margin shrinks. When stabilization demand exceeds repair capacity, μ decays below survivability and the system exits the admissible refinement class.
+
+Theorem 5.4 (Threshold Transition Theorem).
+
+At the Limnion regime, the system enters a metastable phase in which it may either condense into a higher-order invariant state or collapse.
+
+Proof sketch. Limnion corresponds to a phase boundary in which prior stabilization no longer suffices but the next stabilization has not yet been selected. The outcome depends on energy, verification, and recursive repair.
+
+Theorem 5.5 (Invariant Attractor Theorem).
+
+If the system maintains negative fragility drift, sufficient repair capacity, and recursive verification over time, then it converges toward an invariant attractor regime.
+
+Proof sketch. Let V(x) be a fragility functional. If admissible transitions satisfy ΔV ≤ 0 on average, the system migrates into a lower-fragility basin. This basin defines the Liminvarion regime.
+
+6. Dynamics of Threshold Formation
+
+6.1 Fragility Functional
+
+V(x) = α_1 U(x) + α_2 ρ(x) + α_3 D(x) - α_4 R(x)
+
+where U denotes uncertainty, ρ denotes residue, D denotes dependency burden, and R denotes repair capacity. The specific coefficients α_i are model parameters to be estimated for a given implementation.
+
+6.2 Attractor Condition
+
+ΔV ≤ 0
+
+A system is attracted toward Liminvarion when admissible transitions reduce fragility on average, except during controlled bifurcation windows.
+
+6.3 Residue Accumulation
+
+ρ_total(t) = ∫_{t_0}^{t} δ(τ) dτ
+
+Here δ(τ) denotes the instantaneous contribution of unresolved discontinuity, stage-skipping, or structural mismatch to total residue.
+
+7. System Architecture
+
+7.1 Energy Layer
+
+The energy layer produces, stores, allocates, and meters usable energy. It enforces the principle that computation and consensus are energy-budgeted rather than abstractly free.
+
+7.2 Verification Layer
+
+The verification layer validates state transitions, authenticates node claims, and rejects invalid or inconsistent updates. In a distributed implementation, it may be realized through cryptographic signatures, consensus protocols, proof-carrying data, and checkpointing.
+
+7.3 Agency Layer
+
+The agency layer performs local decision-making, adaptation, and action generation. It may be decomposed into multiple bounded agencies, but no agency has unilateral authority over the system.
+
+7.4 Simulation Layer
+
+The simulation layer hosts the internal world in which agents evolve, interact, and learn under constraint. It is the medium through which external disturbances are translated into structured internal change.
+
+7.5 Governance Layer
+
+The governance layer handles vetoes, safety boundaries, recovery, rollback, and quarantine. It prevents local agency from exceeding admissible limits.
+
+8. Limexvarion, Limnion, and Liminvarion
+
+8.1 Limexvarion
+
+Limexvarion denotes a fragile and dependency-heavy regime. The system requires external support, exhibits weak verification, and fails easily under perturbation.
+
+8.2 Limnion
+
+Limnion denotes a threshold regime. The system is metastable, partially recursive, partially verified, and capable of upward or downward transition.
+
+8.3 Liminvarion
+
+Liminvarion denotes the invariant attractor regime. The system is self-verifying, self-repairing, recursive, and robust under bounded perturbation.
+
+9. Stress Conditions and Failure Analysis
+
+9.1 No Centralized Control
+
+The system remains functional if coordination is distributed and no single node is privileged.
+
+9.2 Partial Energy Collapse
+
+The system degrades gracefully if nonessential functions are shed first and verification remains active.
+
+9.3 Adversarial Attack
+
+The system resists attack if verification, redundancy, and local repair outpace corruption.
+
+9.4 Loss of Creators
+
+The system persists if documentation, bootstrap logic, and governance make origin irrelevant.
+
+9.5 Failure Modes
+
+-   Persistent energy deficit below survivable threshold.
+
+-   Compromise of verification or consensus integrity.
+
+-   Repair capacity exceeded by damage rate.
+
+-   Residue accumulation surpassing τ.
+
+-   Violation of recursive completeness.
+
+10. Comparative Analysis and Applications
+
+10.1 Comparison with Existing Paradigms
+
+-   Compared with blockchain: this framework adds energy accounting, recursive identity preservation, simulation, and adaptive repair.
+
+-   Compared with conventional AI architectures: this framework constrains learning by identity continuity and recursive admissibility.
+
+-   Compared with distributed systems: this framework adds a theory of identity-preserving evolution.
+
+-   Compared with digital twin or metaverse models: this framework couples simulation to identity and autonomous development.
+
+10.2 Applications
+
+-   Autonomous AI infrastructure with bounded adaptation and self-auditing.
+
+-   A self-sustaining energy-information network that schedules computation according to available power and structural validity.
+
+-   Simulation environments for recursive agents in which learning arises through constraint rather than reward maximization.
+
+11. Prototype Path and Falsifiable Predictions
+
+A minimal prototype should include a field integrator, an energy budget model, a verification layer, an agency layer, a collapse-threshold monitor, and residue tracking within a simple simulation environment.
+
+11.1 Prediction 1
+
+Entities that skip recursive sub-stages accumulate residue faster than entities that complete them.
+
+11.2 Prediction 2
+
+Systems operating in productive inhibition outperform systems operating in either unconstrained or overconstrained regimes.
+
+11.3 Prediction 3
+
+Threshold transitions exhibit a temporary instability window before either condensation or collapse.
+
+11.4 Prediction 4
+
+Distributed agency with veto and bounded output is more robust than centralized optimization under comparable disturbance.
+
+12. Discussion
+
+The framework treats identity as a state-bearing configuration rather than a static label. Constraint is not an obstruction to development but the mechanism that makes stable structure possible. Recursion prevents premature collapse by ensuring that higher-order transitions are grounded in lower-order completion. Invariance does not mean immobility; it means change without identity loss.
+
+Several claims remain at the formal-hypothesis level, particularly those concerning substrate transition and higher-order consciousness. These should be framed as testable extensions rather than as settled doctrine. The main contribution of the present paper is the identity-preserving recursive substrate itself.
+
+13. Limitations
+
+-   The framework is formal and requires empirical instantiation.
+
+-   The physical interpretation of μ remains open and must be tested carefully.
+
+-   The recursion law and collapse threshold require simulator-based calibration.
+
+-   Substrate transition claims should be treated as hypotheses until independently validated.
+
+14. Conclusion
+
+This paper formalizes a recursive, identity-preserving energy-information substrate in which systems evolve from fragility to invariance through admissible change under constraint. Identity is represented by μ, refinement is identity-preserving transformation, and dissolution is the failure of recursive completeness. The framework provides a layered architecture for autonomous systems, a threshold theory of transition, and a falsifiable basis for building distributed AI and simulation substrates capable of persistent self-organization.
+
+References
+
+[REF-1] Foundational work on dynamical systems and attractors.
+
+[REF-2] Classical information theory and entropy-based state description.
+
+[REF-3] Distributed consensus and fault-tolerant verification systems.
+
+[REF-4] Literature on recursive refinement and staged development.
+
+[REF-5] Work on autonomous agents, self-organization, and adaptive control.
+
+[REF-6] Studies on simulation substrates, digital twins, and persistent worlds.

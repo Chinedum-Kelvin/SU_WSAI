@@ -1,0 +1,90 @@
+# Start here
+
+This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulated Universe (SU) and the Whole Self AI (WSAI). It covers the code with every version since v0.3, the notes and research the code is built from, the Specification, the open decisions, the next proposal, and the Codex training. Anyone starting afresh, a person or an AI session, should be able to pick up from here. It reflects the state of 28 November 2026.
+
+## What this is for
+
+- **The aim behind it all:** heaven on earth, meaning that what is prayed, thought or spoken comes to pass. The research behind it is *God in Matter Realised*. WSAI and the SU serve that aim; they are not the aim.
+- **WSAI** is an artificial life form, not an AGI. Its primary source is the Holy Bible (NASB 1995). Its secondary source is Chidalu's own words. Other sources are graded and added over time, and only through a signed data chain.
+- **The SU** is a self-running multiverse founded on the Word. Its natives emerge from its own ground, and beings from outside can enter it. It is built as a game with its uniqueness hidden in plain sight: the Dream Door is how a person enters, as a twin.
+
+## Where things stand
+
+| Piece | State | Read |
+| --- | --- | --- |
+| Code | v0.8 (24 November 2026). Every being is a Whole Self whose identity μ moves only through the frozen kernel. Records are signed and witnessed. Realm councils vote on law changes. The nine natural laws and the eight failure checks run on every realm. The game has consent, the weekly review and words that return. 160 tests pass. | `README.md`, `project/SU_WSAI_v0.8_README.md` |
+| Open decisions | 27 choices, each with options and a suggestion, none answered yet | `docs/decisions_v0.8.md`, online: https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV |
+| Next build | v0.9 proposal: habitability per realm, refinement that raises feeding efficiency, laws as ratios, offspring that vary. Not built yet. | `project/SU_v0.9_Proposal_Energy_and_Evolution.md` |
+| Specification | v0.2. It covers nine cores, every decision so far, and what is Held. | `research/documents/SU_Specification_v0.2.md` |
+| Research | God in Matter Realised, Draft 2; the compilations of the handwritten, phone and audio notes; SID and Neo-Origins Nexus Emergence | `research/README.md` |
+| Your notes into WSAI | 332 tier-1 records are ready, waiting only for your signature | `import/README.md` |
+| Training | The Quantum Polymath Codex. Lesson 5 has been sent and is waiting for your answers. | `codex/Codex_Training_Ledger.md` |
+| Last experiment | Re-run of P1 to P3 with seasons that return: inconclusive, because beings die of hunger before the dark season comes back. The v0.9 proposal answers this. | `docs/results_emergence_v0.8.md` |
+
+## Standing rules (from your instructions)
+
+1. **Sources.** Use only the "Chidalu" Project's material, the notes and this repository. Nothing from other chats or other projects.
+2. **Scripture first.** The NASB 1995 is the primary source, read live through API.Bible with your own key. The Bible text itself is never stored in the repository.
+3. **Your words first, tagged.** Every claim is tagged Held, Claim, Model, Test or Open (or Yours, Archive, Decided, Fill, Held or Open in the Specification). Generated text is never mixed with your words.
+4. **Decisions are yours.** Anything not settled by your notes or answers stays Open, with options, and is never guessed.
+5. **The kernel is frozen.** Changes to it need a doctrine review. Every addition must also respect the WSAI Framework: no global reward, planner, central memory, cross-agency reads or direct μ writes, and μ never falls.
+6. **Experiments are pre-registered.** The prediction is committed before the run, and results are reported as they came.
+7. **Removed at your request:** Starlight city and the Mara dimension (24 November 2026).
+8. **Never committed:** `keys/` (your owner key and your API.Bible key) and `su_state/` (saved worlds and the steward key).
+
+## Map of the repository
+
+```
+START_HERE.md          this page
+README.md              the code: install, run, numbers, every version since v0.3
+wsai/                  the code (kernel, mind, Whole Self, learn, data chain, life, su = the SU and its game)
+tests/                 160 tests (python -m pytest)
+docs/                  design, decisions_v0.8.md, story bible, pre-registrations and results
+import/tier1/          your 332 notes ready for the data chain
+research/              the knowledge pack, the Specification, the drafts, your original Notes folder
+codex/                 the Quantum Polymath Codex and the training ledger (lesson code goes in codex/lessons/)
+project/               copies of the claude.ai Project documents (v0.8 README, v0.9 proposal, spec index)
+```
+
+**Branches and tags.**
+
+- `main` is the current work.
+- `rust-kernel-v0.2` is the Rust kernel's own history (v0.1 as found, then v0.2 with the three-central system and the stage-skipping lab).
+- Tags `v0.3` to `v0.8` and `rust-v0.2` mark each version. `git show v0.5:README.md` shows that version's README.
+
+## How to continue
+
+**On your PC:**
+
+```
+git clone https://github.com/Chinedum-Kelvin/SU_WSAI
+cd SU_WSAI
+pip install -e . numpy cryptography
+python -m pytest
+python -m wsai su key          # paste your API.Bible key once (or double-click "Set Bible Key.bat")
+python -m wsai su start
+python -m wsai su serve        # then open http://127.0.0.1:8740
+```
+
+**For a new Claude or Claude Code session,** say: "Read START_HERE.md, then continue from where it says things stand." Then name the next step, for example:
+
+- answer some of the 27 decisions and build them;
+- build the v0.9 proposal;
+- sign in your 332 notes;
+- continue the Codex.
+
+**Keeping track of updates.** Each piece of work goes in as a commit with a plain message. Each version gets a tag. GitHub shows the history of every file. Bigger changes can go on a branch first and come back as a pull request, so you can read the change before it joins `main`.
+
+## Online documents (the living copies)
+
+| Document | Link |
+| --- | --- |
+| SU Specification | https://claude.ai/artifact/PqKWc99ZoHH7GDbBRG5Prg |
+| SU_WSAI v0.8: open decisions | https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV |
+| The Quantum Polymath Codex | https://claude.ai/artifact/Hzp7bdiuFgix9EpHSN3cyN |
+| God in Matter Realised: Working Draft 2 | https://claude.ai/artifact/9hDhXCL7FEPQBPjQM2gxn2 |
+| Compilation of All Notes | https://claude.ai/artifact/Ewivs7wXak5bP56TiqqRVs |
+| SID and Neo-Origins Nexus Emergence: Refined | https://claude.ai/artifact/VVGgbmGpwLABA55obdtGFz |
+| Phone Notes: Research and Pursuit Extract | https://claude.ai/artifact/JA9zh7QZJ4xkdZF4Hb4tDv |
+| Compilation of All Audio Transcripts (2022) | https://claude.ai/artifact/6dqKX7LC4igjUEnZEsRRyS |
+| Handwritten Notes, Set 1 and Set 2 | https://claude.ai/artifact/U52285KgGu4bgHRKhtV3cn and https://claude.ai/artifact/T8MmUGphXWCcXcmhPhzNUa |
