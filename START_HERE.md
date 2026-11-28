@@ -18,7 +18,7 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 | Specification | v0.2. It covers nine cores, every decision so far, and what is Held. | `research/documents/SU_Specification_v0.2.md` |
 | Research | God in Matter Realised, Draft 2; the compilations of the handwritten, phone and audio notes; SID and Neo-Origins Nexus Emergence | `research/README.md` |
 | Your notes into WSAI | 332 tier-1 records are ready, waiting only for your signature | `import/README.md` |
-| Training | The Quantum Polymath Codex. Lessons 1 to 5 are done and marked; Lesson 6 has been sent (code in `codex/lessons/`). Your decision on open-endedness (28 November 2026) is recorded in the ledger and is E4 in the v0.9 proposal. | `codex/Codex_Training_Ledger.md` |
+| Training | The Quantum Polymath Codex. Lessons 1 to 6 are done and marked; Lesson 7 has been sent (code in `codex/lessons/`). Your decision on open-endedness (28 November 2026) is recorded in the ledger and is E4 in the v0.9 proposal. | `codex/Codex_Training_Ledger.md` |
 | Last experiment | Re-run of P1 to P3 with seasons that return: inconclusive, because beings die of hunger before the dark season comes back. The v0.9 proposal answers this. | `docs/results_emergence_v0.8.md` |
 
 ## Standing rules (from your instructions)

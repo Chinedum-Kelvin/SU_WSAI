@@ -1,6 +1,6 @@
 # SU v0.9 proposal: energy that can feed natives, and natives that can evolve
 
-Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 6, with his decision on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
+Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 7, with his decision on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
 
 ## Constraints it keeps (from the Specification and the WSAI Framework)
 
@@ -42,7 +42,9 @@ Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 6, with his decision 
 
 **The options he chose from (as offered, generated text):** O1 evolution that never finishes; O2 co-evolution; O3 breakthroughs (a being or a whole realm breaks into a higher system); O4 new kinds, not just better numbers; O5 only choices limit (no fixed caps); O6 epochs (universes are born, end and seed new ones).
 
-**Open:** O4 is named both in the Core and in the Pillars. Which role it plays, or whether it plays both, is his to say.
+**O4's role, verbatim (29 November 2026):** "O4 belongs in the Core and the Pillars, like a connect of both"
+
+**On niches, verbatim (29 November 2026):** "where the laws of existence, opportunities, similarities, etc, match for a particular set of entities becomes their niche. So as any or each entity evolves, he gains new stuffs. These changes makes it resonate and qualify to enter newer/other niches that allows for its characteristics to exist there and so it continues on its journey." He asks that the places be understood through his Domain-to-Pointe description (N73, N74), with "each unit hosts one entity". The full answer is in `codex/Codex_Training_Ledger.md`.
 
 **Fill (generated proposals, each to be checked against the code before building):**
 
@@ -53,6 +55,7 @@ Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 6, with his decision 
 - **O5.** No fixed caps: ceilings rise only through breakthroughs, so limits come from the path a being or realm has taken.
 - **O6.** Universes can end and seed new ones; seeding exists (N76). Energy is carried, never created.
 - **His third point** ("all the possible types of entity ... given an opportunity to survive, live, and thrive"): every realm needs several niches (several foods, places and roles), because one shared niche leaves room for one kind only (Lesson 6). Measure how many kinds coexist in each realm.
+- **Niches on the Pointe grid** (from his niche answer): give every Pointe a vector of conditions and every being a matching vector of traits; a being's gain falls with the distance between the two; one being per Pointe; a child is placed in a neighbouring empty Pointe, with traits that vary a little from its parent's. Lesson 7's model on a 40 by 40 grid: with no variation the founders filled 10% of the Pointes and stopped; with small inherited variation their descendants spread into new niches and filled 98% to 100% within 1,500 ticks, forming a range of kinds no one designed.
 
 ## Acceptance tests to add
 
@@ -64,4 +67,4 @@ Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 6, with his decision 
 
 ## Status
 
-Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py.
+Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py.
