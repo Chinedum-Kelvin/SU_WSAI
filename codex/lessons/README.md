@@ -1,6 +1,6 @@
 # Codex lesson code
 
-Each lesson's build, exactly as it was sent in the Codex chat ("Quantum data science engineer facets", 28 November 2026), with its TODOs still open:
+Each lesson's build, exactly as it was sent in the Codex training chat inside the claude.ai Project "Chidalu" (28 November 2026), with its TODOs still open:
 
 | File | Lesson | What it builds | SU upgrade |
 | --- | --- | --- | --- |
@@ -9,5 +9,12 @@ Each lesson's build, exactly as it was sent in the Codex chat ("Quantum data sci
 | `lesson03_habitability_map.py` | 3. Equilibrium | Resting points R* and N*; a map of which realm laws can feed natives | E1 |
 | `lesson04_refinement.py` | 4. Worlds that refuse to rest | Beings that refine their own efficiency; seasons; the cost of refining | E1b |
 | `lesson05_evolution.py` | 5. Open-ended worlds | An agent-based world where inherited variation rescues a starving people | E3 |
+| `lesson06_niches.py` | 6. Room for every kind | Two kinds and two foods: when kinds can live side by side, and when one excludes the other | E4 |
 
-Run any of them with `python codex/lessons/lesson0N_name.py` (they need `matplotlib`). To keep your own answered copies, save them beside these with `_mine` added to the name, for example `lesson05_evolution_mine.py`, and commit them.
+## Running a lesson
+
+1. Install the plotting library once: `pip install matplotlib`
+2. **Fill in the TODOs first.** Until you do, the files still hold `None` or `pass` placeholders, and Python stops at the first one with an error.
+3. Run it: `python codex/lessons/lesson06_niches.py` (or whichever lesson).
+
+To keep your own answered copies, save them beside these with `_mine` added to the name, for example `lesson05_evolution_mine.py`, and commit them.
