@@ -92,7 +92,15 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 
 > Before I do the tasks in the current lesson, we have been working so far and learning a lot. from all that we have/did/are so far (and what is available and possible): LET'S MAKE VERSION V0.9.!
 
-**Note (generated):** the lesson stretched his picture further than he meant it; the lesson that follows should keep to his meaning (the degree of interplay of the three instruments). For the third answer, his library holds N53 vision 18 and N3 (in the v0.9 proposal); a reading from them is shown to him and stays Open until he confirms it.
+**Note (generated):** the lesson stretched his picture further than he meant it; the lesson that follows should keep to his meaning (the degree of interplay of the three instruments). For the third answer, his library holds N53 vision 18 and N3 (in the v0.9 proposal); a reading from them was shown to him, and he confirmed it (below).
+
+**His choices for v0.9 (29 November 2026, answered to the questions put to him in chat; the option he picked is quoted as shown to him):**
+
+- Scope: "A: beings who can live", "B: new-physics chain", "C: gravity and S3 measured". Not chosen: "D: gravity steering + four-force tick".
+- What refinement improves: "Both" (lower cost of living and a bigger bite, each a smaller step).
+- When beings count as in one accord: "Both together" (alike values and a history of exchange).
+- Beings not in one accord: "Yes, that reading" (not in accord, the whole equals the sum; in accord, far greater, by the power law).
+- Authority, Wealth and Power: "From #131" (Authority: how many nearby beings it has rubbed off on; Wealth: energy held against its capacity; Power: its own refined identity mu against the best in its universe).
 
 ## Lesson log
 

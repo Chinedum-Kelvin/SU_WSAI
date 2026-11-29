@@ -120,9 +120,20 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
   - N53, vision 18 (above): fellowship gives "An exponential, qualitative difference in effectiveness of a mass (mess of quantity) and weight (mesh of quality)".
   - N3, "Fate binds, Love connects": "Here lives Order - a state of controlled existence of entities tethered to some/other entities based on logic"; "Here there can be unity - a state where the whole is far greater than the sum of its components."
 
-  **Open (generated reading, for his confirmation):** beings who are not in one accord are a mass: their strengths simply add, so the whole equals the sum of its parts. Beings in one accord are a weight: the whole is far greater than the sum, by the power-law curve. If he prefers to leave it, the build counts beings not in accord as adding.
+  **Confirmed by him (29 November 2026: "Yes, that reading"):** beings who are not in one accord are a mass: their strengths simply add, so the whole equals the sum of its parts. Beings in one accord are a weight: the whole is far greater than the sum, by the power-law curve.
 
   Whichever is chosen, S stays held by its own being or group (no global mechanism), and any change S causes is booked in the energy ledger.
+
+## What v0.9 builds (his choices, 29 November 2026)
+
+He chose A, B and C, and not D (see `codex/Codex_Training_Ledger.md` for his answers as given). Checked against the v0.8 code first, which changed three items:
+
+- **Found in the code:** offspring already vary in v0.8 (brain weights and the traits lr, repro and sigma), so E3 was mostly built; feeding was already 100% efficient, so E1b could not raise an efficiency b; and universes opened on a timer, with laws from the plane's profile and no mother.
+- **A, beings who can live (E1, E1b, E3).** `wsai/su/habitability.py` reports H = energy eaten / energy spent on living, hunger's share of deaths and the mean age at death (`su habitability`). In every SU world (`refine_feeding`), each condensation lowers that being's cost of living and raises its bite, a small step each ("Both"), and children inherit both with variation. Off in the v0.5 and v0.8 experiment worlds, which replay exactly.
+- **B, new physics (N3, N2, N1).** `wsai/su/physics.py`. A universe whose natives are alive seeds a daughter, sooner the higher its level; the daughter's realm laws are its mother's, varied (N1); a value no universe had reached is a law born (N3); it goes to the realm council and the Condition 11 test (natural laws kept, P28) before it manifests (N2). Recorded as "new law" in both chains (`su physics`). An SU saved before v0.9 keeps its timer.
+- **C, gravity and S3, measured only.** `wsai/su/gravity.py` (`su gravity`): Authority, Wealth and Power from #131; S1 = A × W × P; accord groups (alike hearts and at least three exchanges, near each other); S3 group strength = (sum of S1) × m^(k − 1), k = log2(10); a being's share follows what it brings; each locale's general map is the strength-weighted average of its beings' policies. Nothing is steered by it.
+- **Fill values he may change:** law_sigma 0.05; upkeep step 4% (floor half); bite step 4% (ceiling 1.5 times); heart tolerance 0.1; three exchanges for a bond; locales of 8 by 8 cells; at most three universes active per plane (v0.8's cap, unchanged).
+- **Experiment:** pre-registered in `docs/prereg_feeding_v0.9.md` before its run.
 
 ## Acceptance tests to add
 
@@ -134,4 +145,4 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
 
 ## Status
 
-Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py, lesson10_universes.py, lesson11_powers_of_ten.py.
+A, B and C are built in v0.9 (above); D and the rest of E4 remain proposals. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py, lesson10_universes.py, lesson11_powers_of_ten.py.

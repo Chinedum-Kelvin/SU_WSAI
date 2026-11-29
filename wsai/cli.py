@@ -433,6 +433,30 @@ def cmd_su(a) -> None:
             e = measures.emergence(u.sim)
             print(f"{u.title:<12} living {e['living']:>4}  emergence tests passed {e['passed']}/5  "
                   + ", ".join(k for k, v in e["tests"].items() if v))
+    elif a.action == "habitability":  # v0.9 (E1)
+        from .su import habitability
+
+        for uid, r in habitability.all_realms(su).items():
+            u = su.universes[uid]
+            flag = "" if r["feeds_its_people"] in (True, None) else "  STARVES ITS PEOPLE"
+            print(f"{u.title:<12} H {r['H']}  living {r['living']}  deaths {r['deaths']} "
+                  f"(hunger share {r['hunger_share']}, mean age {r['mean_age_at_death']})  "
+                  f"upkeep {r['mean_upkeep']}  bite {r['mean_bite']}{flag}")
+    elif a.action == "physics":  # v0.9 (N3, N2, N1)
+        from .su import physics
+
+        r = physics.report(su)
+        print(f"universes {r['universes']}, seeded by a mother {r['seeded']}; laws born {r['laws_born']}, "
+              f"manifest {r['laws_manifest']} (descent of laws {'on' if r['law_descent'] else 'off'})")
+        for b in r["born"]:
+            print(f"  {b['universe']} (from {b['mother']}): {b['laws']}  council "
+                  f"{b['council']['yes']} yes {b['council']['no']} no; Condition 11 "
+                  f"{'kept' if b['condition_11'] else 'broken'}; {'manifest' if b['manifest'] else 'not taken up'}")
+    elif a.action == "gravity":  # v0.9 (G1, S3), measured only
+        from .su import gravity
+
+        for uid, r in gravity.all_realms(su).items():
+            print(f"{su.universes[uid].title:<12} {r}")
     elif a.action == "verify":
         n = su.verify()
         e = su.check_energy()
@@ -595,7 +619,7 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure"])
+                                       "laws", "health", "measure", "habitability", "physics", "gravity"])
     su.add_argument("--sign", help="update: sign with your private key (keys/owner.key) for ground or natural laws")
     su.add_argument("what", nargs="?", help="key: set (the default) | test | where")
     su.add_argument("--hidden", action="store_true", help="key set: hide what you paste")

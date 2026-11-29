@@ -111,11 +111,19 @@ def _a_living(u):
     return int(np.flatnonzero(u.sim.alive)[0])
 
 
+def _room(v):
+    """v0.9 beings live longer, so small test worlds can be full: let one die to make room
+    (its body returns to the ground; the energy law holds), as the v0.8 tests do."""
+    if v.sim.alive.all():
+        v.sim._die(int(np.flatnonzero(v.sim.alive)[-1]), "test")
+
+
 def test_a_crossing_keeps_identity_and_moves_energy_not_creates_it():
     su = grown()
     u, v = [x for x in su.universes.values() if x.sim.alive.any()][:2]
     slot = _a_living(u)
     u.sim.mu[slot] = 0.42
+    _room(v)
     e = su.cross(u, slot, dest=v, force=True)
     assert e and e["event"] == "crossed" and e["to"] == v.id
     s2 = e["slot"]
@@ -128,6 +136,7 @@ def test_a_crossing_keeps_identity_and_moves_energy_not_creates_it():
 def test_a_crossing_without_its_true_name_intact_is_cessation():
     su = grown()
     u, v = [x for x in su.universes.values() if x.sim.alive.any()][:2]
+    _room(v)
     e = su.cross(u, _a_living(u), dest=v, force=True)
     s2 = e["slot"]
     v.sim.genomes[s2].W1[0, 0] += 1.0  # C broken
