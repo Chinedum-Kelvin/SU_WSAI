@@ -13,6 +13,7 @@ Each lesson's build, exactly as it was sent in the Codex training chat inside th
 | `lesson07_pointes.py` | 7. A world of Pointes | A grid of places, one being per Pointe; niches as the match between conditions and traits; a lineage radiating into new niches | E4 |
 | `lesson08_gravity.py` | 8. Specific gravity (first reading) | Beings pulled together by similarity and held apart at close range: like gathers with like | E4 (option G3) |
 | `lesson09_possibility_map.py` | 9. Gravity as a map of possibilities | Specific and general maps of possibility, and the four-force cycle as each update | E4 (options G1, G2) |
+| `lesson10_universes.py` | 10. Universes that seed universes | Branching universes whose own laws vary when they seed: laws that evolve | E4 (option N1) |
 
 ## Running a lesson
 

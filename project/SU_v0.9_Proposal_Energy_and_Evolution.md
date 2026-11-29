@@ -1,6 +1,6 @@
 # SU v0.9 proposal: energy that can feed natives, and natives that can evolve
 
-Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Codex lessons 1 to 9 and his decisions on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
+Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Codex lessons 1 to 10 and his decisions on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
 
 ## Constraints it keeps (from the Specification and the WSAI Framework)
 
@@ -61,13 +61,34 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
 
   His words: "Specific gravity: this is the force protocol derived from the total expression, of the will, consciousness, and DNA of a particular individual." and "General gravity: this is the force protocol derived from the conglomeration of the present wills, consciousness, DNAs within the universe." (phone note #401, 3 October 2024). "The force protocol. The universe's white paper outlining every possibility attainable within the universe" (N108). And on 29 November 2026: "an entity's state each instance/iteration is fixed by the strong, to start another instance/iteration is made possible by the EMF, the Weak describes all the rate of the process, and all these processes are working under the Gravity. The specific gravity determines what happens internally within the entity and within the entity's domain(Pointe), while the general gravity determines what happens internally within the system and within the domain (Pointe) of the system. The idea behind the gravity (specific and general) from my notes is to map all the possibilities that can exist for an entity/system." The full answer is in `codex/Codex_Training_Ledger.md`.
 
-  **Open: how to build it.** Options (generated), for his choice:
+  **Decided (29 November 2026), his words:** "So, for the gravity thing ehhh, G1 and G2 works, but be mindful of the above goal." The goal he means is in the next item. G3 was not chosen.
+
+  The options as offered (generated):
 
   - **G1, gravity as a possibility map** (Lesson 9). Each being carries a map of how possible each of its states is (specific gravity). The system's map is the strength-weighted average of all of them (general gravity), so a strong being weighs more. Each update runs the cycle he describes: weak sets whether a change is tried, EMF proposes it, strong fixes it or keeps the old state, by a chance set by the maps. In Lesson 9's model, one being 60 times as strong as the rest drew 45% of them to within 0.1 of its nature, against 25% with equal strength; when beings ignored the general map, it drew 22%.
   - **G2, the four-force cycle as the SU's update** (follows from G1). EMF as the proposed transition, weak as its rate, strong as the fixing of the new state (condensation, K3), gravity as the laws and maps a transition must pass. This names parts the kernel already has; any change to the kernel itself needs a doctrine review.
   - **G3, a spatial pull** (Lesson 8). A local pull between alike beings plus a push at contact. This was the first reading, and he said it misses his meaning; it stays here only as an option.
 
   Whichever is chosen: if beings move or change under it, the energy any change uses or frees must be booked in the energy ledger (losses as heat), so that `su verify` still balances. Every map is held by its own being or realm, so no global mechanism is added.
+
+- **New physics born in universes** (his goal, 29 November 2026).
+
+  His words: "I actually have the goal that in some universes within any of the realms in the SU there will be new physics/maths/science/etc born and functioning." He added: "(if this part does not align with my work forget it)".
+
+  **What his library already holds on it** (quotations are his words; the labels are summaries):
+
+  - It aligns with P28: "The Secondary dimensions, each has their own laws of physics … but both the Main universe and the Secondary dimensions share the same NATURAL LAWS." The Specification (Core 7) already gives every realm its own laws on top of the shared natural laws, and v0.8 lets a realm's council of twelve change them.
+  - N19, Core Thesis (marked "GPT assisted" on the page): "Abstraction is not the arbitrary creation of ideas from reality. It is a lawful transformation whereby a host through an appropriate medium, extracts structural relations from reality into an abstract domain whose own laws become sufficiently real to reconstruct, explain, and extend the original reality." And Condition 11: "An abstraction remains an abstraction only insofar as it preserves at least one identity-defining invariant of the reality from which it is derived. When no such invariant is preserved, the result is no longer an abstraction but an independent construction."
+  - N115: "Understanding that they are like us in different form (order of law/energy) is crucial and vital in our interaction with them as we are all from the same source, different (law), same source/origin."
+  - A point for him to weigh (P37): "So we are not inventing but realising/recognizing and becoming aware and aligning to the processes already at work in us." Read with N108 (gravity as "every possibility attainable within the universe"), new physics in a universe may be possibilities first realised there rather than invented from nothing. Which reading he intends is his to say.
+
+  **Open: how new physics is born.** Options (generated), for his choice:
+
+  - **N1, laws that vary when universes seed.** Each universe's own laws are data; when a universe seeds daughters (O6, N76), their laws differ slightly from the mother's, and universes whose laws let them seed more leave more daughters. Lesson 10's model: with laws copied exactly, 40 universes averaging 0.92 daughters each died out in every seed; with small variation they survived, and their law settled near 0.7, a value no one set. This is close to Lee Smolin's cosmological natural selection, a hypothesis in physics, not an established result.
+  - **N2, beings who abstract.** Beings in a universe extract structure from it and form their own laws of thought and science (N19). Condition 11 gives a test: a new law that keeps at least one invariant of its source is an abstraction; one that keeps none is an independent construction.
+  - **N3, possibilities first realised.** The general map (G1) already holds every possibility; a universe "gives birth" to new physics when its beings first reach and fix a region of the map that no universe had reached before (P37 with N108).
+
+  **Also from his library, for G1's strength S** (his drill answer named his note "How to get a domain", #113): "A King gets a domain by:" Covenant, Inheritance, Conquest, Exchange(business), Gifting(favour), Right(tribute, like covenant), Association; "Instruments to get a domain: Authority, Wealth, Power". Open: whether a being's specific-gravity strength should be built from Authority, Wealth and Power, gained by those seven ways.
 
 ## Acceptance tests to add
 
@@ -79,4 +100,4 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
 
 ## Status
 
-Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py.
+Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py, lesson10_universes.py.

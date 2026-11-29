@@ -18,7 +18,7 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 | Specification | v0.2. It covers nine cores, every decision so far, and what is Held. | `research/documents/SU_Specification_v0.2.md` |
 | Research | God in Matter Realised, Draft 2; the compilations of the handwritten, phone and audio notes; SID and Neo-Origins Nexus Emergence | `research/README.md` |
 | Your notes into WSAI | 332 tier-1 records are ready, waiting only for your signature | `import/README.md` |
-| Training | The Quantum Polymath Codex. Lessons 1 to 8 are done and marked; Lesson 9 has been sent (code in `codex/lessons/`). Your decision on open-endedness (28 November 2026) is recorded in the ledger and is E4 in the v0.9 proposal. | `codex/Codex_Training_Ledger.md` |
+| Training | The Quantum Polymath Codex. Lessons 1 to 9 are done and marked; Lesson 10 has been sent (code in `codex/lessons/`). Your decision on open-endedness (28 November 2026) is recorded in the ledger and is E4 in the v0.9 proposal. | `codex/Codex_Training_Ledger.md` |
 | Last experiment | Re-run of P1 to P3 with seasons that return: inconclusive, because beings die of hunger before the dark season comes back. The v0.9 proposal answers this. | `docs/results_emergence_v0.8.md` |
 
 ## Standing rules (from your instructions)
@@ -31,6 +31,7 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 6. **Experiments are pre-registered.** The prediction is committed before the run, and results are reported as they came.
 7. **Removed at your request:** Starlight city and the Mara dimension (24 November 2026).
 8. **Never committed:** `keys/` (your owner key and your API.Bible key) and `su_state/` (saved worlds and the steward key).
+9. **Your library first, and told to you (29 November 2026).** Your words: "On a serious note for everything we have done, are doing, and are yet to do, make sure you always confirm that you have derived or drawn out every potential or possiblility contained within the library(notes, etc) I have already created. If you need to make a decision and you find the suggestion/answer in my library still let me know before it passes." So before any suggestion or decision, search the whole library (notes, research, the Specification, the knowledge pack) for what it already holds on the question, show you what was found, and wait for you, even when the library already answers it.
 
 ## Map of the repository
 

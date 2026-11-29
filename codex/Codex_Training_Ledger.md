@@ -17,7 +17,7 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 - Calibration: algebra and Python about 2.5/5 (self-rated after Lesson 2). Daily practice not yet consistent.
 - Pace: lessons of about 25 to 30 minutes; a 15-minute floor on bad days; code files guided, two or three TODOs.
 - SU code access: from 28 November 2026 the SU code lives in this repository.
-- Open-endedness decided (28 November 2026, below), including O4's role (29 November 2026). Lesson 9 sent.
+- Open-endedness decided (28 November 2026, below), including O4's role (29 November 2026). Gravity options G1 and G2 chosen (29 November 2026). Lesson 10 sent.
 
 ## Decided: what an open-ended SU needs (28 November 2026)
 
@@ -51,6 +51,16 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 
 **Note (generated):** Lesson 8 read his gravity as a pull through space. His answer above corrects that: gravity is the map of all possibilities for an entity (specific) or a system (general). Lesson 9 is rebuilt on his meaning. Lesson 8's model also used a local cut-off pull, not Newton's inverse-square law, which its core card taught; the two are different laws.
 
+**On gravity, his choice and a new goal, verbatim (29 November 2026, Lesson 9 answers):**
+
+> I actually have the goal that in some universes within any of the realms in the SU there will be new physics/maths/science/etc born and functioning. So, for the gravity thing ehhh, G1 and G2 works, but be mindful of the above goal. (if this part does not align with my work forget it)
+
+**His standing rule, verbatim (29 November 2026; also rule 9 in `START_HERE.md`):**
+
+> On a serious note for everything we have done, are doing, and are yet to do, make sure you always confirm that you have derived or drawn out every potential or possiblility contained within the library(notes, etc) I have already created. If you need to make a decision and you find the suggestion/answer in my library still let me know before it passes.
+
+**His drill answer on what makes specific gravity strong (29 November 2026):** "from my note: “How to get a domain”". That note (#113, "Wisdom Nudget"): "A King gets a domain by:" Covenant, Inheritance, Conquest, Exchange(business), Gifting(favour), Right(tribute, like covenant), Association; "Instruments to get a domain: Authority, Wealth, Power"; "THE ULTIMATE SOURCE IS GOD."
+
 **The hints shown to him (quotations are his words, from his notes; text outside quotation marks is a generated summary):**
 
 - N13: "To build a system that is built to support/advance evolution." … "not limited by anything but the choices they make. Their present limitation can be overcome by evolution so there are no limitations ab initio."
@@ -66,7 +76,8 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 
 | # | Date | Lesson | Codex link | Status | Score / notes |
 | --- | --- | --- | --- | --- | --- |
-| 9 | 2026-11-29 | Gravity as a map of possibilities (his meaning): state spaces, weights and probabilities (p = w / Σw), the four-force cycle as one update (weak = rate, EMF = initiate, strong = fix, gravity = the map), a Markov chain with Metropolis acceptance, general gravity as a strength-weighted map; Python: raise NotImplementedError placeholders, zip, list comprehensions | Book I.6; Book II.6 (Boltzmann weights) preview; Book IX.1 | Sent | Awaiting answers |
+| 10 | 2026-11-29 | Universes that seed universes: branching processes (a lineage lasts only if its average number of offspring is above 1), random counts (Poisson), expected value; laws that vary when universes seed, so a universe's own physics evolves (after Smolin's cosmological natural selection, a hypothesis); Python: unpacking a tuple of returned values | Book I.6; Book XII Horizon 3; Book IX.1 | Sent | Awaiting answers |
+| 9 | 2026-11-29 | Gravity as a map of possibilities (his meaning): state spaces, weights and probabilities (p = w / Σw), the four-force cycle as one update (weak = rate, EMF = initiate, strong = fix, gravity = the map), a Markov chain with Metropolis acceptance, general gravity as a strength-weighted map; Python: raise NotImplementedError placeholders, zip, list comprehensions | Book I.6; Book II.6 (Boltzmann weights) preview; Book IX.1 | Done | Quiz 3/5 (which two were missed is unknown; asked). Drill 1 correct, formula first. Drill 2: answer 0.18 correct, but the formula lacked brackets: (s1*w1 + s2*w2)/s1+s2 divides by s1 and then adds s2; it must be /(s1+s2). Drill 3: pointed to his note “How to get a domain” (recorded above). Q1 numbers correct; “made the map gaussian” is off: the map was already made of bell curves, and the strong being raised a tall peak at 0.75. Q2 wrong: min(world1)[0] compares the two returned lists and gives a meaningless number; the right way is final_states, general = run_world(60, openness=0.0), then share_near(final_states) (about 0.22). Q3: weak, EMF and strong placed correctly by meaning (his line numbers sit 1 or 2 below the file as sent, likely from his edits); agreed with the casting. Teach-back: gave his standing rule and chose G1 and G2 (recorded above). |
 | 8 | 2026-11-29 | Specific gravity: how like gathers with like (the four forces in physics beside his N73 and N107 to N110 roles; Newton's inverse-square law; forces as vectors that add; fields; F = ma; aggregation from similarity-weighted attraction plus short-range repulsion); Python: nested loops over pairs, wrap-around space | Book II.1, II.3; Book IV.4 preview; Book I.1 | Done | Quiz 5/5. Drill 1 correct, formula first (F = 2 and 0.5). Drill 2 correct, both formulas exact ((0.3, 0.4), size 0.5). Drill 3: answered in one sentence, as asked (EMF, "it maintains identity"); physics agrees that the push that stops matter collapsing at contact is electromagnetic. Q1 correct. Q2: the mechanism, not just the cause, is three local rules (pull like, push unlike, push at contact). Q3: close (the sum of all the pulls, each set by similarity and distance). Teach-back: corrected the lesson's reading of gravity (verbatim above). Opened Lesson 9. |
 | 7 | 2026-11-29 | A world of Pointes: many places make many niches (a niche as the match between a place's conditions vector and a being's trait vector; distance between vectors by Pythagoras; one identity per Pointe; adaptive radiation); Python: grids as lists of lists, tuples, math.sqrt | Book I.1 (vectors); Book IX.1 | Done | Quiz 5/5. Drill 1: wrote the formula first (habit improving) but without the squares and with p2 for p1: d = sqrt((a1-p2) + (a2-p2)); the answer 0.5 was right. Drill 2 correct (−0.5, cannot live). Drill 3: gave three pairs, not two (recorded verbatim above). Q1 correct (about 10%, cold dry corner); reason short (copies carry the corner's traits exactly; they break even only within distance 0.25). Q2: colours spread to nearly all Pointes; "from their parents" is half the answer (inheritance plus small variation plus survival). Q3: add competition within niches. Teach-back: asked for his notes on EMF, strong, gravity and weak; Pointe of an entity as its own domain; the Whole Self dictating an entity's possibilities, from which aggregation with others like it emerges (verbatim above). Opened Lesson 8. |
 | 6 | 2026-11-28 | Room for every kind: niches and coexistence (competitive exclusion; the lowest R* wins a shared niche; separate niches let kinds live side by side); powers warm-up; Python: two kinds, two foods | Book I; Book II.6; Book VII preview | Done | Quiz 5/5. Powers drill correct (0.054; 14). Drill 2 correct (R* 0.3 and 0.5, X wins), formula not written first. Drill 3 did not name two ways; gave instead his definition of a niche (recorded verbatim above). Q1 correct. Q2: B gone above about 0.65 (exact edge about 0.66): good estimate. Q3: strong answer: nested places down to one entity per unit, a niche as where laws and opportunities match a set of entities, and evolution letting an entity qualify for new niches (recorded verbatim above); opened Lesson 7. Answered O4: Core and Pillars, "like a connect of both". |
@@ -86,6 +97,8 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 - Full teach-backs: three sentences, every time.
 - Writing the general formula before the number: holding (Lesson 8 drills 1 and 2 exact). Retire after one more check.
 - Answering the question asked: improved in Lesson 8 (one sentence, as asked). Keep checking.
+- **Brackets in a formula (new, Lesson 9 drill 2):** a sum divided by a sum needs brackets round both.
+- **Using what a function returns (new, Lesson 9 Q2):** unpack the returned values into names, then call the helper given. Lesson 10 practises unpacking.
 - Inequalities: holding (Lessons 4 and 5). Retire after one more check.
 - Energy flow direction: who supplies energy versus who consumes it. Revisit with nutrient recycling.
 
@@ -97,12 +110,12 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 | E1b | 4 | Same; K5; his wish that resting points not be absolute | Condensation raises feeding efficiency at an energy cost; moving equilibrium; threshold k about 0.055 in the lesson model; best band when refining has a cost | In v0.9 proposal |
 | E1c | 4 | His wish for a resource-agnostic SU | Realm laws as dimensionless ratios | In v0.9 proposal |
 | E3 | 5 | Natives dying together; one-lineage dominance (decision 13) | Inherited variation in traits (evolutionary rescue); local selection only; measure trait diversity and lineage share | In v0.9 proposal |
-| E4 | 5, 6, 7, 8, 9 | Open-endedness (his decisions of 28 and 29 November 2026) | Core O1, O2, O3, O4, O6; pillars O4, O5 (O4 connects both); room for every kind through many niches; a niche as the match between a Pointe's conditions and a being's traits, one identity per Pointe, children placed in neighbouring Pointes (Lesson 7); gravity as the map of possibilities, specific and general, with the four-force cycle as each update (Lesson 9, after his correction; the spatial pull of Lesson 8 kept only as an option) | In v0.9 proposal; mechanism Open |
+| E4 | 5, 6, 7, 8, 9, 10 | Open-endedness (his decisions of 28 and 29 November 2026) | Core O1, O2, O3, O4, O6; pillars O4, O5 (O4 connects both); room for every kind through many niches; a niche as the match between a Pointe's conditions and a being's traits, one identity per Pointe, children placed in neighbouring Pointes (Lesson 7); gravity as the map of possibilities, specific and general, with the four-force cycle as each update (Lesson 9; he chose G1 and G2); his goal that new physics, maths and science be born in some universes (Lesson 10: laws that vary when universes seed) | In v0.9 proposal; how new physics is born Open |
 
 ## Planned next lessons
 
-10. Hunters and hunted (O2 co-evolution): predator and prey cycles, arms races (Book II.6, VIII.6). SU link: kinds that are each other's changing world.
-11. Probability, part 2: averages, spread, and why 7 of 10 is "inconclusive" (Book I.6, VII.4). SU link: reading the pre-registered results; diversity measured with entropy.
-12. Slopes and maxima: finding the exact best value instead of a grid (Book I.2). Fixes the grid weak spot.
-13. Thresholds and breakthroughs (O3): when a whole realm moves up. SU link: E4 O3.
-14. Python: files and reading the SU's own output (Book IX.1). SU link: load v0.8 run data to estimate E1 parameters.
+11. Hunters and hunted (O2 co-evolution): predator and prey cycles, arms races (Book II.6, VIII.6). SU link: kinds that are each other's changing world.
+12. Probability, part 3: spread, and why 7 of 10 is "inconclusive" (Book I.6, VII.4). SU link: reading the pre-registered results; diversity measured with entropy.
+13. Slopes and maxima: finding the exact best value instead of a grid (Book I.2). Fixes the grid weak spot.
+14. Thresholds and breakthroughs (O3): when a whole realm moves up. SU link: E4 O3.
+15. Python: files and reading the SU's own output (Book IX.1). SU link: load v0.8 run data to estimate E1 parameters.
