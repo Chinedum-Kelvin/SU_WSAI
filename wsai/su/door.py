@@ -72,6 +72,8 @@ class Being:
     true_name: str
     mu: float = 0.0
     condensations: int = 0
+    upkeep: float = 1.0  # v0.9.1: what its refinement won in feeding stays the person's own (E1b)
+    bite: float = 1.0
     lives: List[dict] = field(default_factory=list)
     universe: Optional[str] = None
     slot: Optional[int] = None
@@ -216,6 +218,7 @@ class Door:
             rec = {"energy": max(u.sim.cfg.start_energy, TWIN_STRENGTH * u.sim.cfg.max_energy),
                    "capacity": u.sim.cfg.max_energy, "mu": b.mu,
                    "condensations": b.condensations, "genome": b.genome, "generation": 0,
+                   "upkeep": b.upkeep, "bite": b.bite,  # v0.9.1: it keeps what its refinement won
                    "kernel_true_name": b.true_name}  # v0.8: the same True Name in the kernel
             slot = u.sim.import_entity(rec, origin=HUMAN_TWIN if kind == "human" else AI_VISITOR)
             if slot is not None:
@@ -245,6 +248,7 @@ class Door:
         if b.slot is not None and u.sim.alive[b.slot] and int(u.sim.uid[b.slot]) == b.uid:
             b.mu = float(u.sim.mu[b.slot])  # what it has become so far is the being's own
             b.condensations = u.sim.total_condensations(b.slot)
+            b.upkeep, b.bite = float(u.sim.upkeep[b.slot]), float(u.sim.bite_f[b.slot])
             b.rung_n = max(b.rung_n, u.rung_of(b.slot))
             return u, b.slot
         self._woke(b, u)
@@ -278,6 +282,7 @@ class Door:
         rec = u.sim.export_entity(slot)
         self.su.outflow += rec["energy"]  # it goes back to earth with the person
         b.mu, b.condensations = rec["mu"], total
+        b.upkeep, b.bite = rec.get("upkeep", 1.0), rec.get("bite", 1.0)
         self.su.names.pop((u.id, b.uid), None)
         u.chain.append(event="left by the door", true_name=b.true_name[:16], mu=b.mu)
         b.lives.append({"universe": u.id, "ended": u.sim.tick, "how": "woke"})
