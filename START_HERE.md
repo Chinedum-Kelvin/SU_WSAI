@@ -13,7 +13,7 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 | Piece | State | Read |
 | --- | --- | --- |
 | Code | v0.9 (29 November 2026), on the branch `v0.9` until you merge it. Built from your Codex answers: refinement that makes living cheaper and feeding fuller, a habitability report, new physics in your order (born, processed by the council and Condition 11, manifest through seeding), and gravity with S3 strength measured. v0.8 below it: every being a Whole Self, μ moving only through the frozen kernel, signed and witnessed records, realm councils, the nine natural laws. 155 tests pass here without torch. | `README.md`, `docs/results_feeding_v0.9.md` |
-| Open decisions | 27 choices, each with options and a suggestion, none answered yet | `docs/decisions_v0.8.md`, online: https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV |
+| Open decisions | 27 from v0.8: 6 answered on 29 November 2026 (7, 9, 13, 14, 17, 18). Every open decision, with the v0.9 items and the Draft 2 readings, now has six ranked options in the online doc | `docs/decisions_v0.8.md`, online: https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV |
 | Next build | v0.9 is built from parts A, B and C of the proposal. Still a proposal: D (gravity steering beings, with the four-force tick, decision 9) and the rest of E4. | `project/SU_v0.9_Proposal_Energy_and_Evolution.md` |
 | Specification | v0.2. It covers nine cores, every decision so far, and what is Held. | `research/documents/SU_Specification_v0.2.md` |
 | Research | God in Matter Realised, Draft 2; the compilations of the handwritten, phone and audio notes; SID and Neo-Origins Nexus Emergence | `research/README.md` |

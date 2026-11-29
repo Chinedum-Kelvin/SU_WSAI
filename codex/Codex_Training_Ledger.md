@@ -102,6 +102,12 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 - Beings not in one accord: "Yes, that reading" (not in accord, the whole equals the sum; in accord, far greater, by the power law).
 - Authority, Wealth and Power: "From #131" (Authority: how many nearby beings it has rubbed off on; Wealth: energy held against its capacity; Power: its own refined identity mu against the best in its universe).
 
+**His decisions on the six suggestions, verbatim (29 November 2026, 07:12):**
+
+> i accept the following suggestions: 1: as suggested; 2: as suggested; 3 some additions: let the pull flatten out if that  group/entity(ies)/system/domain stops/impedes progress/evolution/refinement this should be carried either by internal(entity(ies)/the system), external, or both; 4 as suggested; 5 as suggested; 6, some corrections: its starts from Association all the way up to Covenant. (for example, a child and a parent are associated, there are things that are by right expected in between them, and some that are a giftings, these interactions are exchanges, in the long run some things are "conqured" and many others might also be "inherited", and some might be established in convenant. I hope this helps you extrpolate within my library on matters that relates to this topic of how to get domains using the instruments);
+
+What the six were (generated summary): 1, decision 14 (natives form again from the ground); 2, v0.9 G1 and G2 (a new law judged against the daughter's own line of mothers; values in between count); 3, decision 13 (report only now; when gravity steers, a group's pull flattens out if it stops or impedes progress, carried internally, externally or both); 4, Part D with decision 9 (b) (the four-force tick in the SU's worlds only, pre-registered); 5, decisions 17 (b) and 18 (b) (`su start` needs his key; a signed emergency freeze); 6, decision 7 (from Association up to Covenant). Found in his library afterwards: N48 places the seven ways on rungs 5 to 11 in exactly that order. Every other open decision, with six ranked options each (his library and mine marked), is in the online decisions doc (https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV).
+
 ## Lesson log
 
 | # | Date | Lesson | Codex link | Status | Score / notes |

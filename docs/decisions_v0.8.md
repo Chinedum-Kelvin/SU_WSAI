@@ -12,6 +12,8 @@ Write your answer under **Your call**, in your own words, as you did on 22 and 2
 
 Sources are your notes (P, N, phone and audio numbers), the SU Specification v0.1, your answers in this chat, and the SU_WSAI builds. Nothing comes from outside this project.
 
+**29 November 2026.** Decisions 7, 9, 13, 14, 17 and 18 are answered below. Every decision still open, with six ranked options each (your library and mine marked), together with the v0.9 items and the Draft 2 readings, is in the online doc: https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV
+
 ---
 
 ## A. The ladder, the stages and identity
@@ -100,7 +102,7 @@ Sources are your notes (P, N, phone and audio numbers), the SU Specification v0.
 - (c) Wait until realms have orders and parts (decision 15).
 
 **Suggestion.** (b). Conquest last, and only under the nine laws.
-**Your call:**
+**Your call (29 November 2026, your words):** "its starts from Association all the way up to Covenant. (for example, a child and a parent are associated, there are things that are by right expected in between them, and some that are a giftings, these interactions are exchanges, in the long run some things are "conqured" and many others might also be "inherited", and some might be established in convenant. ...)" (N48 gives the same order, rungs 5 to 11.)
 
 ### 8. Me and Mi (P38, N72, N108)
 **What it is.** "Me: a virtual energy with no effect, cycled into Mi, which has effect." Your notes give the idea, not the mechanism.
@@ -122,7 +124,7 @@ Sources are your notes (P, N, phone and audio numbers), the SU Specification v0.
 - (c) Keep the single step (now).
 
 **Suggestion.** (b).
-**Your call:**
+**Your call (29 November 2026):** "4 as suggested": (b), the four-force tick in the SU's worlds only, pre-registered.
 
 ### 10. The substrate: a graph of light units (N96, N111)
 **What it is.** "Space defines the existence of the connection between two objects ... time gives a relationship between two objects." The worlds are flat grids today. Pointe addresses (7 levels, 153,600 per domain) are now built and given to every being.
@@ -161,7 +163,7 @@ Sources are your notes (P, N, phone and audio numbers), the SU Specification v0.
 - (b) Enforce: a lineage past half the world breeds more slowly.
 
 **Suggestion.** (a), since you chose an unguided cycle.
-**Your call:**
+**Your call (29 November 2026, your words):** "let the pull flatten out if that  group/entity(ies)/system/domain stops/impedes progress/evolution/refinement this should be carried either by internal(entity(ies)/the system), external, or both". Report only until gravity steers.
 
 ### 14. Should natives be protected?
 **What it is.** In about half the worlds the natives die out, and only beings from elsewhere remain. v0.7 made the door prefer worlds where natives still live.
@@ -173,7 +175,7 @@ Sources are your notes (P, N, phone and audio numbers), the SU Specification v0.
 
 **Suggestion.** (b). It is a law of the world, not a hand that guides it.
 **Now.** (a). Seeding exists but only runs when called.
-**Your call:**
+**Your call (29 November 2026):** "1: as suggested": (b).
 
 ### 15. The orders and Parts of a realm (P6, P8, phone #128, #142)
 **What it is.** Lovers (Saints), Sons (Pillars), Creators (Guardians), Family (Watchers), Royalty (Intercessors), Servants. Everyone starts in the Servants' school. How does a being move from Servants into an order?
@@ -206,7 +208,7 @@ Sources are your notes (P, N, phone and audio numbers), the SU Specification v0.
 - (b) `su start` refuses to begin without your key, so every ground or natural-law change ever made carries your signature.
 
 **Suggestion.** (b).
-**Your call:**
+**Your call (29 November 2026):** "5 as suggested": (b).
 
 ### 18. A2 and a stop switch
 **What it is.** You decided the owner reads from outside and acts only through laws or a seeded being (A2). The host machine can always sleep the SU, but nothing pauses it from inside.
@@ -216,7 +218,7 @@ Sources are your notes (P, N, phone and audio numbers), the SU Specification v0.
 - (c) No stop of any kind.
 
 **Suggestion.** (b): a safety switch that leaves A2 whole.
-**Your call:**
+**Your call (29 November 2026):** "5 as suggested": (b).
 
 ---
 

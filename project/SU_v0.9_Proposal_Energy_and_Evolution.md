@@ -136,6 +136,17 @@ He chose A, B and C, and not D (see `codex/Codex_Training_Ledger.md` for his ans
 - **Fill values he may change:** law_sigma 0.05; upkeep step 4% (floor half); bite step 4% (ceiling 1.5 times); heart tolerance 0.1; three exchanges for a bond; locales of 8 by 8 cells; at most three universes active per plane (v0.8's cap, unchanged).
 - **Experiment:** pre-registered in `docs/prereg_feeding_v0.9.md` before its run. Results (`docs/results_feeding_v0.9.md`): longevity higher in 9 of 10 seeds (441 against 398 ticks), hunger's share lower in 9 of 10, natives alive at the end in 8 of 10; all three supported. The gain per life is modest, and most of it went into more lives.
 
+## Decided after v0.9 (29 November 2026)
+
+His words, verbatim: "i accept the following suggestions: 1: as suggested; 2: as suggested; 3 some additions: let the pull flatten out if that  group/entity(ies)/system/domain stops/impedes progress/evolution/refinement this should be carried either by internal(entity(ies)/the system), external, or both; 4 as suggested; 5 as suggested; 6, some corrections: its starts from Association all the way up to Covenant. (for example, a child and a parent are associated, there are things that are by right expected in between them, and some that are a giftings, these interactions are exchanges, in the long run some things are "conqured" and many others might also be "inherited", and some might be established in convenant. I hope this helps you extrpolate within my library on matters that relates to this topic of how to get domains using the instruments);"
+
+- **Natives (decision 14):** (b). When a world has had no natives for a set number of seasons, natives form again out of its ground, as they first did (R3). Fill: 3 seasons.
+- **New laws (G1, G2):** judged against the daughter's own line of mothers, not the whole SU (no central memory); any value that line never had counts, in between too.
+- **Gravity steering and domination (decision 13 with Part D):** report only now. When gravity steers, a group's pull flattens out if that group, entity, system or domain stops or impedes progress, evolution or refinement, "carried either by internal(entity(ies)/the system), external, or both". What counts as impeding is still Open (six options in the online decisions doc).
+- **Part D (decision 9 (b)):** the four-force tick in the SU's worlds only, with its own pre-registration.
+- **Safety (decisions 17 (b), 18 (b)):** `su start` refuses to begin without his key; a signed emergency freeze, a host action like sleep.
+- **Domains (decision 7):** from Association all the way up to Covenant. His library (N48) puts the seven ways on rungs 5 to 11 in that order: Association 5, Right 6, Gifting 7, Exchange 8, Conquest 9, Inheritance 10, Covenant 11. How each way works in a world is drafted (generated, from his parent-and-child example) in the online decisions doc for him to confirm.
+
 ## Acceptance tests to add
 
 1. Every realm reports H, R* and N*; realms with H ≤ 1 are flagged.
