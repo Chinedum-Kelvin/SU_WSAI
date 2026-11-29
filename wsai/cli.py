@@ -313,6 +313,10 @@ def cmd_su(a) -> None:
     if a.action == "start":
         if exists:
             raise SystemExit(f"the SU already exists in {state}; it is started only once. Use `su serve` or `su update`.")
+        owner_pub = Path("keys") / "owner.pub"
+        if not owner_pub.exists():  # v0.9.1, decision 17 (b): every ground or natural-law change carries your signature
+            raise SystemExit("no owner key in keys/owner.pub. Make one first with `python -m wsai data keygen` "
+                             "(keep keys/owner.key secret and backed up), then start again.")
         word = None if a.offline else ApiBible.from_env()
         if word is None and not a.offline:
             raise SystemExit("no API.Bible key yet. Run `python -m wsai su key set`, then `python -m wsai su key test`, "
@@ -320,7 +324,6 @@ def cmd_su(a) -> None:
                              "you can read the Word into it later with `su update --read-word`.)")
         from .su.records import Signer
 
-        owner_pub = Path("keys") / "owner.pub"
         su = SU.start(word, signer=Signer.load_or_create(state / "steward.key"),
                       owner_public=owner_pub.read_text(encoding="utf-8").strip() if owner_pub.exists() else None)
         save_world(state, su, Door(su))
@@ -403,6 +406,29 @@ def cmd_su(a) -> None:
             c = entry["council"]
             print(f"the realm council passed it: {c['yes']} yes, {c['no']} no, {c['abstain']} abstained")
         print("updated:", {k: v for k, v in entry.items() if k != "council"})
+    elif a.action == "owner":  # v0.9.1 (decision 17): does the SU know your key; give it once, or replace it signed
+        from .su import govern
+
+        if a.what != "set":
+            print(f"owner key: {su.owner_public}" if su.owner_public else
+                  "this SU has no owner key yet: run `python -m wsai su owner set` to give it keys/owner.pub")
+            return
+        new_pub = Path(a.public or "keys/owner.pub")
+        if not new_pub.exists():
+            raise SystemExit(f"no public key at {new_pub}: make one with `python -m wsai data keygen`")
+        patch = {"kind": "owner_key", "public": new_pub.read_text(encoding="utf-8").strip()}
+        if su.owner_public and a.sign:
+            from .data import chain as ch
+
+            patch = govern.sign_patch(patch, ch.load_key(a.sign))
+        try:
+            entry = su.set_owner(patch)
+        except govern.Refused as e:
+            save_world(state, su, door)  # the refusal is on the record too
+            raise SystemExit(f"not applied: {e}. Sign with the key it replaces: --sign path/to/old.key")
+        save_world(state, su, door)
+        print("unchanged: the SU already knows this key" if entry.get("unchanged") else
+              f"the SU now knows your key ({entry['by']}); every ground or natural-law change needs your signature")
     elif a.action == "switch":  # v0.9.1 (G3): a signed update that switches a way of working on or off
         from .su import govern
 
@@ -652,11 +678,12 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure", "habitability", "physics", "gravity", "switch"])
+                                       "laws", "health", "measure", "habitability", "physics", "gravity", "switch", "owner"])
+    su.add_argument("--public", help="owner set: the new public key (default keys/owner.pub)")
     su.add_argument("--off", action="store_true", help="switch: switch it off instead of on")
     su.add_argument("--sign", help="update: sign with your private key (keys/owner.key) for ground or natural laws")
     su.add_argument("what", nargs="?", help="key: set (the default) | test | where; gravity: beings; "
-                                            "switch: seeding | feeding | four-force")
+                                            "switch: seeding | feeding | four-force; owner: set")
     su.add_argument("--hidden", action="store_true", help="key set: hide what you paste")
     su.add_argument("--value", help="key set: the key itself (otherwise you are asked, and it is not shown)")
     su.add_argument("--bible-id", help="key set: pin the API.Bible id of the NASB 1995")

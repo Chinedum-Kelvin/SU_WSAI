@@ -196,8 +196,12 @@ def test_a_switch_holds_in_universes_opened_later_and_an_older_save_keeps_the_ti
     assert not u.sim.cfg.four_force and not u.sim.cfg.refine_feeding  # review of pull request 6
     d = su._open_universe("configurative", mother=su.universes["configurative:0"])
     assert not d.sim.cfg.four_force
+    from dataclasses import replace
+
     old = SU.start(None, small_planes())
-    del old.switches  # as an SU saved before v0.9.1 wakes
+    for v in old.universes.values():  # as an SU saved before v0.9.1 wakes: its worlds never had the tick
+        v.sim.cfg = replace(v.sim.cfg, four_force=False)
+    del old.switches
     old.upgrade()
     assert not old._open_universe("configurative").sim.cfg.four_force
 
@@ -318,3 +322,70 @@ def test_keygen_never_overwrites_a_key_already_there(tmp_path):
     with pytest.raises(FileExistsError):
         ch.keygen("owner", tmp_path)
     assert priv.read_bytes() == before  # the key your records trust is kept
+
+
+# ---------------- decision 17 (b): your key, in a new SU and in one already running ----------------
+
+def test_an_su_without_a_key_takes_one_once_and_then_needs_its_signature():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from wsai.data import chain as ch
+
+    su = SU.start(None, small_planes())  # started before the owner had a key
+    owner, other = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
+    e = su.set_owner({"kind": "owner_key", "public": ch.public_hex(owner)})
+    assert su.owner_public == ch.public_hex(owner) and "first key" in e["by"]
+    assert su.chain.entries[-1]["body"]["kind"] == "owner_key"
+    patch = {"kind": "plane_laws", "plane": "creative", "set": {"delta_mu": 0.02}}
+    with pytest.raises(govern.Refused, match="signature"):
+        su.update(patch)  # from now on a natural-law change needs the owner
+    su.update(govern.sign_patch(patch, owner))
+    with pytest.raises(govern.Refused, match="replaces"):
+        su.set_owner({"kind": "owner_key", "public": ch.public_hex(other)})  # no one can swap the key unsigned
+    with pytest.raises(govern.Refused):
+        su.set_owner(govern.sign_patch({"kind": "owner_key", "public": ch.public_hex(other)}, other))
+    e = su.set_owner(govern.sign_patch({"kind": "owner_key", "public": ch.public_hex(other)}, owner))
+    assert su.owner_public == ch.public_hex(other) and e["replaces"] == ch.public_hex(owner)
+
+
+def test_su_start_refuses_to_begin_without_the_owners_key(tmp_path, monkeypatch):
+    from wsai import cli
+
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit, match="no owner key"):
+        cli.main(["su", "start", "--offline", "--state", str(tmp_path / "st")])
+    assert not (tmp_path / "st" / "world.pkl").exists()
+
+
+def test_an_older_save_keeps_what_its_universes_and_recorded_switches_say():
+    su = SU.start(None, small_planes())  # every universe runs the tick
+    del su.switches
+    su.upgrade()
+    assert su.switches["four_force"] is True  # read from its universes (review of pull request 7)
+    su2 = SU.start(None, small_planes())
+    su2.update({"kind": "switch", "set": {"refine_feeding": False}})
+    del su2.switches
+    su2.upgrade()
+    assert su2.switches["refine_feeding"] is False  # the recorded switch wins
+
+
+def test_keygen_takes_back_a_half_made_pair_so_a_retry_works(tmp_path, monkeypatch):
+    import os as _os
+
+    from wsai.data import chain as ch
+
+    real = _os.open
+    calls = {"n": 0}
+
+    def flaky(path, flags, mode=0o777):
+        calls["n"] += 1
+        if str(path).endswith(".pub"):
+            raise OSError("disk full")
+        return real(path, flags, mode)
+
+    monkeypatch.setattr(ch.os, "open", flaky)
+    with pytest.raises(OSError):
+        ch.keygen("owner", tmp_path)
+    assert not (tmp_path / "owner.key").exists()
+    monkeypatch.setattr(ch.os, "open", real)
+    priv, pub = ch.keygen("owner", tmp_path)
+    assert priv.exists() and pub.exists()
