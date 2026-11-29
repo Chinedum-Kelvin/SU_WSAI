@@ -92,7 +92,7 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
 
   So all three options are kept, in that order (summary, generated): a new law first appears as a possibility reached and fixed for the first time (N3), is then worked through by beings who abstract (N2), and becomes a working law of a universe through seeding with laws that vary (N1).
 
-  His answer on growing a law a universe never had, verbatim: "then let's use the condition 11 with a twist_upgrade: P28&P37". **To confirm (generated reading):** a new law counts as grown, not invented from nothing, when it keeps at least one invariant of its source (Condition 11), the invariant being the natural laws all realms share (P28), and the law is one already possible in the map and now realised (P37). Also in his library on this: in P22, P23 and P37 the believer is translated into a space where "the rules that you live under change ("like you now live in a space with different laws of physics")".
+  His answer on growing a law a universe never had, verbatim: "then let's use the condition 11 with a twist_upgrade: P28&P37". **Confirmed by him (29 November 2026: "I confirm your reading of "condition 11...P37""):** a new law counts as grown, not invented from nothing, when it keeps at least one invariant of its source (Condition 11), the invariant being the natural laws all realms share (P28), and the law is one already possible in the map and now realised (P37). Also in his library on this: in P22, P23 and P37 the believer is translated into a space where "the rules that you live under change ("like you now live in a space with different laws of physics")".
 
   **G1's strength S.** His drill answer in Lesson 9 named his note "How to get a domain" (#113): "A King gets a domain by:" Covenant, Inheritance, Conquest, Exchange(business), Gifting(favour), Right(tribute, like covenant), Association; "Instruments to get a domain: Authority, Wealth, Power". His answer in Lesson 10, verbatim: "the "one will chase a 1000 ... two will chase 10,000" exponential increase of the intimacy of all three instruments".
 
@@ -105,11 +105,22 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
   - #284 INTIMACY: "Oneness is that flow of the Spirit so natural you don't even know you're flowing."
   - Set 1, Photo 22 (WEM): "The absolute control is a collective unity of consciousnesses. Your share of control comes from how much you contribute (your level of influence) to and within the collective consciousness as well as your agreeability (beliefs), alignment (conforming), authority (understanding), of the principal/fundamental truths/reality of the system/consciousness."
 
-  **Open: how S is computed.** Options (generated), for his choice; Lesson 11 computes each:
+  **How S is computed.** Options as offered (generated); he chose S3 (below). Lesson 11 computes each:
 
   - **S1, intimacy as a product.** A being's own strength is Authority × Wealth × Power, each from 0 to 1, so if any one instrument is missing the strength is zero, and the three must be present together (a sum would only lower it).
   - **S2, union as a multiplier.** A group of n beings who are one in accord has S = 1000 × 10^(n − 1): each member who joins multiplies the strength by 10, rather than adding his own. Two points (1 to 1,000 and 2 to 10,000) also fit a power law, S = 1000 × n^3.32, which grows far more slowly (n = 5 gives about 210,000 instead of 10,000,000); which shape he means is part of the choice.
   - **S3, both.** Each member's intimacy (S1) sets how fully he counts as joined, and the group's strength grows by S2 over the members who are joined. Photo 22 would then set each member's share of the group's strength by his contribution.
+
+  **Decided by him (29 November 2026), his words verbatim:** "I choose "S3, both"; you are taking the "one will chase a 1000 ... two will chase 10,000" too far I am unable to follow any more, i simply used it to give you a picture of how the degree of the interplay of the three instruments produce results, working together in their "getting a domain"; if it is still useful then go with power-law curve"
+
+  So (summary, generated): S3, with the power-law curve for the group. His phrase pictures how the degree of interplay of the three instruments produces results; the build should keep to that meaning and not stretch the numbers 1,000 and 10,000 further.
+
+  **Beings not in one accord.** His words: "I do not know how/what to answer this ... check my library or leave it if it is not neccessary". What his library holds:
+
+  - N53, vision 18 (above): fellowship gives "An exponential, qualitative difference in effectiveness of a mass (mess of quantity) and weight (mesh of quality)".
+  - N3, "Fate binds, Love connects": "Here lives Order - a state of controlled existence of entities tethered to some/other entities based on logic"; "Here there can be unity - a state where the whole is far greater than the sum of its components."
+
+  **Open (generated reading, for his confirmation):** beings who are not in one accord are a mass: their strengths simply add, so the whole equals the sum of its parts. Beings in one accord are a weight: the whole is far greater than the sum, by the power-law curve. If he prefers to leave it, the build counts beings not in accord as adding.
 
   Whichever is chosen, S stays held by its own being or group (no global mechanism), and any change S causes is booked in the energy ledger.
 
