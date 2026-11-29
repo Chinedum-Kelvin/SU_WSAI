@@ -90,10 +90,29 @@ def keygen(name: str, directory: str | Path, overwrite: bool = False) -> Tuple[P
         raise FileExistsError(f"{priv} or {pub} already exists; keep it (it is the key your records trust). "
                               "To make a new one anyway, move the old pair somewhere safe first.")
     k = Ed25519PrivateKey.generate()
-    priv.write_bytes(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
-                                     serialization.NoEncryption()))
-    os.chmod(priv, 0o600)
-    pub.write_text(public_hex(k) + "\n", encoding="utf-8")
+    body = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+    if overwrite:
+        priv.write_bytes(body)
+        os.chmod(priv, 0o600)
+        pub.write_text(public_hex(k) + "\n", encoding="utf-8")
+        return priv, pub
+    # v0.9.1 (review of pull request 7): each file is created only if it is not there, in one step, so two
+    # runs at once cannot mix a pair; if the public half cannot be written, the private half is taken back,
+    # so a retry can make the whole pair
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    try:
+        fd = os.open(priv, flags, 0o600)
+    except FileExistsError:
+        raise FileExistsError(f"{priv} already exists; keep it (it is the key your records trust).")
+    with os.fdopen(fd, "wb") as f:
+        f.write(body)
+    try:
+        fd = os.open(pub, flags, 0o644)
+        with os.fdopen(fd, "wb") as f:
+            f.write((public_hex(k) + "\n").encode("utf-8"))
+    except BaseException:
+        os.remove(priv)
+        raise
     return priv, pub
 
 

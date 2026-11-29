@@ -731,9 +731,15 @@ class SU:
         # v0.9.1: an SU saved earlier keeps its own way of working in the universes it opens from now on too:
         # the four-force tick stays off, and refinement that feeds stays as its universes have it, until the
         # owner switches them (su switch)
+        # (review of pull request 7): what its universes already run by is read from them, and a switch the
+        # owner recorded wins over that
         if not hasattr(self, "switches"):
-            self.switches = {"four_force": False,
-                             "refine_feeding": any(u.sim.cfg.refine_feeding for u in self.universes.values())}
+            us = list(self.universes.values())
+            self.switches = {"four_force": any(getattr(u.sim.cfg, "four_force", False) for u in us),
+                             "refine_feeding": any(u.sim.cfg.refine_feeding for u in us)}
+            for e in getattr(self, "updates", []):
+                if e.get("kind") == "switch":
+                    self.switches.update({k: v for k, v in (e.get("set") or {}).items() if k != "law_descent"})
         if not hasattr(self, "law_range"):
             from . import physics
 

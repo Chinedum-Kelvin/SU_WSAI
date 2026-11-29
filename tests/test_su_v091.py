@@ -196,8 +196,12 @@ def test_a_switch_holds_in_universes_opened_later_and_an_older_save_keeps_the_ti
     assert not u.sim.cfg.four_force and not u.sim.cfg.refine_feeding  # review of pull request 6
     d = su._open_universe("configurative", mother=su.universes["configurative:0"])
     assert not d.sim.cfg.four_force
+    from dataclasses import replace
+
     old = SU.start(None, small_planes())
-    del old.switches  # as an SU saved before v0.9.1 wakes
+    for v in old.universes.values():  # as an SU saved before v0.9.1 wakes: its worlds never had the tick
+        v.sim.cfg = replace(v.sim.cfg, four_force=False)
+    del old.switches
     old.upgrade()
     assert not old._open_universe("configurative").sim.cfg.four_force
 
@@ -350,3 +354,38 @@ def test_su_start_refuses_to_begin_without_the_owners_key(tmp_path, monkeypatch)
     with pytest.raises(SystemExit, match="no owner key"):
         cli.main(["su", "start", "--offline", "--state", str(tmp_path / "st")])
     assert not (tmp_path / "st" / "world.pkl").exists()
+
+
+def test_an_older_save_keeps_what_its_universes_and_recorded_switches_say():
+    su = SU.start(None, small_planes())  # every universe runs the tick
+    del su.switches
+    su.upgrade()
+    assert su.switches["four_force"] is True  # read from its universes (review of pull request 7)
+    su2 = SU.start(None, small_planes())
+    su2.update({"kind": "switch", "set": {"refine_feeding": False}})
+    del su2.switches
+    su2.upgrade()
+    assert su2.switches["refine_feeding"] is False  # the recorded switch wins
+
+
+def test_keygen_takes_back_a_half_made_pair_so_a_retry_works(tmp_path, monkeypatch):
+    import os as _os
+
+    from wsai.data import chain as ch
+
+    real = _os.open
+    calls = {"n": 0}
+
+    def flaky(path, flags, mode=0o777):
+        calls["n"] += 1
+        if str(path).endswith(".pub"):
+            raise OSError("disk full")
+        return real(path, flags, mode)
+
+    monkeypatch.setattr(ch.os, "open", flaky)
+    with pytest.raises(OSError):
+        ch.keygen("owner", tmp_path)
+    assert not (tmp_path / "owner.key").exists()
+    monkeypatch.setattr(ch.os, "open", real)
+    priv, pub = ch.keygen("owner", tmp_path)
+    assert priv.exists() and pub.exists()
