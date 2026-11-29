@@ -151,6 +151,14 @@ class LifeConfig:
     # v0.8: when True, a being's rung also needs the N48 promotion tests passed in order (su/measures.py).
     # Off by default: it is an open decision (docs/decisions_v0.8.md, D-rung).
     rung_tests: bool = False
+    # v0.9 (E1b, the owner's choice of 29 November 2026: "Both"): each condensation makes living cheaper
+    # and feeding fuller for that being, and its children inherit both with small variation (E3).
+    # Off by default, so the v0.5 and v0.8 experiment worlds replay exactly; on in every SU world.
+    refine_feeding: bool = False
+    upkeep_step: float = 0.04  # each condensation lowers the being's cost of living by this share ...
+    upkeep_floor: float = 0.5  # ... but never below this share of the realm's cost_live
+    bite_step: float = 0.04  # each condensation raises the being's bite this share of the way ...
+    bite_ceiling: float = 1.5  # ... towards this multiple of the realm's bite
     conditions: Conditions = field(default_factory=Conditions)
 
 
@@ -211,6 +219,7 @@ class Simulation:
         self.unlike = np.zeros(M, dtype=np.int64)  # exchanges with beings of another origin (N78, N116)
         self.exchanges = {"love": 0, "light": 0, "life": 0.0}  # N52: relationship, message, change made
         self.held_still: set = set()  # v0.8: beings being measured this tick stand still (N40)
+        self._v09_arrays(M)
         self.occ = np.full((c.height, c.width), -1, dtype=np.int64)
         self.tick = 0
         self.next_lineage = 0
@@ -226,6 +235,40 @@ class Simulation:
         self.events: List[dict] = []  # world condensations, natives, gates
         self.sa_counts = np.zeros((8, N_ACT), dtype=np.int64)
         self.world.ledger.initial = self.world.cells_energy()  # 0: the world starts bare and empty
+
+    # ---------- v0.9: what a being keeps of its refinement, and its bonds ----------
+    def _v09_arrays(self, M: int) -> None:
+        """Per-being state added in v0.9; also called by SU.upgrade for worlds saved by v0.8."""
+        if not hasattr(self, "upkeep"):
+            self.upkeep = np.ones(M)  # share of the realm's cost_live this being pays (E1b)
+        if not hasattr(self, "bite_f"):
+            self.bite_f = np.ones(M)  # multiple of the realm's bite this being can take (E1b)
+        if not hasattr(self, "gave"):
+            self.gave = np.zeros(M, dtype=np.int64)  # beings this one has rubbed off on (#131, AUTHORITY)
+        if not hasattr(self, "bonds"):
+            self.bonds: List[Dict[int, int]] = [dict() for _ in range(M)]  # uid -> exchanges with it (accord)
+        if not hasattr(self, "last_pi"):
+            self.last_pi = np.zeros((M, N_ACT))  # its policy last tick: its specific map of next acts (G1)
+
+    def _refine_feeding(self, i: int) -> None:
+        """E1b: a condensation makes living cheaper and feeding fuller, a step at a time."""
+        c = self.cfg
+        self.upkeep[i] = max(c.upkeep_floor, self.upkeep[i] * (1.0 - c.upkeep_step))
+        self.bite_f[i] = self.bite_f[i] + c.bite_step * (c.bite_ceiling - self.bite_f[i])
+
+    def _inherit_feeding(self, child: int, parent: int) -> None:
+        """E3: the child keeps what its parent's refinement won, varied a little (by the parent's sigma)."""
+        c, cond = self.cfg, self.cfg.conditions
+        if not cond.inherit:
+            self.upkeep[child], self.bite_f[child] = 1.0, 1.0
+            return
+        up, bf = float(self.upkeep[parent]), float(self.bite_f[parent])
+        if cond.evolve:
+            s = self.genomes[parent].traits["sigma"]
+            up += float(self.rng.normal(0, s * (1.0 - c.upkeep_floor)))
+            bf += float(self.rng.normal(0, s * (c.bite_ceiling - 1.0)))
+        self.upkeep[child] = float(np.clip(up, c.upkeep_floor, 1.0))
+        self.bite_f[child] = float(np.clip(bf, 1.0, c.bite_ceiling))
 
     # ---------- genomes ----------
     def _random_genome(self) -> Genome:
@@ -288,6 +331,10 @@ class Simulation:
         self.occ[y, x] = slot
         self.zero[slot] = False
         self.like[slot] = self.unlike[slot] = 0
+        self.upkeep[slot] = self.bite_f[slot] = 1.0
+        self.gave[slot] = 0
+        self.bonds[slot] = {}
+        self.last_pi[slot] = 0.0
         attach(self, self.where).register(slot, int(self.uid[slot]), g.W1, g.W2, 0.0, tick=self.tick)  # the registry (P34)
 
     def _form_natives(self, n: int) -> int:
@@ -377,6 +424,8 @@ class Simulation:
         self.world.ledger.heat += c.cost_birth
         g = self._child_genome(self.genomes[slot])
         self._place(child, cx, cy, give, g, int(self.generation[slot]) + 1, int(self.lineage[slot]), int(self.origin[slot]))
+        if c.refine_feeding:
+            self._inherit_feeding(child, slot)
         self.parent_uid[int(self.uid[child])] = int(self.uid[slot])
         return True
 
@@ -398,6 +447,8 @@ class Simulation:
             self.energy[i] -= c.energy_cost  # K5: it spends energy ...
             self.world.ledger.heat += c.energy_cost
             self.capacity_e[i] += c.capacity_gain  # ... and its capacity for energy grows
+            if c.refine_feeding:
+                self._refine_feeding(i)  # v0.9 (E1b): living gets cheaper, feeding fuller
         else:
             self.streak[i] = 0  # a stage not completed breaks the run (completion, Core 5)
             self.zero[i] = True  # the old form no longer holds and the next has not settled (zero-stage)
@@ -466,7 +517,7 @@ class Simulation:
         c, w = self.cfg, self.world
         self.tick += 1
         counts = dict(eat_a=0, eat_b=0, eat_b_harm=0, food_in=0.0, harm=0.0, births=0, deaths=0, natives=0,
-                      machine_born=0, matter=0.0, emits=0, condensed=0, set_aside=0)
+                      machine_born=0, matter=0.0, emits=0, condensed=0, set_aside=0, spent=0.0, hunger=0)
         if self.tick % c.season == 0:
             w.new_season()
             self._world_transition(counts)
@@ -484,6 +535,7 @@ class Simulation:
             self.stage_limits[idx] += (inhibition > 0).astype(float)
             self.stage_ticks[idx] += 1
             h, pi = self.brains.forward(idx, x)
+            self.last_pi[idx] = pi  # v0.9: each being's specific map of its next acts (G1), read by su/gravity.py
             learning = lr > 0
             cum = pi.cumsum(axis=1)
             acts = (cum < self.rng.random((len(idx), 1))).sum(axis=1).clip(0, N_ACT - 1)
@@ -507,7 +559,7 @@ class Simulation:
             for k in order:
                 i, a = int(idx[k]), int(acts[k])
                 driven = i in self.controlled
-                cost = c.cost_live + (c.cost_learn if learning[k] else 0.0)
+                cost = c.cost_live * self.upkeep[i] + (c.cost_learn if learning[k] else 0.0)  # v0.9: upkeep (E1b)
                 px, py = int(self.px[i]), int(self.py[i])
                 self.taste[i] *= 0.95
                 self.hurt[i] = 0.0
@@ -526,7 +578,7 @@ class Simulation:
                         self.outcome[i] = "blocked"
                 elif a in (EAT_A, EAT_B):
                     r = A if a == EAT_A else B
-                    take = min(c.bite, float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - self.energy[i]))
+                    take = min(c.bite * self.bite_f[i], float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - self.energy[i]))
                     if take > 0:
                         w.res[r, py, px] -= take
                         if r == A or w.b_good:
@@ -562,6 +614,7 @@ class Simulation:
                     self.outcome[i] = "rested"
                 self.energy[i] -= cost
                 w.ledger.heat += cost
+                counts["spent"] += cost
             if good_acts and c.imitation_rate > 0:
                 self._rub_off(idx, x, good_acts)
             if shared:
@@ -580,6 +633,7 @@ class Simulation:
                 if self.energy[i] <= 0:
                     self._die(i, "hunger")
                     counts["deaths"] += 1
+                    counts["hunger"] += 1
                 elif self.age[i] >= c.max_age:
                     self._die(i, "age")
                     counts["deaths"] += 1
@@ -589,7 +643,7 @@ class Simulation:
         w.step()
         w.ledger.check(w.cells_energy(), float(self.energy[self.alive].sum()))
         for k, v in counts.items():
-            self.log[k].append(v)
+            self.log.setdefault(k, []).append(v)  # v0.9 keys are added on first use in worlds saved earlier
         self.log["pop"].append(int(self.alive.sum()))
         self.log["residue"].append(residue_mean)
         self.log["b_good"].append(w.b_good)
@@ -649,6 +703,13 @@ class Simulation:
             self.unlike[near[~same]] += 1
             self.like[i] += int(same.sum())
             self.unlike[i] += int((~same).sum())
+            # v0.9: who gave to whom, and how often each pair has exchanged (#131 AUTHORITY; accord, N48)
+            self.gave[i] += len(near)
+            ui = int(self.uid[i])
+            for j in near:
+                j = int(j); uj = int(self.uid[j])
+                self.bonds[i][uj] = self.bonds[i].get(uj, 0) + 1
+                self.bonds[j][ui] = self.bonds[j].get(ui, 0) + 1
             self.exchanges["love"] += len(near)
             self.exchanges["light"] += 1
             # equal exchange: what each side gave and received, counted on its own side
@@ -669,6 +730,7 @@ class Simulation:
             "energy": float(self.energy[slot]), "capacity": float(self.capacity_e[slot]),
             "mu": float(self.mu[slot]), "condensations": int(self.condensations[slot]) + int(self.carried[slot]),
             "buried": float(self.buried[slot]), "streak": int(self.streak[slot]),
+            "upkeep": float(self.upkeep[slot]), "bite": float(self.bite_f[slot]),  # v0.9: what refinement won
             "genome": {"W1": g.W1.copy(), "W2": g.W2.copy(), "traits": dict(g.traits)},
             "learned": {"W1": self.brains.W1[slot].copy(), "W2": self.brains.W2[slot].copy(),
                         "Wm": self.brains.Wm[slot].copy()},
@@ -716,6 +778,8 @@ class Simulation:
         self.zero[slot] = True  # newly arrived: the old world's form no longer holds (zero-stage)
         self.carried[slot] = int(rec.get("condensations", 0))
         self.buried[slot] = float(rec.get("buried", 0.0))
+        self.upkeep[slot] = float(rec.get("upkeep", 1.0))  # v0.9: it keeps what its refinement won
+        self.bite_f[slot] = float(rec.get("bite", 1.0))
         if "learned" in rec:
             self.brains.W1[slot] = np.array(rec["learned"]["W1"])
             self.brains.W2[slot] = np.array(rec["learned"]["W2"])

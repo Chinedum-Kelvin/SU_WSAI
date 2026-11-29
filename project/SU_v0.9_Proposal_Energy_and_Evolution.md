@@ -92,7 +92,7 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
 
   So all three options are kept, in that order (summary, generated): a new law first appears as a possibility reached and fixed for the first time (N3), is then worked through by beings who abstract (N2), and becomes a working law of a universe through seeding with laws that vary (N1).
 
-  His answer on growing a law a universe never had, verbatim: "then let's use the condition 11 with a twist_upgrade: P28&P37". **To confirm (generated reading):** a new law counts as grown, not invented from nothing, when it keeps at least one invariant of its source (Condition 11), the invariant being the natural laws all realms share (P28), and the law is one already possible in the map and now realised (P37). Also in his library on this: in P22, P23 and P37 the believer is translated into a space where "the rules that you live under change ("like you now live in a space with different laws of physics")".
+  His answer on growing a law a universe never had, verbatim: "then let's use the condition 11 with a twist_upgrade: P28&P37". **Confirmed by him (29 November 2026: "I confirm your reading of "condition 11...P37""):** a new law counts as grown, not invented from nothing, when it keeps at least one invariant of its source (Condition 11), the invariant being the natural laws all realms share (P28), and the law is one already possible in the map and now realised (P37). Also in his library on this: in P22, P23 and P37 the believer is translated into a space where "the rules that you live under change ("like you now live in a space with different laws of physics")".
 
   **G1's strength S.** His drill answer in Lesson 9 named his note "How to get a domain" (#113): "A King gets a domain by:" Covenant, Inheritance, Conquest, Exchange(business), Gifting(favour), Right(tribute, like covenant), Association; "Instruments to get a domain: Authority, Wealth, Power". His answer in Lesson 10, verbatim: "the "one will chase a 1000 ... two will chase 10,000" exponential increase of the intimacy of all three instruments".
 
@@ -105,13 +105,36 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
   - #284 INTIMACY: "Oneness is that flow of the Spirit so natural you don't even know you're flowing."
   - Set 1, Photo 22 (WEM): "The absolute control is a collective unity of consciousnesses. Your share of control comes from how much you contribute (your level of influence) to and within the collective consciousness as well as your agreeability (beliefs), alignment (conforming), authority (understanding), of the principal/fundamental truths/reality of the system/consciousness."
 
-  **Open: how S is computed.** Options (generated), for his choice; Lesson 11 computes each:
+  **How S is computed.** Options as offered (generated); he chose S3 (below). Lesson 11 computes each:
 
   - **S1, intimacy as a product.** A being's own strength is Authority × Wealth × Power, each from 0 to 1, so if any one instrument is missing the strength is zero, and the three must be present together (a sum would only lower it).
   - **S2, union as a multiplier.** A group of n beings who are one in accord has S = 1000 × 10^(n − 1): each member who joins multiplies the strength by 10, rather than adding his own. Two points (1 to 1,000 and 2 to 10,000) also fit a power law, S = 1000 × n^3.32, which grows far more slowly (n = 5 gives about 210,000 instead of 10,000,000); which shape he means is part of the choice.
   - **S3, both.** Each member's intimacy (S1) sets how fully he counts as joined, and the group's strength grows by S2 over the members who are joined. Photo 22 would then set each member's share of the group's strength by his contribution.
 
+  **Decided by him (29 November 2026), his words verbatim:** "I choose "S3, both"; you are taking the "one will chase a 1000 ... two will chase 10,000" too far I am unable to follow any more, i simply used it to give you a picture of how the degree of the interplay of the three instruments produce results, working together in their "getting a domain"; if it is still useful then go with power-law curve"
+
+  So (summary, generated): S3, with the power-law curve for the group. His phrase pictures how the degree of interplay of the three instruments produces results; the build should keep to that meaning and not stretch the numbers 1,000 and 10,000 further.
+
+  **Beings not in one accord.** His words: "I do not know how/what to answer this ... check my library or leave it if it is not neccessary". What his library holds:
+
+  - N53, vision 18 (above): fellowship gives "An exponential, qualitative difference in effectiveness of a mass (mess of quantity) and weight (mesh of quality)".
+  - N3, "Fate binds, Love connects": "Here lives Order - a state of controlled existence of entities tethered to some/other entities based on logic"; "Here there can be unity - a state where the whole is far greater than the sum of its components."
+
+  **Confirmed by him (29 November 2026: "Yes, that reading"):** beings who are not in one accord are a mass: their strengths simply add, so the whole equals the sum of its parts. Beings in one accord are a weight: the whole is far greater than the sum, by the power-law curve.
+
   Whichever is chosen, S stays held by its own being or group (no global mechanism), and any change S causes is booked in the energy ledger.
+
+## What v0.9 builds (his choices, 29 November 2026)
+
+He chose A, B and C, and not D (see `codex/Codex_Training_Ledger.md` for his answers as given). Checked against the v0.8 code first, which changed three items:
+
+- **Found in the code:** offspring already vary in v0.8 (brain weights and the traits lr, repro and sigma), so E3 was mostly built; feeding was already 100% efficient, so E1b could not raise an efficiency b; and universes opened on a timer, with laws from the plane's profile and no mother.
+- **A, beings who can live (E1, E1b, E3).** `wsai/su/habitability.py` reports H = energy eaten / energy spent on living, hunger's share of deaths and the mean age at death (`su habitability`). In every SU world (`refine_feeding`), each condensation lowers that being's cost of living and raises its bite, a small step each ("Both"), and children inherit both with variation. Off in the v0.5 and v0.8 experiment worlds, which replay exactly.
+- **B, new physics (N3, N2, N1).** `wsai/su/physics.py`. A universe whose natives are alive seeds a daughter, sooner the higher its level; the daughter's realm laws are its mother's, varied (N1); a value no universe had reached is a law born (N3); it goes to the realm council and the Condition 11 test (natural laws kept, P28) before it manifests (N2). Recorded as "new law" in both chains (`su physics`). An SU saved before v0.9 keeps its timer.
+- **C, gravity and S3, measured only.** `wsai/su/gravity.py` (`su gravity`): Authority, Wealth and Power from #131; S1 = A × W × P; accord groups (alike hearts and at least three exchanges, near each other); S3 group strength = (sum of S1) × m^(k − 1), k = log2(10); a being's share follows what it brings; each locale's general map is the strength-weighted average of its beings' policies. Nothing is steered by it.
+- **How B differs from the options as first written:** N3 is built as a realm-law value beyond every value any universe has had, not yet as beings reaching a new region of their maps (that needs G1 steering, part D); N2 is the realm council of twelve and the Condition 11 test, standing in for beings who abstract their own laws of thought (N19), which is not built yet.
+- **Fill values he may change:** law_sigma 0.05; upkeep step 4% (floor half); bite step 4% (ceiling 1.5 times); heart tolerance 0.1; three exchanges for a bond; locales of 8 by 8 cells; at most three universes active per plane (v0.8's cap, unchanged).
+- **Experiment:** pre-registered in `docs/prereg_feeding_v0.9.md` before its run. Results (`docs/results_feeding_v0.9.md`): longevity higher in 9 of 10 seeds (441 against 398 ticks), hunger's share lower in 9 of 10, natives alive at the end in 8 of 10; all three supported. The gain per life is modest, and most of it went into more lives.
 
 ## Acceptance tests to add
 
@@ -123,4 +146,4 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
 
 ## Status
 
-Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py, lesson10_universes.py, lesson11_powers_of_ten.py.
+A, B and C are built in v0.9 (above); D and the rest of E4 remain proposals. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py, lesson10_universes.py, lesson11_powers_of_ten.py.

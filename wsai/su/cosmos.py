@@ -67,6 +67,7 @@ class Plane:
     first_universes: int = 1
     max_active: int = 3
     birth_every: int = 6000  # ticks of its first universe between new universes
+    law_sigma: float = 0.05  # v0.9 (N1): how far a daughter universe's own laws vary from its mother's (Fill)
 
 
 def default_planes() -> Dict[str, Plane]:
@@ -93,6 +94,7 @@ def laws_for(plane: Plane, seed: int) -> LifeConfig:
     """A universe's own laws: its plane's profile, varied by its founding seed."""
     r = random.Random(seed)
     base = LifeConfig(**{"whole_self_required": True, "rub_off_rate": 0.02, "zero_stage_shield": 0.5,
+                         "refine_feeding": True,  # v0.9 (E1b): refinement makes living cheaper, feeding fuller
                          **plane.profile})  # v0.8: every SU world requires a Whole Self to refine
     return replace(base,
                    season=int(base.season * r.uniform(0.8, 1.25)),
@@ -114,6 +116,8 @@ class Universe:
     chain: Chainlet
     born_at: float  # SU wall-clock seconds since genesis (for display only; no shared clock inside)
     seen: Dict[str, int] = field(default_factory=dict)  # events already recorded
+    mother: Optional[str] = None  # v0.9 (N1): the universe that seeded this one, if any
+    last_seeded: int = 0  # v0.9: this universe's own tick when it last seeded a daughter
 
     # ---- co-development (the owner's story) ----
     def life_mu(self) -> float:
@@ -181,7 +185,7 @@ def genome_hash(genome: dict) -> str:
 class SU:
     """The whole Simulated Universe. Start it once; after that it only runs and is updated."""
 
-    VERSION = "0.8"
+    VERSION = "0.9"
     WITNESS_EVERY = 400  # ticks of a universe between its witnessings (v0.8, Core 9)
 
     def __init__(self):
@@ -199,6 +203,11 @@ class SU:
         self.council = govern.RealmCouncil()
         self.owner_public: Optional[str] = None  # the owner's public key, if one was set at start
         self._signer: Optional[Signer] = None  # the steward key; never saved inside the SU
+        # v0.9: new physics (the owner's order, 29 November 2026: born from N3, processed through N2,
+        # manifest through N1). See _open_universe and physics.py.
+        self.law_descent = True  # universes seed daughters whose laws vary from their own (N1)
+        self.law_range: Dict[str, Tuple[float, float]] = {}  # every value each realm law has had (N3)
+        self.born_laws: List[dict] = []  # laws first reached in a daughter, and what became of them
 
     def __getstate__(self):
         d = dict(self.__dict__)
@@ -241,20 +250,35 @@ class SU:
     def _plane_universes(self, plane: str) -> List[Universe]:
         return sorted((u for u in self.universes.values() if u.plane == plane), key=lambda u: u.index)
 
-    def _open_universe(self, plane: str) -> Universe:
+    def _open_universe(self, plane: str, mother: Optional[Universe] = None) -> Universe:
         p = self.planes[plane]
         index = len(self._plane_universes(plane))
         word = self.founding[(index * 7 + p.rank * 13) % len(self.founding)]
         seed = seed_from(word["sha256"], plane, str(index))
         cfg = laws_for(p, seed)
         uid = f"{plane}:{index}"
+        born = None
+        if mother is not None:  # v0.9: new physics (physics.py): N1 descent, N3 first reached, N2 the council
+            from . import physics
+
+            cfg, born = physics.daughter_laws(self, p, mother, cfg, seed, uid)
         u = Universe(uid, plane, index, name_from(seed), seed, word, round(random.Random(seed).uniform(0.6, 1.6), 2),
-                     Simulation(cfg, seed % (2 ** 32), where=uid), Chainlet(uid), time.time() - self.started)
+                     Simulation(cfg, seed % (2 ** 32), where=uid), Chainlet(uid), time.time() - self.started,
+                     mother=mother.id if mother is not None else None)
         u.chain.attach(self._signer)
         u.chain.append(event="universe opened", plane=plane, index=index, founding=word["ref"],
-                       founding_sha256=word["sha256"], seed=seed, title=u.title)
+                       founding_sha256=word["sha256"], seed=seed, title=u.title,
+                       mother=u.mother)
         self.universes[uid] = u
-        self.chain.append(event="universe opened", universe=uid, founding=word["ref"])
+        self.chain.append(event="universe opened", universe=uid, founding=word["ref"], mother=u.mother)
+        if getattr(self, "law_range", None) is not None:
+            from . import physics
+
+            physics.widen_range(self, cfg)
+        if born:
+            self.born_laws.append(born)
+            u.chain.append(event="new law", **born)
+            self.chain.append(event="new law", **born)
         return u
 
     # ---------------- running ----------------
@@ -311,8 +335,16 @@ class SU:
     def _maybe_birth(self, u: Universe) -> None:
         p = self.planes[u.plane]
         row = self._plane_universes(u.plane)
-        if u is row[0] and len(row) < p.max_active and u.sim.tick >= p.birth_every * len(row):
-            self._open_universe(u.plane)
+        if not getattr(self, "law_descent", False):  # v0.8: the plane's first universe opens the next on a timer
+            if u is row[0] and len(row) < p.max_active and u.sim.tick >= p.birth_every * len(row):
+                self._open_universe(u.plane)
+            return
+        # v0.9 (N1): any universe whose natives are alive seeds a daughter, sooner the higher its level
+        if len(row) >= p.max_active or not (u.sim.alive & (u.sim.origin == 0)).any():
+            return
+        if u.sim.tick - getattr(u, "last_seeded", 0) >= p.birth_every / (1 + u.level()):
+            u.last_seeded = u.sim.tick
+            self._open_universe(u.plane, mother=u)
 
     # ---------------- crossings (ascent) ----------------
     def higher(self, v: Universe, than: Universe) -> bool:
@@ -630,9 +662,27 @@ class SU:
                 sim.held_still = set()
             if not hasattr(sim, "exchanges"):
                 sim.exchanges = {"love": 0, "light": 0, "life": 0.0}
+            # v0.9: refinement that feeds, bonds and specific maps. A world saved earlier keeps its own
+            # laws: refine_feeding stays off in it unless the owner switches it on by update.
+            sim._v09_arrays(M)
+            for name in ("mother", "last_seeded"):
+                if not hasattr(u, name):
+                    setattr(u, name, None if name == "mother" else 0)
         for k, v in (("council", govern.RealmCouncil()), ("owner_public", None), ("_signer", None)):
             if not hasattr(self, k):
                 setattr(self, k, v)
+        # v0.9: an SU saved earlier keeps its timer for new universes (law_descent off) until the owner
+        # chooses otherwise; it still learns every value its realm laws have had
+        if not hasattr(self, "law_descent"):
+            self.law_descent = False
+        if not hasattr(self, "born_laws"):
+            self.born_laws = []
+        if not hasattr(self, "law_range"):
+            from . import physics
+
+            self.law_range = {}
+            for u in self.universes.values():
+                physics.widen_range(self, u.sim.cfg)
 
     def verify(self) -> int:
         """Every chain links and every signature holds; then the chains check one another."""

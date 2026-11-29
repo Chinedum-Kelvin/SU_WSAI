@@ -1,6 +1,24 @@
-# SU_WSAI v0.8: one program, and the gaps closed
+# SU_WSAI v0.9: beings who can live, and new physics in your order
 
 > New here? Read [START_HERE.md](START_HERE.md) first: what this repository holds, where everything stands, and how to continue.
+
+v0.9 is built from your Codex lessons and your answers of 28 and 29 November 2026 (`codex/Codex_Training_Ledger.md`, `project/SU_v0.9_Proposal_Energy_and_Evolution.md`). You chose A, B and C below; D (gravity steering beings, with the four-force tick) waits for its own step.
+
+- **A. Beings who can live** (E1, E1b, E3).
+  - In every SU world, each condensation makes that being's living cheaper and its feeding fuller, a small step each ("Both"), and its children inherit both with small variation (`refine_feeding`).
+  - `su habitability` reports, for each universe, H = energy eaten / energy spent on living, hunger's share of deaths, and the mean age at death. A realm with H at or below 1 is flagged.
+  - The v0.5 and v0.8 experiment worlds have it switched off, and replay exactly.
+- **B. New physics, in your order: born (N3), processed (N2), manifest (N1)** (`wsai/su/physics.py`).
+  - A universe whose natives are alive seeds a daughter, sooner the higher its level. The daughter's realm laws are its mother's, each varied a little; its natural laws are its mother's exactly (P28).
+  - A value no universe had reached is a law born. It is disclosed to the realm council of twelve and tested by Condition 11 (the natural laws kept) before it becomes the daughter's law. `su physics` lists every law born and what became of it.
+  - An SU saved before v0.9 keeps its timer for new universes until you choose otherwise.
+- **C. Gravity and strength, measured only** (`wsai/su/gravity.py`, `su gravity`).
+  - Authority, Wealth and Power from your note #131; S1 = Authority × Wealth × Power.
+  - Beings are in one accord when their hearts are alike and they have exchanged at least three times; beings not in accord simply add; a group in accord has S3 = (sum of its S1) × m^(k − 1), your power-law curve (k = log2 10).
+  - Each locale's general map is the strength-weighted average of its beings' specific maps (their policies). It steers no one yet.
+- **The pre-registered test** of A is in [docs/results_feeding_v0.9.md](docs/results_feeding_v0.9.md): all three predictions were supported.
+
+## v0.8
 
 v0.8 answers the gap list from your PC session of 24 November 2026. What your notes define is built. What still needs your call is in [docs/decisions_v0.8.md](docs/decisions_v0.8.md): 27 decisions, each with options and a suggestion.
 
@@ -125,6 +143,9 @@ python -m wsai su verify                   # every signature, every chain, what 
 python -m wsai su laws                     # the nine natural laws and the Tri-Axial laws, on every universe
 python -m wsai su health                   # the eight ways a space fails (N120), on every universe
 python -m wsai su measure                  # the five emergence tests (N20), on every universe
+python -m wsai su habitability             # v0.9: can each universe feed its people (H, hunger deaths, lifespan)
+python -m wsai su physics                  # v0.9: universes seeded by a mother, and every law born
+python -m wsai su gravity                  # v0.9: Authority, Wealth, Power, accord groups and S3 strength (measured only)
 python -m wsai su improve                  # what the game has learned from its play -> out/game_improvements.md
 python -m wsai su update --patch p.json    # a realm-law change goes to its council of twelve
 python -m wsai su update --patch p.json --sign keys/owner.key   # a ground or natural-law change, signed by you
@@ -156,7 +177,7 @@ Without a key, `su start --offline` founds the SU on the verse references only a
 ## Run
 
 ```
-python -m pytest                       # 160 tests with torch and numpy
+python -m pytest                       # 155 pass without torch (v0.9); more with torch
 python -m wsai run                     # the Whole Self, 16 steps -> out/whole_self_report.md
 python -m wsai train                   # train the SID encoder -> out/encoder.pt, out/training_report.md
 python -m wsai ask "what is the True Name"
@@ -166,6 +187,7 @@ python -m wsai lab                     # stage-skipping replication -> out/lab_r
 python -m wsai life run --ticks 4000   # watch a world refine, natives form, gates open
 python -m wsai life experiment         # the pre-registered v0.5 experiment -> out/emergence_results.md
 python -m wsai life experiment --returning   # the v0.8 re-run with seasons that return -> out/returning_results.md
+python -m wsai.su.feeding_experiment    # the pre-registered v0.9 feeding test -> out/feeding_results.md
 python -m wsai explore                 # what it does not know -> out/learning_requests.tsv
 python -m wsai explore --go            # go out, fetch, audit, approve; then waits for your signature
 ```
@@ -199,6 +221,17 @@ python -m wsai ask --chain chain "your question"
 Your own notes go in the same way: `python -m wsai data collect --files page150.txt --tier 1 --ref P150`. A folder works too: `python -m wsai data collect --files import/tier1 --tier 1` takes in your 332 prepared records (see `import/README.md`).
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
+
+## What the numbers say (29 November 2026, v0.9)
+
+| Check | Result |
+| --- | --- |
+| Tests | 155 pass and 2 are skipped (`python -m pytest`, run without torch; the tests that need torch were not run for this version). 14 are new in `tests/test_su_v09.py`. They cover: experiment worlds unchanged with `refine_feeding` off; each condensation lowering upkeep and raising bite within their bounds; children inheriting within bounds with the energy law holding; the habitability arithmetic; every SU world refining its feeding; a daughter keeping its mother's natural laws; a law born going to the council and manifesting; a refused law not manifesting; only a universe with living natives seeding; an older save keeping its timer; the S3 curve; S1 as a product of instruments in 0 to 1; gravity measuring without moving or drawing anything; and accord needing both alike hearts and a history of exchange. Two v0.6 crossing tests now make room in a full world first, as the v0.8 tests do, because beings live longer. |
+| Experiment worlds replay | Two v0.8-style worlds (seeds 1 and 7, 900 ticks) gave the same hash of population, food, births, deaths, condensations, energy and μ before and after the v0.9 code. |
+| Pre-registered feeding test (seeds 301 to 310, 6000 ticks) | P1f longevity: refines > v08 in 9 of 10, **Supported** (441 against 398 ticks). P2f hunger's share: lower in 9 of 10, **Supported** (0.78 against 0.81). P3f natives alive at the end in 8 of 10 seeds, **Supported** (v08: 7 of 10). The worlds carried almost twice as many beings (194 against 101). |
+| First run (offline founding, default planes, 160 rounds, about 300 s) | 9 universes opened, 5 of them seeded by a mother. 5 laws were born; the council passed all 5 (5 or 6 yes, 0 no), Condition 11 held in all 5, and all 5 manifest. 89,911 condensations, every one through the kernel; 44,186 transitions refused for a missing Whole Self layer. 1,665 crossings. Energy balanced across universes (7,159.50 exported = 7,159.50 imported). 6,721 record entries verified, none unsigned. H was above 1 in all 9 universes (1.15 to 1.51), with mean age at death 342 to 528 ticks. |
+| Natives | Alive at round 160 in 5 of 9 universes; Usionel, empty in the v0.8 first run, held 316. In 4 they had died out. This is still decision 14. |
+| Strength | In 3 of the 9 universes one accord group held 99% or more of the measured strength: the power-law curve makes big groups very strong. It is measured only; it matters before gravity is switched on (Tri-Axial: "No Axis May Dominate"). |
 
 ## What the numbers say (24 November 2026, v0.8)
 
