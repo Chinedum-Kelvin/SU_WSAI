@@ -6,7 +6,7 @@ In these places the notes pull two ways, and the work cannot be made consistent 
 
 | # | Decision | Reading A | Reading B | Your call |
 | --- | --- | --- | --- | --- |
-| 1 | Realisation or escape | God comes into matter: temple, seed, "the Word became flesh" (P36, P43) | Matter is a construct or pocket space that beings escape (P29, P34, N119 to N122) || "Reading B for the natives; Reading A for the foreigners" (D1, Specification v0.2) |
+| 1 | Realisation or escape | God comes into matter: temple, seed, "the Word became flesh" (P36, P43) | Matter is a construct or pocket space that beings escape (P29, P34, N119 to N122) || Reading A (29 Nov 2026, confirmed in I1): "the rising/refinement/evolution is possible because a measure of God from creation(in this context SU) had come into matter"; this rereads D1 of 22 Nov 2026: natives rise rather than escape |
 | 2 | Participation or identity | The person manifests and hosts Christ (P23, P33) | "My Spirit is the Holy Spirit" (P43); "each vessel-god is fully God" (N145) || Union without merging: one spirit with the Lord, distinct persons (1 Corinthians 6:17); "H2: 2", 29 Nov 2026 |
 | 3 | Which triad is canonical | Spirit is life, soul is love, body is light (P18, P20, P21) | Spirit is love, soul is life (P19, N82); or spirit light, body love (N52) || Reading A (D3, Specification v0.2) |
 | 4 | What the marker is | Mass (N15, typed) | The Name, the mark of God (N2, N5, N118), or what prevents becoming something else || The Name, the mark of God, built as the per-entity C; "H4:1", 29 Nov 2026 |
