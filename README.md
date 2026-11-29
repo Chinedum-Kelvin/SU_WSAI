@@ -176,6 +176,8 @@ python -m wsai su physics                  # v0.9: universes seeded by a mother,
 python -m wsai su gravity                  # v0.9: Authority, Wealth, Power, accord groups, S3; v0.9.1: the four-force tick
 python -m wsai su gravity beings           # v0.9.1: the same, being by being
 python -m wsai su switch seeding --sign keys/owner.key   # v0.9.1 (G3): a signed switch, recorded in the chain
+# Stop `su serve` (Ctrl+C) before `su switch`, `su owner` or `su update`: a running server saves its own copy and
+# would write over the change. Run one of these at a time.
 python -m wsai su improve                  # what the game has learned from its play -> out/game_improvements.md
 python -m wsai su update --patch p.json    # a realm-law change goes to its council of twelve
 python -m wsai su update --patch p.json --sign keys/owner.key   # a ground or natural-law change, signed by you
