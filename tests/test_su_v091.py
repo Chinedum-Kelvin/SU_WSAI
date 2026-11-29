@@ -389,3 +389,44 @@ def test_keygen_takes_back_a_half_made_pair_so_a_retry_works(tmp_path, monkeypat
     monkeypatch.setattr(ch.os, "open", real)
     priv, pub = ch.keygen("owner", tmp_path)
     assert priv.exists() and pub.exists()
+
+
+def test_an_owner_key_must_be_a_whole_ed25519_key():
+    su = SU.start(None, small_planes())
+    for bad in ("ab" * 31 + "  ", "zz" * 32, "ab" * 31):
+        with pytest.raises(ValueError):
+            su.set_owner({"kind": "owner_key", "public": bad})
+    assert su.owner_public is None
+
+
+def test_keygen_takes_back_a_half_written_public_key_too(tmp_path, monkeypatch):
+    import os as _os
+
+    from wsai.data import chain as ch
+
+    real = _os.fdopen
+    calls = {"n": 0}
+
+    class Boom:
+        def __init__(self, f):
+            self.f = f
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self.f.close()
+            return False
+
+        def write(self, data):
+            raise OSError("disk full")
+
+    def second_fails(fd, mode="r", *a, **k):
+        calls["n"] += 1
+        f = real(fd, mode, *a, **k)
+        return Boom(f) if calls["n"] == 2 else f
+
+    monkeypatch.setattr(ch.os, "fdopen", second_fails)
+    with pytest.raises(OSError):
+        ch.keygen("owner", tmp_path)
+    assert not (tmp_path / "owner.key").exists() and not (tmp_path / "owner.pub").exists()

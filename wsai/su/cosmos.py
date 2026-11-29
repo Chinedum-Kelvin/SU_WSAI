@@ -630,9 +630,14 @@ class SU:
         its owner's public key. An SU started without one takes it once, on the record; from then on every
         ground or natural-law change needs the owner's signature. Replacing a key needs a signature from
         the key it replaces. patch = {"kind": "owner_key", "public": "<hex>"}, signed when a key is set."""
-        if patch.get("kind") != "owner_key" or not isinstance(patch.get("public"), str) or len(patch["public"]) != 64:
+        import re
+
+        if (patch.get("kind") != "owner_key" or not isinstance(patch.get("public"), str)
+                or not re.fullmatch(r"[0-9a-fA-F]{64}", patch["public"])):
             raise ValueError("an owner-key update gives the new public key: 64 hex characters")
-        bytes.fromhex(patch["public"])  # it must be hex
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+        Ed25519PublicKey.from_public_bytes(bytes.fromhex(patch["public"]))  # it must be a real Ed25519 key
         old = getattr(self, "owner_public", None)
         disclosed = {k: v for k, v in patch.items() if k != "signature"}
         if old:

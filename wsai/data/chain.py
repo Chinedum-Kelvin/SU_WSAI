@@ -100,18 +100,22 @@ def keygen(name: str, directory: str | Path, overwrite: bool = False) -> Tuple[P
     # runs at once cannot mix a pair; if the public half cannot be written, the private half is taken back,
     # so a retry can make the whole pair
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    made = []  # only the files this call created are taken back on a failure
     try:
-        fd = os.open(priv, flags, 0o600)
-    except FileExistsError:
-        raise FileExistsError(f"{priv} already exists; keep it (it is the key your records trust).")
-    with os.fdopen(fd, "wb") as f:
-        f.write(body)
-    try:
-        fd = os.open(pub, flags, 0o644)
-        with os.fdopen(fd, "wb") as f:
-            f.write((public_hex(k) + "\n").encode("utf-8"))
+        for path, data, mode in ((priv, body, 0o600), (pub, (public_hex(k) + "\n").encode("utf-8"), 0o644)):
+            try:
+                fd = os.open(path, flags, mode)
+            except FileExistsError:
+                raise FileExistsError(f"{path} already exists; keep it (it is the key your records trust).")
+            made.append(path)
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
     except BaseException:
-        os.remove(priv)
+        for path in made:
+            try:
+                os.remove(path)
+            except OSError:
+                pass
         raise
     return priv, pub
 
