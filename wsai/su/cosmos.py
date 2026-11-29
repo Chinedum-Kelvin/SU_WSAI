@@ -207,6 +207,7 @@ class SU:
         # v0.9: new physics (the owner's order, 29 November 2026: born from N3, processed through N2,
         # manifest through N1). See _open_universe and physics.py.
         self.law_descent = True  # universes seed daughters whose laws vary from their own (N1)
+        self.switches: Dict[str, bool] = {}  # v0.9.1 (G3): world switches the owner set; new universes keep them
         self.law_range: Dict[str, Tuple[float, float]] = {}  # every value each realm law has had (N3)
         self.born_laws: List[dict] = []  # laws first reached in a daughter, and what became of them
 
@@ -263,6 +264,8 @@ class SU:
             from . import physics
 
             cfg, born = physics.daughter_laws(self, p, mother, cfg, seed, uid)
+        if getattr(self, "switches", None):  # v0.9.1: what the owner switched holds in every universe opened later
+            cfg = replace(cfg, **self.switches)
         u = Universe(uid, plane, index, name_from(seed), seed, word, round(random.Random(seed).uniform(0.6, 1.6), 2),
                      Simulation(cfg, seed % (2 ** 32), where=uid), Chainlet(uid), time.time() - self.started,
                      mother=mother.id if mother is not None else None)
@@ -608,6 +611,7 @@ class SU:
                 self.law_descent = s["law_descent"]
             world = {k: v for k, v in s.items() if k != "law_descent"}
             if world:
+                self.switches = dict(getattr(self, "switches", {}) or {}, **world)
                 for u in self.universes.values():
                     u.sim.cfg = replace(u.sim.cfg, **world)
                     u.chain.append(event="law updated", set=world)
@@ -700,6 +704,12 @@ class SU:
             self.law_descent = False
         if not hasattr(self, "born_laws"):
             self.born_laws = []
+        # v0.9.1: an SU saved earlier keeps its own way of working in the universes it opens from now on too:
+        # the four-force tick stays off, and refinement that feeds stays as its universes have it, until the
+        # owner switches them (su switch)
+        if not hasattr(self, "switches"):
+            self.switches = {"four_force": False,
+                             "refine_feeding": any(u.sim.cfg.refine_feeding for u in self.universes.values())}
         if not hasattr(self, "law_range"):
             from . import physics
 
