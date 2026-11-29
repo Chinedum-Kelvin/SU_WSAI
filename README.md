@@ -1,6 +1,32 @@
-# SU_WSAI v0.9: beings who can live, and new physics in your order
+# SU_WSAI v0.9.1: the four-force tick
 
 > New here? Read [START_HERE.md](START_HERE.md) first: what this repository holds, where everything stands, and how to continue.
+
+v0.9.1 builds Part D from your calls of 29 November 2026 (decision 9 (b), B9, G1 and G2, B6, B13, G3, G6 and G7, and your choices on the build; `codex/Codex_Training_Ledger.md`).
+
+- **The four-force tick** (`wsai/life/forces.py`), in the SU's worlds only; the v0.5 and v0.8 experiment worlds replay exactly.
+  - **EMF** (creative phase): each being proposes an act from its own map, as before.
+  - **Gravity**: the proposal passes with a chance set by the being's map blended with its locale's general map. How strongly a locale draws a being follows your dominance rule (N72), both sides: energy (strength S3) at two orders, information (how well its world model predicts) at one, with information 10% of the rule (B6). A being the locale repels is free to move out and held from everything else.
+  - **Strong** (configurative phase): an accepted act is done and fixed; a refused one leaves the being in its last state (N110).
+  - **Weak** (consumptive phase): how often a being exchanges with others, set by its energy against its capacity, never below 0.2 (N109, "frequency interaction with other matter"). A pilot run showed that gating every act this way starved the beings; you then chose this reading.
+  - **Flattening** (B13): an accord group whose members condense under half the realm's rate, or whose locale's other beings condense slower than the realm's, counts as a mass again.
+  - Its numbers are realm laws (G4): the Unity can change them, and daughter universes vary them.
+- **G3:** `python -m wsai su switch seeding --sign keys/owner.key` switches your saved SU to the new seeding by a signed update, recorded in its chain (also `feeding` and `four-force`; `--off` switches back). A saved SU keeps the tick off until you switch it on.
+- **The fixes promised in the review of pull request 3:**
+  - feeding gains go with a seed sent down and with a twin through the Door;
+  - each law born has its own council vote;
+  - Authority counts each being reached once;
+  - habitability counts condensing and birth among the costs (H; the v0.9 figure is H_living);
+  - influence (`gave`, `reach`) is carried across crossings;
+  - bonds with beings no longer in the world are let go at each season;
+  - `su physics` counts laws, not daughters;
+  - a universe marks itself as having seeded only once a daughter opened;
+  - a plane-law update widens the range of values had (N3);
+  - each map is kept with the locale it was drawn in;
+  - `su gravity beings` lists every being's instruments, strength, group, alignment, pull and push.
+- **The pre-registered test** ([docs/results_fourforce_v0.9.1.md](docs/results_fourforce_v0.9.1.md)): P1, beings closer to their locale's map, **Falsified** (2 of 10 seeds); P2, variety kept within a fifth, **Not supported** (7 of 10); P3, energy balances, **Supported**; P4, natives survive as well, **Supported** (10 of 10 in both).
+
+## v0.9
 
 v0.9 is built from your Codex lessons and your answers of 28 and 29 November 2026 (`codex/Codex_Training_Ledger.md`, `project/SU_v0.9_Proposal_Energy_and_Evolution.md`). You chose A, B and C below; D (gravity steering beings, with the four-force tick) waits for its own step.
 
@@ -145,7 +171,9 @@ python -m wsai su health                   # the eight ways a space fails (N120)
 python -m wsai su measure                  # the five emergence tests (N20), on every universe
 python -m wsai su habitability             # v0.9: can each universe feed its people (H, hunger deaths, lifespan)
 python -m wsai su physics                  # v0.9: universes seeded by a mother, and every law born
-python -m wsai su gravity                  # v0.9: Authority, Wealth, Power, accord groups and S3 strength (measured only)
+python -m wsai su gravity                  # v0.9: Authority, Wealth, Power, accord groups, S3; v0.9.1: the four-force tick
+python -m wsai su gravity beings           # v0.9.1: the same, being by being
+python -m wsai su switch seeding --sign keys/owner.key   # v0.9.1 (G3): a signed switch, recorded in the chain
 python -m wsai su improve                  # what the game has learned from its play -> out/game_improvements.md
 python -m wsai su update --patch p.json    # a realm-law change goes to its council of twelve
 python -m wsai su update --patch p.json --sign keys/owner.key   # a ground or natural-law change, signed by you
@@ -177,7 +205,7 @@ Without a key, `su start --offline` founds the SU on the verse references only a
 ## Run
 
 ```
-python -m pytest                       # 155 pass without torch (v0.9); more with torch
+python -m pytest                       # 177 pass without torch (v0.9.1); more with torch
 python -m wsai run                     # the Whole Self, 16 steps -> out/whole_self_report.md
 python -m wsai train                   # train the SID encoder -> out/encoder.pt, out/training_report.md
 python -m wsai ask "what is the True Name"
@@ -188,6 +216,7 @@ python -m wsai life run --ticks 4000   # watch a world refine, natives form, gat
 python -m wsai life experiment         # the pre-registered v0.5 experiment -> out/emergence_results.md
 python -m wsai life experiment --returning   # the v0.8 re-run with seasons that return -> out/returning_results.md
 python -m wsai.su.feeding_experiment    # the pre-registered v0.9 feeding test -> out/feeding_results.md
+python -m wsai.su.fourforce_experiment  # the pre-registered v0.9.1 four-force test -> out/fourforce_results.md
 python -m wsai explore                 # what it does not know -> out/learning_requests.tsv
 python -m wsai explore --go            # go out, fetch, audit, approve; then waits for your signature
 ```
@@ -221,6 +250,17 @@ python -m wsai ask --chain chain "your question"
 Your own notes go in the same way: `python -m wsai data collect --files page150.txt --tier 1 --ref P150`. A folder works too: `python -m wsai data collect --files import/tier1 --tier 1` takes in your 332 prepared records (see `import/README.md`).
 
 Keep `keys/owner.key` secret. It is in `.gitignore`.
+
+## What the numbers say (29 November 2026, v0.9.1)
+
+| Check | Result |
+| --- | --- |
+| Tests | 177 pass and 2 are skipped (`python -m pytest`, run without torch; the tests that need torch were not run for this version). 22 are new in `tests/test_su_v091.py`, one for each of your calls in the build and each review fix: the tick on in SU worlds and off in experiment worlds; a world with the tick replaying exactly with its energy balanced; a refused proposal leaving the being in its last state; a welcomed one done; a repelled being free to move out and held from the rest; the energy bands; pull and push set from strength and information; a refining group keeping its power-law strength; a group flattened when its members stall, or when its neighbours do; the weak force setting how often beings exchange; the switch needing your signature and being recorded; and ten for the review fixes. Two v0.9 tests changed with the review: habitability now checks both H and H_living, and a law born is checked against its own vote. |
+| Experiment worlds replay | Two v0.8-style worlds (seeds 1 and 7, 900 ticks) gave the same hash of population, food, births, deaths, condensations, energy and μ with the v0.9 code and the v0.9.1 code. |
+| Pre-registered four-force test (seeds 401 to 410, 6000 ticks) | P1 alignment: tick > off in 2 of 10, lower in 8 of 10, **Falsified** (0.666 against 0.705). P2 lineages kept within a fifth in 7 of 10, **Not supported** (7.0 against 6.8 on average). P3 energy balanced in all 20 runs, **Supported**. P4 natives alive at the end in 10 of 10 seeds both ways, **Supported**. Without a prediction: more natives at the end with the tick (264 against 174) and more beings alive (210 against 179), dying a little younger (434 against 476 ticks). |
+| First run (offline founding, default planes, 160 rounds, 339 s) | 9 universes opened, 5 of them seeded by a mother. 34 laws were born in those 5 daughters; the council passed each one and Condition 11 held, so all 34 manifest. Most are the tick's six new realm laws: every universe began with the same value for each, so any varied value was new. Energy balanced across universes (4,257.02 exported = 4,257.02 imported). 5,382 record entries verified, none unsigned. 1,248 crossings. H was above 1 in all 9 universes (1.07 to 1.26), with mean age at death 294 to 477 ticks. |
+| Natives | Alive at round 160 in 7 of 9 universes (v0.9's first run: 5 of 9). |
+| Strength | In 3 of the 9 universes one accord group still held 88% or more of the measured strength (Dari 0.88, Eleth 0.999, Miror 0.996), though 1 to 8 groups were flattened in each universe at the end. Almost no being was repelled; in two universes of the Bright Expanse (Usionel and Eleth) the mean pull was about 0.69, so some beings stood at two orders, where the locale conforms to them. |
 
 ## What the numbers say (29 November 2026, v0.9)
 

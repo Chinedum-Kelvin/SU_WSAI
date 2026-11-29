@@ -791,6 +791,8 @@ v0.9 is merged: refinement that makes living cheaper and feeding fuller, a habit
 
 ### G1 and G2. Where a new law is judged, and whether values in between count
 
+*Label note: this pair is about new-law novelty (N3). It is not the gravity options G1 and G2 of Lessons 9 and 10.*
+
 **Your call (29 November 2026):** "2: as suggested". A new law is judged against the daughter's own line of mothers, not a record of the whole SU, so the check stays local (no central memory). Any value that line has never had counts, including values between earlier ones.
 
 ### G3. Switch your saved SU to the new seeding?

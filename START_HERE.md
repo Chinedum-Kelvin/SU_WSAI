@@ -12,14 +12,14 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 
 | Piece | State | Read |
 | --- | --- | --- |
-| Code | v0.9 (29 November 2026), merged into `main`. Built from your Codex answers: refinement that makes living cheaper and feeding fuller, a habitability report, new physics in your order (born, processed by the council and Condition 11, manifest through seeding), and gravity with S3 strength measured. v0.8 below it: every being a Whole Self, μ moving only through the frozen kernel, signed and witnessed records, realm councils, the nine natural laws. 155 tests pass here without torch. | `README.md`, `docs/results_feeding_v0.9.md` |
+| Code | v0.9.1 (29 November 2026), on the branch `v0.9.1-part-d` until you merge it. It adds the four-force tick (Part D) in the SU's worlds: EMF proposes, gravity accepts by the locale's map with your dominance rule, strong fixes or keeps the last state, weak sets how often beings exchange; stalled groups are flattened. Also `su switch` (G3) and the pull request 3 review fixes. v0.9 below it: refinement that feeds, the habitability report, new physics in your order, gravity measured. 177 tests pass here without torch. | `README.md`, `docs/results_fourforce_v0.9.1.md` |
 | Open decisions | All answered on 29 November 2026: the 27 from v0.8, the v0.9 items (G), the Draft 2 readings (H), the purpose checks (I) and training (T). Percentages in a call are weights in one rule; time runs one dimension above space. Your words are under "Your call" in each section. Building them waits for the build plan to go to you first | `docs/decisions_v0.8.md`, online: https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV |
-| Next build | v0.9 is built from parts A, B and C of the proposal. Next, by your calls G6 and G7: D (gravity steering beings, with the four-force tick in the SU's worlds only, decision 9), its pre-registered test, and the pull request 3 review fixes, together. G3: your saved SU switches to the new seeding by a signed update. | `project/SU_v0.9_Proposal_Energy_and_Evolution.md` |
+| Next build | Part D is built (v0.9.1). Your answers of 29 November 2026 still to build: the rest of E4, G4 for the v0.9 numbers, G5 (beings who abstract, after Part D), decisions 17 and 18 (`su start` needs your key; a signed freeze), and the others in the decisions record. Each build plan goes to you first (rule 9). On your PC, `su switch seeding` and `su switch four-force` move your saved SU onto them, signed. | `docs/decisions_v0.8.md`, `project/SU_v0.9_Proposal_Energy_and_Evolution.md` |
 | Specification | v0.2. It covers nine cores, every decision so far, and what is Held. | `research/documents/SU_Specification_v0.2.md` |
 | Research | God in Matter Realised, Draft 2; the compilations of the handwritten, phone and audio notes; SID and Neo-Origins Nexus Emergence | `research/README.md` |
 | Your notes into WSAI | 332 tier-1 records are ready, waiting only for your signature | `import/README.md` |
 | Training | The Quantum Polymath Codex. Lessons 1 to 10 are done and marked; Lesson 11's teach-back is answered, and its quiz, drills and code are next (code in `codex/lessons/`). Rhythm (T1): one lesson whenever you can. Your decision on open-endedness (28 November 2026) is recorded in the ledger and is E4 in the v0.9 proposal. | `codex/Codex_Training_Ledger.md` |
-| Last experiment | v0.9 feeding test, pre-registered: beings whose refinement feeds them lived longer (9 of 10 seeds) and died less of hunger (9 of 10), and natives were alive at the end in 8 of 10. All three supported; the gain per life is modest (441 against 398 ticks), and most of it went into more lives. | `docs/results_feeding_v0.9.md` |
+| Last experiment | v0.9.1 four-force test, pre-registered (seeds 401 to 410): beings did not sit closer to their locale's map (P1 falsified, 2 of 10 seeds); variety held within a fifth in only 7 of 10 seeds (P2 not supported), though lineages averaged 7.0 against 6.8; energy balanced in every run (P3 supported); natives were alive at the end in all 10 seeds both ways (P4 supported), and there were more of them with the tick (264 against 174). | `docs/results_fourforce_v0.9.1.md` |
 
 ## Standing rules (from your instructions)
 
@@ -39,7 +39,7 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 START_HERE.md          this page
 README.md              the code: install, run, numbers, every version since v0.3
 wsai/                  the code (kernel, mind, Whole Self, learn, data chain, life, su = the SU and its game)
-tests/                 157 tests (python -m pytest: 155 pass, 2 skip without torch)
+tests/                 179 tests (python -m pytest: 177 pass, 2 skip without torch)
 docs/                  design, decisions_v0.8.md, story bible, pre-registrations and results
 import/tier1/          your 332 notes ready for the data chain
 research/              the knowledge pack, the Specification, the drafts, your original Notes folder
