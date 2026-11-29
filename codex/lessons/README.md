@@ -14,6 +14,7 @@ Each lesson's build, exactly as it was sent in the Codex training chat inside th
 | `lesson08_gravity.py` | 8. Specific gravity (first reading) | Beings pulled together by similarity and held apart at close range: like gathers with like | E4 (option G3) |
 | `lesson09_possibility_map.py` | 9. Gravity as a map of possibilities | Specific and general maps of possibility, and the four-force cycle as each update | E4 (options G1, G2) |
 | `lesson10_universes.py` | 10. Universes that seed universes | Branching universes whose own laws vary when they seed: laws that evolve | E4 (option N1) |
+| `lesson11_powers_of_ten.py` | 11. One chases a thousand | Adding, exponential and power-law strength side by side; logarithms that undo a power; sum versus product of the three instruments | E4 (strength S, options S1 to S3) |
 
 ## Running a lesson
 

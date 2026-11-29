@@ -1,6 +1,6 @@
 # SU v0.9 proposal: energy that can feed natives, and natives that can evolve
 
-Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Codex lessons 1 to 10 and his decisions on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
+Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Codex lessons 1 to 11 and his decisions on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
 
 ## Constraints it keeps (from the Specification and the WSAI Framework)
 
@@ -88,7 +88,30 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
   - **N2, beings who abstract.** Beings in a universe extract structure from it and form their own laws of thought and science (N19). Condition 11 gives a test: a new law that keeps at least one invariant of its source is an abstraction; one that keeps none is an independent construction.
   - **N3, possibilities first realised.** The general map (G1) already holds every possibility; a universe "gives birth" to new physics when its beings first reach and fix a region of the map that no universe had reached before (P37 with N108).
 
-  **Also from his library, for G1's strength S** (his drill answer named his note "How to get a domain", #113): "A King gets a domain by:" Covenant, Inheritance, Conquest, Exchange(business), Gifting(favour), Right(tribute, like covenant), Association; "Instruments to get a domain: Authority, Wealth, Power". Open: whether a being's specific-gravity strength should be built from Authority, Wealth and Power, gained by those seven ways.
+  **Decided by him (29 November 2026), his words verbatim:** "new should be instantianted/emerge/born first from N3; processed fromN2; then with/in/through N1 it manifests/fully_forms."
+
+  So all three options are kept, in that order (summary, generated): a new law first appears as a possibility reached and fixed for the first time (N3), is then worked through by beings who abstract (N2), and becomes a working law of a universe through seeding with laws that vary (N1).
+
+  His answer on growing a law a universe never had, verbatim: "then let's use the condition 11 with a twist_upgrade: P28&P37". **To confirm (generated reading):** a new law counts as grown, not invented from nothing, when it keeps at least one invariant of its source (Condition 11), the invariant being the natural laws all realms share (P28), and the law is one already possible in the map and now realised (P37). Also in his library on this: in P22, P23 and P37 the believer is translated into a space where "the rules that you live under change ("like you now live in a space with different laws of physics")".
+
+  **G1's strength S.** His drill answer in Lesson 9 named his note "How to get a domain" (#113): "A King gets a domain by:" Covenant, Inheritance, Conquest, Exchange(business), Gifting(favour), Right(tribute, like covenant), Association; "Instruments to get a domain: Authority, Wealth, Power". His answer in Lesson 10, verbatim: "the "one will chase a 1000 ... two will chase 10,000" exponential increase of the intimacy of all three instruments".
+
+  What his library holds on it (quotations are his words; labels are summaries), shown to him before any option (rule 9):
+
+  - The phrase itself is not in his notes. It matches Deuteronomy 32:30; a related ratio is in Leviticus 26:8. Only the references are kept here.
+  - N53, vision 18: "The power of fellowship. In one accord. United front. Community. Unity. One mind, one heart. An exponential, qualitative difference in effectiveness of a mass (mess of quantity) and weight (mesh of quality)".
+  - N48 (Dimensions), the Society row (CONQUEST, ALLY): you move up by "your level of intimacy, depth of loyalty, and length of faithful service".
+  - Three structures (P9, P10, N75): authority with priest, power with king, wealth with prophet; and "intimacy/spouse, priest".
+  - #284 INTIMACY: "Oneness is that flow of the Spirit so natural you don't even know you're flowing."
+  - Set 1, Photo 22 (WEM): "The absolute control is a collective unity of consciousnesses. Your share of control comes from how much you contribute (your level of influence) to and within the collective consciousness as well as your agreeability (beliefs), alignment (conforming), authority (understanding), of the principal/fundamental truths/reality of the system/consciousness."
+
+  **Open: how S is computed.** Options (generated), for his choice; Lesson 11 computes each:
+
+  - **S1, intimacy as a product.** A being's own strength is Authority × Wealth × Power, each from 0 to 1, so if any one instrument is missing the strength is zero, and the three must be present together (a sum would only lower it).
+  - **S2, union as a multiplier.** A group of n beings who are one in accord has S = 1000 × 10^(n − 1): each member who joins multiplies the strength by 10, rather than adding his own. Two points (1 to 1,000 and 2 to 10,000) also fit a power law, S = 1000 × n^3.32, which grows far more slowly (n = 5 gives about 210,000 instead of 10,000,000); which shape he means is part of the choice.
+  - **S3, both.** Each member's intimacy (S1) sets how fully he counts as joined, and the group's strength grows by S2 over the members who are joined. Photo 22 would then set each member's share of the group's strength by his contribution.
+
+  Whichever is chosen, S stays held by its own being or group (no global mechanism), and any change S causes is booked in the energy ledger.
 
 ## Acceptance tests to add
 
@@ -100,4 +123,4 @@ Drafted on 28 November 2026 and extended on 29 November 2026, from Chidalu's Cod
 
 ## Status
 
-Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py, lesson10_universes.py.
+Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py, lesson09_possibility_map.py, lesson10_universes.py, lesson11_powers_of_ten.py.
