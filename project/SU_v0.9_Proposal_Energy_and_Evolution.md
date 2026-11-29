@@ -1,6 +1,6 @@
 # SU v0.9 proposal: energy that can feed natives, and natives that can evolve
 
-Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 5. It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
+Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 7, with his decision on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
 
 ## Constraints it keeps (from the Specification and the WSAI Framework)
 
@@ -32,13 +32,39 @@ Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 5. It answers the v0.
 - Selection stays local: a being that gains more energy than it burns leaves more offspring. No global reward is introduced.
 - Measure with `su measure`: trait diversity per realm (entropy of the trait distribution) and lineage share, to see whether variation also eases one-lineage dominance (decision 13).
 
+## E4: open-endedness (decided by Chidalu, 28 November 2026)
+
+**Yours, verbatim (28 November 2026):**
+
+> O1 + O2 + O3 + O4 + O6 = Core; O4 + O5 = "Pillars" to the Core;
+>
+> The important points of an open-ended SU is that, it should allow for refinement to occur within it, it should allow for the evolution of a system/entity, it should allow for all the possible types of entity that can be born in it to be born and given an opportunity to survive, live, and thrive
+
+**The options he chose from (as offered, generated text):** O1 evolution that never finishes; O2 co-evolution; O3 breakthroughs (a being or a whole realm breaks into a higher system); O4 new kinds, not just better numbers; O5 only choices limit (no fixed caps); O6 epochs (universes are born, end and seed new ones).
+
+**O4's role, verbatim (29 November 2026):** "O4 belongs in the Core and the Pillars, like a connect of both"
+
+**On niches, verbatim (29 November 2026):** "where the laws of existence, opportunities, similarities, etc, match for a particular set of entities becomes their niche. So as any or each entity evolves, he gains new stuffs. These changes makes it resonate and qualify to enter newer/other niches that allows for its characteristics to exist there and so it continues on its journey." He asks that the places be understood through his Domain-to-Pointe description (N73, N74), with "each unit hosts one entity". The full answer is in `codex/Codex_Training_Ledger.md`.
+
+**Fill (generated proposals, each to be checked against the code before building):**
+
+- **O1.** E3 (inherited variation) plus a world that keeps changing (seasons, and epochs from O6), so the best design keeps moving.
+- **O2.** Kinds of beings that eat, compete with or partner with one another, so each is part of the others' world. Lesson 6's model: two kinds share a realm while their niches overlap little; with overlap above about 0.6 to 0.8, the kind with the higher break-even food level (R*) dies out.
+- **O3.** Whole-realm breakthrough, as in SID and NNE Refined, section 6: when a realm crosses a threshold still to be defined, it moves as a whole to a higher system with a raised limit, carrying its energy, so the energy balance still holds. Single beings already cross (v0.7).
+- **O4.** New kinds: traits can be created by mutation or combination, not only adjusted. A new kind gets its chance where a niche is free (Lesson 6). Measure the number of distinct kinds alive over time.
+- **O5.** No fixed caps: ceilings rise only through breakthroughs, so limits come from the path a being or realm has taken.
+- **O6.** Universes can end and seed new ones; seeding exists (N76). Energy is carried, never created.
+- **His third point** ("all the possible types of entity ... given an opportunity to survive, live, and thrive"): every realm needs several niches (several foods, places and roles), because one shared niche leaves room for one kind only (Lesson 6). Measure how many kinds coexist in each realm.
+- **Niches on the Pointe grid** (from his niche answer): give every Pointe a vector of conditions and every being a matching vector of traits; a being's gain falls with the distance between the two; one being per Pointe; a child is placed in a neighbouring empty Pointe, with traits that vary a little from its parent's. Lesson 7's model on a 40 by 40 grid: with no variation the founders filled 10% of the Pointes and stopped; with small inherited variation their descendants spread into new niches and filled 98% to 100% within 1,500 ticks, forming a range of kinds no one designed.
+
 ## Acceptance tests to add
 
 1. Every realm reports H, R* and N*; realms with H ≤ 1 are flagged.
 2. With E1b on, a seeded realm starting at H just below 1 survives in most seeds once k is above the computed threshold; energy still balances.
 3. With E3 on, natives persist to 2,000 rounds in at least 8 of 10 seeds in every Middle Realm world (pre-register this before running).
 4. No new test reads across agencies or writes μ directly; all existing v0.8 tests still pass.
+5. Before E4 is switched on, pre-register a novelty measure (distinct kinds alive, and new kinds per 1,000 rounds, per realm) and report it as it comes.
 
 ## Status
 
-Proposal only. Lesson code that demonstrates each item: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py.
+Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py.

@@ -1,6 +1,6 @@
 # Codex Training Ledger
 
-The running record of Chidalu's training through *The Quantum Polymath Codex* (https://claude.ai/artifact/Hzp7bdiuFgix9EpHSN3cyN; a Markdown copy is `codex/The_Quantum_Polymath_Codex.md`), and of the SU upgrades each lesson produces. Any session continuing the training reads this first and updates it after each lesson.
+The running record of Chidalu's training through *The Quantum Polymath Codex* (https://claude.ai/artifact/Hzp7bdiuFgix9EpHSN3cyN; a Markdown copy is `codex/The_Quantum_Polymath_Codex.md`), and of the SU upgrades each lesson produces. Any session continuing the training reads this first and updates it after each lesson. **This repository copy is the canonical ledger.** The claude.ai Project keeps a mirror as `claude/Codex_Training_Ledger.md`, overwritten from this file after each update. A session that cannot reach the repository updates the Project mirror and notes at its top that this file needs the same change.
 
 ## How the training runs
 
@@ -8,6 +8,7 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 2. **Chidalu replies** with drill answers, his code result and a three-sentence teach-back.
 3. **Claude marks it**, logs weak spots below, and shapes the next lesson to hit them (the "tempering"). A weak spot comes back until it holds. His questions and objections open the next lesson.
 4. **Every build is also an SU upgrade.** SU upgrades are collected in `project/SU_v0.9_Proposal_Energy_and_Evolution.md`, for Claude Code on his PC to check against the code and build.
+5. **Lesson code** lives in `codex/lessons/`, as sent (with the TODOs). His own answered copies can be committed beside them.
 
 ## Current position
 
@@ -16,25 +17,60 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 - Calibration: algebra and Python about 2.5/5 (self-rated after Lesson 2). Daily practice not yet consistent.
 - Pace: lessons of about 25 to 30 minutes; a 15-minute floor on bad days; code files guided, two or three TODOs.
 - SU code access: from 28 November 2026 the SU code lives in this repository.
+- Open-endedness decided (28 November 2026, below), including O4's role (29 November 2026). Lesson 7 sent.
+
+## Decided: what an open-ended SU needs (28 November 2026)
+
+**His words, verbatim:**
+
+> O1 + O2 + O3 + O4 + O6 = Core; O4 + O5 = "Pillars" to the Core;
+>
+> The important points of an open-ended SU is that, it should allow for refinement to occur within it, it should allow for the evolution of a system/entity, it should allow for all the possible types of entity that can be born in it to be born and given an opportunity to survive, live, and thrive
+
+**O4's role, his words verbatim (29 November 2026):**
+
+> O4 belongs in the Core and the Pillars, like a connect of both
+
+**On niches, his words verbatim (29 November 2026, Lesson 6 answers):**
+
+> Basically niches are formed as an aggregation of a set of entities having similar Whole Self components (Consciousness and Organ).
+
+> there are three realms, each realm houses a multiverse, each universe in the multiverse has many star fields, in each star fields there are many star clusters, in each star clusters there are many star systems, in each star systems there are many planetary sectors in each planetary systems there are many planets, in each planet there are many continents, in each continent there are many regions, in each regions there are many countries... in each locale there are many units, and each unit hosts one entity [I prefer you understand this structure/system/setting using my Domain to pointe description]. So, where the laws of existence, opportunities, similarities, etc, match for a particular set of entities becomes their niche. So as any or each entity evolves, he gains new stuffs. These changes makes it resonate and qualify to enter newer/other niches that allows for its characteristics to exist there and so it continues on its journey.
+
+**The hints shown to him (quotations are his words, from his notes; text outside quotation marks is a generated summary):**
+
+- N13: "To build a system that is built to support/advance evolution." … "not limited by anything but the choices they make. Their present limitation can be overcome by evolution so there are no limitations ab initio."
+- N24 (idea 15): "SU: Multiple realities with infinite possibilities existing with unlimited resources in a real simulated universe."
+- N20: "f(x) = f(f(x)). It calls itself into existence"; "When enough things relate correctly, it shows up".
+- N53 (the visions): "Winter, Summer, Seasons, Universe creation and destructions, epochs. Only man remains, eternal."
+- SID and NNE Refined (summary): an entity, or a whole system, can break into a higher system; his peace stages include "you enlarge your capacity".
+- His statement of 21 November 2026 (summary from the Project's notes, not his exact words): intelligent beings should learn and evolve through interaction with themselves, others like and unlike them, the world and other beings.
+
+**The options offered (generated):** O1 evolution that never finishes; O2 co-evolution; O3 breakthroughs; O4 new kinds, not just better numbers; O5 only choices limit; O6 epochs. The SU design that follows from his choice is E4 in `project/SU_v0.9_Proposal_Energy_and_Evolution.md`.
 
 ## Lesson log
 
 | # | Date | Lesson | Codex link | Status | Score / notes |
 | --- | --- | --- | --- | --- | --- |
-| 5 | 2026-11-28 | Open-ended worlds: evolution from randomness (variation, inheritance, local selection; random draws; agent-based models; evolutionary rescue; diversity as insurance); Python dictionaries, lists of dictionaries, random.gauss, seeds | Book I.6; Book VIII.6 preview; Book IX.1 | Sent | Awaiting answers |
-| 4 | 2026-11-28 | When worlds refuse to rest: attractors, moving equilibria, cycles, dimensionless laws; edge-rule station | Book I.4, I.11; Book II.2, II.6 | Done | Quiz 5/5. Edge drill all correct in substance (wrote "refine >= 3 energy"; better E ≥ 3, the quantity first). Q1 k = 0.055 correct, but read it backwards: it is the minimum refinement speed that saves a dying world. Q2 wrong: with seasons the population never rests, it swings between about 0.02 and 0.33 every season. Q3 vague: correct idea is a best speed in the middle (with cost 0.1, k about 0.2 gives the most natives). Teach-back was four words ("Let it grow open-ended"), not three sentences: he chose open-endedness, which opened Lesson 5. |
+| 7 | 2026-11-29 | A world of Pointes: many places make many niches (a niche as the match between a place's conditions vector and a being's trait vector; distance between vectors by Pythagoras; one identity per Pointe; adaptive radiation); Python: grids as lists of lists, tuples, math.sqrt | Book I.1 (vectors); Book IX.1 | Sent | Awaiting answers |
+| 6 | 2026-11-28 | Room for every kind: niches and coexistence (competitive exclusion; the lowest R* wins a shared niche; separate niches let kinds live side by side); powers warm-up; Python: two kinds, two foods | Book I; Book II.6; Book VII preview | Done | Quiz 5/5. Powers drill correct (0.054; 14). Drill 2 correct (R* 0.3 and 0.5, X wins), formula not written first. Drill 3 did not name two ways; gave instead his definition of a niche (recorded verbatim above). Q1 correct. Q2: B gone above about 0.65 (exact edge about 0.66): good estimate. Q3: strong answer: nested places down to one entity per unit, a niche as where laws and opportunities match a set of entities, and evolution letting an entity qualify for new niches (recorded verbatim above); opened Lesson 7. Answered O4: Core and Pillars, "like a connect of both". |
+| 5 | 2026-11-28 | Open-ended worlds: evolution from randomness (variation, inheritance, local selection; random draws; agent-based models; evolutionary rescue; diversity as insurance); Python dictionaries, lists of dictionaries, random.gauss, seeds | Book I.6; Book VIII.6 preview; Book IX.1 | Done | Quiz 4/5. Drill 1 correct (0.172). Drill 2 wrong: gave 0.0975; correct is 0.45 − 0.1 − 0.8 × 0.2025 = 0.188, so the child is better off. Drill 3: planner part right in substance; variation part vague (correct: variation means not all fail at once, and gives selection better variants to keep). Q1: tick 457 correct; reason incomplete (identical beings overshoot the food together and cross zero energy together). Q2: partly; the rise is caused by selection (higher-b beings leave more children), not "the maths". Q3: b = 0.6 on a 0.1 grid (true best 0.625); gain above 0 from about 0.11 to 1.0 (he gave 0.2 to 1.0, the grid again). Teach-back: asked for his notes to be checked for what an open-ended SU needs; options O1 to O6 sent. He then chose (see Decided) and wrote: refinement, evolution, and every possible type of entity given a chance to survive, live and thrive. |
+| 4 | 2026-11-28 | When worlds refuse to rest: attractors, moving equilibria, cycles, dimensionless laws; edge-rule station | Book I.4, I.11; Book II.2, II.6 | Done | Quiz 5/5. Edge drill correct in substance. Q1 threshold read backwards; Q2 wrong (seasons give a cycle, not rest); Q3 vague (best refinement speed in the middle). Teach-back four words: chose open-endedness. |
 | 3 | 2026-11-28 | Equilibrium: what R* and N* mean; stability; inequalities; plotting | Book I.4, I.10; Book IX.1 | Done | Quiz 4/5. Merged H > 1 and H ≤ 1 into H ≥ 1. Missed that 0.512 and 0.499 both mean 0.5. Objected to fixed resting points; asked for a resource-agnostic SU. |
 | 2 | 2026-11-28 | Algebra: making letters work for you; Python basics | Book I; Book IX.1 | Done | Quiz 6/6; drills correct; asked what R* and N* mean. |
 | 1 | 2026-11-28 | Change over time: why beings starve | Book I.2, I.4 | Done | Quiz 5/6; reproduction-adds-energy misconception corrected. |
 
 ## Weak spots to revisit
 
-- Reading a plot honestly: "comes to rest" versus "keeps swinging" (Lesson 4 Q2). Check in Lesson 6 with a plot-reading question.
+- Powers inside a formula: fixed in Lesson 6 (all correct). One more check, then retire.
+- **Grid versus exact value (recurring, Lessons 3 and 5):** a loop that steps by 0.1 or 0.01 only lands near the true answer (0.625, 0.5, 0.11). Teach the exact method (calculus: where the slope is zero) soon.
+- **Naming the mechanism (recurring, Lessons 4 and 5):** "selection: higher-b beings leave more children", not "the maths" or "it depends".
+- Reading a plot honestly: rest versus cycle (Lesson 4 Q2). Lesson 5 quiz included a plot-reading question.
 - Interpreting a threshold the right way round (Lesson 4 Q1).
-- Answers that name the mechanism and the number, not "it depends" (Lesson 4 Q3).
-- Full teach-backs: three sentences, every time. Short ones hide gaps.
-- Inequalities: improving (Lesson 4 all correct). Keep one check in Lesson 6, then retire if it holds.
-- Writing the quantity first in an inequality (E ≥ 3).
+- Full teach-backs: three sentences, every time.
+- Writing the general formula before the number (Lessons 2, 3, 6).
+- Answering the question asked (Lesson 6 drill 3 asked for two ways and got a definition; good content, wrong target).
+- Inequalities: holding (Lessons 4 and 5). Retire after one more check.
 - Energy flow direction: who supplies energy versus who consumes it. Revisit with nutrient recycling.
 
 ## SU evolution track
@@ -45,10 +81,12 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 | E1b | 4 | Same; K5; his wish that resting points not be absolute | Condensation raises feeding efficiency at an energy cost; moving equilibrium; threshold k about 0.055 in the lesson model; best band when refining has a cost | In v0.9 proposal |
 | E1c | 4 | His wish for a resource-agnostic SU | Realm laws as dimensionless ratios | In v0.9 proposal |
 | E3 | 5 | Natives dying together; one-lineage dominance (decision 13) | Inherited variation in traits (evolutionary rescue); local selection only; measure trait diversity and lineage share | In v0.9 proposal |
+| E4 | 5, 6, 7 | Open-endedness (his decisions of 28 and 29 November 2026) | Core O1, O2, O3, O4, O6; pillars O4, O5 (O4 connects both); room for every kind through many niches; a niche as the match between a Pointe's conditions and a being's traits, one identity per Pointe, children placed in neighbouring Pointes (Lesson 7) | In v0.9 proposal |
 
 ## Planned next lessons
 
-6. Probability, part 1: chance, averages, spread, and why 7 of 10 is "inconclusive" (Book I.6, VII.4). SU link: reading the pre-registered P1 to P3 results; diversity measured with entropy.
-7. Python: files and reading the SU's own output (Book IX.1). SU link: load v0.8 run data to estimate E1 parameters (needs his run logs).
-8. Vectors (Book I.1). SU link: E2, each being's Whole Self state as a vector.
-9. Closing the loop: dead beings feed the food again (nutrient recycling); co-evolution (predators and prey) for true open-endedness.
+8. Hunters and hunted (O2 co-evolution): predator and prey cycles, arms races (Book II.6, VIII.6). SU link: kinds that are each other's changing world.
+9. Probability, part 1: chance, averages, spread, and why 7 of 10 is "inconclusive" (Book I.6, VII.4). SU link: reading the pre-registered results; diversity measured with entropy.
+10. Slopes and maxima: finding the exact best value instead of a grid (Book I.2). Fixes the grid weak spot.
+11. Thresholds and breakthroughs (O3): when a whole realm moves up. SU link: E4 O3.
+12. Python: files and reading the SU's own output (Book IX.1). SU link: load v0.8 run data to estimate E1 parameters.

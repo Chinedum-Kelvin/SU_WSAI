@@ -1,17 +1,21 @@
 # Codex lesson code
 
-The lesson files belong here:
+Each lesson's build, exactly as it was sent in the Codex training chat inside the claude.ai Project "Chidalu" (28 November 2026), with its TODOs still open:
 
-- `lesson01_starvation.py`
-- `lesson02_habitability.py`
-- `lesson03_habitability_map.py`
-- `lesson04_refinement.py`
-- `lesson05_evolution.py`
+| File | Lesson | What it builds | SU upgrade |
+| --- | --- | --- | --- |
+| `lesson01_starvation.py` | 1. Change over time | Food and beings as two rates; the survival rule m < b·a | E1 |
+| `lesson02_habitability.py` | 2. Algebra | The habitability index H = b·a / m for several realms | E1 |
+| `lesson03_habitability_map.py` | 3. Equilibrium | Resting points R* and N*; a map of which realm laws can feed natives | E1 |
+| `lesson04_refinement.py` | 4. Worlds that refuse to rest | Beings that refine their own efficiency; seasons; the cost of refining | E1b |
+| `lesson05_evolution.py` | 5. Open-ended worlds | An agent-based world where inherited variation rescues a starving people | E3 |
+| `lesson06_niches.py` | 6. Room for every kind | Two kinds and two foods: when kinds can live side by side, and when one excludes the other | E4 |
+| `lesson07_pointes.py` | 7. A world of Pointes | A grid of places, one being per Pointe; niches as the match between conditions and traits; a lineage radiating into new niches | E4 |
 
-They were sent in the Codex chat ("Quantum data science engineer facets", 28 November 2026). They are not in this repository yet, because that chat's files could not be reached from the session that built the repository. Save each file from that chat here, with your own answers to its TODOs in place, and commit:
+## Running a lesson
 
-```
-git add codex/lessons/*.py
-git commit -m "Codex lessons 1 to 5, with my answers"
-git push
-```
+1. Install the plotting library once: `pip install matplotlib`
+2. **Fill in the TODOs first.** Until you do, the files still hold `None` or `pass` placeholders, and Python stops at the first one with an error.
+3. Run it: `python codex/lessons/lesson06_niches.py` (or whichever lesson).
+
+To keep your own answered copies, save them beside these with `_mine` added to the name, for example `lesson05_evolution_mine.py`, and commit them.
