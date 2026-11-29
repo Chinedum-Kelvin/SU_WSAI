@@ -191,7 +191,10 @@ def cmd_data(a) -> None:
 
     c = ch.Chain(a.chain)
     if a.action == "keygen":
-        priv, pub = ch.keygen(a.name, a.keys)
+        try:
+            priv, pub = ch.keygen(a.name, a.keys)
+        except FileExistsError as e:
+            raise SystemExit(f"not made: {e}")
         print(f"private key {priv} (keep it secret; never commit or share it)\npublic key  {pub}")
     elif a.action == "init":
         signers = {}

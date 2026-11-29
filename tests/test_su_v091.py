@@ -189,6 +189,19 @@ def test_a_switch_needs_the_owners_signature_and_is_recorded():
         su.update(govern.sign_patch({"kind": "switch", "set": {"cost_live": 0.1}}, owner))
 
 
+def test_a_switch_holds_in_universes_opened_later_and_an_older_save_keeps_the_tick_off():
+    su = SU.start(None, small_planes())
+    su.update({"kind": "switch", "set": {"four_force": False, "refine_feeding": False}})
+    u = su._open_universe("configurative")
+    assert not u.sim.cfg.four_force and not u.sim.cfg.refine_feeding  # review of pull request 6
+    d = su._open_universe("configurative", mother=su.universes["configurative:0"])
+    assert not d.sim.cfg.four_force
+    old = SU.start(None, small_planes())
+    del old.switches  # as an SU saved before v0.9.1 wakes
+    old.upgrade()
+    assert not old._open_universe("configurative").sim.cfg.four_force
+
+
 # ---------------- the review of pull request 3 ----------------
 
 def test_authority_counts_each_being_reached_once():
@@ -295,3 +308,13 @@ def test_each_map_is_held_with_the_locale_it_was_drawn_in_and_beings_are_listed(
     rows = gravity.beings(s)
     assert len(rows) == int(s.alive.sum())
     assert {"uid", "locale", "S1", "S", "group", "alignment", "pull", "repel"} <= set(rows[0])
+
+
+def test_keygen_never_overwrites_a_key_already_there(tmp_path):
+    from wsai.data import chain as ch
+
+    priv, pub = ch.keygen("owner", tmp_path)
+    before = priv.read_bytes()
+    with pytest.raises(FileExistsError):
+        ch.keygen("owner", tmp_path)
+    assert priv.read_bytes() == before  # the key your records trust is kept

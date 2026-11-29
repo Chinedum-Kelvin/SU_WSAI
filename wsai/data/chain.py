@@ -78,12 +78,18 @@ def utcnow() -> str:
 
 # ---------- keys ----------
 
-def keygen(name: str, directory: str | Path) -> Tuple[Path, Path]:
-    """Write <name>.key (private, keep it secret, never commit it) and <name>.pub."""
+def keygen(name: str, directory: str | Path, overwrite: bool = False) -> Tuple[Path, Path]:
+    """Write <name>.key (private, keep it secret, never commit it) and <name>.pub.
+
+    v0.9.1: refuses if either file is already there, unless `overwrite` is given: a new key would
+    otherwise silently replace the one your chain and your SU already trust."""
     d = Path(directory)
     d.mkdir(parents=True, exist_ok=True)
-    k = Ed25519PrivateKey.generate()
     priv, pub = d / f"{name}.key", d / f"{name}.pub"
+    if not overwrite and (priv.exists() or pub.exists()):
+        raise FileExistsError(f"{priv} or {pub} already exists; keep it (it is the key your records trust). "
+                              "To make a new one anyway, move the old pair somewhere safe first.")
+    k = Ed25519PrivateKey.generate()
     priv.write_bytes(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
                                      serialization.NoEncryption()))
     os.chmod(priv, 0o600)
