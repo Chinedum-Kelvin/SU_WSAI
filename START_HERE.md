@@ -12,7 +12,7 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 
 | Piece | State | Read |
 | --- | --- | --- |
-| Code | v0.9.1 (29 November 2026), on the branch `v0.9.1-part-d` until you merge it. It adds the four-force tick (Part D) in the SU's worlds: EMF proposes, gravity accepts by the locale's map with your dominance rule, strong fixes or keeps the last state, weak sets how often beings exchange; stalled groups are flattened. Also `su switch` (G3) and the pull request 3 review fixes. v0.9 below it: refinement that feeds, the habitability report, new physics in your order, gravity measured. 178 tests pass here without torch. | `README.md`, `docs/results_fourforce_v0.9.1.md` |
+| Code | v0.9.1 (29 November 2026), on the branch `v0.9.1-part-d` until you merge it. It adds the four-force tick (Part D) in the SU's worlds: EMF proposes, gravity accepts by the locale's map with your dominance rule, strong fixes or keeps the last state, weak sets how often beings exchange; stalled groups are flattened. Also `su switch` (G3) and the pull request 3 review fixes. v0.9 below it: refinement that feeds, the habitability report, new physics in your order, gravity measured. 179 tests pass here without torch. | `README.md`, `docs/results_fourforce_v0.9.1.md` |
 | Open decisions | All answered on 29 November 2026: the 27 from v0.8, the v0.9 items (G), the Draft 2 readings (H), the purpose checks (I) and training (T). Percentages in a call are weights in one rule; time runs one dimension above space. Your words are under "Your call" in each section. Building them waits for the build plan to go to you first | `docs/decisions_v0.8.md`, online: https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV |
 | Next build | Part D is built (v0.9.1). Your answers of 29 November 2026 still to build: the rest of E4, G4 for the v0.9 numbers, G5 (beings who abstract, after Part D), decisions 17 and 18 (`su start` needs your key; a signed freeze), and the others in the decisions record. Each build plan goes to you first (rule 9). On your PC, `su switch seeding` and `su switch four-force` move your saved SU onto them, signed. | `docs/decisions_v0.8.md`, `project/SU_v0.9_Proposal_Energy_and_Evolution.md` |
 | Specification | v0.2. It covers nine cores, every decision so far, and what is Held. | `research/documents/SU_Specification_v0.2.md` |
@@ -39,7 +39,7 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 START_HERE.md          this page
 README.md              the code: install, run, numbers, every version since v0.3
 wsai/                  the code (kernel, mind, Whole Self, learn, data chain, life, su = the SU and its game)
-tests/                 180 tests (python -m pytest: 178 pass, 2 skip without torch)
+tests/                 181 tests (python -m pytest: 179 pass, 2 skip without torch)
 docs/                  design, decisions_v0.8.md, story bible, pre-registrations and results
 import/tier1/          your 332 notes ready for the data chain
 research/              the knowledge pack, the Specification, the drafts, your original Notes folder

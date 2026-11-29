@@ -308,3 +308,13 @@ def test_each_map_is_held_with_the_locale_it_was_drawn_in_and_beings_are_listed(
     rows = gravity.beings(s)
     assert len(rows) == int(s.alive.sum())
     assert {"uid", "locale", "S1", "S", "group", "alignment", "pull", "repel"} <= set(rows[0])
+
+
+def test_keygen_never_overwrites_a_key_already_there(tmp_path):
+    from wsai.data import chain as ch
+
+    priv, pub = ch.keygen("owner", tmp_path)
+    before = priv.read_bytes()
+    with pytest.raises(FileExistsError):
+        ch.keygen("owner", tmp_path)
+    assert priv.read_bytes() == before  # the key your records trust is kept
