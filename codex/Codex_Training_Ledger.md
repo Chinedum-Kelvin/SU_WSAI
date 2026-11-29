@@ -17,7 +17,7 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 - Calibration: algebra and Python about 2.5/5 (self-rated after Lesson 2). Daily practice not yet consistent.
 - Pace: lessons of about 25 to 30 minutes; a 15-minute floor on bad days; code files guided, two or three TODOs.
 - SU code access: from 28 November 2026 the SU code lives in this repository.
-- Open-endedness decided (28 November 2026, below), including O4's role (29 November 2026). Lesson 7 sent.
+- Open-endedness decided (28 November 2026, below), including O4's role (29 November 2026). Lesson 8 sent.
 
 ## Decided: what an open-ended SU needs (28 November 2026)
 
@@ -37,6 +37,12 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 
 > there are three realms, each realm houses a multiverse, each universe in the multiverse has many star fields, in each star fields there are many star clusters, in each star clusters there are many star systems, in each star systems there are many planetary sectors in each planetary systems there are many planets, in each planet there are many continents, in each continent there are many regions, in each regions there are many countries... in each locale there are many units, and each unit hosts one entity [I prefer you understand this structure/system/setting using my Domain to pointe description]. So, where the laws of existence, opportunities, similarities, etc, match for a particular set of entities becomes their niche. So as any or each entity evolves, he gains new stuffs. These changes makes it resonate and qualify to enter newer/other niches that allows for its characteristics to exist there and so it continues on its journey.
 
+**On forces, Pointes and aggregation, his words verbatim (29 November 2026, Lesson 7 answers):**
+
+> Condition=Whole Self component: Energy=Matter, Momentum=Organ, Angular Momentum=Consciousness
+
+> check my notes especially on the EMF, Strong, Gravity, and Weak; Pointe of an entity is its own domain, the Whole Self of the entity dictates all the opportunities and possibilities that can occur to the entity; this is how its aggregation with others like it emerges
+
 **The hints shown to him (quotations are his words, from his notes; text outside quotation marks is a generated summary):**
 
 - N13: "To build a system that is built to support/advance evolution." … "not limited by anything but the choices they make. Their present limitation can be overcome by evolution so there are no limitations ab initio."
@@ -52,7 +58,8 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 
 | # | Date | Lesson | Codex link | Status | Score / notes |
 | --- | --- | --- | --- | --- | --- |
-| 7 | 2026-11-29 | A world of Pointes: many places make many niches (a niche as the match between a place's conditions vector and a being's trait vector; distance between vectors by Pythagoras; one identity per Pointe; adaptive radiation); Python: grids as lists of lists, tuples, math.sqrt | Book I.1 (vectors); Book IX.1 | Sent | Awaiting answers |
+| 8 | 2026-11-29 | Specific gravity: how like gathers with like (the four forces in physics beside his N73 and N107 to N110 roles; Newton's inverse-square law; forces as vectors that add; fields; F = ma; aggregation from similarity-weighted attraction plus short-range repulsion); Python: nested loops over pairs, wrap-around space | Book II.1, II.3; Book IV.4 preview; Book I.1 | Sent | Awaiting answers |
+| 7 | 2026-11-29 | A world of Pointes: many places make many niches (a niche as the match between a place's conditions vector and a being's trait vector; distance between vectors by Pythagoras; one identity per Pointe; adaptive radiation); Python: grids as lists of lists, tuples, math.sqrt | Book I.1 (vectors); Book IX.1 | Done | Quiz 5/5. Drill 1: wrote the formula first (habit improving) but without the squares and with p2 for p1: d = sqrt((a1-p2) + (a2-p2)); the answer 0.5 was right. Drill 2 correct (−0.5, cannot live). Drill 3: gave three pairs, not two (recorded verbatim above). Q1 correct (about 10%, cold dry corner); reason short (copies carry the corner's traits exactly; they break even only within distance 0.25). Q2: colours spread to nearly all Pointes; "from their parents" is half the answer (inheritance plus small variation plus survival). Q3: add competition within niches. Teach-back: asked for his notes on EMF, strong, gravity and weak; Pointe of an entity as its own domain; the Whole Self dictating an entity's possibilities, from which aggregation with others like it emerges (verbatim above). Opened Lesson 8. |
 | 6 | 2026-11-28 | Room for every kind: niches and coexistence (competitive exclusion; the lowest R* wins a shared niche; separate niches let kinds live side by side); powers warm-up; Python: two kinds, two foods | Book I; Book II.6; Book VII preview | Done | Quiz 5/5. Powers drill correct (0.054; 14). Drill 2 correct (R* 0.3 and 0.5, X wins), formula not written first. Drill 3 did not name two ways; gave instead his definition of a niche (recorded verbatim above). Q1 correct. Q2: B gone above about 0.65 (exact edge about 0.66): good estimate. Q3: strong answer: nested places down to one entity per unit, a niche as where laws and opportunities match a set of entities, and evolution letting an entity qualify for new niches (recorded verbatim above); opened Lesson 7. Answered O4: Core and Pillars, "like a connect of both". |
 | 5 | 2026-11-28 | Open-ended worlds: evolution from randomness (variation, inheritance, local selection; random draws; agent-based models; evolutionary rescue; diversity as insurance); Python dictionaries, lists of dictionaries, random.gauss, seeds | Book I.6; Book VIII.6 preview; Book IX.1 | Done | Quiz 4/5. Drill 1 correct (0.172). Drill 2 wrong: gave 0.0975; correct is 0.45 − 0.1 − 0.8 × 0.2025 = 0.188, so the child is better off. Drill 3: planner part right in substance; variation part vague (correct: variation means not all fail at once, and gives selection better variants to keep). Q1: tick 457 correct; reason incomplete (identical beings overshoot the food together and cross zero energy together). Q2: partly; the rise is caused by selection (higher-b beings leave more children), not "the maths". Q3: b = 0.6 on a 0.1 grid (true best 0.625); gain above 0 from about 0.11 to 1.0 (he gave 0.2 to 1.0, the grid again). Teach-back: asked for his notes to be checked for what an open-ended SU needs; options O1 to O6 sent. He then chose (see Decided) and wrote: refinement, evolution, and every possible type of entity given a chance to survive, live and thrive. |
 | 4 | 2026-11-28 | When worlds refuse to rest: attractors, moving equilibria, cycles, dimensionless laws; edge-rule station | Book I.4, I.11; Book II.2, II.6 | Done | Quiz 5/5. Edge drill correct in substance. Q1 threshold read backwards; Q2 wrong (seasons give a cycle, not rest); Q3 vague (best refinement speed in the middle). Teach-back four words: chose open-endedness. |
@@ -68,8 +75,8 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 - Reading a plot honestly: rest versus cycle (Lesson 4 Q2). Lesson 5 quiz included a plot-reading question.
 - Interpreting a threshold the right way round (Lesson 4 Q1).
 - Full teach-backs: three sentences, every time.
-- Writing the general formula before the number (Lessons 2, 3, 6).
-- Answering the question asked (Lesson 6 drill 3 asked for two ways and got a definition; good content, wrong target).
+- Writing the general formula before the number (Lessons 2, 3, 6): improving in Lesson 7, but the formula itself must be exact (the squares in Pythagoras were missing).
+- Answering the question asked (recurring, Lessons 6 and 7: asked for two, gave a definition, then three).
 - Inequalities: holding (Lessons 4 and 5). Retire after one more check.
 - Energy flow direction: who supplies energy versus who consumes it. Revisit with nutrient recycling.
 
@@ -81,12 +88,12 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 | E1b | 4 | Same; K5; his wish that resting points not be absolute | Condensation raises feeding efficiency at an energy cost; moving equilibrium; threshold k about 0.055 in the lesson model; best band when refining has a cost | In v0.9 proposal |
 | E1c | 4 | His wish for a resource-agnostic SU | Realm laws as dimensionless ratios | In v0.9 proposal |
 | E3 | 5 | Natives dying together; one-lineage dominance (decision 13) | Inherited variation in traits (evolutionary rescue); local selection only; measure trait diversity and lineage share | In v0.9 proposal |
-| E4 | 5, 6, 7 | Open-endedness (his decisions of 28 and 29 November 2026) | Core O1, O2, O3, O4, O6; pillars O4, O5 (O4 connects both); room for every kind through many niches; a niche as the match between a Pointe's conditions and a being's traits, one identity per Pointe, children placed in neighbouring Pointes (Lesson 7) | In v0.9 proposal |
+| E4 | 5, 6, 7, 8 | Open-endedness (his decisions of 28 and 29 November 2026) | Core O1, O2, O3, O4, O6; pillars O4, O5 (O4 connects both); room for every kind through many niches; a niche as the match between a Pointe's conditions and a being's traits, one identity per Pointe, children placed in neighbouring Pointes (Lesson 7); aggregation of like beings by specific gravity (Lesson 8) | In v0.9 proposal |
 
 ## Planned next lessons
 
-8. Hunters and hunted (O2 co-evolution): predator and prey cycles, arms races (Book II.6, VIII.6). SU link: kinds that are each other's changing world.
-9. Probability, part 1: chance, averages, spread, and why 7 of 10 is "inconclusive" (Book I.6, VII.4). SU link: reading the pre-registered results; diversity measured with entropy.
-10. Slopes and maxima: finding the exact best value instead of a grid (Book I.2). Fixes the grid weak spot.
-11. Thresholds and breakthroughs (O3): when a whole realm moves up. SU link: E4 O3.
-12. Python: files and reading the SU's own output (Book IX.1). SU link: load v0.8 run data to estimate E1 parameters.
+9. Hunters and hunted (O2 co-evolution): predator and prey cycles, arms races (Book II.6, VIII.6). SU link: kinds that are each other's changing world.
+10. Probability, part 1: chance, averages, spread, and why 7 of 10 is "inconclusive" (Book I.6, VII.4). SU link: reading the pre-registered results; diversity measured with entropy.
+11. Slopes and maxima: finding the exact best value instead of a grid (Book I.2). Fixes the grid weak spot.
+12. Thresholds and breakthroughs (O3): when a whole realm moves up. SU link: E4 O3.
+13. Python: files and reading the SU's own output (Book IX.1). SU link: load v0.8 run data to estimate E1 parameters.

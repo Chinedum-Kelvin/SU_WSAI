@@ -11,6 +11,7 @@ Each lesson's build, exactly as it was sent in the Codex training chat inside th
 | `lesson05_evolution.py` | 5. Open-ended worlds | An agent-based world where inherited variation rescues a starving people | E3 |
 | `lesson06_niches.py` | 6. Room for every kind | Two kinds and two foods: when kinds can live side by side, and when one excludes the other | E4 |
 | `lesson07_pointes.py` | 7. A world of Pointes | A grid of places, one being per Pointe; niches as the match between conditions and traits; a lineage radiating into new niches | E4 |
+| `lesson08_gravity.py` | 8. Specific gravity | Beings pulled together by similarity and held apart at close range: like gathers with like | E4 |
 
 ## Running a lesson
 

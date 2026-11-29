@@ -1,6 +1,6 @@
 # SU v0.9 proposal: energy that can feed natives, and natives that can evolve
 
-Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 7, with his decision on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
+Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 8, with his decision on open-endedness (E4). It answers the v0.8 findings that beings die of hunger at about 400 ticks and that natives died out in Usionel (decision 14), and it bears on the single-lineage dominance behind the Tri-Axial reading (decision 13). The SU code was not opened while drafting: every item below must be checked against `wsai/life/whole.py`, `wsai/su/measures.py` and the energy code before it is built. Hand this file to Claude Code on the PC with the instruction "check each item against the code, then implement what fits".
 
 ## Constraints it keeps (from the Specification and the WSAI Framework)
 
@@ -57,6 +57,8 @@ Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 7, with his decision 
 - **His third point** ("all the possible types of entity ... given an opportunity to survive, live, and thrive"): every realm needs several niches (several foods, places and roles), because one shared niche leaves room for one kind only (Lesson 6). Measure how many kinds coexist in each realm.
 - **Niches on the Pointe grid** (from his niche answer): give every Pointe a vector of conditions and every being a matching vector of traits; a being's gain falls with the distance between the two; one being per Pointe; a child is placed in a neighbouring empty Pointe, with traits that vary a little from its parent's. Lesson 7's model on a 40 by 40 grid: with no variation the founders filled 10% of the Pointes and stopped; with small inherited variation their descendants spread into new niches and filled 98% to 100% within 1,500 ticks, forming a range of kinds no one designed.
 
+- **Aggregation by specific gravity** (from his notes and his answer of 29 November 2026). His words: "Specific gravity: this is the force protocol derived from the total expression, of the will, consciousness, and DNA of a particular individual." and "General gravity: this is the force protocol derived from the conglomeration of the present wills, consciousness, DNAs within the universe." (phone note #401, 3 October 2024); "the Whole Self of the entity dictates all the opportunities and possibilities that can occur to the entity; this is how its aggregation with others like it emerges" (29 November 2026). Fill: each being exerts a local pull on nearby beings, scaled by how alike their Whole Selves are, with a short-range push so no two share one Pointe; the field any being feels is the sum of these pulls (general gravity). This is local, so it keeps the no-global-mechanism rule. Lesson 8's model: with this pull, the average trait difference between close neighbours fell from 0.31 (mixed) to 0.17, and like beings gathered into groups no one placed.
+
 ## Acceptance tests to add
 
 1. Every realm reports H, R* and N*; realms with H ≤ 1 are flagged.
@@ -67,4 +69,4 @@ Drafted 28 November 2026 from Chidalu's Codex lessons 1 to 7, with his decision 
 
 ## Status
 
-Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py.
+Proposal only. Lesson code that demonstrates each item, in `codex/lessons/`: lesson01_starvation.py, lesson02_habitability.py, lesson03_habitability_map.py, lesson04_refinement.py, lesson05_evolution.py, lesson06_niches.py, lesson07_pointes.py, lesson08_gravity.py.
