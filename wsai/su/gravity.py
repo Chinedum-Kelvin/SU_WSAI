@@ -14,8 +14,8 @@ What this module does (Fill: the numbers marked FILL are generated and the owner
 
 - A being's **specific map** is its policy: how possible each of its eight next acts is for it
   (Simulation.last_pi, written by the step it already takes; nothing new is drawn).
-- Its **instruments** (#131): AUTHORITY, "influence ... where you are": how many beings it has rubbed off
-  on, against the most in its world; WEALTH, "control ... with what/who you have": its energy against its
+- Its **instruments** (#131): AUTHORITY, "influence ... where you are": how many distinct beings it has
+  rubbed off on (v0.9.1: each counted once), against the most in its world; WEALTH, "control ... with what/who you have": its energy against its
   capacity; POWER, "access, expertise by ... what/who you are": its identity mu against the highest in its
   world. Each is from 0 to 1.
 - **S1**, its intimacy: Authority x Wealth x Power (any one missing makes it 0).
@@ -30,8 +30,8 @@ What this module does (Fill: the numbers marked FILL are generated and the owner
 - A locale's **general map** is the strength-weighted average of its beings' specific maps, so a strong
   being weighs more (G1, Lesson 9).
 
-It is measured and reported only: it steers no being. Switching it on (G1 steering, G2 the four-force
-tick, decision 9) is a later step with its own pre-registration. Everything is read inside one world.
+This module measures and reports. Steering is the four-force tick (v0.9.1, Part D, wsai/life/forces.py),
+on in the SU's worlds only, with its own pre-registration. Everything is read inside one world.
 """
 
 from __future__ import annotations
@@ -52,7 +52,11 @@ def instruments(sim) -> Dict[int, Dict[str, float]]:
     alive = [int(i) for i in np.flatnonzero(sim.alive)]
     if not alive:
         return {}
-    influence = {i: float(getattr(sim, "gave", np.zeros(len(sim.alive)))[i] + sim.taught[i]) for i in alive}
+    reach = getattr(sim, "reach", None)  # v0.9.1: distinct beings reached, each counted once (#131)
+    if reach is not None:
+        influence = {i: float(reach[i]) for i in alive}
+    else:
+        influence = {i: float(getattr(sim, "gave", np.zeros(len(sim.alive)))[i] + sim.taught[i]) for i in alive}
     top_inf = max(influence.values())
     top_mu = max(float(sim.mu[i]) for i in alive)
     out = {}
@@ -118,15 +122,22 @@ def strengths(sim) -> Dict[int, float]:
     return out
 
 
-def general_maps(sim, S: Dict[int, float]) -> Dict[tuple, np.ndarray]:
-    """Each locale's general map: the strength-weighted average of its beings' specific maps (G1)."""
+def locale_of(sim, i: int) -> tuple:
+    """The locale a being's map was drawn in (v0.9.1: stored with the map, since it may move after)."""
+    x = getattr(sim, "pi_x", sim.px)
+    y = getattr(sim, "pi_y", sim.py)
+    return int(x[i]) // LOCALE, int(y[i]) // LOCALE
+
+
+def general_maps(sim, S: Dict[int, float], floor: float = 0.0) -> Dict[tuple, np.ndarray]:
+    """Each locale's general map: the strength-weighted average of its beings' specific maps (G1).
+    `floor` is added to every strength (the four-force tick counts each being at least a little)."""
     pi = getattr(sim, "last_pi", None)
     acc: Dict[tuple, list] = {}
     if pi is None:
         return {}
     for i, s in S.items():
-        key = (int(sim.px[i]) // LOCALE, int(sim.py[i]) // LOCALE)
-        acc.setdefault(key, []).append((s, pi[i]))
+        acc.setdefault(locale_of(sim, i), []).append((s + floor, pi[i]))
     out = {}
     for key, items in acc.items():
         tot = sum(s for s, _ in items)
@@ -148,7 +159,7 @@ def report(sim) -> Dict:
     align = []
     if pi is not None:
         for i in S:
-            key = (int(sim.px[i]) // LOCALE, int(sim.py[i]) // LOCALE)
+            key = locale_of(sim, i)
             if key in maps and pi[i].sum() > 0:
                 align.append(1.0 - 0.5 * float(np.abs(pi[i] - maps[key]).sum()))  # overlap of the two maps
     strongest = max(S, key=S.get) if S else None
@@ -163,6 +174,29 @@ def report(sim) -> Dict:
         "mean_alignment": round(float(np.mean(align)), 3) if align else None,
         "general_map_peaks": sorted({ACTS[int(np.argmax(m))] for m in maps.values()}),
     }
+
+
+def beings(sim) -> List[Dict]:
+    """v0.9.1: the gravity listing for each living being (review of pull request 3)."""
+    inst = instruments(sim)
+    if not inst:
+        return []
+    S = strengths(sim)
+    size = {i: len(g) for g in accord_groups(sim) for i in g}
+    maps = general_maps(sim, S)
+    pi = getattr(sim, "last_pi", None)
+    out = []
+    for i in sorted(inst, key=lambda j: -S.get(j, 0.0)):
+        key = locale_of(sim, i)
+        align = None
+        if pi is not None and key in maps and pi[i].sum() > 0:
+            align = round(1.0 - 0.5 * float(np.abs(pi[i] - maps[key]).sum()), 3)
+        out.append({"uid": int(sim.uid[i]), "locale": list(key),
+                    **{k: round(v, 4) for k, v in inst[i].items()},
+                    "S": round(S.get(i, 0.0), 4), "group": size.get(i, 1), "alignment": align,
+                    "pull": round(float(sim.ff_pull_i[i]), 3) if hasattr(sim, "ff_pull_i") else None,
+                    "repel": round(float(sim.ff_repel_i[i]), 3) if hasattr(sim, "ff_repel_i") else None})
+    return out
 
 
 def all_realms(su) -> Dict[str, Dict]:

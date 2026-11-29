@@ -95,6 +95,7 @@ def laws_for(plane: Plane, seed: int) -> LifeConfig:
     r = random.Random(seed)
     base = LifeConfig(**{"whole_self_required": True, "rub_off_rate": 0.02, "zero_stage_shield": 0.5,
                          "refine_feeding": True,  # v0.9 (E1b): refinement makes living cheaper, feeding fuller
+                         "four_force": True,  # v0.9.1 (Part D, decision 9 (b)): the four-force tick
                          **plane.profile})  # v0.8: every SU world requires a Whole Self to refine
     return replace(base,
                    season=int(base.season * r.uniform(0.8, 1.25)),
@@ -185,7 +186,7 @@ def genome_hash(genome: dict) -> str:
 class SU:
     """The whole Simulated Universe. Start it once; after that it only runs and is updated."""
 
-    VERSION = "0.9"
+    VERSION = "0.9.1"
     WITNESS_EVERY = 400  # ticks of a universe between its witnessings (v0.8, Core 9)
 
     def __init__(self):
@@ -343,8 +344,8 @@ class SU:
         if len(row) >= p.max_active or not (u.sim.alive & (u.sim.origin == 0)).any():
             return
         if u.sim.tick - getattr(u, "last_seeded", 0) >= p.birth_every / (1 + u.level()):
-            u.last_seeded = u.sim.tick
-            self._open_universe(u.plane, mother=u)
+            if self._open_universe(u.plane, mother=u) is not None:
+                u.last_seeded = u.sim.tick  # v0.9.1: only once a daughter has opened
 
     # ---------------- crossings (ascent) ----------------
     def higher(self, v: Universe, than: Universe) -> bool:
@@ -466,6 +467,7 @@ class SU:
         n = sum(1 for e in self.crossings if e.get("event") == "seeded" and e.get("source") == src_name[:16])
         rec = {"uid": -1, "origin": "seeded", "generation": int(s.generation[slot]), "energy": give,
                "capacity": float(v.sim.cfg.max_energy), "mu": 0.0, "condensations": 0, "buried": 0.0,
+               "upkeep": float(s.upkeep[slot]), "bite": float(s.bite_f[slot]),  # v0.9.1: "carrying all of it" (N76)
                "genome": {"W1": g.W1.copy(), "W2": g.W2.copy(), "traits": dict(g.traits)},
                "learned": {"W1": s.brains.W1[slot].copy(), "W2": s.brains.W2[slot].copy(), "Wm": s.brains.Wm[slot].copy()},
                "kernel_true_name": __import__("hashlib").sha256(f"seed:{src_name}:{n}".encode()).hexdigest()}
@@ -529,7 +531,9 @@ class SU:
 
     # ---------------- updates (the only way the SU changes after start) ----------------
     LIVE_FIELDS = ("regrow", "harm_scale", "cost_live", "cost_move", "matter_per_season", "machine_born_per_season",
-                   "imitation_rate", "rub_off_rate", "zero_stage_shield", "max_age")
+                   "imitation_rate", "rub_off_rate", "zero_stage_shield", "max_age",
+                   "ff_pull", "ff_energy_orders", "ff_info_orders", "ff_refresh", "ff_stall_internal",
+                   "ff_stall_external", "ff_weak_floor", "ff_band", "ff_info_weight")
 
     def update(self, patch: dict) -> dict:
         """The only way the SU changes after start (v0.8: governed, spec Core 1).
@@ -578,6 +582,13 @@ class SU:
                     if "regrow" in patch["set"]:
                         u.sim.world.regrow = patch["set"]["regrow"]
                     u.chain.append(event="law updated", set=patch["set"])
+            if getattr(self, "law_range", None) is not None:  # v0.9.1: a value set by update has been had
+                from . import physics
+
+                for k, v in patch["set"].items():
+                    if k in physics.REALM_LAWS and isinstance(v, (int, float)):
+                        lo, hi = self.law_range.get(k, (float(v), float(v)))
+                        self.law_range[k] = (min(lo, float(v)), max(hi, float(v)))
         elif kind == "add_plane":
             if patch["name"] in self.planes:
                 raise ValueError("that plane already exists")
@@ -588,6 +599,18 @@ class SU:
             p = self.planes[patch["plane"]]
             p.max_active = int(patch.get("max_active", p.max_active))
             p.birth_every = int(patch.get("birth_every", p.birth_every))
+        elif kind == "switch":  # v0.9.1 (G3): the owner switches a version's way of working on, signed
+            s = patch.get("set") or {}
+            bad = set(s) - set(govern.SWITCHES.values())
+            if bad or not s or not all(isinstance(v, bool) for v in s.values()):
+                raise ValueError(f"a switch sets one of {sorted(govern.SWITCHES.values())} to true or false")
+            if "law_descent" in s:
+                self.law_descent = s["law_descent"]
+            world = {k: v for k, v in s.items() if k != "law_descent"}
+            if world:
+                for u in self.universes.values():
+                    u.sim.cfg = replace(u.sim.cfg, **world)
+                    u.chain.append(event="law updated", set=world)
         else:
             raise ValueError(f"unknown update kind: {kind!r}")
         entry = {"event": "update", **disclosed, "layer": layer,

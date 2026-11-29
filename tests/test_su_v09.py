@@ -52,9 +52,11 @@ def test_habitability_measures_what_is_eaten_against_what_living_costs():
     s = lived(LifeConfig(refine_feeding=True))
     r = habitability.report(s, window=500)
     assert r["ticks"] == 500 and r["H"] is not None and r["H"] > 0
-    food, spent = sum(s.log["food_in"][-500:]), sum(s.log["spent"][-500:])
-    assert math.isclose(r["H"], round(food / spent, 3))
-    assert r["feeds_its_people"] == (food / spent > 1.0)
+    food, living = sum(s.log["food_in"][-500:]), sum(s.log["spent"][-500:])
+    other = sum(s.log["spent_refine"][-500:]) + sum(s.log["spent_birth"][-500:])
+    assert math.isclose(r["H_living"], round(food / living, 3))  # v0.9's figure: living costs only
+    assert other > 0 and math.isclose(r["H"], round(food / (living + other), 3))  # v0.9.1: every cost
+    assert r["feeds_its_people"] == (food / (living + other) > 1.0)
     assert sum(s.log["hunger"]) <= sum(s.log["deaths"])
 
 
@@ -88,7 +90,8 @@ def test_a_value_no_universe_had_is_born_goes_to_the_council_and_manifests():
     for k, v in b["laws"].items():
         lo, hi = b["range_before"][k]
         assert v < lo or v > hi
-        assert (getattr(d.sim.cfg, k) == v) == b["manifest"]
+        assert (getattr(d.sim.cfg, k) == v) == (k in b["manifest"])  # v0.9.1: one vote per law
+        assert k in b["council"] and (k in b["manifest"]) == b["council"][k]["passed"]
     assert any(e["body"].get("event") == "new law" for e in d.chain.entries)
 
 
@@ -99,7 +102,7 @@ def test_a_law_the_council_refuses_does_not_manifest():
     su.council.vote = lambda patch, current: Verdict(False, 0, 12, 0, {})
     d = su._open_universe("configurative", mother=mother)
     b = su.born_laws[-1]
-    assert not b["manifest"]
+    assert not b["manifest"] and sorted(b["not_taken_up"]) == sorted(b["laws"])
     for k in b["laws"]:
         assert getattr(d.sim.cfg, k) == getattr(mother.sim.cfg, k)  # it takes its mother's value instead
 

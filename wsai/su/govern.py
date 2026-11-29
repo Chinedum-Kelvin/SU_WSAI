@@ -37,11 +37,15 @@ from ..mind.council import Vote
 Y, N, A = Vote.Yes, Vote.No, Vote.Abstain
 
 REALM_FIELDS = ("regrow", "harm_scale", "cost_live", "cost_move", "matter_per_season", "machine_born_per_season",
-                "imitation_rate", "rub_off_rate", "zero_stage_shield", "season", "stage_len", "max_age")
+                "imitation_rate", "rub_off_rate", "zero_stage_shield", "season", "stage_len", "max_age",
+                # v0.9.1 (G4): the four-force tick's numbers (wsai/life/forces.py)
+                "ff_pull", "ff_energy_orders", "ff_info_orders", "ff_refresh", "ff_stall_internal", "ff_stall_external",
+                "ff_weak_floor", "ff_band", "ff_info_weight")
 NATURAL_FIELDS = ("coherence_min", "residue_max", "energy_min", "delta_mu", "energy_cost", "capacity_gain",
                   "residue_carry", "whole_self_required", "conditions", "rung_tests", "season_pattern")
 IDENTITY_WORDS = ("true_name", "mu", "genome", "uid", "cells", "names")
-GROUND_KINDS = ("add_plane", "founding", "natural_laws")
+GROUND_KINDS = ("add_plane", "founding", "natural_laws", "switch")  # v0.9.1: "switch" (G3) is the owner's
+SWITCHES = {"seeding": "law_descent", "feeding": "refine_feeding", "four-force": "four_force"}  # su switch
 
 
 class Refused(ValueError):

@@ -400,6 +400,26 @@ def cmd_su(a) -> None:
             c = entry["council"]
             print(f"the realm council passed it: {c['yes']} yes, {c['no']} no, {c['abstain']} abstained")
         print("updated:", {k: v for k, v in entry.items() if k != "council"})
+    elif a.action == "switch":  # v0.9.1 (G3): a signed update that switches a way of working on or off
+        from .su import govern
+
+        key = govern.SWITCHES.get(a.what or "")
+        if key is None:
+            raise SystemExit(f"say what to switch: {' | '.join(govern.SWITCHES)} (add --off to switch it off)")
+        patch = {"kind": "switch", "set": {key: not a.off}, "source": "the owner (su switch)"}
+        if a.sign:
+            from .data import chain as ch
+
+            patch = govern.sign_patch(patch, ch.load_key(a.sign))
+        elif su.owner_public:
+            raise SystemExit("this SU needs your signature for a switch: add --sign keys/owner.key")
+        try:
+            entry = su.update(patch)
+        except govern.Refused as e:
+            save_world(state, su, door)  # the refusal is on the record too
+            raise SystemExit(f"not applied: {e}")
+        save_world(state, su, door)
+        print(f"switched {a.what} {'off' if a.off else 'on'} ({entry['by']}); it is recorded in the SU's chain")
     elif a.action == "improve":
         from .su.improve import write
 
@@ -446,17 +466,27 @@ def cmd_su(a) -> None:
         from .su import physics
 
         r = physics.report(su)
-        print(f"universes {r['universes']}, seeded by a mother {r['seeded']}; laws born {r['laws_born']}, "
-              f"manifest {r['laws_manifest']} (descent of laws {'on' if r['law_descent'] else 'off'})")
+        print(f"universes {r['universes']}, seeded by a mother {r['seeded']}; laws born {r['laws_born']} "
+              f"(in {r['daughters_with_new_laws']} daughters), manifest {r['laws_manifest']} "
+              f"(descent of laws {'on' if r['law_descent'] else 'off'})")
         for b in r["born"]:
-            print(f"  {b['universe']} (from {b['mother']}): {b['laws']}  council "
-                  f"{b['council']['yes']} yes {b['council']['no']} no; Condition 11 "
-                  f"{'kept' if b['condition_11'] else 'broken'}; {'manifest' if b['manifest'] else 'not taken up'}")
-    elif a.action == "gravity":  # v0.9 (G1, S3), measured only
+            print(f"  {b['universe']} (from {b['mother']}), Condition 11 {'kept' if b['condition_11'] else 'broken'}:")
+            votes = b["council"] if "yes" not in b["council"] else {k: b["council"] for k in b["laws"]}  # v0.9 records
+            manifest = b["manifest"] if not isinstance(b["manifest"], bool) else (list(b["laws"]) if b["manifest"] else [])
+            for k, v in b["laws"].items():
+                c = votes[k]
+                print(f"    {k} = {v}: council {c['yes']} yes {c['no']} no; "
+                      f"{'manifest' if k in manifest else 'not taken up'}")
+    elif a.action == "gravity":  # v0.9 (G1, S3); v0.9.1: the four-force tick, and a listing per being
+        from .life import forces
         from .su import gravity
 
         for uid, r in gravity.all_realms(su).items():
-            print(f"{su.universes[uid].title:<12} {r}")
+            u = su.universes[uid]
+            print(f"{u.title:<12} {r}  four-force tick: {forces.report(u.sim)}")
+            if a.what == "beings":
+                for row in gravity.beings(u.sim):
+                    print("   ", row)
     elif a.action == "verify":
         n = su.verify()
         e = su.check_energy()
@@ -619,9 +649,11 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure", "habitability", "physics", "gravity"])
+                                       "laws", "health", "measure", "habitability", "physics", "gravity", "switch"])
+    su.add_argument("--off", action="store_true", help="switch: switch it off instead of on")
     su.add_argument("--sign", help="update: sign with your private key (keys/owner.key) for ground or natural laws")
-    su.add_argument("what", nargs="?", help="key: set (the default) | test | where")
+    su.add_argument("what", nargs="?", help="key: set (the default) | test | where; gravity: beings; "
+                                            "switch: seeding | feeding | four-force")
     su.add_argument("--hidden", action="store_true", help="key set: hide what you paste")
     su.add_argument("--value", help="key set: the key itself (otherwise you are asked, and it is not shown)")
     su.add_argument("--bible-id", help="key set: pin the API.Bible id of the NASB 1995")

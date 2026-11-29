@@ -159,6 +159,19 @@ class LifeConfig:
     upkeep_floor: float = 0.5  # ... but never below this share of the realm's cost_live
     bite_step: float = 0.04  # each condensation raises the being's bite this share of the way ...
     bite_ceiling: float = 1.5  # ... towards this multiple of the realm's bite
+    # v0.9.1, Part D (decision 9 (b), the owner's calls of 29 November 2026): the four-force tick, in the
+    # SU's worlds only (see wsai/life/forces.py). Off by default, so every experiment world replays exactly.
+    # The numbers are Fill realm laws (G4): the Unity may change them and daughter universes vary them.
+    four_force: bool = False
+    ff_weak_floor: float = 0.2  # weak: the least chance a being's exchange with others happens (N109)
+    ff_pull: float = 0.5  # how far an assimilated being's map is drawn to its locale's general map (G1)
+    ff_refresh: int = 10  # ticks between refreshes of the general maps (each held by its own locale)
+    ff_energy_orders: float = 2.0  # N72: energy (strength S3) is compared at two orders (factors of 10)
+    ff_info_orders: float = 1.0  # N72: information is compared at one order
+    ff_band: float = 0.5  # half an order either side counts as "at" an order
+    ff_info_weight: float = 0.1  # B6: the information-only reading carries 10% of the rule
+    ff_stall_internal: float = 0.5  # B13: a group stalls inside when it condenses under half the realm's rate
+    ff_stall_external: float = 1.0  # B13: ... outside when its locale's others condense slower than the realm's
     conditions: Conditions = field(default_factory=Conditions)
 
 
@@ -249,6 +262,31 @@ class Simulation:
             self.bonds: List[Dict[int, int]] = [dict() for _ in range(M)]  # uid -> exchanges with it (accord)
         if not hasattr(self, "last_pi"):
             self.last_pi = np.zeros((M, N_ACT))  # its policy last tick: its specific map of next acts (G1)
+        # v0.9.1: the locale each map was drawn in (the being may move after it), the distinct beings it
+        # has reached (#131 AUTHORITY, counted once each), and the four-force state (Part D, forces.py)
+        if not hasattr(self, "pi_x"):
+            self.pi_x = self.px.copy()
+            self.pi_y = self.py.copy()
+        if not hasattr(self, "reached"):
+            self.reached: List[set] = [set() for _ in range(M)]  # uids this being has rubbed off on
+            self.reach = np.zeros(M, dtype=np.int64)  # how many distinct beings it has reached, in every world
+        if not hasattr(self, "last_act"):
+            self.last_act = np.zeros(M, dtype=np.int64)  # its state, as the strong force last fixed it (STAY)
+            self.cond_recent = np.zeros(M)  # condensations lately, fading over about three stages (B13)
+            self.res_recent = np.zeros(M)  # its world model's recent residue (information, N19)
+            self.ff_pull_i = np.zeros(M)  # how strongly its locale draws it (dominance, B6)
+            self.ff_repel_i = np.zeros(M)  # how strongly its locale pushes it out (dominance, B6)
+            self.ff_maps: Dict[tuple, np.ndarray] = {}  # each locale's general map, held by that locale
+            self.ff_flattened = 0  # accord groups whose pull is flattened now (B13)
+
+    def _prune_bonds(self) -> None:
+        """v0.9.1 (review of pull request 3): bonds and reach-sets keep only beings still in this world."""
+        here = set(int(u) for u in self.uid[self.alive])
+        for i in np.flatnonzero(self.alive):
+            b = self.bonds[i]
+            if b and any(u not in here for u in b):
+                self.bonds[i] = {u: n for u, n in b.items() if u in here}
+            self.reached[i] &= here  # the count in `reach` stays: who it reached is history
 
     def _refine_feeding(self, i: int) -> None:
         """E1b: a condensation makes living cheaper and feeding fuller, a step at a time."""
@@ -334,6 +372,12 @@ class Simulation:
         self.upkeep[slot] = self.bite_f[slot] = 1.0
         self.gave[slot] = 0
         self.bonds[slot] = {}
+        self.reached[slot] = set()
+        self.reach[slot] = 0
+        self.last_act[slot] = STAY
+        self.cond_recent[slot] = self.res_recent[slot] = 0.0
+        self.ff_pull_i[slot] = self.ff_repel_i[slot] = 0.0
+        self.pi_x[slot], self.pi_y[slot] = x, y
         self.last_pi[slot] = 0.0
         attach(self, self.where).register(slot, int(self.uid[slot]), g.W1, g.W2, 0.0, tick=self.tick)  # the registry (P34)
 
@@ -447,6 +491,7 @@ class Simulation:
             self.energy[i] -= c.energy_cost  # K5: it spends energy ...
             self.world.ledger.heat += c.energy_cost
             self.capacity_e[i] += c.capacity_gain  # ... and its capacity for energy grows
+            self.cond_recent[i] += 1.0  # v0.9.1: counted for the flattening rule (B13)
             if c.refine_feeding:
                 self._refine_feeding(i)  # v0.9 (E1b): living gets cheaper, feeding fuller
         else:
@@ -517,10 +562,12 @@ class Simulation:
         c, w = self.cfg, self.world
         self.tick += 1
         counts = dict(eat_a=0, eat_b=0, eat_b_harm=0, food_in=0.0, harm=0.0, births=0, deaths=0, natives=0,
-                      machine_born=0, matter=0.0, emits=0, condensed=0, set_aside=0, spent=0.0, hunger=0)
+                      machine_born=0, matter=0.0, emits=0, condensed=0, set_aside=0, spent=0.0, hunger=0,
+                      spent_refine=0.0, spent_birth=0.0)
         if self.tick % c.season == 0:
             w.new_season()
             self._world_transition(counts)
+            self._prune_bonds()  # v0.9.1: a bond with a being no longer here is let go
         idx = np.flatnonzero(self.alive)
         residue_mean = 0.0
         if len(idx):
@@ -539,6 +586,11 @@ class Simulation:
             learning = lr > 0
             cum = pi.cumsum(axis=1)
             acts = (cum < self.rng.random((len(idx), 1))).sum(axis=1).clip(0, N_ACT - 1)
+            self.pi_x[idx], self.pi_y[idx] = self.px[idx], self.py[idx]  # v0.9.1: the locale the map was drawn in
+            if c.four_force:  # v0.9.1, Part D: weak, EMF, gravity and strong (wsai/life/forces.py)
+                from . import forces
+
+                acts = forces.tick(self, idx, pi, acts, res)
             if self.controlled:  # v0.6: an outside mind chooses for its own entity, nothing more
                 for k, i in enumerate(idx):
                     a = self.controlled.get(int(i))
@@ -615,6 +667,7 @@ class Simulation:
                 self.energy[i] -= cost
                 w.ledger.heat += cost
                 counts["spent"] += cost
+            self.last_act[idx] = acts  # v0.9.1: the state each being is now fixed in (Part D reads it)
             if good_acts and c.imitation_rate > 0:
                 self._rub_off(idx, x, good_acts)
             if shared:
@@ -628,6 +681,7 @@ class Simulation:
                 if self.age[i] % c.stage_len == 0 and self.energy[i] > 0:
                     if self._entity_transition(i):
                         counts["condensed"] += 1
+                        counts["spent_refine"] += c.energy_cost  # v0.9.1: habitability counts every cost
                     elif self.genomes[i].traits["lr"] > 0:
                         counts["set_aside"] += 1
                 if self.energy[i] <= 0:
@@ -640,6 +694,7 @@ class Simulation:
                 elif self.age[i] >= 10 and self.energy[i] >= self.genomes[i].traits["repro"]:
                     if self._reproduce(i):
                         counts["births"] += 1
+                        counts["spent_birth"] += c.cost_birth
         w.step()
         w.ledger.check(w.cells_energy(), float(self.energy[self.alive].sum()))
         for k, v in counts.items():
@@ -676,6 +731,11 @@ class Simulation:
                 self.brains.imitate(near, x[k], a, c.imitation_rate)
                 self.watched[near] += 1
                 self.taught[i] += len(near)
+                for j in near:  # v0.9.1: AUTHORITY counts each being reached once
+                    uj = int(self.uid[int(j)])
+                    if uj not in self.reached[i]:
+                        self.reached[i].add(uj)
+                        self.reach[i] += 1
 
     def _exchange(self, idx: np.ndarray, x: np.ndarray, acts) -> None:
         """v0.8, N51 among all beings: "Over time it will rub off its Nature, News, Name (NNN) on you and
@@ -689,6 +749,11 @@ class Simulation:
         learner = np.array([g is not None and g.traits["lr"] > 0 for g in self.genomes])
         for k, a in acts:
             i = int(idx[k])
+            if c.four_force:  # v0.9.1, Part D: the weak force sets how often it interacts with others (N109)
+                from . import forces
+
+                if self.rng.random() >= forces.weak_rate(self, i):
+                    continue
             dx = np.abs(self.px - self.px[i]); dx = np.minimum(dx, c.width - dx)
             dy = np.abs(self.py - self.py[i]); dy = np.minimum(dy, c.height - dy)
             near = np.flatnonzero(self.alive & learner & (np.maximum(dx, dy) <= c.imitation_radius))
@@ -708,6 +773,9 @@ class Simulation:
             ui = int(self.uid[i])
             for j in near:
                 j = int(j); uj = int(self.uid[j])
+                if uj not in self.reached[i]:  # v0.9.1: AUTHORITY counts each being reached once
+                    self.reached[i].add(uj)
+                    self.reach[i] += 1
                 self.bonds[i][uj] = self.bonds[i].get(uj, 0) + 1
                 self.bonds[j][ui] = self.bonds[j].get(ui, 0) + 1
             self.exchanges["love"] += len(near)
@@ -731,6 +799,7 @@ class Simulation:
             "mu": float(self.mu[slot]), "condensations": int(self.condensations[slot]) + int(self.carried[slot]),
             "buried": float(self.buried[slot]), "streak": int(self.streak[slot]),
             "upkeep": float(self.upkeep[slot]), "bite": float(self.bite_f[slot]),  # v0.9: what refinement won
+            "gave": int(self.gave[slot]), "reach": int(self.reach[slot]),  # v0.9.1: its influence goes with it
             "genome": {"W1": g.W1.copy(), "W2": g.W2.copy(), "traits": dict(g.traits)},
             "learned": {"W1": self.brains.W1[slot].copy(), "W2": self.brains.W2[slot].copy(),
                         "Wm": self.brains.Wm[slot].copy()},
@@ -780,6 +849,8 @@ class Simulation:
         self.buried[slot] = float(rec.get("buried", 0.0))
         self.upkeep[slot] = float(rec.get("upkeep", 1.0))  # v0.9: it keeps what its refinement won
         self.bite_f[slot] = float(rec.get("bite", 1.0))
+        self.gave[slot] = int(rec.get("gave", 0))  # v0.9.1: its influence comes with it
+        self.reach[slot] = int(rec.get("reach", 0))
         if "learned" in rec:
             self.brains.W1[slot] = np.array(rec["learned"]["W1"])
             self.brains.W2[slot] = np.array(rec["learned"]["W2"])
