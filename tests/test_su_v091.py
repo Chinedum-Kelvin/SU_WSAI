@@ -318,3 +318,35 @@ def test_keygen_never_overwrites_a_key_already_there(tmp_path):
     with pytest.raises(FileExistsError):
         ch.keygen("owner", tmp_path)
     assert priv.read_bytes() == before  # the key your records trust is kept
+
+
+# ---------------- decision 17 (b): your key, in a new SU and in one already running ----------------
+
+def test_an_su_without_a_key_takes_one_once_and_then_needs_its_signature():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from wsai.data import chain as ch
+
+    su = SU.start(None, small_planes())  # started before the owner had a key
+    owner, other = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
+    e = su.set_owner({"kind": "owner_key", "public": ch.public_hex(owner)})
+    assert su.owner_public == ch.public_hex(owner) and "first key" in e["by"]
+    assert su.chain.entries[-1]["body"]["kind"] == "owner_key"
+    patch = {"kind": "plane_laws", "plane": "creative", "set": {"delta_mu": 0.02}}
+    with pytest.raises(govern.Refused, match="signature"):
+        su.update(patch)  # from now on a natural-law change needs the owner
+    su.update(govern.sign_patch(patch, owner))
+    with pytest.raises(govern.Refused, match="replaces"):
+        su.set_owner({"kind": "owner_key", "public": ch.public_hex(other)})  # no one can swap the key unsigned
+    with pytest.raises(govern.Refused):
+        su.set_owner(govern.sign_patch({"kind": "owner_key", "public": ch.public_hex(other)}, other))
+    e = su.set_owner(govern.sign_patch({"kind": "owner_key", "public": ch.public_hex(other)}, owner))
+    assert su.owner_public == ch.public_hex(other) and e["replaces"] == ch.public_hex(owner)
+
+
+def test_su_start_refuses_to_begin_without_the_owners_key(tmp_path, monkeypatch):
+    from wsai import cli
+
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit, match="no owner key"):
+        cli.main(["su", "start", "--offline", "--state", str(tmp_path / "st")])
+    assert not (tmp_path / "st" / "world.pkl").exists()

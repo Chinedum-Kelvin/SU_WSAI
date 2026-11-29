@@ -625,6 +625,30 @@ class SU:
         self.chain.append(**entry)
         return entry
 
+    def set_owner(self, patch: dict) -> dict:
+        """v0.9.1 (decision 17 (b), and his call of 29 November 2026 "Attach once, recorded"): give the SU
+        its owner's public key. An SU started without one takes it once, on the record; from then on every
+        ground or natural-law change needs the owner's signature. Replacing a key needs a signature from
+        the key it replaces. patch = {"kind": "owner_key", "public": "<hex>"}, signed when a key is set."""
+        if patch.get("kind") != "owner_key" or not isinstance(patch.get("public"), str) or len(patch["public"]) != 64:
+            raise ValueError("an owner-key update gives the new public key: 64 hex characters")
+        bytes.fromhex(patch["public"])  # it must be hex
+        old = getattr(self, "owner_public", None)
+        disclosed = {k: v for k, v in patch.items() if k != "signature"}
+        if old:
+            if patch["public"] == old:
+                return {"event": "owner key", "unchanged": True, "public": old}
+            if not govern.owner_signed(patch, old):
+                self.chain.append("update", event="update refused", why="a new owner key needs the old key's signature",
+                                  proposal=disclosed)
+                raise govern.Refused("replacing the owner key needs a signature from the key it replaces")
+        self.owner_public = patch["public"]
+        entry = {"event": "update", "kind": "owner_key", "layer": "ground", "public": patch["public"],
+                 "replaces": old, "by": "the owner, signed by the old key" if old else "the owner, first key (trusted on first use)"}
+        self.updates.append(entry)
+        self.chain.append(**entry)
+        return entry
+
     def read_word(self, source) -> dict:
         """An update: read the founding verses' text now (for an SU started offline). Universes
         already open keep the seeds they were born with; universes opened from now on are
