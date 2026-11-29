@@ -17,7 +17,7 @@ The running record of Chidalu's training through *The Quantum Polymath Codex* (h
 - Calibration: algebra and Python about 2.5/5 (self-rated after Lesson 2). Daily practice not yet consistent.
 - Pace: lessons of about 25 to 30 minutes; a 15-minute floor on bad days; code files guided, two or three TODOs.
 - SU code access: from 28 November 2026 the SU code lives in this repository.
-- Open-endedness decided (28 November 2026, below), including O4's role (29 November 2026). Gravity options G1 and G2 chosen (29 November 2026). Order for new physics decided: N3, then N2, then N1 (29 November 2026). Strength S decided: S3 with the power-law curve (29 November 2026). Lessons 1 to 10 done; Lesson 11 sent, teach-back answered, the rest paused while v0.9 is made (his call, 29 November 2026).
+- Open-endedness decided (28 November 2026, below), including O4's role (29 November 2026). Gravity options G1 and G2 chosen (29 November 2026). Order for new physics decided: N3, then N2, then N1 (29 November 2026). Strength S decided: S3 with the power-law curve (29 November 2026). Lessons 1 to 10 done; Lesson 11 sent, teach-back answered; v0.9 is merged and every open decision answered (29 November 2026), so Lesson 11's quiz, drills and code are next. Rhythm (T1): one lesson whenever he can, no set days.
 
 ## Decided: what an open-ended SU needs (28 November 2026)
 
