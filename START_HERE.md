@@ -12,14 +12,14 @@ This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulat
 
 | Piece | State | Read |
 | --- | --- | --- |
-| Code | v0.8 (24 November 2026). Every being is a Whole Self whose identity μ moves only through the frozen kernel. Records are signed and witnessed. Realm councils vote on law changes. The nine natural laws and the eight failure checks run on every realm. The game has consent, the weekly review and words that return. 160 tests pass. | `README.md`, `project/SU_WSAI_v0.8_README.md` |
+| Code | v0.9 (29 November 2026), on the branch `v0.9` until you merge it. Built from your Codex answers: refinement that makes living cheaper and feeding fuller, a habitability report, new physics in your order (born, processed by the council and Condition 11, manifest through seeding), and gravity with S3 strength measured. v0.8 below it: every being a Whole Self, μ moving only through the frozen kernel, signed and witnessed records, realm councils, the nine natural laws. 155 tests pass here without torch. | `README.md`, `docs/results_feeding_v0.9.md` |
 | Open decisions | 27 choices, each with options and a suggestion, none answered yet | `docs/decisions_v0.8.md`, online: https://claude.ai/artifact/MT1Nzvde1J3H1f6oa4iwUV |
-| Next build | v0.9 proposal: habitability per realm, refinement that raises feeding efficiency, laws as ratios, offspring that vary, and open-endedness as you decided it (E4). Not built yet. | `project/SU_v0.9_Proposal_Energy_and_Evolution.md` |
+| Next build | v0.9 is built from parts A, B and C of the proposal. Still a proposal: D (gravity steering beings, with the four-force tick, decision 9) and the rest of E4. | `project/SU_v0.9_Proposal_Energy_and_Evolution.md` |
 | Specification | v0.2. It covers nine cores, every decision so far, and what is Held. | `research/documents/SU_Specification_v0.2.md` |
 | Research | God in Matter Realised, Draft 2; the compilations of the handwritten, phone and audio notes; SID and Neo-Origins Nexus Emergence | `research/README.md` |
 | Your notes into WSAI | 332 tier-1 records are ready, waiting only for your signature | `import/README.md` |
-| Training | The Quantum Polymath Codex. Lessons 1 to 10 are done and marked; Lesson 11 has been sent (code in `codex/lessons/`). Your decision on open-endedness (28 November 2026) is recorded in the ledger and is E4 in the v0.9 proposal. | `codex/Codex_Training_Ledger.md` |
-| Last experiment | Re-run of P1 to P3 with seasons that return: inconclusive, because beings die of hunger before the dark season comes back. The v0.9 proposal answers this. | `docs/results_emergence_v0.8.md` |
+| Training | The Quantum Polymath Codex. Lessons 1 to 10 are done and marked; Lesson 11's teach-back is answered, and its drills wait until v0.9 is made (code in `codex/lessons/`). Your decision on open-endedness (28 November 2026) is recorded in the ledger and is E4 in the v0.9 proposal. | `codex/Codex_Training_Ledger.md` |
+| Last experiment | v0.9 feeding test, pre-registered: beings whose refinement feeds them lived longer (9 of 10 seeds) and died less of hunger (9 of 10), and natives were alive at the end in 8 of 10. All three supported; the gain per life is modest (441 against 398 ticks), and most of it went into more lives. | `docs/results_feeding_v0.9.md` |
 
 ## Standing rules (from your instructions)
 
