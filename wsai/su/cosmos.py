@@ -210,6 +210,10 @@ class SU:
         self.switches: Dict[str, bool] = {}  # v0.9.1 (G3): world switches the owner set; new universes keep them
         self.law_range: Dict[str, Tuple[float, float]] = {}  # every value each realm law has had (N3)
         self.born_laws: List[dict] = []  # laws first reached in a daughter, and what became of them
+        # decision 18 (b): an emergency freeze, signed by the owner and recorded with its reason. A host
+        # action like sleep: while it holds, no universe moves on; nothing is said or done to any being (A2).
+        self.frozen: Optional[dict] = None
+        self.freeze_seen: List[str] = []  # digests of every freeze or thaw applied: a signature counts once
 
     def __getstate__(self):
         d = dict(self.__dict__)
@@ -287,6 +291,8 @@ class SU:
 
     # ---------------- running ----------------
     def advance(self, u: Universe, ticks: int) -> None:
+        if getattr(self, "frozen", None):  # decision 18 (b): frozen, as in sleep, no time passes inside
+            return
         for _ in range(ticks):
             u.sim.step()
             self._record_events(u)
@@ -654,6 +660,47 @@ class SU:
         self.chain.append(**entry)
         return entry
 
+    def freeze(self, patch: dict) -> dict:
+        """Decision 18 (b), his call of 29 November 2026: an emergency freeze, signed by the owner and
+        recorded with its reason. It is a host action like sleep, never a command to a being, so A2 stays
+        whole: while frozen, no universe moves on and no one inside is told anything.
+
+        patch = {"kind": "freeze", "on": true|false, "reason": "...", "at": "<time>"}, signed with the
+        owner's key (govern.sign_patch). Freezing needs a reason; thawing records one if given. A signed
+        patch counts once, so an old signature cannot be sent again to undo a later freeze or thaw."""
+        if patch.get("kind") != "freeze" or not isinstance(patch.get("on"), bool):
+            raise ValueError('a freeze update is {"kind": "freeze", "on": true or false, "reason": "..."}')
+        reason = str(patch.get("reason") or "").strip()
+        disclosed = {k: v for k, v in patch.items() if k != "signature"}
+        owner = getattr(self, "owner_public", None)
+        if not owner:
+            self.chain.append("update", event="update refused", why="a freeze needs the owner's key", proposal=disclosed)
+            raise govern.Refused("a freeze needs your key: give the SU your key first with `su owner set`")
+        if not govern.owner_signed(patch, owner):
+            self.chain.append("update", event="update refused", why="not signed by the owner", layer="ground",
+                              proposal=disclosed)
+            raise govern.Refused("a freeze or thaw needs the owner's signature")
+        d = govern.digest(patch)
+        seen = getattr(self, "freeze_seen", None)
+        if seen is None:
+            seen = self.freeze_seen = []
+        if d in seen:
+            self.chain.append("update", event="update refused", why="this signed freeze was already used",
+                              proposal=disclosed)
+            raise govern.Refused("this signed freeze or thaw was already used once; sign a new one")
+        if patch["on"] and not reason:
+            raise ValueError("a freeze is recorded with its reason: give one (--reason \"...\")")
+        current = getattr(self, "frozen", None)
+        if bool(current) == patch["on"]:
+            return {"event": "freeze", "unchanged": True, "frozen": current}
+        seen.append(d)
+        entry = {"event": "update", "kind": "freeze", "layer": "ground", "on": patch["on"], "reason": reason,
+                 "at": patch.get("at"), "by": "the owner, signed"}
+        self.frozen = {"reason": reason, "at": patch.get("at")} if patch["on"] else None
+        self.updates.append(entry)
+        self.chain.append(**entry)
+        return entry
+
     def read_word(self, source) -> dict:
         """An update: read the founding verses' text now (for an SU started offline). Universes
         already open keep the seeds they were born with; universes opened from now on are
@@ -733,6 +780,10 @@ class SU:
             self.law_descent = False
         if not hasattr(self, "born_laws"):
             self.born_laws = []
+        if not hasattr(self, "frozen"):  # decision 18 (b): a world saved before the freeze existed is not frozen
+            self.frozen = None
+        if not hasattr(self, "freeze_seen"):
+            self.freeze_seen = []
         # v0.9.1: an SU saved earlier keeps its own way of working in the universes it opens from now on too:
         # the four-force tick stays off, and refinement that feeds stays as its universes have it, until the
         # owner switches them (su switch)
@@ -771,4 +822,5 @@ class SU:
                             "universes": [u.summary() for u in self._plane_universes(p.name)]}
                            for p in sorted(self.planes.values(), key=lambda p: -p.rank)],
                 "crossings": len([c for c in self.crossings if c.get("event") == "crossed"]),
-                "left_the_su": len(self.exited), "updates": len(self.updates)}
+                "left_the_su": len(self.exited), "updates": len(self.updates),
+                "frozen": getattr(self, "frozen", None)}

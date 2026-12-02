@@ -595,6 +595,8 @@ Sources: Photos 6 to 10 ("PARTS, PIECES, ORDER, REALM STRUCTURE"; "Three Structu
 
 **Your call (29 November 2026):** "5 as suggested": (b). An emergency freeze, signed by you and recorded with its reason. It is a host action like sleep, never a command to a being, so A2 stays whole.
 
+**Built (2 December 2026):** `su freeze`, on the branch `emergency-freeze`; see the README. Your go-ahead, chosen from options: "Build now, branch + PR (Recommended)". Found in your library while checking: "Gut as emergency brake — Identity threat → total emission halt" (Compiled Research Archive). That is a being's own brake, not the owner's freeze, so it is not part of this build; it stays a possibility to weigh.
+
 ## D. People who enter
 
 ### 19. The real-life rule
@@ -1076,3 +1078,13 @@ These come straight from your notes or your answers. Where a number had to be ch
 - Pointe addresses; Translate, Transform and Transfigure; source, medium and display; the WEM faculties.
 - Light to God and Apprentice to 10 Star; the five emergence tests; the eight N120 failure checks.
 - Consent and being forgotten; the weekly review; the measuring and relating observers; seeded descent.
+
+## Decided on 2 December 2026
+
+His answers to the questions put to him in chat (the option he picked is quoted as shown to him; his own words are verbatim):
+
+- **Decision 7, which rung each way to a domain sits on.** Shown: "your N48 page can be read as putting the seven ways on rungs 5 to 11 ... Association 5, Right 6, Gifting 7, Exchange 8, Conquest 9, Inheritance 10, Covenant 11." He chose **"Rungs as weights"**: every way is open at every rung, but the lower ways come easier. (Reading, generated: the N48 order sets how easily each way comes at each rung, not a gate.) Not yet built.
+- **The v0.9.1 four-force test (P1 falsified, P2 not supported).** His words, verbatim: "gravity as a "map" (please understand and use as I described gravity and the other four fources) states all the possibilities for an entity/system, and "leads' by following the choices/processes of an entity/system into any and all of the possibilities available to the enetity/system, gravity does not force it guides. So the P1 and P2 results make sense. stop thinking of gravity or most of the words I have written as how they are commonly known use the description of them to understand what I am saying. Pointe is basically where you find an entity at an instant (and it is not permanent)"
+  - Open, for him (generated reading, not built): in v0.9.1 gravity *accepts or refuses* a proposed act by the locale's map, which works more like a gate than a guide. Read with his words, gravity would lay out every possibility and follow the being's own choice into them, without refusing it. Whether to rebuild the tick that way goes to him first (rule 9).
+- **The Realm notes that pull two ways** ("Servants" as both Part 12 and an Order; Lovers and Servants under Relationship but not in the Order list; Kingdom, Spirit and Truth with no Order). He chose **"WSAI drafts options (Recommended)"**: ranked options from his library, for him to decide.
+- **Decision 18.** He chose **"Build now, branch + PR (Recommended)"**. Built on 2 December 2026 (above).

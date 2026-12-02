@@ -25,6 +25,11 @@ from typing import Optional
 from .cosmos import SU
 from .door import Door
 
+FREEZE_REQUEST = "freeze.request.json"  # decision 18 (b): a signed freeze or thaw for a running SU
+FREEZE_ANSWER = "freeze.answer.json"
+SERVING = "serving.lock"  # present while `su serve` runs
+WHILE_FROZEN = ("/api/mydata", "/api/forget", "/api/leave")  # a person's own data and the way out stay open
+
 CLIENT = Path(__file__).parent / "client" / "index.html"
 KEY_PAGE = Path(__file__).parent / "client" / "key.html"
 
@@ -74,10 +79,37 @@ class Engine:
         self.thread: Optional[threading.Thread] = None
         self.error: Optional[str] = None
 
+    def take_freeze_request(self) -> Optional[str]:
+        """Decision 18 (b): `su freeze` leaves a signed request beside the save while the SU is served;
+        the engine applies it here, on the record, and answers in freeze.answer.json."""
+        if not self.state:
+            return None
+        req = Path(self.state) / FREEZE_REQUEST
+        if not req.exists():
+            return None
+        from . import govern
+
+        try:
+            patch = json.loads(req.read_text(encoding="utf-8"))
+            with self.lock:
+                entry = self.su.freeze(patch)
+                save_world(Path(self.state), self.su, self.door)
+            answer = {"ok": True, "entry": entry}
+        except (govern.Refused, ValueError, json.JSONDecodeError) as e:
+            answer = {"ok": False, "why": str(e)}
+        req.unlink(missing_ok=True)
+        (Path(self.state) / FREEZE_ANSWER).write_text(json.dumps(answer, default=str), encoding="utf-8")
+        return answer.get("why") or ("frozen" if self.su.frozen else "thawed")
+
     def step(self) -> None:
         # Universes with beings inside move one tick at game speed, then each being is told
         # what happened. The rest of the SU moves in small pieces, letting go of the lock
         # between pieces so a player's key press is never kept waiting for long (v0.7).
+        self.take_freeze_request()
+        if getattr(self.su, "frozen", None):  # decision 18 (b): frozen, like sleep; nothing moves inside
+            if self.state and time.time() - self._last_save > self.save_every:
+                self.save()
+            return
         with self.lock:
             present = self.door.present()
             for uid in present:
@@ -246,6 +278,10 @@ def make_handler(engine: Engine):
                 return self._json(set_key(engine, str(d.get("key", "")), getattr(engine, "key_test", None)))
             if engine.error:
                 return self._json({"ok": False, "why": "the world has stopped: " + engine.error}, 503)
+            if getattr(engine.su, "frozen", None) and path not in WHILE_FROZEN:
+                return self._json({"ok": False, "frozen": True,
+                                   "why": "the SU is frozen by its owner (like sleep); nothing moves inside until "
+                                          "it is thawed. You can still see or forget your data, or leave."}, 423)
             with engine.lock:
                 if path == "/api/enter":
                     return self._json(engine.door.enter(str(d.get("name", "")), str(d.get("kind", "human")),

@@ -2,6 +2,12 @@
 
 > New here? Read [START_HERE.md](START_HERE.md) first: what this repository holds, where everything stands, and how to continue.
 
+**Added after v0.9.1 (2 December 2026): the emergency freeze, decision 18 (b).** Your call: "An emergency freeze, signed by you and recorded with its reason. It is a host action like sleep, never a command to a being, so A2 stays whole." `su freeze --reason "..." --sign keys/owner.key` freezes the SU; `su freeze --off --sign keys/owner.key` thaws it.
+- While frozen, no universe moves on (`advance` does nothing), and no being is told or changed by it.
+- It needs your signature, a reason to freeze, and an SU that knows your key (`su owner set`). Each signed freeze or thaw counts once, so an old one cannot be sent again.
+- It works on a saved SU, and on a running `su serve`: the server takes the signed request within a second and answers. While frozen, the game refuses actions with "frozen" but a person can still see or forget their data, or leave (Fill, for you to confirm).
+- `su status` shows it; it is recorded in the SU's chain. Tests: `tests/test_su_freeze.py` (9). The full suite: 194 pass, 2 skip without torch.
+
 v0.9.1 builds Part D from your calls of 29 November 2026 (decision 9 (b), B9, G1 and G2, B6, B13, G3, G6 and G7, and your choices on the build; `codex/Codex_Training_Ledger.md`).
 
 - **The four-force tick** (`wsai/life/forces.py`), in the SU's worlds only; the v0.5 and v0.8 experiment worlds replay exactly.
@@ -176,6 +182,8 @@ python -m wsai su physics                  # v0.9: universes seeded by a mother,
 python -m wsai su gravity                  # v0.9: Authority, Wealth, Power, accord groups, S3; v0.9.1: the four-force tick
 python -m wsai su gravity beings           # v0.9.1: the same, being by being
 python -m wsai su switch seeding --sign keys/owner.key   # v0.9.1 (G3): a signed switch, recorded in the chain
+python -m wsai su freeze --reason "why" --sign keys/owner.key   # decision 18 (b): emergency freeze, like sleep;
+python -m wsai su freeze --off --sign keys/owner.key           # thaw. Works on a saved SU or a running `su serve`
 # Stop `su serve` (Ctrl+C) before `su switch`, `su owner` or `su update`: a running server saves its own copy and
 # would write over the change. Run one of these at a time.
 python -m wsai su improve                  # what the game has learned from its play -> out/game_improvements.md
