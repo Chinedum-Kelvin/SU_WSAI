@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -296,6 +297,61 @@ def cmd_life(a) -> None:
         print(f"{k:<22} {v:.4g}")
 
 
+def cmd_su_freeze(a, state: Path, su, door, wait: float = 15.0) -> None:
+    """Decision 18 (b): `su freeze --reason "..." --sign keys/owner.key` freezes the SU; `su freeze --off --sign
+    keys/owner.key` thaws it. Signed by you and recorded with its reason, like sleep: no being is told anything.
+    While `su serve` runs, the request is left beside the save and the running SU takes it within a second."""
+    import json as _json
+    from datetime import datetime, timezone
+
+    from .data import chain as ch
+    from .su import govern
+    from .su.server import FREEZE_ANSWER, FREEZE_REQUEST, SERVING, save_world
+
+    if not a.sign:
+        raise SystemExit("a freeze or thaw is signed by you: add --sign keys/owner.key")
+    if not a.off and not (a.reason or "").strip():
+        raise SystemExit('a freeze is recorded with its reason: add --reason "..."')
+    patch = {"kind": "freeze", "on": not a.off, "reason": (a.reason or "").strip(), "source": "the owner (su freeze)",
+             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    patch = govern.sign_patch(patch, ch.load_key(a.sign))
+    if getattr(a, "saved", False):  # you know no server is running: apply it to the save, and clear what a stopped
+        (state / SERVING).unlink(missing_ok=True)  # server left behind
+        (state / FREEZE_REQUEST).unlink(missing_ok=True)
+    elif (state / SERVING).exists():  # the SU is being served: hand the signed request to it
+        answer = state / FREEZE_ANSWER
+        answer.unlink(missing_ok=True)
+        (state / FREEZE_REQUEST).write_text(_json.dumps(patch), encoding="utf-8")
+        t0 = time.time()
+        while time.time() - t0 < wait and not answer.exists():
+            time.sleep(0.2)
+        if answer.exists():
+            got = _json.loads(answer.read_text(encoding="utf-8"))
+            answer.unlink(missing_ok=True)
+            if not got.get("ok"):
+                raise SystemExit(f"not applied: {got.get('why')}")
+            e = got["entry"]
+            print("unchanged: it was already so" if e.get("unchanged") else
+                  f"the running SU is {'frozen' if e['on'] else 'thawed'}; it is recorded in its chain")
+            return
+        # (review of pull request 10) never fall back to the save while a server may still be live: it would keep
+        # running unfrozen and later write over the save. The request stays; a live server takes it when it catches up,
+        # and a stopped one takes it at the start of the next `su serve`.
+        raise SystemExit(f"no running SU answered within {wait:.0f} seconds. The signed request is left in {state}: "
+                         "a running `su serve` takes it as soon as it can, and the next `su serve` takes it at once. "
+                         f"If you are sure no server is running (the {SERVING} file was left by one that stopped), "
+                         "run the same command again with --saved to apply it to the saved SU now.")
+    try:
+        e = su.freeze(patch)
+    except govern.Refused as err:
+        save_world(state, su, door)  # the refusal is on the record too
+        raise SystemExit(f"not applied: {err}")
+    save_world(state, su, door)
+    print("unchanged: it was already so" if e.get("unchanged") else
+          f"the SU is {'frozen: nothing moves inside until you thaw it' if e['on'] else 'thawed: it moves on again'}; "
+          "it is recorded in its chain")
+
+
 def cmd_su(a) -> None:
     """The SU: start it once, then serve it as a game, run it headless, update it, or check it."""
     import json as _json
@@ -342,10 +398,16 @@ def cmd_su(a) -> None:
 
     su.attach_signer(Signer.load_or_create(state / "steward.key"))  # v0.8: every new record entry is signed
     if a.action == "serve":
+        from .su.server import SERVING
+
         eng = Engine(su, door, state, tps=a.tps, word=ApiBible.from_env())
         httpd = serve(eng, a.host, a.port)
+        (state / SERVING).write_text(str(os.getpid()), encoding="utf-8")  # so `su freeze` reaches the running SU
         eng.start()
         print(f"SU is running. Open http://{a.host}:{a.port}  (Ctrl+C sleeps it; it wakes where it was)")
+        if su.frozen:
+            print(f"It is frozen by you ({su.frozen['reason']}): nothing moves inside until "
+                  "`python -m wsai su freeze --off --sign keys/owner.key`.")
         def _stop(*_):
             raise KeyboardInterrupt
         signal.signal(signal.SIGTERM, _stop)
@@ -359,8 +421,14 @@ def cmd_su(a) -> None:
                 eng.thread.join(timeout=5)
             eng.save()
             httpd.server_close()
+            (state / SERVING).unlink(missing_ok=True)
             print("SU is asleep. Saved.")
+    elif a.action == "freeze":  # decision 18 (b): an emergency freeze, signed by you and recorded with its reason
+        cmd_su_freeze(a, state, su, door)
     elif a.action == "run":
+        if su.frozen:
+            print(f"the SU is frozen by you ({su.frozen['reason']}); nothing moves until you thaw it "
+                  "(`python -m wsai su freeze --off --sign keys/owner.key`)")
         for r in range(a.rounds):
             su.round(a.base_ticks)
         save_world(state, su, door)
@@ -376,6 +444,8 @@ def cmd_su(a) -> None:
                       f"living {u['population']:>4} (natives {u['natives']}, from elsewhere {u['foreigners']})  "
                       f"gates {', '.join(u['gates']) or '-'}  founded on {u['founding']}")
         print(f"\ndoor open for humans: {door.status()['open']}")
+        if at.get("frozen"):
+            print(f"FROZEN by the owner since {at['frozen'].get('at') or '?'}: {at['frozen']['reason']}")
     elif a.action == "update":
         if a.read_word:
             word = ApiBible.from_env()
@@ -678,9 +748,12 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure", "habitability", "physics", "gravity", "switch", "owner"])
+                                       "laws", "health", "measure", "habitability", "physics", "gravity", "switch", "owner",
+                                       "freeze"])
+    su.add_argument("--reason", help="freeze: why (recorded with it; needed to freeze)")
+    su.add_argument("--saved", action="store_true", help="freeze: apply to the saved SU (no server is running)")
     su.add_argument("--public", help="owner set: the new public key (default keys/owner.pub)")
-    su.add_argument("--off", action="store_true", help="switch: switch it off instead of on")
+    su.add_argument("--off", action="store_true", help="switch: switch it off instead of on; freeze: thaw it")
     su.add_argument("--sign", help="update: sign with your private key (keys/owner.key) for ground or natural laws")
     su.add_argument("what", nargs="?", help="key: set (the default) | test | where; gravity: beings; "
                                             "switch: seeding | feeding | four-force; owner: set")

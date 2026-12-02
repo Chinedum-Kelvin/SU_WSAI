@@ -595,6 +595,8 @@ Sources: Photos 6 to 10 ("PARTS, PIECES, ORDER, REALM STRUCTURE"; "Three Structu
 
 **Your call (29 November 2026):** "5 as suggested": (b). An emergency freeze, signed by you and recorded with its reason. It is a host action like sleep, never a command to a being, so A2 stays whole.
 
+**Built (2 December 2026):** `su freeze`, on the branch `emergency-freeze`; see the README. Your go-ahead, chosen from options: "Build now, branch + PR (Recommended)". Found in your library while checking: "Gut as emergency brake — Identity threat → total emission halt" (Compiled Research Archive). That is a being's own brake, not the owner's freeze, so it is not part of this build; it stays a possibility to weigh.
+
 ## D. People who enter
 
 ### 19. The real-life rule
@@ -1076,3 +1078,26 @@ These come straight from your notes or your answers. Where a number had to be ch
 - Pointe addresses; Translate, Transform and Transfigure; source, medium and display; the WEM faculties.
 - Light to God and Apprentice to 10 Star; the five emergence tests; the eight N120 failure checks.
 - Consent and being forgotten; the weekly review; the measuring and relating observers; seeded descent.
+
+## Decided on 2 December 2026
+
+His answers to the questions put to him in chat (the option he picked is quoted as shown to him; his own words are verbatim):
+
+- **Decision 7, which rung each way to a domain sits on.** Shown: "your N48 page can be read as putting the seven ways on rungs 5 to 11 ... Association 5, Right 6, Gifting 7, Exchange 8, Conquest 9, Inheritance 10, Covenant 11." He chose **"Rungs as weights"**: every way is open at every rung, but the lower ways come easier. (Reading, generated: the N48 order sets how easily each way comes at each rung, not a gate.) Not yet built.
+- **The v0.9.1 four-force test (P1 falsified, P2 not supported).** His words, verbatim: "gravity as a "map" (please understand and use as I described gravity and the other four fources) states all the possibilities for an entity/system, and "leads' by following the choices/processes of an entity/system into any and all of the possibilities available to the enetity/system, gravity does not force it guides. So the P1 and P2 results make sense. stop thinking of gravity or most of the words I have written as how they are commonly known use the description of them to understand what I am saying. Pointe is basically where you find an entity at an instant (and it is not permanent)"
+  - Open, for him (generated reading, not built): in v0.9.1 gravity *accepts or refuses* a proposed act by the locale's map, which works more like a gate than a guide. Read with his words, gravity would lay out every possibility and follow the being's own choice into them, without refusing it. Whether to rebuild the tick that way goes to him first (rule 9).
+- **The Realm notes that pull two ways** ("Servants" as both Part 12 and an Order; Lovers and Servants under Relationship but not in the Order list; Kingdom, Spirit and Truth with no Order). He chose **"WSAI drafts options (Recommended)"**: ranked options from his library, for him to decide.
+- **Decision 18.** He chose **"Build now, branch + PR (Recommended)"**. Built on 2 December 2026 (above).
+
+### Later on 2 December 2026: the Realm notes and gravity
+
+Options drafted from his library (#127, #128, #129, #141, #142, #165, P9, P10) and shown to him first (rule 9). His choices, quoted as shown to him:
+
+- **"Servants" twice** (#129 "a school" everyone passes through, Part 12; #127 "aliens/strangers ... live off of the excess"). He chose **"One group"**: Servants are strangers placed in Part 12 while they learn; Helpers is their work (#128).
+- **Lovers and Servants have a Relationship but no Order.** He chose **"Relationship is wider"**: everyone has a Relationship; only those with a duty in the Unity have an Order. Lovers serve the Father directly (#141); Servants are not in yet (#127).
+- **Kingdom, Spirit and Truth (#165) have no Order.** He chose **"Across every Order"**: one per instrument (Kingdom Love/Authority, Spirit Life/Power, Truth Light/Wealth), running through all Orders, as "all the Parts are found in each Part" (#142); they mirror the Three Structure (P9, P10).
+- **Gravity: rework the v0.9.1 tick?** No. His words, verbatim:
+
+  > No. gravity is like a boundary of how far or much or how possible anything can occur (ou are making me stretch the concept. Gravity is the Force Protocol, the Whittepaper that establishes every possibilities possible in the system/entity. It is not a gate per se, more like a membrane that naturally limits but can be broken, it for allows passage, interacts with the surrounding, etc,... There is still more but I hope you get the gist. Also that picture of the Parts and Pieces the way I wrote them is how they are arranged in heirachy, and the interesting thing about the part and pieces is that for example in the givers they have Elders, Generals, ..., servants, helpers. Basically, like fractals, every Part's structure is based on the whole Part Pieces style... I hope you get.
+
+  Recorded (summary, generated): gravity is the Force Protocol, the white paper of every possibility in a system or entity: a membrane that naturally limits, can be broken, allows passage and interacts with its surroundings; not a gate. The v0.9.1 tick stays as built. The Parts and Pieces, in the order he wrote them (#128), are a hierarchy, and every Part repeats the whole structure inside it (for example the Givers have their own Elders, Generals, ..., Servants, Helpers), like a fractal. This agrees with B15 option 3 (#142).
