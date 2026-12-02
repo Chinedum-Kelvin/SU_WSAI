@@ -6,7 +6,7 @@
 - While frozen, no universe moves on (`advance` does nothing), and no being is told or changed by it.
 - It needs your signature, a reason to freeze, and an SU that knows your key (`su owner set`). Each signed freeze or thaw counts once, so an old one cannot be sent again.
 - It works on a saved SU, and on a running `su serve`: the server takes the signed request within a second and answers. While frozen, the game refuses actions with "frozen" but a person can still see or forget their data, or leave (Fill, for you to confirm).
-- `su status` shows it; it is recorded in the SU's chain. Tests: `tests/test_su_freeze.py` (9). The full suite: 194 pass, 2 skip without torch.
+- `su status` shows it; it is recorded in the SU's chain. Tests: `tests/test_su_freeze.py` (12). The full suite: 197 pass, 2 skip without torch. If a running server does not answer within 15 seconds, the request is left for it and nothing is written to the save; `--saved` applies it to the save when you know no server is running.
 
 v0.9.1 builds Part D from your calls of 29 November 2026 (decision 9 (b), B9, G1 and G2, B6, B13, G3, G6 and G7, and your choices on the build; `codex/Codex_Training_Ledger.md`).
 

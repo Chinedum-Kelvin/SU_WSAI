@@ -690,10 +690,10 @@ class SU:
             raise govern.Refused("this signed freeze or thaw was already used once; sign a new one")
         if patch["on"] and not reason:
             raise ValueError("a freeze is recorded with its reason: give one (--reason \"...\")")
+        seen.append(d)  # used once, even when it changes nothing, so it cannot be replayed later
         current = getattr(self, "frozen", None)
         if bool(current) == patch["on"]:
             return {"event": "freeze", "unchanged": True, "frozen": current}
-        seen.append(d)
         entry = {"event": "update", "kind": "freeze", "layer": "ground", "on": patch["on"], "reason": reason,
                  "at": patch.get("at"), "by": "the owner, signed"}
         self.frozen = {"reason": reason, "at": patch.get("at")} if patch["on"] else None

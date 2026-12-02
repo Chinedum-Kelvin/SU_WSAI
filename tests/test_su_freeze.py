@@ -121,3 +121,55 @@ def test_the_command_freezes_and_thaws_a_saved_su(tmp_path, monkeypatch):
     cli.main(["su", "freeze", "--off", "--sign", str(priv), "--state", "st"])
     su, _ = load_world(tmp_path / "st")
     assert su.frozen is None
+
+
+# ---------------- the review of pull request 10 ----------------
+
+def test_a_signed_patch_that_changed_nothing_cannot_be_replayed_later():
+    su, owner = _owned()
+    thaw = _freeze(owner, on=False, reason="", at="2026-12-02T01:00:00+00:00")
+    assert su.freeze(thaw).get("unchanged")  # already thawed: nothing changes, but the signature is spent
+    su.freeze(_freeze(owner))
+    with pytest.raises(govern.Refused, match="already used"):
+        su.freeze(thaw)
+    assert su.frozen
+
+
+def test_reading_a_stone_is_refused_while_frozen(tmp_path):
+    import threading
+    import urllib.error
+    import urllib.request
+
+    from wsai.su.server import serve
+
+    su, owner = _owned()
+    eng = Engine(su, Door(su), None)
+    su.freeze(_freeze(owner))
+    httpd = serve(eng, "127.0.0.1", 0)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        with pytest.raises(urllib.error.HTTPError) as e:
+            urllib.request.urlopen(f"http://127.0.0.1:{httpd.server_address[1]}/api/inscription?token=x", timeout=5)
+        assert e.value.code == 423
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_the_command_never_falls_back_to_the_save_while_a_server_may_be_live(tmp_path, monkeypatch):
+    from wsai import cli
+    from wsai.su.server import SERVING, load_world
+
+    monkeypatch.chdir(tmp_path)
+    priv, _ = ch.keygen("owner", tmp_path / "keys")
+    cli.main(["su", "start", "--offline", "--state", "st"])
+    (tmp_path / "st" / SERVING).write_text("1", encoding="utf-8")  # a server that does not answer
+    monkeypatch.setattr(cli, "cmd_su_freeze", lambda a, s, su, d, wait=0.3, f=cli.cmd_su_freeze: f(a, s, su, d, wait))
+    with pytest.raises(SystemExit, match="--saved"):
+        cli.main(["su", "freeze", "--reason", "slow server", "--sign", str(priv), "--state", "st"])
+    assert (tmp_path / "st" / FREEZE_REQUEST).exists()  # left for the server
+    assert load_world(tmp_path / "st")[0].frozen is None  # the save was not touched
+    cli.main(["su", "freeze", "--reason", "it had stopped", "--sign", str(priv), "--state", "st", "--saved"])
+    su, _ = load_world(tmp_path / "st")
+    assert su.frozen["reason"] == "it had stopped"
+    assert not (tmp_path / "st" / SERVING).exists() and not (tmp_path / "st" / FREEZE_REQUEST).exists()

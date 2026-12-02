@@ -297,7 +297,7 @@ def cmd_life(a) -> None:
         print(f"{k:<22} {v:.4g}")
 
 
-def cmd_su_freeze(a, state: Path, su, door, wait: float = 6.0) -> None:
+def cmd_su_freeze(a, state: Path, su, door, wait: float = 15.0) -> None:
     """Decision 18 (b): `su freeze --reason "..." --sign keys/owner.key` freezes the SU; `su freeze --off --sign
     keys/owner.key` thaws it. Signed by you and recorded with its reason, like sleep: no being is told anything.
     While `su serve` runs, the request is left beside the save and the running SU takes it within a second."""
@@ -315,7 +315,10 @@ def cmd_su_freeze(a, state: Path, su, door, wait: float = 6.0) -> None:
     patch = {"kind": "freeze", "on": not a.off, "reason": (a.reason or "").strip(), "source": "the owner (su freeze)",
              "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     patch = govern.sign_patch(patch, ch.load_key(a.sign))
-    if (state / SERVING).exists():  # the SU is being served: hand the signed request to it
+    if getattr(a, "saved", False):  # you know no server is running: apply it to the save, and clear what a stopped
+        (state / SERVING).unlink(missing_ok=True)  # server left behind
+        (state / FREEZE_REQUEST).unlink(missing_ok=True)
+    elif (state / SERVING).exists():  # the SU is being served: hand the signed request to it
         answer = state / FREEZE_ANSWER
         answer.unlink(missing_ok=True)
         (state / FREEZE_REQUEST).write_text(_json.dumps(patch), encoding="utf-8")
@@ -331,10 +334,13 @@ def cmd_su_freeze(a, state: Path, su, door, wait: float = 6.0) -> None:
             print("unchanged: it was already so" if e.get("unchanged") else
                   f"the running SU is {'frozen' if e['on'] else 'thawed'}; it is recorded in its chain")
             return
-        (state / FREEZE_REQUEST).unlink(missing_ok=True)
-        print(f"no running SU answered (the {SERVING} file is left from a server that stopped); "
-              "applying it to the saved SU instead")
-        (state / SERVING).unlink(missing_ok=True)
+        # (review of pull request 10) never fall back to the save while a server may still be live: it would keep
+        # running unfrozen and later write over the save. The request stays; a live server takes it when it catches up,
+        # and a stopped one takes it at the start of the next `su serve`.
+        raise SystemExit(f"no running SU answered within {wait:.0f} seconds. The signed request is left in {state}: "
+                         "a running `su serve` takes it as soon as it can, and the next `su serve` takes it at once. "
+                         f"If you are sure no server is running (the {SERVING} file was left by one that stopped), "
+                         "run the same command again with --saved to apply it to the saved SU now.")
     try:
         e = su.freeze(patch)
     except govern.Refused as err:
@@ -745,6 +751,7 @@ def main(argv=None) -> None:
                                        "laws", "health", "measure", "habitability", "physics", "gravity", "switch", "owner",
                                        "freeze"])
     su.add_argument("--reason", help="freeze: why (recorded with it; needed to freeze)")
+    su.add_argument("--saved", action="store_true", help="freeze: apply to the saved SU (no server is running)")
     su.add_argument("--public", help="owner set: the new public key (default keys/owner.pub)")
     su.add_argument("--off", action="store_true", help="switch: switch it off instead of on; freeze: thaw it")
     su.add_argument("--sign", help="update: sign with your private key (keys/owner.key) for ground or natural laws")

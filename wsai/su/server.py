@@ -248,6 +248,11 @@ def make_handler(engine: Engine):
                 return self._json(key_status())
             if engine.error:
                 return self._json({"ok": False, "why": "the world has stopped: " + engine.error}, 503)
+            if u.path == "/api/inscription" and getattr(engine.su, "frozen", None):
+                # (review of pull request 10) reading a stone moves a being's story on: not while frozen
+                return self._json({"ok": False, "frozen": True,
+                                   "why": "the SU is frozen by its owner (like sleep); nothing moves inside until "
+                                          "it is thawed"}, 423)
             with engine.lock:
                 if u.path == "/api/atlas":
                     return self._json(engine.su.atlas())
