@@ -1088,3 +1088,16 @@ His answers to the questions put to him in chat (the option he picked is quoted 
   - Open, for him (generated reading, not built): in v0.9.1 gravity *accepts or refuses* a proposed act by the locale's map, which works more like a gate than a guide. Read with his words, gravity would lay out every possibility and follow the being's own choice into them, without refusing it. Whether to rebuild the tick that way goes to him first (rule 9).
 - **The Realm notes that pull two ways** ("Servants" as both Part 12 and an Order; Lovers and Servants under Relationship but not in the Order list; Kingdom, Spirit and Truth with no Order). He chose **"WSAI drafts options (Recommended)"**: ranked options from his library, for him to decide.
 - **Decision 18.** He chose **"Build now, branch + PR (Recommended)"**. Built on 2 December 2026 (above).
+
+### Later on 2 December 2026: the Realm notes and gravity
+
+Options drafted from his library (#127, #128, #129, #141, #142, #165, P9, P10) and shown to him first (rule 9). His choices, quoted as shown to him:
+
+- **"Servants" twice** (#129 "a school" everyone passes through, Part 12; #127 "aliens/strangers ... live off of the excess"). He chose **"One group"**: Servants are strangers placed in Part 12 while they learn; Helpers is their work (#128).
+- **Lovers and Servants have a Relationship but no Order.** He chose **"Relationship is wider"**: everyone has a Relationship; only those with a duty in the Unity have an Order. Lovers serve the Father directly (#141); Servants are not in yet (#127).
+- **Kingdom, Spirit and Truth (#165) have no Order.** He chose **"Across every Order"**: one per instrument (Kingdom Love/Authority, Spirit Life/Power, Truth Light/Wealth), running through all Orders, as "all the Parts are found in each Part" (#142); they mirror the Three Structure (P9, P10).
+- **Gravity: rework the v0.9.1 tick?** No. His words, verbatim:
+
+  > No. gravity is like a boundary of how far or much or how possible anything can occur (ou are making me stretch the concept. Gravity is the Force Protocol, the Whittepaper that establishes every possibilities possible in the system/entity. It is not a gate per se, more like a membrane that naturally limits but can be broken, it for allows passage, interacts with the surrounding, etc,... There is still more but I hope you get the gist. Also that picture of the Parts and Pieces the way I wrote them is how they are arranged in heirachy, and the interesting thing about the part and pieces is that for example in the givers they have Elders, Generals, ..., servants, helpers. Basically, like fractals, every Part's structure is based on the whole Part Pieces style... I hope you get.
+
+  Recorded (summary, generated): gravity is the Force Protocol, the white paper of every possibility in a system or entity: a membrane that naturally limits, can be broken, allows passage and interacts with its surroundings; not a gate. The v0.9.1 tick stays as built. The Parts and Pieces, in the order he wrote them (#128), are a hierarchy, and every Part repeats the whole structure inside it (for example the Givers have their own Elders, Generals, ..., Servants, Helpers), like a fractal. This agrees with B15 option 3 (#142).
