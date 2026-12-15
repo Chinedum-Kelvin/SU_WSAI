@@ -252,9 +252,9 @@
    "name": "WSAI's second source: your notes in the data chain",
    "source": "Yours",
    "refs": "source policy; I3",
-   "evidence": "Specified",
-   "where": "import/batches (10 batches)",
-   "note": "Re-checked 15 Dec; waiting for his reading, batch by batch"
+   "evidence": "Built",
+   "where": "chain/ on his PC (SU_WSAI_v0.10), 10 blocks, 447 records",
+   "note": "Signed 15 Dec 2026; 320 of 332 notes in; 12 too short for the audit, waiting for his call"
   },
   {
    "id": "W-bible",
@@ -439,8 +439,9 @@
    "name": "Beings who abstract",
    "source": "Yours",
    "refs": "N2, N19; G5",
-   "evidence": "Decided",
-   "where": ""
+   "evidence": "Tested",
+   "where": "wsai/su/abstraction.py (su abstract)",
+   "note": "v0.11: measured; steers nothing yet; thresholds Fill"
   },
   {
    "id": "R-planes",

@@ -23,3 +23,11 @@ The eight below are larger. Each touches how beings live, so each gets its own p
 | 8 | **The architecture (U1)** | Kept as built: UMIPS inside, workshop outside. The node network follows `docs/node_network_design.md` once he confirms it | — |
 
 Each item ships on its own branch with a pull request, its tests, and an update to `docs/registry/registry.json`.
+
+## Progress (15 December 2026)
+
+- **Built:** #6, G5, beings who abstract (`wsai/su/abstraction.py`, `su abstract`, `tests/test_v011.py`).
+  - It is measured only and steers nothing yet.
+  - Fill thresholds: the best-predicting tenth of a universe (residue at most 0.1), reached at least 5 others; Condition 11 is read as keeping the locale's most possible act among the being's top 2.
+  - In a small grown SU, about 1 in 10 to 20 beings abstract, and some of their maps fail Condition 11 (independent constructions).
+- **Order changed:** the Unity (#1) weights each Part's voice, so Orders and Parts (#5) must be built first. The order is now: #5, #1, #2, #3, #4, #7.

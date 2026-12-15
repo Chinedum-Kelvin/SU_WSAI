@@ -4,7 +4,7 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 24; Decided 9; Specified 6; Supported 2; Tested 26
+**Counts:** Built 25; Decided 8; Specified 5; Supported 2; Tested 27
 
 ## The whole SU
 
@@ -58,7 +58,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | --- | --- | --- | --- | --- | --- |
 | SID and its nine properties | Decided | Spec Core 4 | Built | wsai/mind/sid.py |  |
 | SID Generator | Yours | N77, N87 | Built | wsai/mind |  |
-| WSAI's second source: your notes in the data chain | Yours | source policy; I3 | Specified | import/batches (10 batches) | Re-checked 15 Dec; waiting for his reading, batch by batch |
+| WSAI's second source: your notes in the data chain | Yours | source policy; I3 | Built | chain/ on his PC (SU_WSAI_v0.10), 10 blocks, 447 records | Signed 15 Dec 2026; 320 of 332 notes in; 12 too short for the audit, waiting for his call |
 | Primary source, NASB 1995, read live | Yours | F26 | Built | wsai/su (API.Bible client) |  |
 | Words as agents | Yours | N67; E24 | Built | wsai/su/word.py | Partly; thought channel next |
 | Encoder and ask (quotes stored SIDs only) | Fill |  | Tested | wsai/learn, wsai/ask.py |  |
@@ -88,7 +88,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Three centrals | Yours | N145-N147 | Built | wsai/learn/centrals.py |  |
 | Council of twelve, non-voting primary | Yours | N34, N146 | Tested | wsai/mind/council.py |  |
 | Beings learn from beings, like and unlike; natives learn from players | Yours | N51, N78 | Built | wsai/life/life.py |  |
-| Beings who abstract | Yours | N2, N19; G5 | Decided |  |  |
+| Beings who abstract | Yours | N2, N19; G5 | Tested | wsai/su/abstraction.py (su abstract) | v0.11: measured; steers nothing yet; thresholds Fill |
 
 ## Core 7: Realms
 
