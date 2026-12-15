@@ -1,0 +1,12 @@
+import/tier1/A1.txt
+import/tier1/A2.txt
+import/tier1/A3.txt
+import/tier1/A4.txt
+import/tier1/A5.txt
+import/tier1/A6.txt
+import/tier1/A7.txt
+import/tier1/A8.txt
+import/tier1/A9.txt
+import/tier1/A11.txt
+import/tier1/A12.txt
+import/tier1/A13.txt
