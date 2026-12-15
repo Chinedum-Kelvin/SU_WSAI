@@ -1,5 +1,19 @@
 # Start here
 
+> **15 December 2026.** v0.10 is on the branch `v0.10-decisions`, waiting for your merge. It holds:
+> - the decided calls built so far, with tests;
+> - Specification v0.3 (`research/documents/SU_Specification_v0.3.md`);
+> - the registry (`docs/registry/REGISTRY.md`);
+> - the reworked inventory (`docs/SU_Inventory_v0.2.md`);
+> - your notes in 10 reading batches (`import/batches/README.md`);
+> - the learning-gate test and its results;
+> - the node-network design;
+> - Lesson 12 (the Framework's proofs);
+> - the build plan for the rest (`docs/build_plan_v0.11.md`).
+>
+> The status table below is as of 29 November; the inventory v0.2 is current.
+
+
 This repository holds the whole of Chidalu Kelvin Chinedum's work on the Simulated Universe (SU) and the Whole Self AI (WSAI). It covers the code with every version since v0.3, the notes and research the code is built from, the Specification, the open decisions, the next proposal, and the Codex training. Anyone starting afresh, a person or an AI session, should be able to pick up from here. It reflects the state of 29 November 2026.
 
 ## What this is for

@@ -96,11 +96,15 @@ def laws_for(plane: Plane, seed: int) -> LifeConfig:
     base = LifeConfig(**{"whole_self_required": True, "rub_off_rate": 0.02, "zero_stage_shield": 0.5,
                          "refine_feeding": True,  # v0.9 (E1b): refinement makes living cheaper, feeding fuller
                          "four_force": True,  # v0.9.1 (Part D, decision 9 (b)): the four-force tick
+                         "me_mi": True,  # v0.10 (B8): food enters as Me, becomes Mi at the next phase
+                         "rung_tests": True,  # v0.10 (A4): the rung tests gate the rungs for everyone
+                         "native_return": True,  # v0.10 (B14): natives arise again after this universe's seasons
                          **plane.profile})  # v0.8: every SU world requires a Whole Self to refine
     return replace(base,
                    season=int(base.season * r.uniform(0.8, 1.25)),
                    stage_len=int(base.stage_len * r.uniform(0.85, 1.2)),
                    native_after=r.randint(2, 4),
+                   native_return_seasons=r.randint(2, 5),  # B14: "a set number of seasons decided by the universe"
                    world_coherence_min=round(r.uniform(0.76, 0.84), 3))
 
 
@@ -118,6 +122,11 @@ class Universe:
     born_at: float  # SU wall-clock seconds since genesis (for display only; no shared clock inside)
     seen: Dict[str, int] = field(default_factory=dict)  # events already recorded
     mother: Optional[str] = None  # v0.9 (N1): the universe that seeded this one, if any
+    # v0.10 (E25, his call of 29 November 2026: "Build the empty class; only your signed update can deposit
+    # into it"). Bios and zoe: a class above I-E that no being can make, buy or take. It starts empty and
+    # only the owner's signed `bios_deposit` adds to it. It is not energy and enters no ledger. The software
+    # models the effect only and claims nothing about the life itself.
+    bios: float = 0.0
     last_seeded: int = 0  # v0.9: this universe's own tick when it last seeded a daughter
 
     # ---- co-development (the owner's story) ----
@@ -143,7 +152,9 @@ class Universe:
         """Owner, 24 November 2026: "they can climb as high as each universe allows or is possible
         for the universe." A being's rung never passes its universe's ceiling; its light (mu) keeps
         growing, and to rise further it must cross somewhere higher."""
-        earned = self.sim.total_condensations(slot) // CONDENSATIONS_PER_RUNG
+        from .measures import progress
+
+        earned = int(progress(self.sim, slot)) // CONDENSATIONS_PER_RUNG  # A2: the rung reads progress
         rung = min(len(RUNGS) - 1, earned, self.ceiling())
         if getattr(self.sim.cfg, "rung_tests", False):  # v0.8 option: N48's "what moves you up", rung by rung
             from .measures import tested_rung
@@ -161,7 +172,8 @@ class Universe:
                 "population": int(alive.sum()), "natives": origins[0], "foreigners": int(sum(origins[1:])),
                 "world_condensations": s.world_condensations, "natives_born_tick": s.natives_born_tick,
                 "gates": dict(s.gate_opened), "season": "bright" if s.world.b_good else "dark",
-                "records": len(self.chain.entries)}
+                "records": len(self.chain.entries), "bios": float(getattr(self, "bios", 0.0)),
+                "seasons_without_natives": int(getattr(s, "seasons_without_natives", 0))}
 
 
 def true_name(universe_id: str, uid: int, genome: dict) -> str:
@@ -530,8 +542,8 @@ class SU:
         total = 0.0
         for u in self.universes.values():
             L = u.sim.world.ledger
-            L.check(u.sim.world.cells_energy(), float(u.sim.energy[u.sim.alive].sum()))
-            total += u.sim.world.cells_energy() + float(u.sim.energy[u.sim.alive].sum())
+            L.check(u.sim.world.cells_energy(), float(u.sim.body_energy()))
+            total += u.sim.world.cells_energy() + float(u.sim.body_energy())
         # What left each universe with a crossing arrived in another, or left the SU with a twin
         # waking on earth (outflow). Nothing appears or vanishes between universes.
         if abs(exp - imp - self.outflow) > 1e-6 * max(1.0, exp):
@@ -608,6 +620,15 @@ class SU:
             p = self.planes[patch["plane"]]
             p.max_active = int(patch.get("max_active", p.max_active))
             p.birth_every = int(patch.get("birth_every", p.birth_every))
+        elif kind == "bios_deposit":  # v0.10 (E25): only the owner's signed update deposits into bios
+            amount = float(patch.get("amount", 0))
+            if amount <= 0:
+                raise ValueError("a bios deposit needs an amount above zero")
+            where = patch.get("universe", "all")
+            targets = list(self.universes.values()) if where == "all" else [self.universes[where]]
+            for u in targets:
+                u.bios = float(getattr(u, "bios", 0.0)) + amount
+                u.chain.append(event="bios deposit", amount=amount)
         elif kind == "switch":  # v0.9.1 (G3): the owner switches a version's way of working on, signed
             s = patch.get("set") or {}
             bad = set(s) - set(govern.SWITCHES.values())
@@ -796,6 +817,10 @@ class SU:
             for e in getattr(self, "updates", []):
                 if e.get("kind") == "switch":
                     self.switches.update({k: v for k, v in (e.get("set") or {}).items() if k != "law_descent"})
+        # v0.10: an SU saved earlier keeps the v0.10 ways off in the universes it opens, until the owner switches them
+        for k in ("me_mi", "rung_tests", "native_return"):
+            if k not in self.switches:
+                self.switches[k] = any(getattr(u.sim.cfg, k, False) for u in self.universes.values())
         if not hasattr(self, "law_range"):
             from . import physics
 

@@ -98,3 +98,25 @@ def run(out_dir: str | Path = "out", seeds=SEEDS, ticks: int = TICKS, burn: int 
 def run_returning(out_dir: str | Path = "out", workers: int | None = None):
     """The v0.8 re-run of P1 to P3 (and P5r), pre-registered in docs/prereg_emergence_v0.8.md."""
     return run(out_dir, SEEDS_V08, TICKS_V08, BURN_V08, workers, RETURNING, PREDICTIONS_V08, "returning")
+
+
+# v0.10: the learning gate in a world where beings meet the dark season again (docs/prereg_learning_gate_v0.10.md)
+GATE_V010 = dict(RETURNING, season=60, max_age=3200, cost_live=0.008, refine_feeding=True)
+SEEDS_V010 = list(range(401, 421))
+TICKS_V010, BURN_V010 = 8000, 2000
+PREDICTIONS_V010: List[Tuple[str, str, str, str, str]] = [
+    ("L1", "refine", "continuous", "longevity", "gating lasting change at condensation lets beings live longer"),
+    ("L2", "refine", "continuous", "carrying", "gated learning lets the world sustain more lives"),
+    ("L3", "continuous", "refine", "dark_harm", "gated learners are burned less when the dark season returns"),
+    ("L4", "refine", "evolution_only", "season_tracking", "learning kept through condensation follows a changing world better"),
+]
+
+
+def run_gate_v010(out_dir: str | Path = "out", workers: int | None = None):
+    """The v0.10 learning-gate test. Returns (results, table, valid)."""
+    results, table = run(out_dir, SEEDS_V010, TICKS_V010, BURN_V010, workers, GATE_V010, PREDICTIONS_V010, "gate_v010")
+    import csv as _csv
+    rows = list(_csv.DictReader(open(Path(out_dir) / "gate_v010_runs.csv", encoding="utf-8")))
+    long_lived = sum(1 for r in rows if r["condition"] == "refine" and float(r["longevity"]) >= 480)
+    valid = long_lived >= 15
+    return results, table, valid, long_lived

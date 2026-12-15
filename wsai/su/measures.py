@@ -34,6 +34,31 @@ import numpy as np
 
 RANKS = ["Apprentice"] + [f"{n} Star" for n in range(1, 11)]  # phone #126
 PHASES = ("Light", "Life", "Love", "God")  # phone #236
+# v0.10 (R2, and his call A1 of 29 November 2026: "The ninth stage is Seed"). The nine stages, named from
+# Light to Light (P23), the ninth from N46 stage 9. The short names are summaries of his words (Fill).
+STAGES = (
+    "the Word received",  # P23: "You receive the WORD"
+    "translation",  # P23: "in believing the WORD you are translated into the space"
+    "new rules",  # P23: "the rules that you live under change"
+    "acclimatising",  # P23: you acclimatise and give up old patterns
+    "evolving possibilities",  # P23: your perspective, reality and possibilities evolve
+    "power accumulated",  # P23: you accumulate the power required
+    "mastery",  # P23: "through countless definite, consecutive encounters"
+    "transfiguration",  # P23: "manifesting CHRIST, GOD IN THE BODY"
+    "the seed",  # N46 stage 9: "The realm births its seed"
+)
+
+
+def stage(sim, i: int) -> str:
+    """The stage a being is in: each condensation completes one, and after the seed the cycle begins again
+    (from Light to Light)."""
+    return STAGES[int(sim.total_condensations(i)) % len(STAGES)]
+
+
+def progress(sim, i: int) -> float:
+    """A2: progress rises with each condensation and fades (N128); mu never falls."""
+    p = getattr(sim, "progress", None)
+    return float(p[i]) if p is not None else float(sim.total_condensations(i))
 RUNG_TESTS = (  # N48: what moves you up from each rung (the owner's words), and how it is measured (Fill)
     (0, "your capability and capacity to acquire and contain energy", "capacity above the starting capacity"),
     (1, "your level of flexibility, adaptability, and ease of manipulation", "has lived through a season turn"),
@@ -42,8 +67,8 @@ RUNG_TESTS = (  # N48: what moves you up from each rung (the owner's words), and
     (4, "your understanding of the working of the system", "its world model's residue under 0.25"),
     (5, "your level of visibility and recognition, recommendation", "taught at least 10"),
     (6, "your level of contribution", "a child, or taught at least 25"),
-    (7, "your degree of accuracy of reproducing the system", "a living descendant"),
-    (8, "your height of excellence (accumulation, achievement)", "its mu in the top tenth of its universe"),
+    (7, "your degree of accuracy of reproducing the system", "a living descendant, or a living being who learned from it (A4)"),
+    (8, "your height of excellence (accumulation, achievement)", "its progress in the top tenth of its universe (A2)"),
     (9, "your level of intimacy, depth of loyalty, and length of faithful service", "a streak of 6 condensed stages"),
     (10, "your nature of transcendence takes you out of the system", "has crossed from another universe"),
     (11, "your clarity of your path takes you as far as you see", "Held: not measured by the software"),
@@ -58,10 +83,13 @@ def _residue(sim, i: int) -> float:
 def rung_tests(sim, i: int) -> List[bool]:
     """Which N48 promotion tests a living being passes, rung 0 to 11."""
     alive = sim.alive
-    top = float(np.quantile(sim.mu[alive], 0.9)) if alive.sum() >= 10 else float("inf")
+    prog = getattr(sim, "progress", sim.mu)  # A2: the rung reads progress
+    top = float(np.quantile(prog[alive], 0.9)) if alive.sum() >= 10 else float("inf")
     uid = int(sim.uid[i])
     kids = [c for c, p in sim.parent_uid.items() if p == uid]
     living = set(int(u) for u in sim.uid[alive])
+    reached = getattr(sim, "reached", None)
+    learners = reached[i] if reached is not None else set()
     taught = int(sim.taught[i])
     ex = int(sim.like[i] + sim.unlike[i])
     return [
@@ -72,8 +100,8 @@ def rung_tests(sim, i: int) -> List[bool]:
         sim.stage_ticks[i] > 0 and _residue(sim, i) < 0.25,
         taught >= 10 or ex >= 25,
         bool(kids) or taught >= 25,
-        any(k in living for k in kids),
-        sim.mu[i] >= top and sim.mu[i] > 0,
+        any(k in living for k in kids) or any(u in living for u in learners),  # A4: descendants or learners
+        prog[i] >= top and prog[i] > 0,
         int(sim.streak[i]) >= 6,
         int(sim.origin[i]) == 2 or int(sim.carried[i]) > 0,
         False,
@@ -105,7 +133,8 @@ def phase(sim, i: int) -> str:
 
 
 def rank(sim, i: int) -> str:
-    return RANKS[min(len(RANKS) - 1, int(sim.total_condensations(i)) // 3)]
+    """Apprentice to 10 Star (phone #126), read from progress (A2), so a rank can fall while mu cannot."""
+    return RANKS[min(len(RANKS) - 1, int(progress(sim, i)) // 3)]
 
 
 def being(sim, i: int, ceiling: int = 11) -> Dict:
@@ -136,6 +165,8 @@ def being(sim, i: int, ceiling: int = 11) -> Dict:
                    "imagination": bool(layers["consciousness"])},
         "phase": phase(sim, i),
         "rank": rank(sim, i),
+        "stage": stage(sim, i),
+        "progress": round(progress(sim, i), 2),
         "tested_rung": tested_rung(sim, i),
         "zero_stage": bool(sim.zero[i]),
         "cognitive": {"decision_cost": sim.cfg.cost_live + (sim.cfg.cost_learn if g and g.traits["lr"] > 0 else 0.0),
@@ -175,3 +206,38 @@ def emergence(sim, history: int = 400) -> Dict:
         "every_node": len(regions) >= 8,
     }
     return {"tests": tests, "passed": sum(tests.values()), "living": n}
+
+
+def graph(sim) -> Dict:
+    """v0.10 (B10, his call of 29 November 2026: "A graph over the grid: every being a node, every relationship
+    an edge, with v0.9's bonds as the first edges"). N96: "Space defines the existence of the connection between
+    two objects ... time gives a relationship between two objects." Each living being is a node; each bond is an
+    edge (space), and the number of exchanges on it is its relationship value (time; Fill). It is read from each
+    being's own bonds, so nothing global is added. The ground stays as what you see."""
+    alive = np.flatnonzero(sim.alive)
+    here = {int(sim.uid[i]): int(i) for i in alive}
+    edges = {}
+    for i in alive:
+        ui = int(sim.uid[i])
+        for uj, n in getattr(sim, "bonds", [{}] * len(sim.alive))[i].items():
+            if uj in here and ui != uj:
+                key = (min(ui, uj), max(ui, uj))
+                edges[key] = max(edges.get(key, 0), int(n))
+    parent = {u: u for u in here}
+
+    def find(u):
+        while parent[u] != u:
+            parent[u] = parent[parent[u]]
+            u = parent[u]
+        return u
+
+    for a, b in edges:
+        parent[find(a)] = find(b)
+    comps = {}
+    for u in here:
+        comps[find(u)] = comps.get(find(u), 0) + 1
+    vals = list(edges.values())
+    return {"nodes": len(here), "edges": len(edges),
+            "mean_relationship": round(float(np.mean(vals)), 2) if vals else 0.0,
+            "groups": len(comps), "largest_group": max(comps.values()) if comps else 0,
+            "alone": sum(1 for v in comps.values() if v == 1)}

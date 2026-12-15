@@ -172,6 +172,19 @@ class LifeConfig:
     ff_info_weight: float = 0.1  # B6: the information-only reading carries 10% of the rule
     ff_stall_internal: float = 0.5  # B13: a group stalls inside when it condenses under half the realm's rate
     ff_stall_external: float = 1.0  # B13: ... outside when its locale's others condense slower than the realm's
+    # v0.10 (his calls of 29 November 2026). Each is off by default, so every experiment world replays
+    # exactly; laws_for turns them on in new SU worlds, and `su switch` turns them on in a saved SU.
+    # B8: "Food eaten enters as Me and becomes Mi at the next phase of the tick." Eaten energy is held as Me
+    # (counted in the body, not yet usable) and becomes Mi, usable energy, at the being's next tick.
+    me_mi: bool = False
+    # B14: "it is mostly unguided, but after a set number of seasons decided by the universe natives arise
+    # again". When on, natives form again once a world has had no natives for this many seasons; each
+    # universe sets its own number (laws_for). Off: the v0.5 rule (again only when no one at all is alive).
+    native_return: bool = False
+    native_return_seasons: int = 3  # Fill: his earlier Fill was 3; each universe varies it
+    # A2: "mu never falls; a second measure, progress, can decay as N128 says. Rank and rung read progress."
+    # Progress rises by 1 at each condensation and fades with this half-life, in stages (Fill).
+    progress_half_life_stages: float = 10.0
     conditions: Conditions = field(default_factory=Conditions)
 
 
@@ -278,6 +291,15 @@ class Simulation:
             self.ff_repel_i = np.zeros(M)  # how strongly its locale pushes it out (dominance, B6)
             self.ff_maps: Dict[tuple, np.ndarray] = {}  # each locale's general map, held by that locale
             self.ff_flattened = 0  # accord groups whose pull is flattened now (B13)
+        # v0.10: Me (eaten, not yet usable; B8) and progress (A2). A saved world's beings start their
+        # progress at the condensations they already have, so no rank falls on waking. Each new field has
+        # its own check, so waking an older save never resets the v0.9.1 state above (review of PR 11).
+        if not hasattr(self, "me"):
+            self.me = np.zeros(M)
+        if not hasattr(self, "progress"):
+            self.progress = np.array([float(self.condensations[i] + self.carried[i]) for i in range(M)])
+        if not hasattr(self, "seasons_without_natives"):
+            self.seasons_without_natives = 0
 
     def _prune_bonds(self) -> None:
         """v0.9.1 (review of pull request 3): bonds and reach-sets keep only beings still in this world."""
@@ -344,6 +366,8 @@ class Simulation:
         self.next_uid += 1
         self.energy[slot] = energy
         self.capacity_e[slot] = self.cfg.max_energy
+        self.me[slot] = 0.0  # v0.10 (B8)
+        self.progress[slot] = 0.0  # v0.10 (A2)
         self.age[slot] = 0
         self.px[slot], self.py[slot] = x, y
         self.taste[slot] = 0.0
@@ -433,7 +457,8 @@ class Simulation:
 
     def _die(self, slot: int, cause: str) -> None:
         x, y = int(self.px[slot]), int(self.py[slot])
-        e = float(self.energy[slot])
+        e = float(self.energy[slot]) + float(self.me[slot])  # B8: Me not yet become Mi returns with the body
+        self.me[slot] = 0.0
         if e > 0:
             self.world.res[A, y, x] += e  # the body returns to the ground as food
         else:
@@ -492,6 +517,7 @@ class Simulation:
             self.world.ledger.heat += c.energy_cost
             self.capacity_e[i] += c.capacity_gain  # ... and its capacity for energy grows
             self.cond_recent[i] += 1.0  # v0.9.1: counted for the flattening rule (B13)
+            self.progress[i] += 1.0  # A2: progress rises with each condensation and can fade
             if c.refine_feeding:
                 self._refine_feeding(i)  # v0.9 (E1b): living gets cheaper, feeding fuller
         else:
@@ -514,7 +540,15 @@ class Simulation:
             self.events.append({"tick": self.tick, "event": "world condensed", "n": self.world_condensations,
                                 "coherence": coh})
         living = int(self.alive.sum())
-        if self.world_condensations >= c.native_after and living == 0:
+        natives_alive = int((self.alive & (self.origin == NATIVE)).sum())
+        if self.natives_born_tick is not None:
+            self.seasons_without_natives = 0 if natives_alive else self.seasons_without_natives + 1
+        if c.native_return and self.natives_born_tick is not None:
+            # B14: after the number of seasons this universe sets, natives arise again out of its ground
+            again = self.seasons_without_natives >= c.native_return_seasons
+        else:
+            again = living == 0
+        if self.world_condensations >= c.native_after and again and (self.natives_born_tick is None or natives_alive == 0):
             born = self._form_natives(c.natives)
             if born:
                 counts["natives"] += born
@@ -568,6 +602,12 @@ class Simulation:
             w.new_season()
             self._world_transition(counts)
             self._prune_bonds()  # v0.9.1: a bond with a being no longer here is let go
+        if c.me_mi or self.me.any():  # B8: ... and becomes Mi, usable, at the next phase of the tick
+            # (review of PR 11: Me still pending when me_mi is switched off becomes Mi too, never stranded)
+            self.energy += self.me * self.alive
+            self.me[:] = 0.0
+        if self.alive.any():  # A2: progress fades (N128); mu does not
+            self.progress *= 0.5 ** (1.0 / max(c.progress_half_life_stages * c.stage_len, 1.0))
         idx = np.flatnonzero(self.alive)
         residue_mean = 0.0
         if len(idx):
@@ -630,11 +670,15 @@ class Simulation:
                         self.outcome[i] = "blocked"
                 elif a in (EAT_A, EAT_B):
                     r = A if a == EAT_A else B
-                    take = min(c.bite * self.bite_f[i], float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - self.energy[i]))
+                    held = self.energy[i] + (self.me[i] if c.me_mi else 0.0)
+                    take = min(c.bite * self.bite_f[i], float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - held))
                     if take > 0:
                         w.res[r, py, px] -= take
                         if r == A or w.b_good:
-                            self.energy[i] += take
+                            if c.me_mi:
+                                self.me[i] += take  # B8: it enters as Me ...
+                            else:
+                                self.energy[i] += take
                             counts["food_in"] += take
                             self.taste[i, r] = take
                             if driven:
@@ -696,7 +740,7 @@ class Simulation:
                         counts["births"] += 1
                         counts["spent_birth"] += c.cost_birth
         w.step()
-        w.ledger.check(w.cells_energy(), float(self.energy[self.alive].sum()))
+        w.ledger.check(w.cells_energy(), self.body_energy())
         for k, v in counts.items():
             self.log.setdefault(k, []).append(v)  # v0.9 keys are added on first use in worlds saved earlier
         self.log["pop"].append(int(self.alive.sum()))
@@ -795,7 +839,8 @@ class Simulation:
         rec = {
             "uid": int(self.uid[slot]), "origin": ORIGINS[int(self.origin[slot])],
             "generation": int(self.generation[slot]), "lineage": int(self.lineage[slot]),
-            "energy": float(self.energy[slot]), "capacity": float(self.capacity_e[slot]),
+            "energy": float(self.energy[slot]) + float(self.me[slot]), "capacity": float(self.capacity_e[slot]),
+            "progress": float(self.progress[slot]),
             "mu": float(self.mu[slot]), "condensations": int(self.condensations[slot]) + int(self.carried[slot]),
             "buried": float(self.buried[slot]), "streak": int(self.streak[slot]),
             "upkeep": float(self.upkeep[slot]), "bite": float(self.bite_f[slot]),  # v0.9: what refinement won
@@ -807,6 +852,7 @@ class Simulation:
         self.world.ledger.exported += rec["energy"]
         x, y = int(self.px[slot]), int(self.py[slot])
         self.energy[slot] = 0.0
+        self.me[slot] = 0.0
         self.alive[slot] = False
         self.brains.has_prev[slot] = False
         self.occ[y, x] = -1
@@ -851,6 +897,8 @@ class Simulation:
         self.bite_f[slot] = float(rec.get("bite", 1.0))
         self.gave[slot] = int(rec.get("gave", 0))  # v0.9.1: its influence comes with it
         self.reach[slot] = int(rec.get("reach", 0))
+        self.me[slot] = 0.0
+        self.progress[slot] = float(rec.get("progress", rec.get("condensations", 0)))  # A2: it carries its progress
         if "learned" in rec:
             self.brains.W1[slot] = np.array(rec["learned"]["W1"])
             self.brains.W2[slot] = np.array(rec["learned"]["W2"])
@@ -858,6 +906,11 @@ class Simulation:
         self.world.ledger.inflow += float(rec["energy"])
         self.world.ledger.imported += float(rec["energy"])
         return slot
+
+    def body_energy(self) -> float:
+        """All the energy held in living bodies: usable energy and, under B8, Me not yet become Mi."""
+        me = getattr(self, "me", None)
+        return float(self.energy[self.alive].sum() + (me[self.alive].sum() if me is not None else 0.0))
 
     def total_condensations(self, slot: int) -> int:
         return int(self.condensations[slot]) + int(self.carried[slot])

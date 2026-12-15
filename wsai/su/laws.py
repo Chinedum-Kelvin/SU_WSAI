@@ -44,7 +44,7 @@ def check(su, u) -> Dict[str, Dict]:
 
     # 1 conservation: information and energy are not created or destroyed, only transformed (P31)
     try:
-        s.world.ledger.check(s.world.cells_energy(), float(s.energy[s.alive].sum()))
+        s.world.ledger.check(s.world.cells_energy(), float(s.body_energy()))
         law("conservation", True, "this universe's energy ledger balances")
     except Exception as e:  # noqa: BLE001
         law("conservation", False, str(e))
