@@ -1,0 +1,25 @@
+# Build plan v0.11: the decided calls still to build
+
+On 15 December 2026 he asked for every recorded decision to be built. v0.10 (branch `v0.10-decisions`) built eight of them, with tests:
+- the nine stages, ending in Seed;
+- progress (A2);
+- the rung tests (A4);
+- Me and Mi (B8);
+- the being graph (B10);
+- natives who arise again (B14);
+- bios (E25).
+
+The eight below are larger. Each touches how beings live, so each gets its own pre-registered check. Every number marked Fill is his to change. They are built in this order, because each one leans on the one before it.
+
+| # | His call | Design (Fill where marked) | Test |
+| --- | --- | --- | --- |
+| 1 | **C16, the Unity**: "the Unity is the council, and each Part's voice is weighted by its Pieces' accord strength (S3)" | The realm council's twelve votes are weighted by the S3 strength of the accord groups each centre speaks for. Gravity's S3 measure already exists. With no groups, all twelve count alike (as now) | A realm-law vote where one group is far stronger gives that group more weight, never more than half the vote (Fill) |
+| 2 | **Decision 7, domains, "Rungs as weights"**: "every way is open at every rung, but the lower ways come easier" | A domain is a set of Pointes a being holds. The seven ways (Association to Covenant, #166) each add Pointes. The chance of each way at a rung falls with its distance above that rung (Fill: halves per step) | Holding Pointes never creates energy; every way is seen at every rung |
+| 3 | **B11, dimensions** (his weights 4: 40%, 1: 15%, 2: 15%, 3: 15%, 5: 15%; time one step above space; time noticed from the domain up) | Each plane gets a space dimension (moves allowed: The Deep 4, The Middle Realm 8, The Bright Expanse 8 plus a jump) and a time dimension one above it (N152). More directions open as a universe refines (option 4, the largest weight). Daughters may vary both (option 2) | The energy balance holds; moves never exceed the realm's dimension |
+| 4 | **B12 and F27, nested realms; Act II, the Reboot Camp**: "a being who breaksthrough can be the origin of a new system … can provide resources … to help its old system" | A universe can hold an inner universe, its sub-matrix (P25), with its own laws. The Reboot Camp (N123, N124) is the first: entered through the Servants' school. A being that breaks through may seed or support its old system, with energy carried and never made | Crossing into and out of the inner realm keeps C and energy. Act II plays through in a browser |
+| 5 | **B15 and 2 December, Orders and Parts**: fractal Parts; Servants one group; Relationship wider than Order; Kingdom, Spirit and Truth across every Order | Each being has a Relationship. Those with a duty in the Unity have an Order. Orders are Parts (#128) whose Pieces repeat the whole (#142). Kingdom, Spirit and Truth run through every Order, one per instrument | The structure is the same at every level (a fractal check). No being has an Order without a Relationship |
+| 6 | **G5, beings who abstract**: "a being abstracts when its world model predicts well and others take it up, tested by Condition 11" | When a being's world-model residue stays low and others take up its acts, its rule becomes a candidate law of thought, kept only if it passes Condition 11 (an invariant of the natural laws kept) | Pre-registered: abstractions appear only where prediction is good. None breaks Condition 11 |
+| 7 | **E4, the rest of open-endedness** (O1 to O6; niches on the Pointe grid) | Each Pointe gets a vector of conditions and each being a matching vector of traits; gain falls with the distance between them; new kinds come by mutation and combination; universes end and seed (O6). Lesson 7's model goes into the worlds | Pre-registered: the number of kinds alive grows without a set cap, and energy balances |
+| 8 | **The architecture (U1)** | Kept as built: UMIPS inside, workshop outside. The node network follows `docs/node_network_design.md` once he confirms it | — |
+
+Each item ships on its own branch with a pull request, its tests, and an update to `docs/registry/registry.json`.

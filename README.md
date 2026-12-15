@@ -1,5 +1,39 @@
 # SU_WSAI v0.9.1: the four-force tick
 
+## v0.10 (15 December 2026): his calls built, the gate retested, the pursuit inventoried
+
+**Built, with tests in `tests/test_v010.py`:**
+- **A1 and R2:** the nine stages, the ninth Seed (`su/measures.py`).
+- **A2:** progress that fades, read by rank and rung; μ never falls.
+- **A4:** the rung tests gate the rungs in every SU world; rung 7 counts living learners.
+- **B8:** food enters as Me and becomes Mi at the next tick; Me is counted in every energy check.
+- **B10:** `su graph`, with beings as nodes and bonds as edges.
+- **B14:** natives arise again after a number of seasons each universe sets (2 to 5, Fill).
+- **E25:** bios, an empty class only the owner's signed `bios_deposit` can add to; it is not energy.
+
+These are on in new SU worlds. A saved SU keeps them off until switched:
+
+```
+python -m wsai su switch me-mi --sign keys/owner.key
+python -m wsai su switch rungs --sign keys/owner.key
+python -m wsai su switch natives-return --sign keys/owner.key
+```
+
+**Tests:** 207 pass and 2 are skipped, without torch (`python -m pytest`, 15 December 2026).
+
+**The learning-gate test** (`docs/prereg_learning_gate_v0.10.md`, `docs/results_learning_gate_v0.10.md`):
+- valid, with all 20 seeds long-lived;
+- L1 to L4 inconclusive: the gate neither helped nor hurt.
+
+**Also in v0.10:**
+- Specification v0.3;
+- the registry;
+- the inventory v0.2;
+- the notes in 10 reading batches;
+- the node-network design;
+- Lesson 12;
+- the build plan v0.11.
+
 > New here? Read [START_HERE.md](START_HERE.md) first: what this repository holds, where everything stands, and how to continue.
 
 **Added after v0.9.1 (2 December 2026): the emergency freeze, decision 18 (b).** Your call: "An emergency freeze, signed by you and recorded with its reason. It is a host action like sleep, never a command to a being, so A2 stays whole." `su freeze --reason "..." --sign keys/owner.key` freezes the SU; `su freeze --off --sign keys/owner.key` thaws it.

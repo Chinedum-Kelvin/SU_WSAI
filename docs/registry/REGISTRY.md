@@ -4,15 +4,15 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 23; Decided 16; Open 1; Specified 5; Supported 2; Tested 20
+**Counts:** Built 24; Decided 9; Specified 6; Supported 2; Tested 26
 
 ## The whole SU
 
 | Item | Source | Refs | Evidence | Where | Note |
 | --- | --- | --- | --- | --- | --- |
 | UMIPS: each universe's own mind within one shared framework of natural laws, at every scale | Yours | P28; U1 (15 Dec) | Decided | docs/SU_Inventory_v0.2.md; docs/node_network_design.md |  |
-| Node network on light hardware | Yours | 2 Dec; archive prompt | Specified | docs/node_network_design.md |  |
-| Framework proof tasks: boundedness, stability under superposition, mu safety bounds | Archive | Framework 10 | Open |  |  |
+| Node network on light hardware | Yours | 2 Dec; archive prompt | Specified | docs/node_network_design.md | Design v0.1, Fill until confirmed |
+| Framework proof tasks: boundedness, stability under superposition, mu safety bounds | Archive | Framework 10 | Specified | codex/lessons/lesson12_framework_proofs.md | Worked in Lesson 12; a mu ceiling is his call |
 
 ## Core 1: Protocols
 
@@ -35,7 +35,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Item | Source | Refs | Evidence | Where | Note |
 | --- | --- | --- | --- | --- | --- |
 | Pointe addresses, 7 levels, 153,600 per domain | Yours | N73, N74 | Tested | wsai/su/pointe.py |  |
-| Light-unit graph: beings as nodes, relationships as edges | Yours | N96, N111; B10 | Decided |  |  |
+| Light-unit graph: beings as nodes, relationships as edges | Yours | N96, N111; B10 | Built | wsai/su/measures.py graph(); su graph | v0.10; edge value = exchanges (Fill) |
 | Local time, no central clock | Archive | Framework 8.1 | Built | wsai/su/cosmos.py | One process runs all universes |
 | Dimensions of space and time per realm (time one step above space) | Yours | N151, N152; B11 | Decided |  |  |
 | Nested sub-matrices | Yours | P25, N38; B12; F27 | Decided |  |  |
@@ -47,9 +47,9 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Conservation of information-energy | Yours | P31 | Supported | every ledger; su verify | v0.9.1 P3 supported |
 | Condensation spends energy and raises capacity | Decided | K5 | Tested | kernel; wsai/life/life.py |  |
 | Three phases of the tick | Yours | P31, P38, N38; B9 | Built | wsai/life/forces.py |  |
-| Me and Mi: food enters as Me, becomes Mi at the next phase | Yours | P38, N72, N108; B8 | Decided |  |  |
+| Me and Mi: food enters as Me, becomes Mi at the next phase | Yours | P38, N72, N108; B8 | Tested | wsai/life/life.py (me_mi) | v0.10; on in SU worlds, su switch me-mi for a saved SU |
 | Love, Light, Life exchange record | Yours | N51, N52 | Built | wsai/su/cosmos.py |  |
-| Bios and zoe: the empty class only a signed update can fill | Held | E25 | Decided |  |  |
+| Bios and zoe: the empty class only a signed update can fill | Held | E25 | Tested | wsai/su/cosmos.py (bios, bios_deposit) | v0.10; not energy, enters no ledger |
 | Habitability H | Fill | v0.9 proposal; Lessons 1-3 | Supported | wsai/su/habitability.py | v0.9 feeding test 3 of 3 supported |
 
 ## Core 4: Word and SID
@@ -58,7 +58,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | --- | --- | --- | --- | --- | --- |
 | SID and its nine properties | Decided | Spec Core 4 | Built | wsai/mind/sid.py |  |
 | SID Generator | Yours | N77, N87 | Built | wsai/mind |  |
-| WSAI's second source: your notes in the data chain | Yours | source policy; I3 | Specified | import/tier1 (332 records) | Waiting for your signature in batches |
+| WSAI's second source: your notes in the data chain | Yours | source policy; I3 | Specified | import/batches (10 batches) | Re-checked 15 Dec; waiting for his reading, batch by batch |
 | Primary source, NASB 1995, read live | Yours | F26 | Built | wsai/su (API.Bible client) |  |
 | Words as agents | Yours | N67; E24 | Built | wsai/su/word.py | Partly; thought channel next |
 | Encoder and ask (quotes stored SIDs only) | Fill |  | Tested | wsai/learn, wsai/ask.py |  |
@@ -70,8 +70,8 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | --- | --- | --- | --- | --- | --- |
 | Whole Self, five layers; only a complete one refines | Archive | Appendix C | Tested | wsai/life/whole.py |  |
 | mu moves only through the kernel and never falls | Decided | K4; A2 | Tested | wsai/kernel |  |
-| Progress: a second measure that can decay | Yours | N128; A2 | Decided |  |  |
-| Nine stages, Light to Light, the ninth named Seed | Yours | P23, N46; R2; A1 (29 Nov) | Decided |  |  |
+| Progress: a second measure that can decay | Yours | N128; A2 | Tested | wsai/life/life.py (progress); rank and rung read it | v0.10 |
+| Nine stages, Light to Light, the ninth named Seed | Yours | P23, N46; R2; A1 (29 Nov) | Tested | wsai/su/measures.py (STAGES, stage) | v0.10 |
 | Translate/Transform/Transfigure; source, medium, display; WEM; class; Light-to-God; Apprentice-to-10-Star | Yours | P18, P22, H10, H11 | Built | wsai/su/measures.py | No test yet shows they change outcomes |
 | Zero-stage shield, each realm sets its own, starting at half | Archive | CRIEIS 2.7; A5 | Built | zero_stage_shield realm law |  |
 | Residue (K2); condensation only at transitions (K3) | Decided | K2, K3 | Tested | kernel; wsai/life |  |
@@ -82,9 +82,9 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Item | Source | Refs | Evidence | Where | Note |
 | --- | --- | --- | --- | --- | --- |
 | Natives emerge from the ground after refinement | Decided | R3 | Tested | wsai/life/life.py |  |
-| Natives arise again after a number of seasons each universe sets | Yours | decision 14; B14 | Decided | wsai/life/life.py | Code re-forms only when no being at all is alive |
+| Natives arise again after a number of seasons each universe sets | Yours | decision 14; B14 | Tested | wsai/life/life.py (native_return) | v0.10; each universe 2 to 5 seasons (Fill) |
 | The five emergence tests | Yours | N20 | Built | wsai/su/measures.py (su measure) |  |
-| Learning with no reward, kept only at condensation | Decided | A1; Framework 4.4 | Tested | wsai/life/life.py | Not yet supported: v0.5 leaned against the gate, v0.8 inconclusive |
+| Learning with no reward, kept only at condensation | Decided | A1; Framework 4.4 | Tested | wsai/life/life.py | v0.10 long-lived test valid; L1-L4 inconclusive (docs/results_learning_gate_v0.10.md) |
 | Three centrals | Yours | N145-N147 | Built | wsai/learn/centrals.py |  |
 | Council of twelve, non-voting primary | Yours | N34, N146 | Tested | wsai/mind/council.py |  |
 | Beings learn from beings, like and unlike; natives learn from players | Yours | N51, N78 | Built | wsai/life/life.py |  |
@@ -111,7 +111,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Consent, forget me, weekly WEM review, real-life rung | Fill | Spec round trip; C21, D19, D20 | Built | wsai/su/door.py |  |
 | The game, Act I: The School of Servants | Yours | P21 | Built | wsai/su/story.py, client |  |
 | Act II: the Reboot Camp | Yours | N123, N124; F27 | Decided |  |  |
-| The rung tests gate the rungs for everyone | Yours | N48; A4 | Decided | wsai/su/measures.py (rung_tests, off) |  |
+| The rung tests gate the rungs for everyone | Yours | N48; A4 | Tested | rung_tests on in SU worlds; rung 7 counts living learners | v0.10 |
 | A real person's round trip, judged by someone who did not build it | Fill | Spec step 11 | Specified |  |  |
 
 ## Core 9: Records and the owner's door
