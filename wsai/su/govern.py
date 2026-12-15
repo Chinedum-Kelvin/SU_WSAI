@@ -44,8 +44,9 @@ REALM_FIELDS = ("regrow", "harm_scale", "cost_live", "cost_move", "matter_per_se
 NATURAL_FIELDS = ("coherence_min", "residue_max", "energy_min", "delta_mu", "energy_cost", "capacity_gain",
                   "residue_carry", "whole_self_required", "conditions", "rung_tests", "season_pattern")
 IDENTITY_WORDS = ("true_name", "mu", "genome", "uid", "cells", "names")
-GROUND_KINDS = ("add_plane", "founding", "natural_laws", "switch")  # v0.9.1: "switch" (G3) is the owner's
-SWITCHES = {"seeding": "law_descent", "feeding": "refine_feeding", "four-force": "four_force"}  # su switch
+GROUND_KINDS = ("add_plane", "founding", "natural_laws", "switch", "bios_deposit")  # v0.10: E25  # v0.9.1: "switch" (G3) is the owner's
+SWITCHES = {"seeding": "law_descent", "feeding": "refine_feeding", "four-force": "four_force",  # su switch
+            "me-mi": "me_mi", "rungs": "rung_tests", "natives-return": "native_return"}  # v0.10
 
 
 class Refused(ValueError):
