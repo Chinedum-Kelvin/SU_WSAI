@@ -286,19 +286,20 @@ class Simulation:
         if not hasattr(self, "last_act"):
             self.last_act = np.zeros(M, dtype=np.int64)  # its state, as the strong force last fixed it (STAY)
             self.cond_recent = np.zeros(M)  # condensations lately, fading over about three stages (B13)
+            self.res_recent = np.zeros(M)  # its world model's recent residue (information, N19)
+            self.ff_pull_i = np.zeros(M)  # how strongly its locale draws it (dominance, B6)
+            self.ff_repel_i = np.zeros(M)  # how strongly its locale pushes it out (dominance, B6)
+            self.ff_maps: Dict[tuple, np.ndarray] = {}  # each locale's general map, held by that locale
+            self.ff_flattened = 0  # accord groups whose pull is flattened now (B13)
         # v0.10: Me (eaten, not yet usable; B8) and progress (A2). A saved world's beings start their
-        # progress at the condensations they already have, so no rank falls on waking.
+        # progress at the condensations they already have, so no rank falls on waking. Each new field has
+        # its own check, so waking an older save never resets the v0.9.1 state above (review of PR 11).
         if not hasattr(self, "me"):
             self.me = np.zeros(M)
         if not hasattr(self, "progress"):
             self.progress = np.array([float(self.condensations[i] + self.carried[i]) for i in range(M)])
         if not hasattr(self, "seasons_without_natives"):
             self.seasons_without_natives = 0
-            self.res_recent = np.zeros(M)  # its world model's recent residue (information, N19)
-            self.ff_pull_i = np.zeros(M)  # how strongly its locale draws it (dominance, B6)
-            self.ff_repel_i = np.zeros(M)  # how strongly its locale pushes it out (dominance, B6)
-            self.ff_maps: Dict[tuple, np.ndarray] = {}  # each locale's general map, held by that locale
-            self.ff_flattened = 0  # accord groups whose pull is flattened now (B13)
 
     def _prune_bonds(self) -> None:
         """v0.9.1 (review of pull request 3): bonds and reach-sets keep only beings still in this world."""
@@ -601,7 +602,8 @@ class Simulation:
             w.new_season()
             self._world_transition(counts)
             self._prune_bonds()  # v0.9.1: a bond with a being no longer here is let go
-        if c.me_mi:  # B8: ... and becomes Mi, usable, at the next phase of the tick
+        if c.me_mi or self.me.any():  # B8: ... and becomes Mi, usable, at the next phase of the tick
+            # (review of PR 11: Me still pending when me_mi is switched off becomes Mi too, never stranded)
             self.energy += self.me * self.alive
             self.me[:] = 0.0
         if self.alive.any():  # A2: progress fades (N128); mu does not

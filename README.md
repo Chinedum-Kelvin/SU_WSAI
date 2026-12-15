@@ -19,7 +19,7 @@ python -m wsai su switch rungs --sign keys/owner.key
 python -m wsai su switch natives-return --sign keys/owner.key
 ```
 
-**Tests:** 207 pass and 2 are skipped, without torch (`python -m pytest`, 15 December 2026).
+**Tests:** 209 pass and 2 are skipped, without torch (`python -m pytest`, 15 December 2026).
 
 **The learning-gate test** (`docs/prereg_learning_gate_v0.10.md`, `docs/results_learning_gate_v0.10.md`):
 - valid, with all 20 seeds long-lived;

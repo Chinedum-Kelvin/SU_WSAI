@@ -124,3 +124,31 @@ def test_bios_starts_empty_and_only_the_owners_signature_deposits():
     su.update(govern.sign_patch(patch, owner))
     assert all(u.bios == 1.0 for u in su.universes.values())
     assert su.check_energy()  # bios is not energy: the ledgers are untouched
+
+
+def test_waking_an_older_save_keeps_its_four_force_state():
+    """Review of PR 11: adding the v0.10 fields must not reset v0.9.1 state on a saved world."""
+    sim = Simulation(LifeConfig(**SMALLW), seed=8)
+    for _ in range(200):
+        sim.step()
+    sim.res_recent[:] = 0.7
+    sim.ff_pull_i[:] = 0.3
+    for name in ("me", "progress", "seasons_without_natives"):  # as a v0.9.1 save has none of them
+        delattr(sim, name)
+    sim._v09_arrays(len(sim.alive))
+    assert np.all(sim.res_recent == 0.7) and np.all(sim.ff_pull_i == 0.3)
+    assert sim.me.shape == sim.alive.shape and sim.seasons_without_natives == 0
+
+
+def test_pending_me_is_not_stranded_when_me_mi_is_switched_off():
+    """Review of PR 11: Me held when the switch goes off still becomes usable energy at the next tick."""
+    sim = Simulation(LifeConfig(**SMALLW, me_mi=True), seed=9)
+    for _ in range(400):
+        sim.step()
+    i = int(np.flatnonzero(sim.alive)[0])
+    e = float(min(1.0, sim.energy[i]))  # move energy into Me, so the ledger still balances
+    sim.energy[i] -= e
+    sim.me[i] += e
+    sim.cfg.me_mi = False
+    sim.step()
+    assert sim.me[i] == 0.0
