@@ -144,6 +144,8 @@
     <button data-act="eat_b" id="eatB" title="2">Eat glimmer</button>
     <button data-act="sing" title="F">Sing</button>
     <button id="crossBtn" data-act="cross" title="C" disabled>Pass through</button>
+    <button id="campBtn" data-act="camp" title="Enter the Reboot Camp (K)" style="display:none">Camp</button>
+    <button id="giveBtn" data-act="give" title="Give to the land you came from (G)" style="display:none">Give</button>
   </div>
   <div class="pad">
     <span></span><button data-act="north">▲</button><span></span>
@@ -362,7 +364,9 @@
     $("eatA").classList.toggle("ready", u.gold > 0.02); $("eatB").classList.toggle("ready", u.glimmer > 0.02);
     $("crossBtn").disabled = !v.can_cross; $("crossBtn").title = v.can_cross ? "Pass through (C)" : (v.cross_hint || "");
     const s = v.story || {};
-    $("qt").textContent = s.key === "end" ? "Act I complete" : `Chapter ${s.chapter+1} of ${s.of} · ${s.title}`;
+    $("qt").textContent = s.key === "end" ? "Act II complete" : `Act ${s.act || "I"} · Chapter ${s.chapter+1} of ${s.of} · ${s.title}`;
+    const two = s.act === "II" || s.key === "end";  // v0.11: Act II, the Reboot Camp
+    $("campBtn").style.display = two ? "" : "none"; $("giveBtn").style.display = two ? "" : "none";
     $("qo").textContent = s.objective || ""; $("qh").textContent = v.hint || "";
     $("log").innerHTML = (v.messages || []).slice(-5).map(m => `<div class="k-${m.kind}">${m.text}</div>`).join("");
     for (const m of (v.messages || [])) if (m.seq > lastSeq){
@@ -389,7 +393,7 @@
   // ---------- acting ----------
   function act(a){
     if (!token) return;
-    if (a === "cross"){ api("/api/act", {token, action:"cross"}).then(r => { if (!r.ok && last) floatText(r.why, "warn"); }); return; }
+    if (a === "cross" || a === "camp" || a === "give"){ api("/api/act", {token, action:a}).then(r => { if (!r.ok && last) floatText(r.why, "warn"); }); return; }
     api("/api/act", {token, action:a}).then(r => { if (!r.ok && r.why) floatText(r.why, "warn"); });
   }
   function hold(a){ release(); target = null; held = a; act(a); holdTimer = setInterval(() => act(held), 200); }
@@ -425,6 +429,7 @@
     if (e.repeat) { if (KEYS[k]) e.preventDefault(); return; }
     if (k === "i") return openStone(); if (k === "m") return openMap(); if (k === "j") return openJournal();
     if (k === "c") return act("cross");
+    if (k === "k") return act("camp"); if (k === "g") return act("give");
     if (k === "l") return openLook(); if (k === "r") return openReview();
     if (KEYS[k]){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); hold(KEYS[k]); }
   });
@@ -432,7 +437,7 @@
   addEventListener("blur", release);
   for (const b of document.querySelectorAll("[data-act]")){
     const a = b.dataset.act;
-    if (a === "cross"){ b.onclick = () => act("cross"); continue; }
+    if (a === "cross" || a === "camp" || a === "give"){ b.onclick = () => act(a); continue; }
     b.addEventListener("pointerdown", e => { e.preventDefault(); b.classList.add("pressed"); hold(a); });
     for (const ev of ["pointerup","pointerleave","pointercancel"]) b.addEventListener(ev, release);
   }
@@ -485,7 +490,7 @@
   function openJournal(){
     if (!last) return;
     closeAll(); const s = last.story || {};
-    $("jn").textContent = s.key === "end" ? "Act I · The School of Servants" : `Act I · The School of Servants · Chapter ${s.chapter+1} of ${s.of}`;
+    $("jn").textContent = s.key === "end" ? "Act II · The Reboot Camp" : `Act ${s.act || "I"} · ${s.act_title || "The School of Servants"} · Chapter ${s.chapter+1} of ${s.of}`;
     $("jt").textContent = s.title || "";
     $("ji").textContent = s.intro || "";
     $("js").textContent = s.saying ? `“${s.saying}”` : "";

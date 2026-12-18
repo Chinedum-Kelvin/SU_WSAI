@@ -189,6 +189,7 @@ class LifeConfig:
     space_dim: int = 2
     time_dim: int = 1  # what time does in a world is Open; it is recorded, not acted on
     time_law: int = 1  # B11 option 4: the realm law daughters vary
+    births: bool = True  # v0.11 (B12): False in a training ground, where no one is born (nested.py)
     # A2: "mu never falls; a second measure, progress, can decay as N128 says. Rank and rung read progress."
     # Progress rises by 1 at each condensation and fades with this half-life, in stages (Fill).
     progress_half_life_stages: float = 10.0
@@ -506,6 +507,8 @@ class Simulation:
 
     def _reproduce(self, slot: int) -> bool:
         c = self.cfg
+        if not c.births:  # v0.11: a world with no births (the Reboot Camp, a training ground)
+            return False
         x, y = int(self.px[slot]), int(self.py[slot])
         options = [((x + dx) % c.width, (y + dy) % c.height) for dx, dy in MOVES.values()]
         options = [p for p in options if self.occ[p[1], p[0]] < 0]

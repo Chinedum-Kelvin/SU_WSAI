@@ -120,17 +120,19 @@ def _room(v):
 
 def test_a_crossing_keeps_identity_and_moves_energy_not_creates_it():
     su = grown()
-    u, v = [x for x in su.universes.values() if x.sim.alive.any()][:2]
+    u, v = [x for x in su.universes.values()  # v0.11: ordinary worlds (the Camp already holds trainees)
+            if x.sim.alive.any() and getattr(x, "host", None) is None][:2]
     slot = _a_living(u)
     u.sim.mu[slot] = 0.42
     _room(v)
+    imported_before = v.sim.world.ledger.imported  # v0.11: the Camp's trainees coming home are imports too
     e = su.cross(u, slot, dest=v, force=True)
     assert e and e["event"] == "crossed" and e["to"] == v.id
     s2 = e["slot"]
     assert v.sim.mu[s2] == pytest.approx(0.42), "identity outlives a world instance"
     assert ORIGINS[int(v.sim.origin[s2])] == "crossed", "foreigners are marked as such (D1)"
     su.check_energy()
-    assert v.sim.world.ledger.imported == pytest.approx(e["energy"])
+    assert v.sim.world.ledger.imported - imported_before == pytest.approx(e["energy"])
 
 
 def test_a_crossing_without_its_true_name_intact_is_cessation():

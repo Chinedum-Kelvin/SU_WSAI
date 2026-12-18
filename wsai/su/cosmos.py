@@ -139,6 +139,7 @@ class Universe:
     bios: float = 0.0
     last_seeded: int = 0  # v0.9: this universe's own tick when it last seeded a daughter
     domains: Dict = field(default_factory=dict)  # v0.11 (decision 7): who holds which cells, and covenants
+    host: Optional[str] = None  # v0.11 (B12): the universe this one sits inside, if it is an inner universe
 
     # ---- co-development (the owner's story) ----
     def life_mu(self) -> float:
@@ -212,7 +213,7 @@ class SU:
     VERSION = "0.9.1"
     WITNESS_EVERY = 400  # ticks of a universe between its witnessings (v0.8, Core 9)
 
-    SU_FLAGS = ("law_descent", "unity", "domain_making")  # switches that live on the SU, not in a world
+    SU_FLAGS = ("law_descent", "unity", "domain_making", "nested_realms")  # switches that live on the SU, not in a world
 
     def __init__(self):
         self.planes: Dict[str, Plane] = {}
@@ -234,6 +235,7 @@ class SU:
         self.law_descent = True  # universes seed daughters whose laws vary from their own (N1)
         self.unity = True  # v0.11 (C16): the realm council's votes weighted by the Parts' accord strength
         self.domain_making = True  # v0.11 (decision 7): beings gain domains by the seven ways at each season
+        self.nested_realms = True  # v0.11 (B12, F27): the Reboot Camp, and beings pulling their old system up
         self.switches: Dict[str, bool] = {}  # v0.9.1 (G3): world switches the owner set; new universes keep them
         self.law_range: Dict[str, Tuple[float, float]] = {}  # every value each realm law has had (N3)
         self.born_laws: List[dict] = []  # laws first reached in a daughter, and what became of them
@@ -281,7 +283,8 @@ class SU:
         return su
 
     def _plane_universes(self, plane: str) -> List[Universe]:
-        return sorted((u for u in self.universes.values() if u.plane == plane), key=lambda u: u.index)
+        return sorted((u for u in self.universes.values()  # v0.11: inner universes are not part of the row
+                       if u.plane == plane and getattr(u, "host", None) is None), key=lambda u: u.index)
 
     def _open_universe(self, plane: str, mother: Optional[Universe] = None) -> Universe:
         p = self.planes[plane]
@@ -335,6 +338,10 @@ class SU:
                     from . import domains
 
                     domains.season(u)
+                if getattr(self, "nested_realms", False):
+                    from . import nested
+
+                    nested.season(self, u)
             if u.sim.tick % self.WITNESS_EVERY == 0:
                 self.witness(u)
         self._maybe_birth(u)
@@ -370,6 +377,11 @@ class SU:
     def witness(self, u: Universe) -> None:
         """Universes check one another (CRIEIS 7.4): u records the SU chain's head and its neighbour's,
         and the SU chain records u's head."""
+        if getattr(u, "host", None) is not None:  # v0.11: an inner universe and its host witness each other
+            u.chain.witness(self.chain)
+            u.chain.witness(self.universes[u.host].chain)
+            self.chain.witness(u.chain)
+            return
         row = self._plane_universes(u.plane)
         k = row.index(u)
         u.chain.witness(self.chain)
@@ -378,6 +390,8 @@ class SU:
         self.chain.witness(u.chain)
 
     def _maybe_birth(self, u: Universe) -> None:
+        if getattr(u, "host", None) is not None:  # v0.11: an inner universe seeds no daughters
+            return
         p = self.planes[u.plane]
         row = self._plane_universes(u.plane)
         if not getattr(self, "law_descent", False):  # v0.8: the plane's first universe opens the next on a timer
@@ -545,7 +559,7 @@ class SU:
         """Natives and foreigners alike cross on their own when they are ready. Beings driven from
         outside (players) cross only when their driver chooses."""
         out = []
-        if not u.portal_open():
+        if not u.portal_open() or getattr(u, "host", None) is not None:  # v0.11: inner ones go home, not on
             return out
         s = u.sim
         for slot in np.flatnonzero(s.alive):
@@ -826,7 +840,7 @@ class SU:
         # chooses otherwise; it still learns every value its realm laws have had
         if not hasattr(self, "law_descent"):
             self.law_descent = False
-        for flag in ("unity", "domain_making"):  # v0.11: an SU saved earlier keeps these off until switched
+        for flag in ("unity", "domain_making", "nested_realms"):  # v0.11: an SU saved earlier keeps these off until switched
             if not hasattr(self, flag):
                 setattr(self, flag, any(e.get("kind") == "switch" and (e.get("set") or {}).get(flag)
                                         for e in getattr(self, "updates", [])))

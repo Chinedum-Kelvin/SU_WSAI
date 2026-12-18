@@ -158,8 +158,8 @@
       "name": "Nested sub-matrices",
       "source": "Yours",
       "refs": "P25, N38; B12; F27",
-      "evidence": "Decided",
-      "where": ""
+      "evidence": "Tested",
+      "where": "wsai/su/nested.py (inner universe, Reboot Camp, pulling the old system up); su nested; su switch nested; tests/test_v011.py"
     },
     {
       "id": "E-ie",
@@ -550,8 +550,8 @@
       "name": "Act II: the Reboot Camp",
       "source": "Yours",
       "refs": "N123, N124; F27",
-      "evidence": "Decided",
-      "where": ""
+      "evidence": "Tested",
+      "where": "wsai/su/story.py (5 chapters, his words from N123, N124, B12); door Camp and Give; client buttons K and G; tests/test_v011.py; played in headless Chrome 18 Dec 2026"
     },
     {
       "id": "B-rungs",

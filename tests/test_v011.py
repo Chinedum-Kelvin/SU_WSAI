@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from wsai.su import abstraction, dimensions, domains, govern, realm, unity
+from wsai.su import abstraction, dimensions, domains, govern, nested, realm, story, unity
 from tests.test_su import grown
 
 
@@ -219,3 +219,121 @@ def test_dimensions_keep_the_energy_balance():
     for u in su.universes.values():
         assert u.sim.cfg.dimension_moves and u.sim.cfg.space_dim == dimensions.space_of(su.planes[u.plane])
     su.check_energy()  # raises if any universe's ledger does not balance
+
+
+# ---------------- #4, B12 and F27: nested realms, Act II, the Reboot Camp ----------------
+
+def _with_camp():
+    su = grown(8)
+    host = su._plane_universes("configurative")[0]
+    camp = nested.camp_of(su, host)
+    if camp is None:
+        camp = nested.open_camp(su, host)
+    return su, host, camp
+
+
+def test_the_camp_sits_inside_the_first_earth_type_world_and_is_never_part_of_the_row():
+    su, host, camp = _with_camp()
+    assert camp.host == host.id and camp.title == "Reboot Camp"
+    assert camp not in su._plane_universes("configurative")
+    assert all(camp not in su.destinations(u, 11) for u in su.universes.values() if not nested.is_inner(u))
+    assert camp.sim.cfg.harm_scale < host.sim.cfg.harm_scale and camp.sim.cfg.width == nested.CAMP_SIZE
+    assert sum(1 for v in su.universes.values() if nested.is_inner(v)) == 1
+
+
+def test_crossing_into_and_out_of_the_camp_keeps_c_and_energy():
+    su, host, camp = _with_camp()
+    before = su.check_energy()["held"]
+    n_in = nested.intake(su, host, camp)
+    su.check_energy()
+    for uid in list(camp.nest["entered"]):
+        camp.nest["entered"][uid] -= 10 ** 6  # their stay is over
+    n_home = nested.go_home(su, host, camp)
+    after = su.check_energy()["held"]
+    assert abs(after - before) < 1e-6 * max(1.0, before)  # carried, not made
+    if n_in:
+        assert n_home >= 1 and camp.nest["went_home"] >= 1
+    assert su.verify()
+
+
+def test_a_being_that_broke_through_pulls_its_old_system_up_with_energy_carried_not_made():
+    su = grown(8)
+    low = su._plane_universes("consumptive")[0]
+    high = su._plane_universes("creative")[0]
+    slot = int(np.flatnonzero(low.sim.alive)[0])
+    e = su.cross(low, slot, dest=high, force=True)
+    assert e and e["to"] == high.id
+    s2 = high.sim.cfg
+    high.sim.energy[e["slot"]] = high.sim.energy[e["slot"]]  # as it arrived
+    assert nested.old_system(su, high, e["slot"]) is low
+    before_total = su.check_energy()["held"]
+    ground_before = float(low.sim.world.res.sum())
+    high.sim.capacity_e[e["slot"]] = max(1e-9, float(high.sim.energy[e["slot"]]))  # it holds plenty
+    given = nested.pull_up(su, high)
+    assert given > 0 and float(low.sim.world.res.sum()) > ground_before
+    assert abs(su.check_energy()["held"] - before_total) < 1e-6 * max(1.0, before_total)
+
+
+def test_act_two_follows_act_one_and_every_saying_is_his():
+    assert story.CHAPTERS[story.ACT_ONE].key == "camp"
+    two = [c for c in story.CHAPTERS if c.act == "II"]
+    assert [c.key for c in two] == ["camp", "reverse", "missions", "home", "pull"]
+    assert all(c.saying and c.source for c in two)
+    assert story.summary(story.ACT_ONE)["act"] == "II" and story.summary(story.ACT_ONE)["chapter"] == 0
+    assert story.summary(len(story.CHAPTERS))["key"] == "end"
+
+
+def test_act_two_plays_through_at_the_door():
+    from wsai.su.door import Door
+    from tests.test_su import opened
+    su = grown(4)
+    d = Door(su)
+    opened(su, d)
+    host = su._plane_universes("configurative")[0]
+    camp = nested.camp_of(su, host) or nested.open_camp(su, host)
+    tok = d.enter("Player", consent=True)["token"]
+    b = d.beings[tok]
+    b.chapter = story.ACT_ONE  # Act I done
+    u = su.universes[b.universe]
+    if u.id != host.id:  # stand in the first earth-type land
+        e = su.cross(u, b.slot, dest=host, force=True)
+        b.universe, b.slot, b.uid = host.id, e["slot"], e["uid"]
+        host.sim.controlled[b.slot] = 0
+    assert d.act(tok, "camp")["ok"] and b.universe == camp.id
+    assert story.chapter(b.chapter).key == "reverse"
+    b.flags |= {"taught_in_camp", "camp_streak"}
+    b.camp_since -= 10 ** 6  # the stay is over
+    su.advance(camp, 1)
+    d.tick(camp)
+    assert b.universe == host.id and "camp_home" in b.flags
+    assert story.chapter(b.chapter).key == "pull"
+    r = d.act(tok, "give")
+    assert not r["ok"]  # it has not broken past anything from the earth-type world's own school
+    su.check_energy()
+
+
+def test_a_players_twin_is_never_taken_into_the_camp_on_its_own():
+    from wsai.su.door import Door
+    from tests.test_su import opened
+    su = grown(4)
+    d = Door(su)
+    opened(su, d)
+    host = su._plane_universes("configurative")[0]
+    camp = nested.camp_of(su, host) or nested.open_camp(su, host)
+    tok = d.enter("Twin", consent=True)["token"]
+    b = d.beings[tok]
+    u = su.universes[b.universe]
+    u.sim.controlled.pop(b.slot, None)  # between ticks a twin may have no action queued
+    assert nested._driven(su, u, b.slot)  # its name still says a player drives it
+    for _ in range(3):
+        nested.intake(su, host, camp)
+    assert b.universe == u.id and d._here(b) is not None
+
+
+def test_no_one_is_born_in_the_camp():
+    su, host, camp = _with_camp()
+    assert camp.sim.cfg.births is False and camp.sim.cfg.machine_born_per_season == 0
+    s = camp.sim
+    alive = np.flatnonzero(s.alive)
+    if len(alive):
+        assert s._reproduce(int(alive[0])) is False

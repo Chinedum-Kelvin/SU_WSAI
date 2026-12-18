@@ -4,7 +4,7 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 25; Decided 4; Specified 5; Supported 2; Tested 31
+**Counts:** Built 25; Decided 2; Specified 5; Supported 2; Tested 33
 
 ## The whole SU
 
@@ -38,7 +38,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Light-unit graph: beings as nodes, relationships as edges | Yours | N96, N111; B10 | Built | wsai/su/measures.py graph(); su graph | v0.10; edge value = exchanges (Fill) |
 | Local time, no central clock | Archive | Framework 8.1 | Built | wsai/su/cosmos.py | One process runs all universes |
 | Dimensions of space and time per realm (time one step above space) | Yours | N151, N152; B11 | Tested | wsai/su/dimensions.py; LifeConfig space_dim/time_dim/time_law/dimension_moves; su dimensions; su switch dimensions; tests/test_v011.py (what time does: Open) |  |
-| Nested sub-matrices | Yours | P25, N38; B12; F27 | Decided |  |  |
+| Nested sub-matrices | Yours | P25, N38; B12; F27 | Tested | wsai/su/nested.py (inner universe, Reboot Camp, pulling the old system up); su nested; su switch nested; tests/test_v011.py |  |
 
 ## Core 3: Energy
 
@@ -110,7 +110,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | The Dream Door: headset stage (dream refused, crossing Held) | Yours | 24 Nov story | Built | wsai/su/door.py |  |
 | Consent, forget me, weekly WEM review, real-life rung | Fill | Spec round trip; C21, D19, D20 | Built | wsai/su/door.py |  |
 | The game, Act I: The School of Servants | Yours | P21 | Built | wsai/su/story.py, client |  |
-| Act II: the Reboot Camp | Yours | N123, N124; F27 | Decided |  |  |
+| Act II: the Reboot Camp | Yours | N123, N124; F27 | Tested | wsai/su/story.py (5 chapters, his words from N123, N124, B12); door Camp and Give; client buttons K and G; tests/test_v011.py; played in headless Chrome 18 Dec 2026 |  |
 | The rung tests gate the rungs for everyone | Yours | N48; A4 | Tested | rung_tests on in SU worlds; rung 7 counts living learners | v0.10 |
 | A real person's round trip, judged by someone who did not build it | Fill | Spec step 11 | Specified |  |  |
 

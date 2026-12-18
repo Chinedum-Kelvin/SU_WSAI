@@ -103,6 +103,7 @@ class Being:
     held: List[dict] = field(default_factory=list)  # gains the person says held in real life
     real_rung: int = 0  # promotion counts only gains that held in real life (spec, round trip step 6)
     words: List[dict] = field(default_factory=list)  # v0.8: the being's words that returned (Core 4)
+    camp_since: Optional[int] = None  # v0.11 (Act II): the Camp's tick when this being entered it
 
     @property
     def inside(self) -> bool:
@@ -298,6 +299,10 @@ class Door:
         b.last_seen = time.time()
         if action == "cross":
             return self._cross(b)
+        if action == "camp":  # v0.11 (Act II)
+            return self._enter_camp(b)
+        if action == "give":  # v0.11 (B12)
+            return self._give(b)
         here = self._here(b)
         if here is None:
             return {"ok": False, "why": "you are awake"}
@@ -331,6 +336,94 @@ class Door:
         b.say(f"You pass through. You are in {v.title}, in {self.su.planes[v.plane].title}.", "story")
         self._advance_story(b, (v, b.slot))
         return {"ok": True, "universe": v.title}
+
+    # ---------- v0.11: Act II, the Reboot Camp (nested.py) ----------
+    def _move_to(self, b: Being, e: dict) -> Universe:
+        v = self.su.universes[e["to"]]
+        b.universe, b.slot, b.uid = v.id, e["slot"], e["uid"]
+        v.sim.controlled[b.slot] = STAY
+        b.taught = int(v.sim.taught[b.slot])
+        b.seen_cond, b.seen_aside = int(v.sim.condensations[b.slot]), 0
+        b.last_season = None  # a new land's season is its own
+        return v
+
+    def _refind(self, b: Being) -> None:
+        """After a crossing that could not complete, the twin was put back, maybe in a new slot: find it."""
+        for (vid, uid), rec in self.su.names.items():
+            if rec.get("controller") == b.token and vid in self.su.universes:
+                v = self.su.universes[vid]
+                idx = np.flatnonzero(v.sim.alive & (v.sim.uid == uid))
+                if len(idx):
+                    b.universe, b.slot, b.uid = vid, int(idx[0]), int(uid)
+                    v.sim.controlled[b.slot] = STAY
+                    return
+
+    def _enter_camp(self, b: Being) -> dict:
+        from . import nested
+
+        here = self._here(b)
+        if here is None:
+            return {"ok": False, "why": "you are awake"}
+        u, slot = here
+        if nested.is_inner(u):
+            return {"ok": False, "why": "you are in the Camp already"}
+        if u.plane != "configurative":
+            return {"ok": False, "why": "the Camp's door is in the lands of The Middle Realm"}
+        row = self.su._plane_universes("configurative")
+        camp = nested.camp_of(self.su, row[0]) if row else None
+        if camp is None:
+            return {"ok": False, "why": "the Camp has not opened yet"}
+        e = self.su.cross(u, slot, dest=camp, force=True)
+        if not e or e.get("to") != camp.id:
+            self._refind(b)
+            return {"ok": False, "why": "the Camp is full; try again later"}
+        v = self._move_to(b, e)
+        b.camp_since = int(v.sim.tick)
+        b.flags.add("in_camp")
+        b.say("You step through the school's far door into the Reboot Camp.", "story")
+        self._advance_story(b, (v, b.slot))
+        return {"ok": True, "universe": v.title}
+
+    def _give(self, b: Being) -> dict:
+        from . import nested
+
+        here = self._here(b)
+        if here is None:
+            return {"ok": False, "why": "you are awake"}
+        u, slot = here
+        old = nested.old_system(self.su, u, slot)
+        if old is None:
+            return {"ok": False, "why": "you have not broken past a land to give back to"}
+        s = u.sim
+        give = float(s.energy[slot]) * nested.SUPPORT_SHARE
+        if give <= 0 or float(s.energy[slot]) < 0.2 * float(s.capacity_e[slot]):
+            return {"ok": False, "why": "you are too weak to give now"}
+        nested._carry(u, old, slot, give)
+        u.chain.append(event="pulled its old system up", to=old.id, energy=round(give, 4))
+        old.chain.append(event="help from one who broke through", source=u.id, energy=round(give, 4))
+        b.flags.add("gave_back")
+        b.say(f"You give part of your strength to {old.title}. It lands on their gold.", "good")
+        self._advance_story(b, here)
+        return {"ok": True, "to": old.title}
+
+    def _camp_tick(self, b: Being, u: Universe, slot: int) -> None:
+        from . import nested
+
+        s = u.sim
+        if int(s.taught[slot]) > b.taught:
+            b.flags.add("taught_in_camp")
+        if int(s.streak[slot]) >= 3:
+            b.flags.add("camp_streak")
+        if b.camp_since is not None and s.tick - b.camp_since >= nested.CAMP_STAGES * int(s.cfg.stage_len):
+            host = self.su.universes[u.host]
+            e = self.su.cross(u, slot, dest=host, force=True)
+            if e and e.get("to") == host.id:
+                self._move_to(b, e)
+                b.camp_since = None
+                b.flags.add("camp_home")
+                b.say(f"Your stay ends. You are home in {host.title}.", "story")
+            else:
+                self._refind(b)  # home is full just now: it stays, and tries again next tick
 
     # ---------- every tick where beings are inside ----------
     def tick(self, u: Universe) -> None:
@@ -378,6 +471,11 @@ class Door:
             elif aside > b.seen_aside:
                 b.say("The day closes, but it did not settle. Too much shadow, or too little strength.", "warn")
             b.seen_cond, b.seen_aside = cond, aside
+            if getattr(u, "host", None) is not None:  # v0.11: in the Camp
+                self._camp_tick(b, u, slot)
+                if b.universe != u.id:  # it went home this tick
+                    self._advance_story(b, self._here(b))
+                    continue
             if int(s.taught[slot]) > b.taught:
                 self._count(b, "taught", int(s.taught[slot]) - b.taught)
             b.taught = int(s.taught[slot])
@@ -421,6 +519,8 @@ class Door:
             b.chapter_ticks = 0
             nxt = story.summary(b.chapter)
             b.say(f"{c.title}: done." + (f" Next: {nxt['title']}." if nxt["key"] != "end" else ""), "chapter")
+            if b.chapter == story.ACT_ONE:
+                b.say(story.ACT_ONE_END, "story")
             if nxt["key"] == "end":
                 b.say(story.EPILOGUE, "story")
 
