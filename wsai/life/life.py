@@ -182,6 +182,13 @@ class LifeConfig:
     # universe sets its own number (laws_for). Off: the v0.5 rule (again only when no one at all is alive).
     native_return: bool = False
     native_return_seasons: int = 3  # Fill: his earlier Fill was 3; each universe varies it
+    # v0.11 (B11, su/dimensions.py): the realm's dimensions. space_dim 2 is the four directions every world
+    # had; 1 allows east and west only; 3 turns a move made at right angles to the last into a diagonal; 4 and
+    # up also jump a filled cell at twice a move's cost. Off unless dimension_moves is on.
+    dimension_moves: bool = False
+    space_dim: int = 2
+    time_dim: int = 1  # what time does in a world is Open; it is recorded, not acted on
+    time_law: int = 1  # B11 option 4: the realm law daughters vary
     # A2: "mu never falls; a second measure, progress, can decay as N128 says. Rank and rung read progress."
     # Progress rises by 1 at each condensation and fades with this half-life, in stages (Fill).
     progress_half_life_stages: float = 10.0
@@ -455,6 +462,24 @@ class Simulation:
         w.ledger.inflow += c.matter_per_season
         return c.matter_per_season
 
+    def _dimension_step(self, i: int, dx: int, dy: int, px: int, py: int):
+        """v0.11 (B11): turn a move into what the realm's space allows. Returns (dx, dy, extra cost)."""
+        c = self.cfg
+        if c.space_dim <= 1:  # 1D: east and west only
+            return (dx, 0, 0.0) if dy == 0 else (0, 0, 0.0)
+        if c.space_dim >= 3:  # a third direction: a right-angle turn goes slantwise
+            prev = int(self.last_act[i])
+            if prev in MOVES:
+                pdx, pdy = MOVES[prev]
+                if pdx * dx + pdy * dy == 0:
+                    dx, dy = dx + pdx, dy + pdy
+        if c.space_dim >= 4:  # a fourth: jump a filled cell, at a second move's cost
+            nx, ny = (px + dx) % c.width, (py + dy) % c.height
+            jx, jy = (px + 2 * dx) % c.width, (py + 2 * dy) % c.height
+            if self.occ[ny, nx] >= 0 and self.occ[jy, jx] < 0:
+                return 2 * dx, 2 * dy, c.cost_move
+        return dx, dy, 0.0
+
     def _die(self, slot: int, cause: str) -> None:
         x, y = int(self.px[slot]), int(self.py[slot])
         e = float(self.energy[slot]) + float(self.me[slot])  # B8: Me not yet become Mi returns with the body
@@ -657,9 +682,15 @@ class Simulation:
                 self.hurt[i] = 0.0
                 if a in MOVES:
                     dx, dy = MOVES[a]
+                    if c.dimension_moves:  # v0.11 (B11): moves never exceed the realm's space dimension
+                        dx, dy, extra = self._dimension_step(i, dx, dy, px, py)
+                        cost += extra
                     nx, ny = (px + dx) % c.width, (py + dy) % c.height
-                    cost += c.cost_move
-                    if self.occ[ny, nx] < 0:
+                    cost += c.cost_move if (dx or dy) else 0.0
+                    if not (dx or dy):
+                        if driven:
+                            self.outcome[i] = "blocked"
+                    elif self.occ[ny, nx] < 0:
                         self.occ[py, px] = -1
                         self.occ[ny, nx] = i
                         self.px[i], self.py[i] = nx, ny

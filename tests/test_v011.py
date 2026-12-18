@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from wsai.su import abstraction, domains, govern, realm, unity
+from wsai.su import abstraction, dimensions, domains, govern, realm, unity
 from tests.test_su import grown
 
 
@@ -163,3 +163,59 @@ def test_domain_making_runs_at_each_season_when_switched_on():
         if u.sim.tick >= u.sim.cfg.season:  # at least one season turn has passed: the record exists
             assert u.domains and set(u.domains["gained"]) == set(domains.WAYS)
     assert set(govern.SWITCHES) >= {"unity", "domains"}
+
+
+# ---------------- #3, B11, dimensions ----------------
+
+def test_space_is_by_plane_and_time_follows_his_weights():
+    su = grown(2)
+    deep, middle, bright = (su.planes[k] for k in ("consumptive", "configurative", "creative"))
+    assert [dimensions.space_of(p) for p in (deep, middle, bright)] == [2, 3, 4]
+    assert abs(sum(dimensions.WEIGHTS.values()) - 1) < 1e-9 and dimensions.WEIGHTS[4] == 0.40
+    t = dimensions.time_of(deep, law=1, level=0)
+    assert t["options"] == {4: 1, 1: 1, 2: 1, 3: 1, 5: 3} and abs(t["blend"] - 1.3) < 1e-9
+    assert dimensions.time_of(bright, law=4, level=9)["time"] >= dimensions.time_of(bright, law=1, level=0)["time"]
+    for seed in range(40):  # a daughter's time law moves one step at most
+        assert abs(dimensions.time_law(middle, seed, 3) - 3) <= 1
+
+
+def _one_mover(space_dim, last, act, block=False):
+    from dataclasses import replace
+    from wsai.life.life import MOVES
+    su = grown(2)
+    u = max(su.universes.values(), key=lambda x: int(x.sim.alive.sum()))
+    s = u.sim
+    s.cfg = replace(s.cfg, dimension_moves=True, space_dim=space_dim)
+    i = int(np.flatnonzero(s.alive)[0])
+    s.last_act[i] = last
+    px, py = int(s.px[i]), int(s.py[i])
+    if block:
+        dx, dy = MOVES[act]
+        bx, by = (px + dx) % s.cfg.width, (py + dy) % s.cfg.height
+        s.occ[by, bx] = 10 ** 6  # a filled cell in the way
+        jx, jy = (px + 2 * dx) % s.cfg.width, (py + 2 * dy) % s.cfg.height
+        s.occ[jy, jx] = -1
+    return s._dimension_step(i, *MOVES[act], px, py)
+
+
+def test_moves_never_exceed_the_realms_space():
+    from wsai.life.life import NORTH, EAST, STAY
+    assert _one_mover(1, STAY, NORTH)[:2] == (0, 0)  # 1D: no north or south
+    assert _one_mover(1, STAY, EAST)[:2] == (1, 0)
+    assert _one_mover(2, EAST, NORTH)[:2] == (0, -1)  # 2D: four directions, as always
+    assert _one_mover(3, EAST, NORTH)[:2] == (1, -1)  # 3D: a right-angle turn goes slantwise
+    assert _one_mover(3, NORTH, NORTH)[:2] == (0, -1)
+    dx, dy, extra = _one_mover(4, STAY, EAST, block=True)  # 4D: a jump over a filled cell, at a move's cost
+    assert (dx, dy) == (2, 0) and extra > 0
+    for sd in (1, 2, 3):
+        for last in (STAY, NORTH, EAST):
+            for act in (NORTH, EAST):
+                dx, dy, _ = _one_mover(sd, last, act)
+                assert abs(dx) <= 1 and abs(dy) <= 1
+
+
+def test_dimensions_keep_the_energy_balance():
+    su = grown(10)
+    for u in su.universes.values():
+        assert u.sim.cfg.dimension_moves and u.sim.cfg.space_dim == dimensions.space_of(su.planes[u.plane])
+    su.check_energy()  # raises if any universe's ledger does not balance

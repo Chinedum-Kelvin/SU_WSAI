@@ -90,6 +90,12 @@ def name_from(seed: int) -> str:
     return s[:1].upper() + s[1:]
 
 
+def _dims():
+    from . import dimensions
+
+    return dimensions
+
+
 def laws_for(plane: Plane, seed: int) -> LifeConfig:
     """A universe's own laws: its plane's profile, varied by its founding seed."""
     r = random.Random(seed)
@@ -99,12 +105,16 @@ def laws_for(plane: Plane, seed: int) -> LifeConfig:
                          "me_mi": True,  # v0.10 (B8): food enters as Me, becomes Mi at the next phase
                          "rung_tests": True,  # v0.10 (A4): the rung tests gate the rungs for everyone
                          "native_return": True,  # v0.10 (B14): natives arise again after this universe's seasons
+                         "dimension_moves": True,  # v0.11 (B11): moves follow the realm's space dimension
                          **plane.profile})  # v0.8: every SU world requires a Whole Self to refine
     return replace(base,
                    season=int(base.season * r.uniform(0.8, 1.25)),
                    stage_len=int(base.stage_len * r.uniform(0.85, 1.2)),
                    native_after=r.randint(2, 4),
                    native_return_seasons=r.randint(2, 5),  # B14: "a set number of seasons decided by the universe"
+                   space_dim=_dims().space_of(plane),  # B11: space by plane
+                   time_law=_dims().time_law(plane, seed),  # B11 option 4 (a daughter's is set from its mother's)
+                   time_dim=_dims().time_of(plane, _dims().time_law(plane, seed), 0)["time"],
                    world_coherence_min=round(r.uniform(0.76, 0.84), 3))
 
 
@@ -285,6 +295,9 @@ class SU:
             from . import physics
 
             cfg, born = physics.daughter_laws(self, p, mother, cfg, seed, uid)
+        if mother is not None:  # v0.11 (B11 option 4): a daughter's time law comes from its mother's, varied
+            law = _dims().time_law(p, seed, getattr(mother.sim.cfg, "time_law", _dims().plane_time(p)))
+            cfg = replace(cfg, time_law=law, time_dim=_dims().time_of(p, law, 0)["time"])
         if getattr(self, "switches", None):  # v0.9.1: what the owner switched holds in every universe opened later
             cfg = replace(cfg, **self.switches)
         u = Universe(uid, plane, index, name_from(seed), seed, word, round(random.Random(seed).uniform(0.6, 1.6), 2),
@@ -317,6 +330,7 @@ class SU:
                 self.cross_from(u)
             if u.sim.tick % u.sim.cfg.season == 0:
                 self._record_season(u)
+                _dims().update(u, self.planes[u.plane])  # B11 option 3: time rises with the universe's level
                 if getattr(self, "domain_making", False):
                     from . import domains
 
@@ -836,7 +850,7 @@ class SU:
                     self.switches.update({k: v for k, v in (e.get("set") or {}).items()
                                           if k not in self.SU_FLAGS})
         # v0.10: an SU saved earlier keeps the v0.10 ways off in the universes it opens, until the owner switches them
-        for k in ("me_mi", "rung_tests", "native_return"):
+        for k in ("me_mi", "rung_tests", "native_return", "dimension_moves"):  # v0.11 too
             if k not in self.switches:
                 self.switches[k] = any(getattr(u.sim.cfg, k, False) for u in self.universes.values())
         if not hasattr(self, "law_range"):

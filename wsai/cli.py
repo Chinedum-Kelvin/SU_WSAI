@@ -614,6 +614,11 @@ def cmd_su(a) -> None:
         print("domain-making is", "on" if getattr(su, "domain_making", False) else "off")
         for uid, u in su.universes.items():
             print(f"{u.title:<12} {domains.report(u)}")
+    elif a.action == "dimensions":  # v0.11 (#3, B11): space by plane, time by his weighted rule
+        from .su import dimensions
+
+        for uid, u in su.universes.items():
+            print(f"{u.title:<12} {dimensions.report(u, su.planes[u.plane])}")
     elif a.action == "graph":  # v0.10 (B10): beings as nodes, bonds as edges
         from .su import measures
 
@@ -781,7 +786,7 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "abstract", "realm", "unity", "domains", "switch", "owner",
+                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "abstract", "realm", "unity", "domains", "dimensions", "switch", "owner",
                                        "freeze"])
     su.add_argument("--reason", help="freeze: why (recorded with it; needed to freeze)")
     su.add_argument("--saved", action="store_true", help="freeze: apply to the saved SU (no server is running)")

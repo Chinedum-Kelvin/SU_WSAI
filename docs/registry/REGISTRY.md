@@ -4,7 +4,7 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 25; Decided 5; Specified 5; Supported 2; Tested 30
+**Counts:** Built 25; Decided 4; Specified 5; Supported 2; Tested 31
 
 ## The whole SU
 
@@ -37,7 +37,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Pointe addresses, 7 levels, 153,600 per domain | Yours | N73, N74 | Tested | wsai/su/pointe.py |  |
 | Light-unit graph: beings as nodes, relationships as edges | Yours | N96, N111; B10 | Built | wsai/su/measures.py graph(); su graph | v0.10; edge value = exchanges (Fill) |
 | Local time, no central clock | Archive | Framework 8.1 | Built | wsai/su/cosmos.py | One process runs all universes |
-| Dimensions of space and time per realm (time one step above space) | Yours | N151, N152; B11 | Decided |  |  |
+| Dimensions of space and time per realm (time one step above space) | Yours | N151, N152; B11 | Tested | wsai/su/dimensions.py; LifeConfig space_dim/time_dim/time_law/dimension_moves; su dimensions; su switch dimensions; tests/test_v011.py (what time does: Open) |  |
 | Nested sub-matrices | Yours | P25, N38; B12; F27 | Decided |  |  |
 
 ## Core 3: Energy

@@ -48,7 +48,8 @@ GROUND_KINDS = ("add_plane", "founding", "natural_laws", "switch", "bios_deposit
 SWITCHES = {"seeding": "law_descent", "feeding": "refine_feeding", "four-force": "four_force",  # su switch
             "me-mi": "me_mi", "rungs": "rung_tests", "natives-return": "native_return",  # v0.10
             "unity": "unity",  # v0.11 (C16): the council's votes weighted by the Parts' accord strength
-            "domains": "domain_making"}  # v0.11 (decision 7): the seven ways to gain a domain
+            "domains": "domain_making",
+            "dimensions": "dimension_moves"}  # v0.11 (B11): moves follow the realm's space dimension  # v0.11 (decision 7): the seven ways to gain a domain
 
 
 class Refused(ValueError):
