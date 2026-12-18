@@ -93,8 +93,8 @@
       "name": "Seven ways to gain a domain, rungs as weights",
       "source": "Yours",
       "refs": "#113, #166, N48; decision 7; 2 Dec",
-      "evidence": "Decided",
-      "where": ""
+      "evidence": "Tested",
+      "where": "wsai/su/domains.py; season turn in cosmos; su domains; su switch domains; tests/test_v011.py (what holding does: Open)"
     },
     {
       "id": "P-triaxial",

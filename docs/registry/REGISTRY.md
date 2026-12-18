@@ -4,7 +4,7 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 25; Decided 6; Specified 5; Supported 2; Tested 29
+**Counts:** Built 25; Decided 5; Specified 5; Supported 2; Tested 30
 
 ## The whole SU
 
@@ -26,7 +26,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | The dominance rule | Yours | N71; B6 | Built | wsai/life/forces.py |  |
 | The four forces as one cycle per instance | Yours | N86, N107-N110; 29 Nov answer | Tested | wsai/life/forces.py | v0.9.1 test: P1 falsified, P2 not supported, P3 and P4 supported |
 | Gravity, the Force Protocol (a membrane, not a gate) | Yours | #401, N108; 2 Dec | Built | wsai/su/gravity.py, wsai/life/forces.py | Tick kept as built by his call of 2 Dec |
-| Seven ways to gain a domain, rungs as weights | Yours | #113, #166, N48; decision 7; 2 Dec | Decided |  |  |
+| Seven ways to gain a domain, rungs as weights | Yours | #113, #166, N48; decision 7; 2 Dec | Tested | wsai/su/domains.py; season turn in cosmos; su domains; su switch domains; tests/test_v011.py (what holding does: Open) |  |
 | Tri-Axial laws; flattening when a group impedes progress | Archive | I2; B13 | Built | wsai/su/laws.py, wsai/life/forces.py |  |
 | The instruction standard | Yours | N89 | Specified |  |  |
 

@@ -128,6 +128,7 @@ class Universe:
     # models the effect only and claims nothing about the life itself.
     bios: float = 0.0
     last_seeded: int = 0  # v0.9: this universe's own tick when it last seeded a daughter
+    domains: Dict = field(default_factory=dict)  # v0.11 (decision 7): who holds which cells, and covenants
 
     # ---- co-development (the owner's story) ----
     def life_mu(self) -> float:
@@ -201,6 +202,8 @@ class SU:
     VERSION = "0.9.1"
     WITNESS_EVERY = 400  # ticks of a universe between its witnessings (v0.8, Core 9)
 
+    SU_FLAGS = ("law_descent", "unity", "domain_making")  # switches that live on the SU, not in a world
+
     def __init__(self):
         self.planes: Dict[str, Plane] = {}
         self.universes: Dict[str, Universe] = {}
@@ -220,6 +223,7 @@ class SU:
         # manifest through N1). See _open_universe and physics.py.
         self.law_descent = True  # universes seed daughters whose laws vary from their own (N1)
         self.unity = True  # v0.11 (C16): the realm council's votes weighted by the Parts' accord strength
+        self.domain_making = True  # v0.11 (decision 7): beings gain domains by the seven ways at each season
         self.switches: Dict[str, bool] = {}  # v0.9.1 (G3): world switches the owner set; new universes keep them
         self.law_range: Dict[str, Tuple[float, float]] = {}  # every value each realm law has had (N3)
         self.born_laws: List[dict] = []  # laws first reached in a daughter, and what became of them
@@ -313,6 +317,10 @@ class SU:
                 self.cross_from(u)
             if u.sim.tick % u.sim.cfg.season == 0:
                 self._record_season(u)
+                if getattr(self, "domain_making", False):
+                    from . import domains
+
+                    domains.season(u)
             if u.sim.tick % self.WITNESS_EVERY == 0:
                 self.witness(u)
         self._maybe_birth(u)
@@ -638,9 +646,10 @@ class SU:
                 raise ValueError(f"a switch sets one of {sorted(govern.SWITCHES.values())} to true or false")
             if "law_descent" in s:
                 self.law_descent = s["law_descent"]
-            if "unity" in s:
-                self.unity = s["unity"]
-            world = {k: v for k, v in s.items() if k not in ("law_descent", "unity")}
+            for flag in self.SU_FLAGS:
+                if flag in s:
+                    setattr(self, flag, s[flag])
+            world = {k: v for k, v in s.items() if k not in self.SU_FLAGS}
             if world:
                 self.switches = dict(getattr(self, "switches", {}) or {}, **world)
                 for u in self.universes.values():
@@ -803,9 +812,10 @@ class SU:
         # chooses otherwise; it still learns every value its realm laws have had
         if not hasattr(self, "law_descent"):
             self.law_descent = False
-        if not hasattr(self, "unity"):  # v0.11: an SU saved earlier keeps twelve equal votes until switched
-            self.unity = any(e.get("kind") == "switch" and (e.get("set") or {}).get("unity")
-                             for e in getattr(self, "updates", []))
+        for flag in ("unity", "domain_making"):  # v0.11: an SU saved earlier keeps these off until switched
+            if not hasattr(self, flag):
+                setattr(self, flag, any(e.get("kind") == "switch" and (e.get("set") or {}).get(flag)
+                                        for e in getattr(self, "updates", [])))
         if not hasattr(self, "born_laws"):
             self.born_laws = []
         if not hasattr(self, "frozen"):  # decision 18 (b): a world saved before the freeze existed is not frozen
@@ -824,7 +834,7 @@ class SU:
             for e in getattr(self, "updates", []):
                 if e.get("kind") == "switch":
                     self.switches.update({k: v for k, v in (e.get("set") or {}).items()
-                                          if k not in ("law_descent", "unity")})
+                                          if k not in self.SU_FLAGS})
         # v0.10: an SU saved earlier keeps the v0.10 ways off in the universes it opens, until the owner switches them
         for k in ("me_mi", "rung_tests", "native_return"):
             if k not in self.switches:

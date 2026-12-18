@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from wsai.su import abstraction, govern, realm, unity
+from wsai.su import abstraction, domains, govern, realm, unity
 from tests.test_su import grown
 
 
@@ -116,3 +116,50 @@ def test_unity_reads_only_and_changes_nothing():
     before = [(s.energy.copy(), s.mu.copy()) for s in sims]
     unity.report(sims)
     assert all(np.array_equal(b[0], s.energy) and np.array_equal(b[1], s.mu) for b, s in zip(before, sims))
+
+
+# ---------------- #2, decision 7, domains: rungs as weights ----------------
+
+def test_every_way_is_open_at_every_rung_and_lower_ways_come_easier():
+    for rung in range(12):
+        cs = [domains.chance(w, rung) for w in domains.WAYS]
+        assert all(c > 0 for c in cs)
+        assert cs == sorted(cs, reverse=True)  # Association easiest, Covenant hardest
+    assert domains.chance("Association", 5) == 1.0 and domains.chance("Covenant", 10) == domains.HALVING
+
+
+def test_domains_move_no_energy_and_each_cell_has_one_holder():
+    su = grown(6)
+    for u in su.universes.values():
+        s = u.sim
+        before = (s.energy.copy(), s.me.copy(), s.world.res.copy(), s.mu.copy())
+        for _ in range(4):
+            domains.season(u, rung_of=lambda slot: 11)  # every way at full chance
+        after = (s.energy, s.me, s.world.res, s.mu)
+        assert all(np.array_equal(b, a) for b, a in zip(before, after))
+        held = domains.state(u)["held"]
+        assert all(0 <= x < s.cfg.width and 0 <= y < s.cfg.height for x, y in held)
+        assert all(v[1] in domains.WAYS for v in held.values())
+
+
+def test_at_full_chance_beings_gain_domains_and_ground_of_the_gone_is_inherited_or_freed():
+    su = grown(8)
+    u = max(su.universes.values(), key=lambda x: int(x.sim.alive.sum()))
+    s = u.sim
+    domains.season(u, rung_of=lambda slot: 11)
+    r = domains.report(u)
+    assert r["cells_held"] > 0 and r["gained_ever"]["Association"] > 0
+    holder = next(iter(domains.state(u)["held"].values()))[0]
+    slot = int(np.flatnonzero(s.uid == holder)[0])
+    s._die(slot, "test")
+    domains.season(u, rung_of=lambda slot: 11)
+    assert all(v[0] != holder for v in domains.state(u)["held"].values())
+
+
+def test_domain_making_runs_at_each_season_when_switched_on():
+    su = grown(4)
+    assert su.domain_making
+    for u in su.universes.values():
+        if u.sim.tick >= u.sim.cfg.season:  # at least one season turn has passed: the record exists
+            assert u.domains and set(u.domains["gained"]) == set(domains.WAYS)
+    assert set(govern.SWITCHES) >= {"unity", "domains"}
