@@ -495,8 +495,8 @@
       "name": "Open-endedness E4: niches on the Pointe grid, new kinds, epochs, breakthroughs",
       "source": "Yours",
       "refs": "E4 (28 Nov)",
-      "evidence": "Decided",
-      "where": "",
+      "evidence": "Supported",
+      "where": "wsai/su/niches.py; life.py niches; su niches; su switch niches/epochs; docs/results_open_endedness_v0.11.md (K1, K2, K3 Supported); O3 Open",
       "note": "Lesson 7 model only"
     },
     {
