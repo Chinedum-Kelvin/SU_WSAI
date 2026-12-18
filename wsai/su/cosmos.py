@@ -219,6 +219,7 @@ class SU:
         # v0.9: new physics (the owner's order, 29 November 2026: born from N3, processed through N2,
         # manifest through N1). See _open_universe and physics.py.
         self.law_descent = True  # universes seed daughters whose laws vary from their own (N1)
+        self.unity = True  # v0.11 (C16): the realm council's votes weighted by the Parts' accord strength
         self.switches: Dict[str, bool] = {}  # v0.9.1 (G3): world switches the owner set; new universes keep them
         self.law_range: Dict[str, Tuple[float, float]] = {}  # every value each realm law has had (N3)
         self.born_laws: List[dict] = []  # laws first reached in a daughter, and what became of them
@@ -586,7 +587,8 @@ class SU:
             self.chain.append("update", event="proposal disclosed", by=patch.get("source", "unstated"),
                               proposal=disclosed, current={k: current.get(k) for k in (patch.get("set") or {})})
             verdict = self.council.vote(dict(patch, set=patch.get("set") or {
-                k: patch[k] for k in ("max_active", "birth_every") if k in patch}), current)
+                k: patch[k] for k in ("max_active", "birth_every") if k in patch}), current,
+                sims=[u.sim for u in row] if getattr(self, "unity", False) else None)
             if not verdict.passed:
                 self.chain.append("update", event="update refused by the realm council", **verdict.as_dict())
                 raise govern.Refused(f"the realm council refused it ({verdict.yes} yes, {verdict.no} no)")
@@ -636,7 +638,9 @@ class SU:
                 raise ValueError(f"a switch sets one of {sorted(govern.SWITCHES.values())} to true or false")
             if "law_descent" in s:
                 self.law_descent = s["law_descent"]
-            world = {k: v for k, v in s.items() if k != "law_descent"}
+            if "unity" in s:
+                self.unity = s["unity"]
+            world = {k: v for k, v in s.items() if k not in ("law_descent", "unity")}
             if world:
                 self.switches = dict(getattr(self, "switches", {}) or {}, **world)
                 for u in self.universes.values():
@@ -799,6 +803,9 @@ class SU:
         # chooses otherwise; it still learns every value its realm laws have had
         if not hasattr(self, "law_descent"):
             self.law_descent = False
+        if not hasattr(self, "unity"):  # v0.11: an SU saved earlier keeps twelve equal votes until switched
+            self.unity = any(e.get("kind") == "switch" and (e.get("set") or {}).get("unity")
+                             for e in getattr(self, "updates", []))
         if not hasattr(self, "born_laws"):
             self.born_laws = []
         if not hasattr(self, "frozen"):  # decision 18 (b): a world saved before the freeze existed is not frozen
@@ -816,7 +823,8 @@ class SU:
                              "refine_feeding": any(u.sim.cfg.refine_feeding for u in us)}
             for e in getattr(self, "updates", []):
                 if e.get("kind") == "switch":
-                    self.switches.update({k: v for k, v in (e.get("set") or {}).items() if k != "law_descent"})
+                    self.switches.update({k: v for k, v in (e.get("set") or {}).items()
+                                          if k not in ("law_descent", "unity")})
         # v0.10: an SU saved earlier keeps the v0.10 ways off in the universes it opens, until the owner switches them
         for k in ("me_mi", "rung_tests", "native_return"):
             if k not in self.switches:

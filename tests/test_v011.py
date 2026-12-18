@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from wsai.su import abstraction, realm
+from wsai.su import abstraction, govern, realm, unity
 from tests.test_su import grown
 
 
@@ -70,3 +70,49 @@ def test_realm_reads_only_and_changes_nothing():
     before = (u.sim.energy.copy(), u.sim.mu.copy(), u.sim.alive.copy())
     realm.report(u.sim)
     assert all(np.array_equal(b, a) for b, a in zip(before, (u.sim.energy, u.sim.mu, u.sim.alive)))
+
+
+# ---------------- #1, C16, the Unity ----------------
+
+def test_with_no_strength_all_twelve_count_alike():
+    w = unity.weights([])
+    assert len(w) == 12 and all(abs(v - 1 / 12) < 1e-9 for v in w.values())
+
+
+def test_one_strong_group_never_carries_more_than_half_and_no_centre_falls_silent(monkeypatch):
+    raw = {c: 0.0 for c in unity.CENTRES}
+    raw["digestion"] = 1000.0
+    raw["nervous"] = 1.0
+    monkeypatch.setattr(unity, "strength_by_centre", lambda sims: dict(raw))
+    w = unity.weights([])
+    assert abs(sum(w.values()) - 1) < 1e-9
+    assert abs(w["digestion"] - unity.CAP) < 1e-9 and w["digestion"] > w["nervous"]
+    assert all(v >= unity.FLOOR - 1e-9 for v in w.values())
+
+
+def test_every_part_speaks_through_one_of_the_twelve():
+    assert set(unity.CENTRE_OF) == set(realm.ORDER_OF)
+    assert set(unity.CENTRE_OF.values()) == set(unity.CENTRES)
+    assert set(unity.CENTRES) == {name for name, _, _ in govern.JUDGES}
+
+
+def test_the_council_records_the_weighted_vote_when_the_unity_is_on():
+    su = grown(4)
+    assert su.unity
+    e = su.update({"kind": "plane_laws", "plane": "creative", "set": {"regrow": 0.07}, "scope": "all",
+                   "source": "a test", "evidence": {"why": "test"}})
+    u = e["council"]["unity"]
+    assert abs(sum(u["weights"].values()) - 1) < 1e-3 and max(u["weights"].values()) <= unity.CAP + 1e-3
+    assert e["council"]["passed"] == u["passed"] and len(e["council"]["votes"]) == 12
+    su.unity = False
+    e = su.update({"kind": "plane_laws", "plane": "creative", "set": {"regrow": 0.06}, "scope": "all",
+                   "source": "a test", "evidence": {"why": "test"}})
+    assert "unity" not in e["council"]
+
+
+def test_unity_reads_only_and_changes_nothing():
+    su = grown(6)
+    sims = [u.sim for u in su.universes.values()]
+    before = [(s.energy.copy(), s.mu.copy()) for s in sims]
+    unity.report(sims)
+    assert all(np.array_equal(b[0], s.energy) and np.array_equal(b[1], s.mu) for b, s in zip(before, sims))

@@ -467,8 +467,8 @@
       "name": "The Unity: each Part's voice weighted by its Pieces' accord strength (S3)",
       "source": "Yours",
       "refs": "C16",
-      "evidence": "Decided",
-      "where": ""
+      "evidence": "Tested",
+      "where": "wsai/su/unity.py; govern.RealmCouncil.vote(sims=); su unity; su switch unity; tests/test_v011.py"
     },
     {
       "id": "R-physics",

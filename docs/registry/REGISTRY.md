@@ -4,7 +4,7 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 25; Decided 7; Specified 5; Supported 2; Tested 28
+**Counts:** Built 25; Decided 6; Specified 5; Supported 2; Tested 29
 
 ## The whole SU
 
@@ -96,7 +96,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | --- | --- | --- | --- | --- | --- |
 | Three planes; universes with own laws and time | Decided | R1 | Built | wsai/su/cosmos.py |  |
 | Realm council of twelve | Yours | N146 | Tested | wsai/su/govern.py |  |
-| The Unity: each Part's voice weighted by its Pieces' accord strength (S3) | Yours | C16 | Decided |  |  |
+| The Unity: each Part's voice weighted by its Pieces' accord strength (S3) | Yours | C16 | Tested | wsai/su/unity.py; govern.RealmCouncil.vote(sims=); su unity; su switch unity; tests/test_v011.py |  |
 | New physics: N3, then N2, then N1 | Yours | 29 Nov order; P28, P37 | Built | wsai/su/physics.py | N2 stands in via council and Condition 11 |
 | Orders and Parts: fractal Parts; Servants one group; Relationship wider; Kingdom, Spirit, Truth across every Order | Yours | P6, P8, #128, #142, #165; B15; 2 Dec | Tested | wsai/su/realm.py; su realm; tests/test_v011.py (measured only, steers nothing) |  |
 | Open-endedness E4: niches on the Pointe grid, new kinds, epochs, breakthroughs | Yours | E4 (28 Nov) | Decided |  | Lesson 7 model only |

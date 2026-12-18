@@ -602,6 +602,12 @@ def cmd_su(a) -> None:
             if a.what == "beings":
                 for slot, piece in realm.pieces(u.sim).items():
                     print("   ", int(u.sim.uid[slot]), piece)
+    elif a.action == "unity":  # v0.11 (#1, C16): each centre's share of the realm council's vote, per plane
+        from .su import unity
+
+        print("the Unity is", "on" if getattr(su, "unity", False) else "off (twelve equal votes)")
+        for plane in su.planes:
+            print(f"{plane:<12} {unity.report([u.sim for u in su._plane_universes(plane)])['weights']}")
     elif a.action == "graph":  # v0.10 (B10): beings as nodes, bonds as edges
         from .su import measures
 
@@ -769,7 +775,7 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "abstract", "realm", "switch", "owner",
+                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "abstract", "realm", "unity", "switch", "owner",
                                        "freeze"])
     su.add_argument("--reason", help="freeze: why (recorded with it; needed to freeze)")
     su.add_argument("--saved", action="store_true", help="freeze: apply to the saved SU (no server is running)")
