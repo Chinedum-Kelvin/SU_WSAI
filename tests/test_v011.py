@@ -14,6 +14,7 @@ def test_condition_11_keeps_or_breaks_the_locales_invariant():
 
 def test_only_beings_who_predict_well_and_are_taken_up_abstract():
     su = grown(10)
+    assert sum(len(abstraction.find(u.sim)) for u in su.universes.values()) >= 1  # the check is not empty
     for u in su.universes.values():
         s = u.sim
         found = abstraction.find(s)
@@ -52,6 +53,7 @@ def test_every_living_being_is_one_piece_with_one_part_and_order():
 
 def test_elders_are_few_and_whole():
     su = grown(10)
+    assert sum(realm.report(u.sim)["parts"].get("Elders", 0) for u in su.universes.values()) >= 1
     for u in su.universes.values():
         s = u.sim
         from wsai.life.whole import attach
@@ -246,14 +248,16 @@ def test_crossing_into_and_out_of_the_camp_keeps_c_and_energy():
     su, host, camp = _with_camp()
     before = su.check_energy()["held"]
     n_in = nested.intake(su, host, camp)
+    assert n_in >= 1  # the check is not empty
     su.check_energy()
     for uid in list(camp.nest["entered"]):
         camp.nest["entered"][uid] -= 10 ** 6  # their stay is over
     n_home = nested.go_home(su, host, camp)
     after = su.check_energy()["held"]
     assert abs(after - before) < 1e-6 * max(1.0, before)  # carried, not made
-    if n_in:
-        assert n_home >= 1 and camp.nest["went_home"] >= 1
+    assert n_home >= 1 and camp.nest["went_home"] >= 1
+    assert nested.intake(su, host, camp) == 0 or all(  # those who went home are not taken in again
+        nested._true_name(su, camp, int(i)) not in camp.nest["graduated"] for i in np.flatnonzero(camp.sim.alive))
     assert su.verify()
 
 
@@ -367,8 +371,12 @@ def test_children_vary_and_sometimes_combine_and_kinds_are_counted():
     s.niche[p], s.niche[partner] = np.array([0.1, 0.1]), np.array([0.9, 0.9])
     child = int(np.flatnonzero(~s.alive)[0])
     s._child_niche(child, p)
-    assert np.allclose(s.niche[child], [0.5, 0.5], atol=0.2)  # halfway, then varied a little
-    assert niches.kinds(s) >= 1 and niches.report(s)["beings"] == int(s.alive.sum())
+    assert np.allclose(s.niche[child], [0.5, 0.5], atol=0.2)  # halfway ...
+    assert not np.allclose(s.niche[child], [0.5, 0.5], atol=1e-9)  # ... then varied (sigma > 0)
+    alive = np.flatnonzero(s.alive)
+    s.niche[alive] = [0.05, 0.05]
+    s.niche[alive[0]], s.niche[alive[1]] = [0.55, 0.55], [1.0, 1.0]  # 1.0 falls in the last cell
+    assert niches.kinds(s) == 3
 
 
 def test_traits_cross_with_the_being():
@@ -398,3 +406,114 @@ def test_an_empty_universe_ends_and_its_energy_seeds_a_daughter():
     su.advance(u, 5)
     assert s.tick == t  # nothing happens in an ended universe
     assert su.verify()
+
+
+
+# ---------------- review of PR 12: the paths themselves ----------------
+
+def _mover():
+    from dataclasses import replace
+    su = grown(3)
+    u = max(su.universes.values(), key=lambda x: int(x.sim.alive.sum()))
+    return su, u, u.sim
+
+
+def test_a_real_step_goes_slantwise_in_three_dimensions():
+    from dataclasses import replace
+    from wsai.life.life import EAST, NORTH
+    su, u, s = _mover()
+    s.cfg = replace(s.cfg, dimension_moves=True, space_dim=3)
+    W, H = s.cfg.width, s.cfg.height
+    for i in np.flatnonzero(s.alive).tolist():
+        x, y = int(s.px[i]), int(s.py[i])
+        tx, ty = (x + 1) % W, (y - 1) % H
+        if s.occ[ty, tx] < 0:
+            break
+    s.last_act[i] = EAST
+    s.controlled[i] = NORTH
+    s.step()
+    assert (int(s.px[i]), int(s.py[i])) == (tx, ty)
+
+
+def test_a_real_bite_is_smaller_for_a_poor_fit():
+    import copy
+    from wsai.life.life import EAT_A
+    su, u, s0 = _mover()
+    i = int(np.flatnonzero(s0.alive)[0])
+    x, y = int(s0.px[i]), int(s0.py[i])
+    gains = []
+    for fit in ("good", "poor"):
+        s = copy.deepcopy(s0)
+        here = s.conditions(x, y)
+        s.niche[i] = here if fit == "good" else 1.0 - np.round(here)
+        s.world.ledger.inflow += 5.0 - float(s.world.res[0, y, x])
+        s.world.res[0, y, x] = 5.0
+        s.capacity_e[i] = 1e6
+        before = float(s.energy[i] + s.me[i])
+        s.controlled[i] = EAT_A
+        s.step()
+        gains.append(float(s.energy[i] + s.me[i]) - before)
+    assert gains[1] < gains[0]
+
+
+def test_the_camp_sets_its_chapter_flags_from_what_happens_there():
+    from wsai.su.door import Door
+    from tests.test_su import opened
+    su = grown(4)
+    d = Door(su)
+    opened(su, d)
+    host = su._plane_universes("configurative")[0]
+    camp = nested.camp_of(su, host) or nested.open_camp(su, host)
+    tok = d.enter("Learner", consent=True)["token"]
+    b = d.beings[tok]
+    b.chapter = story.ACT_ONE
+    u = su.universes[b.universe]
+    assert d.act(tok, "camp")["ok"] and b.camp_from == u.id
+    s = camp.sim
+    s.taught[b.slot] += 1  # someone learned from it
+    s.streak[b.slot] = 3  # three good days in a row
+    su.advance(camp, 1)
+    d.tick(camp)
+    assert {"taught_in_camp", "camp_streak"} <= b.flags and b.universe == camp.id
+    stay = nested.CAMP_STAGES * int(s.cfg.stage_len)
+    for _ in range(stay + 2):
+        if b.universe != camp.id:
+            break
+        top = float(s.capacity_e[b.slot]) * 0.9 - float(s.energy[b.slot])  # keep the twin fed for the test,
+        s.energy[b.slot] += top  # counted as energy brought in, so the ledger still balances
+        s.world.ledger.inflow += top
+        su.advance(camp, 1)
+        d.tick(camp)
+    assert b.universe == u.id and "camp_home" in b.flags  # home to the land it came from
+
+
+def test_an_ended_universe_takes_no_support_and_a_camp_host_does_not_end():
+    su = grown(4)
+    low = su._plane_universes("consumptive")[0]
+    high = su._plane_universes("creative")[0]
+    e = su.cross(low, int(np.flatnonzero(low.sim.alive)[0]), dest=high, force=True)
+    low.ended = True
+    assert nested.old_system(su, high, e["slot"]) is None
+    host = su._plane_universes("configurative")[0]
+    camp = nested.camp_of(su, host) or nested.open_camp(su, host)
+    if camp.sim.alive.any():
+        for i in np.flatnonzero(host.sim.alive):
+            host.sim._die(int(i), "test")
+        for _ in range(niches.EPOCH_EMPTY + 1):
+            assert not niches.epoch_season(su, host)
+
+
+def test_domains_see_across_the_wrapping_edge():
+    su = grown(2)
+    u = next(iter(su.universes.values()))
+    W, H = u.sim.cfg.width, u.sim.cfg.height
+    assert (W - 1, 0) in domains._neighbours(u.sim, 0, 0) and (0, H - 1) in domains._neighbours(u.sim, 0, 0)
+    assert domains._wrapped(u.sim, W - 1, 0) == 1
+
+
+def test_a_switch_turned_off_stays_off_on_waking():
+    su = grown(1)
+    del su.unity
+    su.updates = [{"kind": "switch", "set": {"unity": True}}, {"kind": "switch", "set": {"unity": False}}]
+    su.upgrade()
+    assert su.unity is False

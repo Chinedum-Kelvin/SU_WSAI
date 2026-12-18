@@ -35,7 +35,8 @@ def kinds(sim) -> int:
     alive = np.flatnonzero(sim.alive)
     if not len(alive) or not hasattr(sim, "niche"):
         return 0
-    cells = np.floor(sim.niche[alive] / KIND_STEP).astype(int)
+    top = int(round(1.0 / KIND_STEP)) - 1
+    cells = np.clip(np.floor(sim.niche[alive] / KIND_STEP).astype(int), 0, top)  # 1.0 is in the last cell
     return len({tuple(c) for c in cells})
 
 
@@ -56,6 +57,11 @@ def epoch_season(su, u) -> bool:
     s = u.sim
     u.empty_seasons = 0 if s.alive.any() else int(getattr(u, "empty_seasons", 0)) + 1
     if u.empty_seasons < EPOCH_EMPTY:
+        return False
+    from . import nested
+
+    camp = nested.camp_of(su, u)
+    if camp is not None and camp.sim.alive.any():  # Fill: its trainees and teachers still have a home to go to
         return False
     return end(su, u)  # empty means no one at all, players' twins included
 

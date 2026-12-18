@@ -79,7 +79,7 @@ def open_camp(su, host):
                  Simulation(cfg, seed % (2 ** 32), where=uid), Chainlet(uid), time.time() - su.started,
                  mother=None)
     u.host = host.id
-    u.nest = {"entered": {}, "came_in": 0, "went_home": 0}
+    u.nest = {"entered": {}, "came_in": 0, "went_home": 0, "graduated": set()}
     u.chain.attach(su._signer)
     u.chain.append(event="universe opened", plane=host.plane, inner_of=host.id, title=u.title,
                    agenda="to awaken the divine in the human (N123)")
@@ -107,8 +107,10 @@ def intake(su, host, camp) -> int:
     room = min(CAMP_ROOM - len(camp.nest["entered"]), int(s.cfg.capacity - s.alive.sum()))
     if room <= 0:
         return 0
+    done = camp.nest.setdefault("graduated", set())
     servants = [slot for slot, p in realm.pieces(host.sim).items()
-                if p["part"] == "Servants" and not _driven(su, host, slot)]
+                if p["part"] == "Servants" and not _driven(su, host, slot)
+                and _true_name(su, host, slot) not in done]  # a stay is once (review of PR 12)
     rng = np.random.default_rng([int(host.seed) & 0xFFFFFFFF, int(host.sim.tick), 7])
     n = 0
     for slot in rng.permutation(servants).tolist()[:min(CAMP_INTAKE, room)]:
@@ -131,8 +133,10 @@ def go_home(su, host, camp) -> int:
             camp.nest["entered"].pop(uid)  # it died in training; its body went to the Camp's ground
             continue
         if s.tick - since >= stay:
+            name = _true_name(su, camp, int(idx[0]))
             e = su.cross(camp, int(idx[0]), dest=host, force=True)
             if e and e.get("to") == host.id:
+                camp.nest.setdefault("graduated", set()).add(name)
                 camp.nest["entered"].pop(uid)
                 camp.nest["went_home"] += 1
                 n += 1
@@ -145,8 +149,10 @@ def go_home(su, host, camp) -> int:
         if int(s.origin[slot]) == NATIVE or int(s.uid[slot]) in entered or _driven(su, camp, slot):
             continue
         if int(s.age[slot]) >= stay:
+            name = _true_name(su, camp, int(slot))
             e = su.cross(camp, int(slot), dest=host, force=True)
             if e and e.get("to") == host.id:
+                camp.nest.setdefault("graduated", set()).add(name)
                 camp.nest["went_home"] += 1
                 n += 1
     return n
@@ -159,8 +165,8 @@ def old_system(su, u, slot: int):
     rec = su.names.get((u.id, int(u.sim.uid[slot])))
     for vid in reversed((rec or {}).get("path") or []):
         old = su.universes.get(vid)
-        if old is None or old is u or is_inner(old):
-            continue
+        if old is None or old is u or is_inner(old) or getattr(old, "ended", False):
+            continue  # an ended universe takes nothing more (review of PR 12)
         if su.planes[old.plane].rank < su.planes[u.plane].rank or (old.plane == u.plane and su.higher(u, old)):
             return old
     return None

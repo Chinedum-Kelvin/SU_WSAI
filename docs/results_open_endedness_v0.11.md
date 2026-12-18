@@ -32,7 +32,7 @@ Run on 18 December 2026 as pre-registered in `docs/prereg_open_endedness_v0.11.m
 - **With variation and combination, the kinds alive rose** from about 12 at tick 500 to between 18 and 38 at tick 3,000.
 - **Without them, the kinds mostly fell.** In 6 of the 8 seeds that had beings at tick 500, the count at tick 3,000 was lower (down to 4 in seed 504). It rose slightly in seeds 508 and 509. The founders' kinds died out until a few remained. This matches Lesson 7 (with no variation the founders stopped at the niches they were born for). It bears on the one-lineage dominance behind decision 13.
 - **The variation arm usually held fewer beings at tick 3,000** (8 of 10 seeds). More kinds did not mean more lives here. A child built a little off its Pointe takes smaller bites until it finds a better place.
-- **The count dipped in four seeds between ticks 1,500 and 3,000** (501, 502, 503, 507). The count is bounded by the beings a world holds and by the grain of the measure, as the pre-registration said.
+- **The count dipped in four seeds between ticks 1,500 and 3,000** (501, 502, 503, 507). The count is bounded by the beings a world holds (up to 600 here; the pre-registration's 150 was wrong, see its erratum) and by the grain of the measure.
 
 ## Open, for him
 

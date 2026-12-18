@@ -211,7 +211,7 @@ def genome_hash(genome: dict) -> str:
 class SU:
     """The whole Simulated Universe. Start it once; after that it only runs and is updated."""
 
-    VERSION = "0.9.1"
+    VERSION = "0.11"
     WITNESS_EVERY = 400  # ticks of a universe between its witnessings (v0.8, Core 9)
 
     SU_FLAGS = ("law_descent", "unity", "domain_making", "nested_realms", "epochs")  # switches that live on the SU, not in a world
@@ -852,9 +852,18 @@ class SU:
         if not hasattr(self, "law_descent"):
             self.law_descent = False
         for flag in ("unity", "domain_making", "nested_realms", "epochs"):  # v0.11: an SU saved earlier keeps these off until switched
-            if not hasattr(self, flag):
-                setattr(self, flag, any(e.get("kind") == "switch" and (e.get("set") or {}).get(flag)
-                                        for e in getattr(self, "updates", [])))
+            if not hasattr(self, flag):  # the last switch the owner recorded wins (review of PR 12)
+                value = False
+                for e in getattr(self, "updates", []):
+                    if e.get("kind") == "switch" and flag in (e.get("set") or {}):
+                        value = bool(e["set"][flag])
+                setattr(self, flag, value)
+        for u in self.universes.values():  # v0.11 (B11): worlds saved earlier get their plane's dimensions
+            if "space_dim" not in vars(u.sim.cfg) and u.plane in self.planes:
+                p = self.planes[u.plane]
+                law = _dims().plane_time(p)
+                u.sim.cfg = replace(u.sim.cfg, space_dim=_dims().space_of(p), time_law=law,
+                                    time_dim=_dims().time_of(p, law, u.level())["time"])
         if not hasattr(self, "born_laws"):
             self.born_laws = []
         if not hasattr(self, "frozen"):  # decision 18 (b): a world saved before the freeze existed is not frozen

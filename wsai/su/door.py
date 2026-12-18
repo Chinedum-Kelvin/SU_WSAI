@@ -104,6 +104,7 @@ class Being:
     real_rung: int = 0  # promotion counts only gains that held in real life (spec, round trip step 6)
     words: List[dict] = field(default_factory=list)  # v0.8: the being's words that returned (Core 4)
     camp_since: Optional[int] = None  # v0.11 (Act II): the Camp's tick when this being entered it
+    camp_from: Optional[str] = None  # v0.11: the land it entered the Camp from; it goes home there
 
     @property
     def inside(self) -> bool:
@@ -377,6 +378,7 @@ class Door:
         if not e or e.get("to") != camp.id:
             self._refind(b)
             return {"ok": False, "why": "the Camp is full; try again later"}
+        b.camp_from = u.id
         v = self._move_to(b, e)
         b.camp_since = int(v.sim.tick)
         b.flags.add("in_camp")
@@ -396,7 +398,7 @@ class Door:
             return {"ok": False, "why": "you have not broken past a land to give back to"}
         s = u.sim
         give = float(s.energy[slot]) * nested.SUPPORT_SHARE
-        if give <= 0 or float(s.energy[slot]) < 0.2 * float(s.capacity_e[slot]):
+        if give <= 0 or float(s.energy[slot]) < nested.SUPPORT_FLOOR * float(s.capacity_e[slot]):
             return {"ok": False, "why": "you are too weak to give now"}
         nested._carry(u, old, slot, give)
         u.chain.append(event="pulled its old system up", to=old.id, energy=round(give, 4))
@@ -415,11 +417,14 @@ class Door:
         if int(s.streak[slot]) >= 3:
             b.flags.add("camp_streak")
         if b.camp_since is not None and s.tick - b.camp_since >= nested.CAMP_STAGES * int(s.cfg.stage_len):
-            host = self.su.universes[u.host]
+            home = self.su.universes.get(b.camp_from or "")
+            if home is None or getattr(home, "ended", False):  # its land ended meanwhile: the Camp's host
+                home = self.su.universes[u.host]
+            host = home
             e = self.su.cross(u, slot, dest=host, force=True)
             if e and e.get("to") == host.id:
                 self._move_to(b, e)
-                b.camp_since = None
+                b.camp_since, b.camp_from = None, None
                 b.flags.add("camp_home")
                 b.say(f"Your stay ends. You are home in {host.title}.", "story")
             else:

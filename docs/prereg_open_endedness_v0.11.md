@@ -39,3 +39,7 @@ A kind is a 0.1 by 0.1 cell of trait space (Fill). The law sets no cap on kinds.
 ## What follows
 
 The results go to him as they came, in `docs/results_open_endedness_v0.11.md`. The Fill values stay his to change.
+
+## Erratum (18 December 2026, after the run)
+
+The paragraph "What is tested" says a world holds 150 beings. That is wrong: a world of The Middle Realm in the SU holds up to 600 (`laws_for` gives capacity 600), and seed 503 reached 297. The predictions, seeds and rule above are unchanged, and the verdicts do not depend on this number. Found by the review of pull request 12.

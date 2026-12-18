@@ -62,7 +62,13 @@ def state(u) -> Dict:
 
 def _neighbours(sim, x: int, y: int) -> List[Cell]:
     w, h = sim.cfg.width, sim.cfg.height
-    return [(nx, ny) for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if 0 <= nx < w and 0 <= ny < h]
+    return [(nx % w, ny % h) for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))]  # the grid wraps
+
+
+def _wrapped(sim, dx: int, dy: int) -> int:
+    """Steps between two cells on the wrapping grid."""
+    w, h = sim.cfg.width, sim.cfg.height
+    return min(abs(dx), w - abs(dx)) + min(abs(dy), h - abs(dy))
 
 
 def _faithful(sim, slot: int, alive_uids: Dict[int, int], need: int) -> List[int]:
@@ -114,7 +120,7 @@ def season(u, rung_of=None) -> Dict[str, int]:
         here = (x, y)
         parent = s.parent_uid.get(uid)
         partners = _faithful(s, i, alive_uids, gravity.BOND_MIN)
-        others_near = any(j != i and abs(int(s.px[j]) - x) + abs(int(s.py[j]) - y) <= 2 for j in alive)
+        others_near = any(j != i and _wrapped(s, int(s.px[j]) - x, int(s.py[j]) - y) <= 2 for j in alive)
         mine = [c for c, v in held.items() if v[0] == uid]
         # 1. Association: linked by birth, a bond or a shared locale; it holds the cell it stands on
         if here not in held and (parent in alive_uids or partners or others_near) and roll("Association", i):

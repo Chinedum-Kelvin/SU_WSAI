@@ -94,7 +94,8 @@ def _faithful(sim, i: int) -> int:
 def pieces(sim) -> Dict[int, Dict]:
     """Each living being as a Piece: its Part, Relationship, Order (if any), stream, and whether it is a General."""
     alive = [int(i) for i in np.flatnonzero(sim.alive)]
-    teachers = set(abstraction.candidates(sim))
+    found = {r["uid"] for r in abstraction.find(sim) if r["condition_11"]}  # not independent constructions
+    teachers = {i for i in abstraction.candidates(sim) if int(sim.uid[i]) in found}
     inst = gravity.instruments(sim)
     prog = getattr(sim, "progress", sim.mu)
     elder_cut = float(np.quantile(prog[alive], 1 - ELDER_SHARE)) if len(alive) >= 20 else float("inf")
