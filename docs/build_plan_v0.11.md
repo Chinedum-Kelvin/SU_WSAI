@@ -48,7 +48,7 @@ Every item is on branch `v0.11-builds`, with tests in `tests/test_v011.py`. The 
 - **#3, dimensions** (`wsai/su/dimensions.py`, `su dimensions`).
   - **Correction to row 3 above:** his "4(40%)" is option 4 of the rebuilt list, a time law that daughters vary. It is not "more directions as a universe refines". The build follows the rebuilt list.
   - Space stays by plane.
-  - With his weights, time ends up at or below space in The Middle Realm and The Bright Expanse. His pairing ("time one level above space") enters only through option 5 (15%). This is for him to look at.
+  - With his weights, time ends up below space in The Middle Realm and The Bright Expanse, and equal to it in The Deep (seen in a grown SU). His pairing ("time one level above space") enters only through option 5 (15%). This is for him to look at.
 - **#4, nested realms and Act II** (`wsai/su/nested.py`, `story.py`, the door and the client).
   - The Camp has no births (Fill), so it does not fill with its trainees' children.
   - A crossing that cannot finish puts the being back; the door now finds a player's twin again afterwards.
