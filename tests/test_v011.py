@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from wsai.su import abstraction
+from wsai.su import abstraction, realm
 from tests.test_su import grown
 
 
@@ -34,3 +34,39 @@ def test_abstraction_reads_only_and_changes_nothing():
     before = (u.sim.energy.copy(), u.sim.mu.copy())
     abstraction.find(u.sim)
     assert np.array_equal(before[0], u.sim.energy) and np.array_equal(before[1], u.sim.mu)
+
+
+def test_every_living_being_is_one_piece_with_one_part_and_order():
+    su = grown(10)
+    for u in su.universes.values():
+        s = u.sim
+        ps = realm.pieces(s)
+        assert set(ps) == set(int(i) for i in np.flatnonzero(s.alive))
+        for piece in ps.values():
+            assert piece["part"] in realm.ORDER_OF
+            assert piece["relationship"] == realm.ORDER_OF[piece["part"]]
+            assert piece["stream"] in realm.STREAM.values()
+        r = realm.report(s)
+        assert sum(r["parts"].values()) == r["pieces"]
+
+
+def test_elders_are_few_and_whole():
+    su = grown(10)
+    for u in su.universes.values():
+        s = u.sim
+        from wsai.life.whole import attach
+        for slot, piece in realm.pieces(s).items():
+            if piece["part"] == "Elders":
+                assert attach(s, s.where).complete(s, slot)
+                assert int(s.total_condensations(slot)) >= 9
+        n = len(np.flatnonzero(s.alive))
+        if n >= 20:
+            assert realm.report(s)["parts"].get("Elders", 0) <= max(1, int(np.ceil(n * realm.ELDER_SHARE)) + 1)
+
+
+def test_realm_reads_only_and_changes_nothing():
+    su = grown(6)
+    u = next(iter(su.universes.values()))
+    before = (u.sim.energy.copy(), u.sim.mu.copy(), u.sim.alive.copy())
+    realm.report(u.sim)
+    assert all(np.array_equal(b, a) for b, a in zip(before, (u.sim.energy, u.sim.mu, u.sim.alive)))
