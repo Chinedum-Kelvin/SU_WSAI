@@ -50,7 +50,8 @@ SWITCHES = {"seeding": "law_descent", "feeding": "refine_feeding", "four-force":
             "unity": "unity",  # v0.11 (C16): the council's votes weighted by the Parts' accord strength
             "domains": "domain_making",
             "dimensions": "dimension_moves",
-            "nested": "nested_realms"}  # v0.11 (B12, F27): inner universes, the Reboot Camp, pulling up  # v0.11 (B11): moves follow the realm's space dimension  # v0.11 (decision 7): the seven ways to gain a domain
+            "nested": "nested_realms",
+            "niches": "niches", "epochs": "epochs"}  # v0.11 (E4): niches and new kinds; universes end and seed  # v0.11 (B12, F27): inner universes, the Reboot Camp, pulling up  # v0.11 (B11): moves follow the realm's space dimension  # v0.11 (decision 7): the seven ways to gain a domain
 
 
 class Refused(ValueError):

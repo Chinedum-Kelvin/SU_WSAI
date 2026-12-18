@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from wsai.su import abstraction, dimensions, domains, govern, nested, realm, story, unity
+from wsai.su import abstraction, dimensions, domains, govern, nested, niches, realm, story, unity
 from tests.test_su import grown
 
 
@@ -59,9 +59,10 @@ def test_elders_are_few_and_whole():
             if piece["part"] == "Elders":
                 assert attach(s, s.where).complete(s, slot)
                 assert int(s.total_condensations(slot)) >= 9
-        n = len(np.flatnonzero(s.alive))
-        if n >= 20:
-            assert realm.report(s)["parts"].get("Elders", 0) <= max(1, int(np.ceil(n * realm.ELDER_SHARE)) + 1)
+        alive = np.flatnonzero(s.alive)
+        if len(alive) >= 20:  # Elders are the most refined twentieth (ties at the cut count in)
+            cut = float(np.quantile(s.progress[alive], 1 - realm.ELDER_SHARE))
+            assert all(float(s.progress[slot]) >= cut for slot, p in realm.pieces(s).items() if p["part"] == "Elders")
 
 
 def test_realm_reads_only_and_changes_nothing():
@@ -337,3 +338,63 @@ def test_no_one_is_born_in_the_camp():
     alive = np.flatnonzero(s.alive)
     if len(alive):
         assert s._reproduce(int(alive[0])) is False
+
+
+# ---------------- #7, E4: niches on the Pointe grid, new kinds, epochs ----------------
+
+def test_a_good_fit_takes_a_full_bite_and_a_poor_fit_less():
+    su = grown(4)
+    u = max(su.universes.values(), key=lambda x: int(x.sim.alive.sum()))
+    s = u.sim
+    assert s.cfg.niches
+    i = int(np.flatnonzero(s.alive)[0])
+    here = s.conditions(int(s.px[i]), int(s.py[i]))
+    s.niche[i] = here
+    assert s.niche_match(i) == 1.0
+    s.niche[i] = 1.0 - np.round(here)  # the far corner of trait space
+    assert 1.0 - s.cfg.niche_weight <= s.niche_match(i) < 1.0
+
+
+def test_children_vary_and_sometimes_combine_and_kinds_are_counted():
+    from dataclasses import replace
+    su = grown(6)
+    u = max(su.universes.values(), key=lambda x: int(x.sim.alive.sum()))
+    s = u.sim
+    s.cfg = replace(s.cfg, niche_combine=1.0)
+    p = int(np.flatnonzero(s.alive)[0])
+    partner = int(np.flatnonzero(s.alive)[1])
+    s.bonds[p] = {int(s.uid[partner]): 5}  # one faithful partner
+    s.niche[p], s.niche[partner] = np.array([0.1, 0.1]), np.array([0.9, 0.9])
+    child = int(np.flatnonzero(~s.alive)[0])
+    s._child_niche(child, p)
+    assert np.allclose(s.niche[child], [0.5, 0.5], atol=0.2)  # halfway, then varied a little
+    assert niches.kinds(s) >= 1 and niches.report(s)["beings"] == int(s.alive.sum())
+
+
+def test_traits_cross_with_the_being():
+    su = grown(6)
+    low = su._plane_universes("consumptive")[0]
+    high = su._plane_universes("creative")[0]
+    slot = int(np.flatnonzero(low.sim.alive)[0])
+    low.sim.niche[slot] = [0.123, 0.456]
+    e = su.cross(low, slot, dest=high, force=True)
+    assert e and np.allclose(high.sim.niche[e["slot"]], [0.123, 0.456])
+
+
+def test_an_empty_universe_ends_and_its_energy_seeds_a_daughter():
+    su = grown(4)
+    u = su._plane_universes("creative")[0]
+    s = u.sim
+    for i in np.flatnonzero(s.alive):
+        s._die(int(i), "test")
+    before = su.check_energy()["held"]
+    n_before = len(su.universes)
+    for _ in range(niches.EPOCH_EMPTY):
+        ended = niches.epoch_season(su, u)
+    assert ended and u.ended and u not in su._plane_universes("creative")
+    assert len(su.universes) == n_before + 1 and float(s.world.res.sum()) == 0.0
+    assert abs(su.check_energy()["held"] - before) < 1e-6 * max(1.0, before)
+    t = s.tick
+    su.advance(u, 5)
+    assert s.tick == t  # nothing happens in an ended universe
+    assert su.verify()

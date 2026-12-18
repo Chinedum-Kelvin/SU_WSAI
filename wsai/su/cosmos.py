@@ -106,6 +106,7 @@ def laws_for(plane: Plane, seed: int) -> LifeConfig:
                          "rung_tests": True,  # v0.10 (A4): the rung tests gate the rungs for everyone
                          "native_return": True,  # v0.10 (B14): natives arise again after this universe's seasons
                          "dimension_moves": True,  # v0.11 (B11): moves follow the realm's space dimension
+                         "niches": True,  # v0.11 (E4): niches on the Pointe grid, new kinds by variation and combination
                          **plane.profile})  # v0.8: every SU world requires a Whole Self to refine
     return replace(base,
                    season=int(base.season * r.uniform(0.8, 1.25)),
@@ -213,7 +214,7 @@ class SU:
     VERSION = "0.9.1"
     WITNESS_EVERY = 400  # ticks of a universe between its witnessings (v0.8, Core 9)
 
-    SU_FLAGS = ("law_descent", "unity", "domain_making", "nested_realms")  # switches that live on the SU, not in a world
+    SU_FLAGS = ("law_descent", "unity", "domain_making", "nested_realms", "epochs")  # switches that live on the SU, not in a world
 
     def __init__(self):
         self.planes: Dict[str, Plane] = {}
@@ -236,6 +237,7 @@ class SU:
         self.unity = True  # v0.11 (C16): the realm council's votes weighted by the Parts' accord strength
         self.domain_making = True  # v0.11 (decision 7): beings gain domains by the seven ways at each season
         self.nested_realms = True  # v0.11 (B12, F27): the Reboot Camp, and beings pulling their old system up
+        self.epochs = True  # v0.11 (E4 O6): a universe empty for long ends and seeds a daughter with its energy
         self.switches: Dict[str, bool] = {}  # v0.9.1 (G3): world switches the owner set; new universes keep them
         self.law_range: Dict[str, Tuple[float, float]] = {}  # every value each realm law has had (N3)
         self.born_laws: List[dict] = []  # laws first reached in a daughter, and what became of them
@@ -283,12 +285,14 @@ class SU:
         return su
 
     def _plane_universes(self, plane: str) -> List[Universe]:
-        return sorted((u for u in self.universes.values()  # v0.11: inner universes are not part of the row
-                       if u.plane == plane and getattr(u, "host", None) is None), key=lambda u: u.index)
+        return sorted((u for u in self.universes.values()  # v0.11: inner and ended universes are not in the row
+                       if u.plane == plane and getattr(u, "host", None) is None and not getattr(u, "ended", False)),
+                      key=lambda u: u.index)
 
     def _open_universe(self, plane: str, mother: Optional[Universe] = None) -> Universe:
         p = self.planes[plane]
-        index = len(self._plane_universes(plane))
+        index = sum(1 for v in self.universes.values()  # v0.11: ended universes keep their numbers
+                    if v.plane == plane and getattr(v, "host", None) is None)
         word = self.founding[(index * 7 + p.rank * 13) % len(self.founding)]
         seed = seed_from(word["sha256"], plane, str(index))
         cfg = laws_for(p, seed)
@@ -326,6 +330,8 @@ class SU:
     def advance(self, u: Universe, ticks: int) -> None:
         if getattr(self, "frozen", None):  # decision 18 (b): frozen, as in sleep, no time passes inside
             return
+        if getattr(u, "ended", False):  # v0.11 (O6): an ended universe stays on the record; nothing happens in it
+            return
         for _ in range(ticks):
             u.sim.step()
             self._record_events(u)
@@ -342,6 +348,11 @@ class SU:
                     from . import nested
 
                     nested.season(self, u)
+                if getattr(self, "epochs", False):  # v0.11 (E4 O6): universes end and seed
+                    from . import niches
+
+                    if niches.epoch_season(self, u):
+                        return
             if u.sim.tick % self.WITNESS_EVERY == 0:
                 self.witness(u)
         self._maybe_birth(u)
@@ -840,7 +851,7 @@ class SU:
         # chooses otherwise; it still learns every value its realm laws have had
         if not hasattr(self, "law_descent"):
             self.law_descent = False
-        for flag in ("unity", "domain_making", "nested_realms"):  # v0.11: an SU saved earlier keeps these off until switched
+        for flag in ("unity", "domain_making", "nested_realms", "epochs"):  # v0.11: an SU saved earlier keeps these off until switched
             if not hasattr(self, flag):
                 setattr(self, flag, any(e.get("kind") == "switch" and (e.get("set") or {}).get(flag)
                                         for e in getattr(self, "updates", [])))
@@ -864,7 +875,7 @@ class SU:
                     self.switches.update({k: v for k, v in (e.get("set") or {}).items()
                                           if k not in self.SU_FLAGS})
         # v0.10: an SU saved earlier keeps the v0.10 ways off in the universes it opens, until the owner switches them
-        for k in ("me_mi", "rung_tests", "native_return", "dimension_moves"):  # v0.11 too
+        for k in ("me_mi", "rung_tests", "native_return", "dimension_moves", "niches"):  # v0.11 too
             if k not in self.switches:
                 self.switches[k] = any(getattr(u.sim.cfg, k, False) for u in self.universes.values())
         if not hasattr(self, "law_range"):

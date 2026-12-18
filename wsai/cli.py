@@ -625,6 +625,12 @@ def cmd_su(a) -> None:
         print("nested realms are", "on" if getattr(su, "nested_realms", False) else "off")
         for row in nested.report(su):
             print("   ", row)
+    elif a.action == "niches":  # v0.11 (#7, E4): kinds alive, fit, and ended universes
+        from .su import niches
+
+        for uid, u in su.universes.items():
+            tag = " (ended)" if getattr(u, "ended", False) else ""
+            print(f"{u.title:<12}{tag} {niches.report(u.sim)}")
     elif a.action == "graph":  # v0.10 (B10): beings as nodes, bonds as edges
         from .su import measures
 
@@ -792,7 +798,7 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "abstract", "realm", "unity", "domains", "dimensions", "nested", "switch", "owner",
+                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "abstract", "realm", "unity", "domains", "dimensions", "nested", "niches", "switch", "owner",
                                        "freeze"])
     su.add_argument("--reason", help="freeze: why (recorded with it; needed to freeze)")
     su.add_argument("--saved", action="store_true", help="freeze: apply to the saved SU (no server is running)")
