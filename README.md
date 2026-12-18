@@ -1,4 +1,32 @@
-# SU_WSAI v0.9.1: the four-force tick
+# SU_WSAI v0.11: the eight larger decisions built
+
+## v0.11 (18 December 2026): the eight larger decisions built
+
+**Built, with tests in `tests/test_v011.py` (238 passed, 2 skipped on 18 December 2026):**
+- **G5 (#6):** beings who abstract, tested by Condition 11 (`su abstract`). Measured only.
+- **B15 and 2 December (#5):** Orders and Parts. Each living being is one Piece with a Part, its Order (Relationship), its stream (Kingdom, Spirit or Truth) and Generals per universe and locale (`su realm`). Measured only.
+- **C16 (#1):** the Unity. The realm council's twelve votes are weighted by the S3 accord strength of the Parts each centre speaks for. Half the vote is held alike and no centre carries more than half (Fill). The plain count is still recorded (`su unity`).
+- **Decision 7 (#2):** domains by the seven ways, rungs as weights. A way's chance halves per rung above the being (Fill). No energy moves. What holding does is Open (`su domains`).
+- **B11 (#3):** dimensions. Space is set by plane: The Deep has four directions; The Middle Realm adds diagonals; The Bright Expanse adds a jump. Time comes from his weights over the rebuilt options. What time does is Open (`su dimensions`).
+- **B12 and F27 (#4):** nested realms and Act II, the Reboot Camp.
+  - An inner universe sits inside the first earth-type world.
+  - The Servants train there and go home.
+  - Beings who broke through give energy back to their old system.
+  - Act II has five chapters in his words (N123, N124, B12), with Camp (K) and Give (G). It was played through in headless Chrome. (`su nested`)
+- **E4 (#7):** niches on the Pointe grid, new kinds by variation and combination, and epochs (an empty universe ends and seeds). The pre-registered check (`docs/results_open_endedness_v0.11.md`) supported K1, K2 and K3. O3 is Open (`su niches`).
+
+These are on in new SU worlds. A saved SU keeps them off until switched, one signed switch each:
+
+```
+python -m wsai su switch unity --sign keys/owner.key
+python -m wsai su switch domains --sign keys/owner.key
+python -m wsai su switch dimensions --sign keys/owner.key
+python -m wsai su switch nested --sign keys/owner.key
+python -m wsai su switch niches --sign keys/owner.key
+python -m wsai su switch epochs --sign keys/owner.key
+```
+
+Every Fill value is his to change. The design and the open questions are in `docs/build_plan_v0.11.md`.
 
 ## v0.10 (15 December 2026): his calls built, the gate retested, the pursuit inventoried
 
