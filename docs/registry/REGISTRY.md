@@ -4,7 +4,7 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 25; Decided 1; Specified 5; Supported 3; Tested 33
+**Counts:** Built 25; Conceptualised 2; Decided 1; Specified 5; Supported 3; Tested 33
 
 ## The whole SU
 
@@ -13,6 +13,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | UMIPS: each universe's own mind within one shared framework of natural laws, at every scale | Yours | P28; U1 (15 Dec) | Decided | docs/SU_Inventory_v0.2.md; docs/node_network_design.md |  |
 | Node network on light hardware | Yours | 2 Dec; archive prompt | Specified | docs/node_network_design.md | Design v0.1, Fill until confirmed |
 | Framework proof tasks: boundedness, stability under superposition, mu safety bounds | Archive | Framework 10 | Specified | codex/lessons/lesson12_framework_proofs.md | Worked in Lesson 12; a mu ceiling is his call |
+| The Host: the physical store (atom, bit, qubit), its organisation, energies and materials, and the language of existence and its levels | Yours | 19 Dec chat; N13; N111; P17; P25; N105 | Conceptualised | Specification v0.3; docs/library/thoughts_2026-12-19.md |  |
 
 ## Core 1: Protocols
 
@@ -76,6 +77,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | Zero-stage shield, each realm sets its own, starting at half | Archive | CRIEIS 2.7; A5 | Built | zero_stage_shield realm law |  |
 | Residue (K2); condensation only at transitions (K3) | Decided | K2, K3 | Tested | kernel; wsai/life |  |
 | Crossing: sufficiency, continuity, completion | Decided | S1-S3 | Tested | wsai/su/cosmos.py |  |
+| The Mastery of Fatherhood: core concept and subtle goal of every entity; Father(Master{[God - Friend], [Master - Creator], [Lord - Lover], [Saviour - Help], [King - Father]}) = One == WholeSelf | Yours | 19 Dec chat; P16; A13 | Conceptualised | Specification v0.3; docs/library/thoughts_2026-12-19.md (how it enters: Open) |  |
 
 ## Core 6: Intelligence
 

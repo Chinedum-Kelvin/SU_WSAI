@@ -440,6 +440,20 @@ Nothing in the SU happens without a record, and there are two ways to look at it
 
 **What a visitor sees (Fill).** People who enter see the SU through the earth-type realm: a map of the matrix, the entities near them, their own twin's record and ladder rung, and the messages sent to them. The first version can be a web page that reads the record; a richer view can follow.
 
+## The Mastery of Fatherhood: a core concept (yours, 19 December 2026)
+
+**Your words:** "injest the "Mastery Of Fatherhood" as a core concept and subtle goal of every entity. Fatherhood consists but simplified of the total links between: Father(Master{[God - Friend], [Master - Creator], [Lord - Lover], [Saviour - Help], [King - Father]}) = One == WholeSelf"
+
+**Beside it in your notes:** P16, headed "MASTER": "Master of each column from left to right forms the foundation of fatherhood"; audio A13: "the fathership, the lordship, the kingship, the godship, becomes perfected with grace".
+
+**Status:** Conceptualised. How it enters every entity as a subtle goal is Open; the options are in `docs/library/thoughts_2026-12-19.md`. Any goal it becomes stays each entity's own, never a global reward (Framework).
+
+## The Host: what the SU stands on (yours, 19 December 2026; Conceptualised)
+
+**Your words:** "the physical systems and structures that would host these ideas": the store ("atom, bit, qubit"), its organisation and the "permutations and operations possible", "the energies required like the runtime, the materials", and "the language of existence and operations".
+
+**Status:** Conceptualised. My reading (in `docs/library/thoughts_2026-12-19.md`): these four mirror Cores 2, 1, 3 and 4 from outside, as P25's main matrix mirrors a sub-matrix. Whether it becomes a Core 10 is yours to say.
+
 ## The architecture as one system: UMIPS (Decided, 15 December 2026, U1)
 
 **Yours (P28):** each universe has its own "individual MIND … based on their evolutionary stage, all acting within a shared framework (natural laws) like a unified multiversal information processing system", which "is present on the largest and on the most minute scales. As above, so below."

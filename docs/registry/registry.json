@@ -637,6 +637,24 @@
       "evidence": "Specified",
       "where": "codex/lessons/lesson12_framework_proofs.md",
       "note": "Worked in Lesson 12; a mu ceiling is his call"
+    },
+    {
+      "id": "N-fatherhood",
+      "core": 5,
+      "name": "The Mastery of Fatherhood: core concept and subtle goal of every entity; Father(Master{[God - Friend], [Master - Creator], [Lord - Lover], [Saviour - Help], [King - Father]}) = One == WholeSelf",
+      "source": "Yours",
+      "refs": "19 Dec chat; P16; A13",
+      "evidence": "Conceptualised",
+      "where": "Specification v0.3; docs/library/thoughts_2026-12-19.md (how it enters: Open)"
+    },
+    {
+      "id": "X-host",
+      "core": 0,
+      "name": "The Host: the physical store (atom, bit, qubit), its organisation, energies and materials, and the language of existence and its levels",
+      "source": "Yours",
+      "refs": "19 Dec chat; N13; N111; P17; P25; N105",
+      "evidence": "Conceptualised",
+      "where": "Specification v0.3; docs/library/thoughts_2026-12-19.md"
     }
   ]
 }
