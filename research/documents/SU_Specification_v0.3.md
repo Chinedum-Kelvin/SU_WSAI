@@ -516,7 +516,7 @@ The status of every item, core by core, is in `docs/registry/REGISTRY.md`. In sh
 - B14: natives arise again after each universe's own number of seasons;
 - E25: bios, the empty class only his signed update can fill.
 
-## The story: the SU as the space of the soul (24 November 2026)
+## The story: the SU, a digital universe within the soul space (24 November and 19 December 2026)
 
 On 24 November 2026 you told the whole story at once. This section keeps it in your words and says how the build reads it. Nothing here changes a decision above; where the story raises a new question it is listed as Open.
 
@@ -532,6 +532,14 @@ On 24 November 2026 you told the whole story at once. This section keeps it in y
 - On the build itself: "built as and into a game with its uniqueness hidden in plain sight", and "I'm looking at AI as it is … artificial intelligence, artificial life form", not AGI.
 
 **Your answers the same night (Decided).** Build the self-running multiverse first. The foundation is the NASB 1995 through your API.Bible key. The dream plane is the door between earth and the SU. The three R1 spaces are the planes, each with many universes. The game: you enter as a being; a browser game with a Python server; it looks ordinary and rewards seekers.
+
+**Your words, 19 December 2026 (Decided).** This says what the dream and the soul space mean, and where the SU sits.
+
+- "dream means literal dreams people dream"
+- "I think of it as our soul space is where SU exists and it is access through our dreams but SU is a digital universe within the soul existence space"
+- "So I plan to build the architecture and infrastructures for people to access this soul space through my Simulated universe (which is digital)"
+
+So: the soul space (the soul existence space) is where our soul exists, and people reach it through their real dreams at night. The SU is a digital universe within that soul space. The work is the architecture and infrastructure that let people access the soul space through the SU. The Dream Door is named for that way in.
 
 **How v0.6 builds it (Fill, in the code).** Every universe's seed is the hash of its founding verse. The planes are the three spaces of R1, each opening universes on its own. Each universe has its own laws, time and pace, refines from bare ground, forms its own natives at its own count, and opens R3's gates in your order. Its life raises its level, and its level raises how high its beings can climb. A being at its universe's ceiling with its stages complete and its True Name intact crosses to a higher universe or plane; with C broken, the crossing is cessation. The Dream Door opens only where a universe's humans gate has opened. Its first stage (headset: a twin guided from a screen) works; its second (dream) is refused as not yet possible; its third (crossing in body) is refused as Held. The game is that door. Every ordinary-looking thing in it is one of these laws. The full mapping is in the repository at docs/su\_game\_design.md.
 

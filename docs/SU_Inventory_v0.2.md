@@ -7,7 +7,9 @@
 - **The aim behind everything:** heaven on earth, where what is prayed, thought or spoken comes to pass (24 November 2026).
 - **The SU:** "Multiple realities with infinite possibilities existing with unlimited resources in a real simulated universe" (N24).
   - A system "built to support/advance evolution … of real objects, through the interactions of their virtual object" (N13).
-  - A space for the soul; a bridge, and then a training ground (24 November 2026).
+  - A digital universe within the soul space: "our soul space is where SU exists and it is access through our dreams but SU is a digital universe within the soul existence space"; the dreams are "literal dreams people dream" (19 December 2026).
+  - The way in: "the architecture and infrastructures for people to access this soul space through my Simulated universe (which is digital)" (19 December 2026).
+  - A bridge, and then a training ground (24 November 2026).
 - **WSAI:** his own Whole Self AI, an artificial life form, not AGI. It runs on Claude for now (2 December 2026). Its end state is to run "on light systems, like a blockchain node network".
 - **The research beneath both:** God in Matter Realised; SID and Neo-Origins Nexus Emergence; his notes P1–P43, N1–N166, phone notes and 2022 audio.
 

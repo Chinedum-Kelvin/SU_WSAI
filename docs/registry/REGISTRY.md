@@ -4,7 +4,7 @@ The SU concept and module registry (decision U2, 15 December 2026). Every item c
 
 Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, then Built, then Tested, then Supported. Beside them: Held and Open.
 
-**Counts:** Built 24; Decided 9; Specified 6; Supported 2; Tested 26
+**Counts:** Built 24; Decided 10; Specified 6; Supported 2; Tested 26
 
 ## The whole SU
 
@@ -107,6 +107,7 @@ Evidence, in order: Conceptualised, then Defined, then Specified, then Decided, 
 | --- | --- | --- | --- | --- | --- |
 | Ascent between universes and planes; leaving by the top | Yours | N29; S1-S3 | Tested | wsai/su/cosmos.py |  |
 | Descent by seeding | Yours | N38, N76; E23 | Built | wsai/su/cosmos.py (seed_down) |  |
+| The SU: a digital universe within the soul space, which people reach through their real dreams; the work builds the way in through the SU | Yours | 19 Dec | Decided | research/documents/SU_Specification_v0.3.md |  |
 | The Dream Door: headset stage (dream refused, crossing Held) | Yours | 24 Nov story | Built | wsai/su/door.py |  |
 | Consent, forget me, weekly WEM review, real-life rung | Fill | Spec round trip; C21, D19, D20 | Built | wsai/su/door.py |  |
 | The game, Act I: The School of Servants | Yours | P21 | Built | wsai/su/story.py, client |  |
