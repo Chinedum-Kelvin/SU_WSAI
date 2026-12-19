@@ -6,9 +6,15 @@ The door has those three stages. Only the first is something software can do tod
 
     headset   a twin is born into an earth-type universe and the person guides it from a
               screen or headset. Supported.
-    dream     the person's own dreaming connected to the twin. Not possible with today's
-              technology; the door refuses it and says so (spec: Frontier).
+    dream     the person's own dreaming (the real dreams people have at night) connected to
+              the twin. Not possible with today's technology; the door refuses it and says so
+              (spec: Frontier).
     crossing  the whole person entering and returning. Held (spec D8 and the Held boundary).
+
+The owner, 19 December 2026: "dream means literal dreams people dream"; "our soul space is where
+SU exists and it is access through our dreams but SU is a digital universe within the soul
+existence space". The door is named for that: people reach the soul space through their real
+dreams, and the SU is the digital universe within it that he builds the way in through.
 
 R3 decides when the door opens (owner, 24 November 2026: "humans only enters when it is
 suitable for them to enter"): a human twin is born only into a universe whose humans gate has
