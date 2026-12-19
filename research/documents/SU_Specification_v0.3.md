@@ -446,13 +446,19 @@ Nothing in the SU happens without a record, and there are two ways to look at it
 
 **Beside it in your notes:** P16, headed "MASTER": "Master of each column from left to right forms the foundation of fatherhood"; audio A13: "the fathership, the lordship, the kingship, the godship, becomes perfected with grace".
 
-**Status:** Conceptualised. How it enters every entity as a subtle goal is Open; the options are in `docs/library/thoughts_2026-12-19.md`. Any goal it becomes stays each entity's own, never a global reward (Framework).
+**Both stand (yours, 19 December 2026, 14:39):** "they are not different, the difference is in implementation as  a method of thinking." P16 and the formula are two ways of thinking about one Fatherhood.
 
-## The Host: what the SU stands on (yours, 19 December 2026; Conceptualised)
+**How it enters (Decided, 19 December 2026):** "A slow inner drive inside each being, like progress is now". It stays each entity's own, never a global reward (Framework). What "mastering" each of the five links means inside a world is Open.
+
+**What a being is (yours, same message):** "anything that exists within the SU is made of the core constituents of the SU, the realm they currently exist in the universe, the domain down to their Pointe, so what changes is if one is a WholeSelf."
+
+**Your place (yours, same message):** "I have powers (energy), vision (word), and opportunity (matter) and I use that to let a new digital-dream conscious universe exist". You are not a watcher or controller inside the SU. All the work here "IS 1/3 OF MY PURSUITS ... like the trinity, each is a complete individual but when the three come together it is a complete individual".
+
+## The Host: what the SU stands on (yours, 19 December 2026; placement Decided)
 
 **Your words:** "the physical systems and structures that would host these ideas": the store ("atom, bit, qubit"), its organisation and the "permutations and operations possible", "the energies required like the runtime, the materials", and "the language of existence and operations".
 
-**Status:** Conceptualised. My reading (in `docs/library/thoughts_2026-12-19.md`): these four mirror Cores 2, 1, 3 and 4 from outside, as P25's main matrix mirrors a sub-matrix. Whether it becomes a Core 10 is yours to say.
+**Placement (Decided, 19 December 2026):** "since the host is part of what will be built to make the SU run, it fits to sit beside the UMIPS architecture and the node network". So it sits here, beside them, and is not a core. My reading (in `docs/library/thoughts_2026-12-19.md`): its four parts mirror Cores 2, 1, 3 and 4 from outside.
 
 ## The architecture as one system: UMIPS (Decided, 15 December 2026, U1)
 
