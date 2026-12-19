@@ -182,6 +182,21 @@ class LifeConfig:
     # universe sets its own number (laws_for). Off: the v0.5 rule (again only when no one at all is alive).
     native_return: bool = False
     native_return_seasons: int = 3  # Fill: his earlier Fill was 3; each universe varies it
+    # v0.11 (B11, su/dimensions.py): the realm's dimensions. space_dim 2 is the four directions every world
+    # had; 1 allows east and west only; 3 turns a move made at right angles to the last into a diagonal; 4 and
+    # up also jump a filled cell at twice a move's cost. Off unless dimension_moves is on.
+    dimension_moves: bool = False
+    space_dim: int = 2
+    time_dim: int = 1  # what time does in a world is Open; it is recorded, not acted on
+    time_law: int = 1  # B11 option 4: the realm law daughters vary
+    births: bool = True  # v0.11 (B12): False in a training ground, where no one is born (nested.py)
+    # v0.11 (E4, Lesson 7, su/niches.py): each Pointe has conditions (warmth, moisture) and each being the
+    # traits it is built for; the further apart, the less it can take in a bite. Children vary a little,
+    # and sometimes combine a parent's traits with a faithful partner's (O4, new kinds).
+    niches: bool = False
+    niche_weight: float = 0.5  # Fill: how much a full mismatch cuts a bite (0.5 = by half)
+    niche_sigma: float = 0.03  # Fill: how far a child's traits move from its parent's
+    niche_combine: float = 0.2  # Fill: the chance a child combines its parent's traits with a partner's
     # A2: "mu never falls; a second measure, progress, can decay as N128 says. Rank and rung read progress."
     # Progress rises by 1 at each condensation and fades with this half-life, in stages (Fill).
     progress_half_life_stages: float = 10.0
@@ -300,6 +315,34 @@ class Simulation:
             self.progress = np.array([float(self.condensations[i] + self.carried[i]) for i in range(M)])
         if not hasattr(self, "seasons_without_natives"):
             self.seasons_without_natives = 0
+        if not hasattr(self, "niche"):  # v0.11 (E4): the conditions each being is built for
+            self.niche = np.zeros((M, 2))
+            for i in np.flatnonzero(self.alive):
+                self.niche[i] = self.conditions(int(self.px[i]), int(self.py[i]))
+
+    def conditions(self, x: int, y: int) -> np.ndarray:
+        """v0.11 (E4, Lesson 7): a Pointe's conditions, warmth from west to east, moisture from north to south."""
+        c = self.cfg
+        return np.array([x / max(1, c.width - 1), y / max(1, c.height - 1)])
+
+    def niche_match(self, i: int) -> float:
+        """1 when the being's traits match its Pointe's conditions; falls with the distance (Lesson 7)."""
+        d = float(np.linalg.norm(self.niche[i] - self.conditions(int(self.px[i]), int(self.py[i])))) / np.sqrt(2)
+        return max(0.0, 1.0 - self.cfg.niche_weight * d)
+
+    def _child_niche(self, child: int, parent: int) -> None:
+        c = self.cfg
+        base = self.niche[parent].copy()
+        if c.niche_combine > 0 and self.rng.random() < c.niche_combine:  # O4: combination with a partner
+            bonds = getattr(self, "bonds", None)
+            partners = [] if bonds is None else [j for j, n in bonds[parent].items() if n >= 3]
+            alive = {int(self.uid[k]): k for k in np.flatnonzero(self.alive)}
+            partners = [alive[j] for j in partners if j in alive]
+            if partners:
+                other = partners[int(self.rng.integers(len(partners)))]
+                base = (base + self.niche[other]) / 2
+                self.events.append({"tick": self.tick, "event": "kinds combined", "child": int(self.uid[child])})
+        self.niche[child] = np.clip(base + self.rng.normal(0.0, c.niche_sigma, 2), 0.0, 1.0)
 
     def _prune_bonds(self) -> None:
         """v0.9.1 (review of pull request 3): bonds and reach-sets keep only beings still in this world."""
@@ -377,6 +420,8 @@ class Simulation:
         self.origin[slot] = origin
         self.visited[slot] = False
         self.visited[slot, y * self.cfg.width + x] = True
+        if hasattr(self, "niche"):  # v0.11 (E4): built for where it appears, until a parent or record says else
+            self.niche[slot] = self.conditions(x, y)
         self.mu[slot] = 0.0
         self.condensations[slot] = 0
         self.buried[slot] = 0.0
@@ -455,6 +500,24 @@ class Simulation:
         w.ledger.inflow += c.matter_per_season
         return c.matter_per_season
 
+    def _dimension_step(self, i: int, dx: int, dy: int, px: int, py: int):
+        """v0.11 (B11): turn a move into what the realm's space allows. Returns (dx, dy, extra cost)."""
+        c = self.cfg
+        if c.space_dim <= 1:  # 1D: east and west only
+            return (dx, 0, 0.0) if dy == 0 else (0, 0, 0.0)
+        if c.space_dim >= 3:  # a third direction: a right-angle turn goes slantwise
+            prev = int(self.last_act[i])
+            if prev in MOVES:
+                pdx, pdy = MOVES[prev]
+                if pdx * dx + pdy * dy == 0:
+                    dx, dy = dx + pdx, dy + pdy
+        if c.space_dim >= 4:  # a fourth: jump a filled cell, at a second move's cost
+            nx, ny = (px + dx) % c.width, (py + dy) % c.height
+            jx, jy = (px + 2 * dx) % c.width, (py + 2 * dy) % c.height
+            if self.occ[ny, nx] >= 0 and self.occ[jy, jx] < 0:
+                return 2 * dx, 2 * dy, c.cost_move
+        return dx, dy, 0.0
+
     def _die(self, slot: int, cause: str) -> None:
         x, y = int(self.px[slot]), int(self.py[slot])
         e = float(self.energy[slot]) + float(self.me[slot])  # B8: Me not yet become Mi returns with the body
@@ -481,6 +544,8 @@ class Simulation:
 
     def _reproduce(self, slot: int) -> bool:
         c = self.cfg
+        if not c.births:  # v0.11: a world with no births (the Reboot Camp, a training ground)
+            return False
         x, y = int(self.px[slot]), int(self.py[slot])
         options = [((x + dx) % c.width, (y + dy) % c.height) for dx, dy in MOVES.values()]
         options = [p for p in options if self.occ[p[1], p[0]] < 0]
@@ -495,6 +560,8 @@ class Simulation:
         self._place(child, cx, cy, give, g, int(self.generation[slot]) + 1, int(self.lineage[slot]), int(self.origin[slot]))
         if c.refine_feeding:
             self._inherit_feeding(child, slot)
+        if c.niches:  # v0.11 (E4): the child's traits vary from its parent's, or combine with a partner's
+            self._child_niche(child, slot)
         self.parent_uid[int(self.uid[child])] = int(self.uid[slot])
         return True
 
@@ -657,9 +724,15 @@ class Simulation:
                 self.hurt[i] = 0.0
                 if a in MOVES:
                     dx, dy = MOVES[a]
+                    if c.dimension_moves:  # v0.11 (B11): moves never exceed the realm's space dimension
+                        dx, dy, extra = self._dimension_step(i, dx, dy, px, py)
+                        cost += extra
                     nx, ny = (px + dx) % c.width, (py + dy) % c.height
-                    cost += c.cost_move
-                    if self.occ[ny, nx] < 0:
+                    cost += c.cost_move if (dx or dy) else 0.0
+                    if not (dx or dy):
+                        if driven:
+                            self.outcome[i] = "blocked"
+                    elif self.occ[ny, nx] < 0:
                         self.occ[py, px] = -1
                         self.occ[ny, nx] = i
                         self.px[i], self.py[i] = nx, ny
@@ -671,7 +744,8 @@ class Simulation:
                 elif a in (EAT_A, EAT_B):
                     r = A if a == EAT_A else B
                     held = self.energy[i] + (self.me[i] if c.me_mi else 0.0)
-                    take = min(c.bite * self.bite_f[i], float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - held))
+                    fit = self.niche_match(i) if c.niches else 1.0  # v0.11 (E4): a poor fit takes a smaller bite
+                    take = min(c.bite * self.bite_f[i] * fit, float(w.res[r, py, px]), max(0.0, self.capacity_e[i] - held))
                     if take > 0:
                         w.res[r, py, px] -= take
                         if r == A or w.b_good:
@@ -844,6 +918,7 @@ class Simulation:
             "mu": float(self.mu[slot]), "condensations": int(self.condensations[slot]) + int(self.carried[slot]),
             "buried": float(self.buried[slot]), "streak": int(self.streak[slot]),
             "upkeep": float(self.upkeep[slot]), "bite": float(self.bite_f[slot]),  # v0.9: what refinement won
+            "niche": [float(v) for v in self.niche[slot]],  # v0.11 (E4): the conditions it is built for
             "gave": int(self.gave[slot]), "reach": int(self.reach[slot]),  # v0.9.1: its influence goes with it
             "genome": {"W1": g.W1.copy(), "W2": g.W2.copy(), "traits": dict(g.traits)},
             "learned": {"W1": self.brains.W1[slot].copy(), "W2": self.brains.W2[slot].copy(),
@@ -895,6 +970,8 @@ class Simulation:
         self.buried[slot] = float(rec.get("buried", 0.0))
         self.upkeep[slot] = float(rec.get("upkeep", 1.0))  # v0.9: it keeps what its refinement won
         self.bite_f[slot] = float(rec.get("bite", 1.0))
+        if rec.get("niche") is not None:  # v0.11 (E4): it keeps the traits it was built with
+            self.niche[slot] = np.clip(np.asarray(rec["niche"], dtype=float), 0.0, 1.0)
         self.gave[slot] = int(rec.get("gave", 0))  # v0.9.1: its influence comes with it
         self.reach[slot] = int(rec.get("reach", 0))
         self.me[slot] = 0.0

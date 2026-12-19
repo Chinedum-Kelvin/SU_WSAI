@@ -586,6 +586,51 @@ def cmd_su(a) -> None:
             if a.what == "beings":
                 for row in gravity.beings(u.sim):
                     print("   ", row)
+    elif a.action == "abstract":  # v0.11 (G5): beings who abstract, tested by Condition 11 (N19)
+        from .su import abstraction
+
+        for uid, u in su.universes.items():
+            print(f"{u.title:<12} {abstraction.report(u.sim)}")
+            if a.what == "beings":
+                for row in abstraction.find(u.sim):
+                    print("   ", row)
+    elif a.action == "realm":  # v0.11 (#5): the Orders and Parts, measured, never steered
+        from .su import realm
+
+        for uid, u in su.universes.items():
+            print(f"{u.title:<12} {realm.report(u.sim)}")
+            if a.what == "beings":
+                for slot, piece in realm.pieces(u.sim).items():
+                    print("   ", int(u.sim.uid[slot]), piece)
+    elif a.action == "unity":  # v0.11 (#1, C16): each centre's share of the realm council's vote, per plane
+        from .su import unity
+
+        print("the Unity is", "on" if getattr(su, "unity", False) else "off (twelve equal votes)")
+        for plane in su.planes:
+            print(f"{plane:<12} {unity.report([u.sim for u in su._plane_universes(plane)])['weights']}")
+    elif a.action == "domains":  # v0.11 (#2, decision 7): the seven ways, rungs as weights
+        from .su import domains
+
+        print("domain-making is", "on" if getattr(su, "domain_making", False) else "off")
+        for uid, u in su.universes.items():
+            print(f"{u.title:<12} {domains.report(u)}")
+    elif a.action == "dimensions":  # v0.11 (#3, B11): space by plane, time by his weighted rule
+        from .su import dimensions
+
+        for uid, u in su.universes.items():
+            print(f"{u.title:<12} {dimensions.report(u, su.planes[u.plane])}")
+    elif a.action == "nested":  # v0.11 (#4, B12, F27): inner universes and the Reboot Camp
+        from .su import nested
+
+        print("nested realms are", "on" if getattr(su, "nested_realms", False) else "off")
+        for row in nested.report(su):
+            print("   ", row)
+    elif a.action == "niches":  # v0.11 (#7, E4): kinds alive, fit, and ended universes
+        from .su import niches
+
+        for uid, u in su.universes.items():
+            tag = " (ended)" if getattr(u, "ended", False) else ""
+            print(f"{u.title:<12}{tag} {niches.report(u.sim)}")
     elif a.action == "graph":  # v0.10 (B10): beings as nodes, bonds as edges
         from .su import measures
 
@@ -753,7 +798,7 @@ def main(argv=None) -> None:
 
     su = sub.add_parser("su", help="the Simulated Universe: start once, then serve it as a game")
     su.add_argument("action", choices=["start", "serve", "run", "status", "update", "verify", "improve", "key",
-                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "switch", "owner",
+                                       "laws", "health", "measure", "habitability", "physics", "gravity", "graph", "abstract", "realm", "unity", "domains", "dimensions", "nested", "niches", "switch", "owner",
                                        "freeze"])
     su.add_argument("--reason", help="freeze: why (recorded with it; needed to freeze)")
     su.add_argument("--saved", action="store_true", help="freeze: apply to the saved SU (no server is running)")

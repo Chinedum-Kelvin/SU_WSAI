@@ -23,3 +23,34 @@ The eight below are larger. Each touches how beings live, so each gets its own p
 | 8 | **The architecture (U1)** | Kept as built: UMIPS inside, workshop outside. The node network follows `docs/node_network_design.md` once he confirms it | — |
 
 Each item ships on its own branch with a pull request, its tests, and an update to `docs/registry/registry.json`.
+
+## Progress (15 December 2026)
+
+- **Built:** #6, G5, beings who abstract (`wsai/su/abstraction.py`, `su abstract`, `tests/test_v011.py`).
+  - It is measured only and steers nothing yet.
+  - Fill thresholds: the best-predicting tenth of a universe (residue at most 0.1), reached at least 5 others; Condition 11 is read as keeping the locale's most possible act among the being's top 2.
+  - In a small grown SU, about 1 in 10 to 20 beings abstract, and some of their maps fail Condition 11 (independent constructions).
+- **Order changed:** the Unity (#1) weights each Part's voice, so Orders and Parts (#5) must be built first. The order is now: #5, #1, #2, #3, #4, #7.
+
+## Progress (18 December 2026): all seven built
+
+Every item is on branch `v0.11-builds`, with tests in `tests/test_v011.py`. The suite: 238 passed, 2 skipped.
+
+- **#5, Orders and Parts** (`wsai/su/realm.py`, `su realm`). Measured only. Elders: the most refined twentieth with a full cycle and a whole Whole Self (Fill). Mentors: the fifth most learned from. Traders: the third with the most faithful partners.
+- **#1, the Unity** (`wsai/su/unity.py`, `su unity`).
+  - Each Part speaks through one centre (`CENTRE_OF`, Fill).
+  - Half the vote is held alike and no centre carries more than half (Fill).
+  - The quorum still counts voices; the weights decide yes against no.
+- **#2, domains** (`wsai/su/domains.py`, `su domains`).
+  - The seven ways run at each season turn, with his B7 meanings.
+  - Covenants are written in the universe's chain.
+  - What holding a cell does is Open. Authority, Wealth and Power's reach is Open.
+- **#3, dimensions** (`wsai/su/dimensions.py`, `su dimensions`).
+  - **Correction to row 3 above:** his "4(40%)" is option 4 of the rebuilt list, a time law that daughters vary. It is not "more directions as a universe refines". The build follows the rebuilt list.
+  - Space stays by plane.
+  - With his weights, time ends up below space in The Middle Realm and The Bright Expanse, and equal to it in The Deep (seen in a grown SU). His pairing ("time one level above space") enters only through option 5 (15%). This is for him to look at.
+- **#4, nested realms and Act II** (`wsai/su/nested.py`, `story.py`, the door and the client).
+  - The Camp has no births (Fill), so it does not fill with its trainees' children.
+  - A crossing that cannot finish puts the being back; the door now finds a player's twin again afterwards.
+- **#7, E4** (`wsai/su/niches.py`, `su niches`). Pre-registered and run: K1, K2 and K3 Supported (`docs/results_open_endedness_v0.11.md`). O3, a whole realm breaking through, is Open.
+- **#8, the architecture (U1):** unchanged, as decided.

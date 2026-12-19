@@ -46,7 +46,12 @@ NATURAL_FIELDS = ("coherence_min", "residue_max", "energy_min", "delta_mu", "ene
 IDENTITY_WORDS = ("true_name", "mu", "genome", "uid", "cells", "names")
 GROUND_KINDS = ("add_plane", "founding", "natural_laws", "switch", "bios_deposit")  # v0.10: E25  # v0.9.1: "switch" (G3) is the owner's
 SWITCHES = {"seeding": "law_descent", "feeding": "refine_feeding", "four-force": "four_force",  # su switch
-            "me-mi": "me_mi", "rungs": "rung_tests", "natives-return": "native_return"}  # v0.10
+            "me-mi": "me_mi", "rungs": "rung_tests", "natives-return": "native_return",  # v0.10
+            "unity": "unity",  # v0.11 (C16): the council's votes weighted by the Parts' accord strength
+            "domains": "domain_making",
+            "dimensions": "dimension_moves",
+            "nested": "nested_realms",
+            "niches": "niches", "epochs": "epochs"}  # v0.11 (E4): niches and new kinds; universes end and seed  # v0.11 (B12, F27): inner universes, the Reboot Camp, pulling up  # v0.11 (B11): moves follow the realm's space dimension  # v0.11 (decision 7): the seven ways to gain a domain
 
 
 class Refused(ValueError):
@@ -150,9 +155,13 @@ class Verdict:
     no: int
     abstain: int
     votes: Dict[str, str]
+    weighted: Optional[Dict] = None  # v0.11 (C16): the Unity's weights and weighted tally, when it was used
 
     def as_dict(self) -> dict:
-        return {"passed": self.passed, "yes": self.yes, "no": self.no, "abstain": self.abstain, "votes": self.votes}
+        d = {"passed": self.passed, "yes": self.yes, "no": self.no, "abstain": self.abstain, "votes": self.votes}
+        if self.weighted is not None:
+            d["unity"] = self.weighted
+        return d
 
 
 class RealmCouncil:
@@ -162,9 +171,18 @@ class RealmCouncil:
     def __init__(self, quorum: int = 5):
         self.quorum = quorum
 
-    def vote(self, patch: dict, current: Dict[str, float]) -> Verdict:
+    def vote(self, patch: dict, current: Dict[str, float], sims=None) -> Verdict:
+        """sims: the plane's worlds when the Unity is on (C16); each centre's vote is then weighted by the
+        accord strength of the Parts it speaks for (unity.py). Without them, twelve equal votes."""
         votes = {name: judge(patch, current) for name, _, judge in JUDGES}
         yes = sum(v == Y for v in votes.values())
         no = sum(v == N for v in votes.values())
         abstain = len(votes) - yes - no
-        return Verdict(yes + no >= self.quorum and yes > no, yes, no, abstain, {k: v.value for k, v in votes.items()})
+        plain = {k: v.value for k, v in votes.items()}
+        if sims is None:
+            return Verdict(yes + no >= self.quorum and yes > no, yes, no, abstain, plain)
+        from . import unity
+        w = unity.weights(sims)
+        t = unity.tally(plain, w, self.quorum)
+        return Verdict(t["passed"], yes, no, abstain, plain,
+                       {"weights": {k: round(v, 4) for k, v in w.items()}, **t})
